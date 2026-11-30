@@ -131,8 +131,6 @@ public struct TouchSensitiveContainer<Content>: View where Content: View {
         if let delay = delay.nonZero {
             executeWithDelayTask?.cancel()
             executeWithDelayTask = Task {
-                defer { executeWithDelayTask = nil }
-                
                 do {
                     try await Task.sleep(for: .seconds(delay))
                 } catch {
@@ -140,6 +138,7 @@ public struct TouchSensitiveContainer<Content>: View where Content: View {
                 }
                 
                 block()
+                executeWithDelayTask = nil // Not in a `defer`, as a cancelled task would clear its replacement
             }
             
         } else {
