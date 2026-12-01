@@ -1,5 +1,5 @@
 //
-//  CaseIterableInitithKeyAndValueTests.swift
+//  CaseIterableInitWithKeyAndValueTests.swift
 //  VCoreTests
 //
 //  Created by Vakhtang Kontridze on 10.05.22.
@@ -10,7 +10,7 @@ import Testing
 @testable import VCore
 
 @Suite
-nonisolated struct CaseIterableInitithKeyAndValueTests {
+nonisolated struct CaseIterableInitWithKeyAndValueTests {
     // MARK: Tests
     @Test
     func test() {

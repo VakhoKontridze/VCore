@@ -1,5 +1,5 @@
 //
-//  CaseIterable+InitithKeyAndValue.swift
+//  CaseIterable+InitWithKeyAndValue.swift
 //  VCore
 //
 //  Created by Vakhtang Kontridze on 12/9/21.
