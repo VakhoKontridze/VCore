@@ -6,37 +6,30 @@
 //
 
 public import Foundation
+import os
 
 /// Object that performs get, set, and delete Keychain operations.
 nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable {
-    // MARK: Properties - Storage
-    private var storage: [String: Any] = [:]
+    // MARK: Properties - Lock
+    private let lock: OSAllocatedUnfairLock<State> = .init(uncheckedState: State()) // Unchecked, as `State.storage` holds `Any`
 
     // MARK: Properties - JSON Encoder
     /// `JSONEncoder`.
     ///
     /// Used in `Codable` methods.
     open var jsonEncoder: JSONEncoder {
-        get { queue.sync { _jsonEncoder } }
-        set { queue.sync(flags: .barrier) { _jsonEncoder = newValue } }
+        get { lock.withLockUnchecked { $0.jsonEncoder } }
+        set { lock.withLockUnchecked { $0.jsonEncoder = newValue } }
     }
-    private var _jsonEncoder: JSONEncoder = .init()
 
     // MARK: Properties - JSON Decoder
     /// `JSONDecoder`.
     ///
     /// Used in `Codable` methods.
     open var jsonDecoder: JSONDecoder {
-        get { queue.sync { _jsonDecoder } }
-        set { queue.sync(flags: .barrier) { _jsonDecoder = newValue } }
+        get { lock.withLockUnchecked { $0.jsonDecoder } }
+        set { lock.withLockUnchecked { $0.jsonDecoder = newValue } }
     }
-    private var _jsonDecoder: JSONDecoder = .init()
-
-    // MARK: Properties - Queue
-    private let queue: DispatchQueue = .init(
-        label: "com.vakhtang-kontridze.vcore.mock-keychain-service",
-        attributes: .concurrent
-    )
 
     // MARK: Initializers
     /// Initializes `MockKeychainService`.
@@ -47,20 +40,11 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
     open func getData(
         key: String
     ) throws -> Data {
-        try queue.sync {
-            guard
-                let valueAny: Any = storage[key]
-            else {
-                throw KeychainServiceError.failedToGet
-            }
-
-            guard
-                let data: Data = valueAny as? Data
-            else {
-                throw CastingError(from: "\(type(of: valueAny))", to: "Data")
-            }
-
-            return data
+        try lock.withLockUnchecked { state in
+            try storedData(
+                state: state,
+                key: key
+            )
         }
     }
 
@@ -69,8 +53,8 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
         key: String,
         value: Data
     ) throws {
-        queue.sync(flags: .barrier) {
-            storage[key] = value
+        lock.withLockUnchecked { state in
+            state.storage[key] = value
         }
     }
 
@@ -78,8 +62,8 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
     open func deleteData(
         key: String
     ) throws {
-        _ = queue.sync(flags: .barrier) {
-            storage.removeValue(forKey: key)
+        _ = lock.withLockUnchecked { state in
+            state.storage.removeValue(forKey: key)
         }
     }
 
@@ -90,12 +74,15 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
     ) throws -> Value
         where Value: Decodable
     {
-        try queue.sync {
-            let data: Data = try getData(key: key)
+        try lock.withLockUnchecked { state in
+            let data: Data = try storedData(
+                state: state,
+                key: key
+            )
 
             let value: Value
             do {
-                value = try _jsonDecoder.decode(from: data)
+                value = try state.jsonDecoder.decode(from: data)
 
             } catch {
                 throw KeychainServiceError.failedToGet
@@ -112,19 +99,16 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
     ) throws
         where Value: Encodable
     {
-        try queue.sync(flags: .barrier) {
+        try lock.withLockUnchecked { state in
             let data: Data
             do {
-                data = try _jsonEncoder.encode(value)
+                data = try state.jsonEncoder.encode(value)
 
             } catch {
                 throw KeychainServiceError.failedToSet
             }
 
-            try setData(
-                key: key,
-                value: data
-            )
+            state.storage[key] = data
         }
     }
 
@@ -151,5 +135,32 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
                 try? deleteData(key: key)
             }
         }
+    }
+
+    // MARK: Helpers
+    private func storedData(
+        state: State,
+        key: String
+    ) throws -> Data {
+        guard
+            let valueAny: Any = state.storage[key]
+        else {
+            throw KeychainServiceError.failedToGet
+        }
+
+        guard
+            let data: Data = valueAny as? Data
+        else {
+            throw CastingError(from: "\(type(of: valueAny))", to: "Data")
+        }
+
+        return data
+    }
+
+    // MARK: Types
+    nonisolated private struct State {
+        var storage: [String: Any] = [:]
+        var jsonEncoder: JSONEncoder = .init()
+        var jsonDecoder: JSONDecoder = .init()
     }
 }
