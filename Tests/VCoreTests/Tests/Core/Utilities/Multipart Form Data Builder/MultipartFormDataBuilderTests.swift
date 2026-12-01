@@ -5,11 +5,11 @@
 //  Created by Vakhtang Kontridze on 15.05.22.
 //
 
+// No need to cover `NSImage`
+
 import SwiftUI
 import Testing
 @testable import VCore
-
-// No need to cover `NSImage`
 
 @Suite(
     .enabled(if: DefaultNetworkReachabilityService.shared.status?.isConnected == true),

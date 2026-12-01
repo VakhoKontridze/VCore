@@ -69,8 +69,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
             }
         }
 
-        // `max` guards against potential double-decrement if both
-        // `operation`'s defer and `onCancel` fire for the same waiter.
+        // `max` guards against a double decrement if both `operation`'s defer and `onCancel` fire for the same waiter
         return try await withTaskCancellationHandler(
             operation: {
                 defer {

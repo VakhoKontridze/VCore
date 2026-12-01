@@ -5,11 +5,11 @@
 //  Created by Vakhtang Kontridze on 24.09.24.
 //
 
+// `Task`s have `try?` to avoid `CancellationError` for testing purposes
+
 import Foundation
 import Testing
 @testable import VCore
-
-// `Task`s have `try?` to avoid `CancellationError` for testing purposes.
 
 @Suite
 nonisolated struct TaskGroupChildTaskValuesTests {

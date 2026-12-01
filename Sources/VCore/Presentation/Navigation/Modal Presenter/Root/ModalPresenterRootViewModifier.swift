@@ -151,7 +151,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
                 }
             }
 
-            // Keyboard is handled individually per modal, but this must be written at the top level.
+            // Keyboard is handled individually per modal, but this must be written at the top level
             .ignoresSafeArea()
         }
     }

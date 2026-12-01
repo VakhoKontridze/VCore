@@ -50,7 +50,7 @@ nonisolated extension DefaultKeychainService {
         ///
         /// Declared query shouldn't contain `kSecAttrAccount`, since it is passed in `build(key:)` method.
         @MemberwiseInitializable(comment: "/// Initializes `GetQuery` with query.")
-        nonisolated public struct GetQuery/*: Sendable */ {
+        nonisolated public struct GetQuery {
             // MARK: Properties
             /// Query.
             public var query: [String: Any]
@@ -84,7 +84,7 @@ nonisolated extension DefaultKeychainService {
         ///
         /// Declared query shouldn't contain `kSecAttrAccount` and `kSecValueData`, since they are passed in `build(key:data:)` method.
         @MemberwiseInitializable(comment: "/// Initializes `SetQuery` with query.")
-        nonisolated public struct SetQuery/*: Sendable */ {
+        nonisolated public struct SetQuery {
             // MARK: Properties
             /// Query.
             public var query: [String: Any]
@@ -117,7 +117,7 @@ nonisolated extension DefaultKeychainService {
         ///
         /// Declared query shouldn't contain `kSecAttrAccount`, since it is passed in `build(key:)` method.
         @MemberwiseInitializable(comment: "/// Initializes `DeleteQuery` with query.")
-        nonisolated public struct DeleteQuery/*: Sendable */ {
+        nonisolated public struct DeleteQuery {
             // MARK: Properties
             /// Query.
             public var query: [String: Any]

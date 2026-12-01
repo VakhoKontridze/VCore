@@ -5,6 +5,8 @@
 //  Created by Vakhtang Kontridze on 21/10/26.
 //
 
+// Runs on `MainActor` to simulate real-life scenario, where `ImageStore` calls the repository from a view
+
 #if canImport(UIKit)
 import UIKit
 #elseif canImport(AppKit)
@@ -13,8 +15,6 @@ import AppKit
 import os
 import Testing
 @testable import VCore
-
-// Runs on `MainActor` to simulate real-life scenario, where `ImageStore` calls the repository from a view.
 
 @Suite
 struct DefaultImageRepositoryTests {

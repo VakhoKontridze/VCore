@@ -17,7 +17,7 @@ public import UIKit
 )
 nonisolated public struct SystemKeyboardInfo: Sendable {
     // MARK: Properties
-    /// Keyboard’s frame at the end of its animation.
+    /// Keyboard's frame at the end of its animation.
     public var frame: CGRect?
 
     /// Duration of the keyboard animation in seconds.

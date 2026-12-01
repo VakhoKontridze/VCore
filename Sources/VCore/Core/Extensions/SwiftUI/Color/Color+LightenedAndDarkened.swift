@@ -5,6 +5,8 @@
 //  Created by Vakhtang Kontridze on 04.07.22.
 //
 
+// Previews are covered in respective UIKit/AppKit files
+
 public import SwiftUI
 
 nonisolated extension Color {
@@ -36,5 +38,3 @@ nonisolated extension Color {
 #endif
     }
 }
-
-// Previews are covered in respective UIKit/Appkit files

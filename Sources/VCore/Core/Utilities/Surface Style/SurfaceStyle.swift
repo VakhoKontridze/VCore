@@ -24,14 +24,18 @@ public import SwiftUI
 /// Liquid Glass requires `anyAppleOS 26.0`, and is unavailable on `visionOS`.
 ///
 ///     var body: some View {
-///         if #available(anyAppleOS 26.0, *) {
-///             Text("Lorem ipsum")
-///                 .padding()
-///                 .surfaceStyle(
-///                     .glass(.regular.tint(Color.blue).interactive()),
-///                     in: .capsule
-///                 )
-///         }
+///         Text("Lorem ipsum")
+///             .padding()
+///             .apply {
+///                 if #available(anyAppleOS 26.0, *) {
+///                     $0.surfaceStyle(
+///                         .glass(.regular.tint(Color.blue).interactive()),
+///                         in: .capsule
+///                     )
+///                 } else {
+///                     $0
+///                 }
+///             }
 ///     }
 ///
 nonisolated public struct SurfaceStyle: Equatable, Hashable, Sendable {

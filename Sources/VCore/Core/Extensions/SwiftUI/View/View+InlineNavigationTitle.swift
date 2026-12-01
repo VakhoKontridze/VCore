@@ -10,7 +10,7 @@ public import SwiftUI
 @available(macOS, unavailable)
 @available(tvOS, unavailable)
 nonisolated extension View {
-    /// Configures the view’s title for purposes of navigation, using a `String` in a inline display mode.
+    /// Configures the view's title for purposes of navigation, using a `String` in a inline display mode.
     ///
     ///     var body: some View {
     ///         Text("Lorem Ipsum")
@@ -25,7 +25,7 @@ nonisolated extension View {
             .navigationBarTitleDisplayMode(.inline)
     }
 
-    /// Configures the view’s title for purposes of navigation, using a `LocalizedStringKey` in a inline display mode.
+    /// Configures the view's title for purposes of navigation, using a `LocalizedStringKey` in a inline display mode.
     ///
     ///     var body: some View {
     ///         Text("Lorem Ipsum")

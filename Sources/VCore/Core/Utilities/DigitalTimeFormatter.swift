@@ -110,7 +110,6 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
             }
 
         } else {
-            // if seconds >= 0 { // Checked at the top
             if emptySignificantComponentsAreIncluded {
                 return String(
                     format: "0\(delimiter)00\(delimiter)00\(delimiter)%02d",

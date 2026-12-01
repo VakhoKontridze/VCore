@@ -64,21 +64,12 @@ nonisolated extension AttributedString {
 }
 
 nonisolated extension String {
+    // Examples:
+    // `("Lorem <a>ipsum</a> dolor", ["a"])` -> `[(nil, "Lorem "), ("a", "ipsum"), (nil, " dolor")]`
+    // `("Lorem <b>ipsum</b>", ["a"])` -> `[(nil, "Lorem <b>ipsum</b>")]`
     /*fileprivate*/ func components(
         separatedByTagNames tagNames: [Character]
     ) -> [(tagName: Character?, substring: String)] {
-        // Input:
-        // "Lorem <a>ipsum dolor</a> sit amet, <b>consectetur adipiscing</b> elit"
-        //
-        // Output:
-        // [
-        //     (nil: "Lorem "),
-        //     ("a": "ipsum dolor"),
-        //     (nil: " sit amet "),
-        //     ("b": "consectetur adipiscing"),
-        //     (nil: " elit")
-        // ]
-
         var result: [(tagName: Character?, substring: String)] = []
 
         var index: Int = 0

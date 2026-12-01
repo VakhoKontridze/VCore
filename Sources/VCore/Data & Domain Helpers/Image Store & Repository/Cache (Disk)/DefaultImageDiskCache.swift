@@ -159,7 +159,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             try FileManager.default.removeItem(at: url)
 
         } catch let error as CocoaError where error.code == .fileNoSuchFile {
-            // ...
+            // Already deleted
 
         } catch {
             Logger.default.error("Failed to delete item at '\(url.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
@@ -201,7 +201,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
                         try FileManager.default.removeItem(at: url)
 
                     } catch let error as CocoaError where error.code == .fileNoSuchFile {
-                        // ...
+                        // Already deleted
 
                     } catch {
                         Logger.default.error("Failed to remove file at '\(url.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
@@ -222,7 +222,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
                 try FileManager.default.removeItem(at: url)
 
             } catch let error as CocoaError where error.code == .fileNoSuchFile {
-                // ...
+                // Already deleted
 
             } catch {
                 Logger.default.error("Failed to delete item at '\(url.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
@@ -240,7 +240,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
                 try FileManager.default.removeItem(at: originalDirectory)
 
             } catch let error as CocoaError where error.code == .fileNoSuchFile {
-                // ...
+                // Already deleted
 
             } catch {
                 Logger.default.error("Failed to delete item at '\(self.originalDirectory.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
@@ -252,7 +252,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
                 try FileManager.default.removeItem(at: resizedDirectory)
 
             } catch let error as CocoaError where error.code == .fileNoSuchFile {
-                // ...
+                // Already deleted
 
             } catch {
                 Logger.default.error("Failed to delete item at '\(self.resizedDirectory.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
@@ -331,7 +331,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             try FileManager.default.removeItem(at: destinationURL)
 
         } catch let error as CocoaError where error.code == .fileNoSuchFile {
-            // ...
+            // Nothing to replace
 
         } catch {
             Logger.default.error("Failed to delete item at '\(destinationURL.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
@@ -411,7 +411,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
                     try FileManager.default.removeItem(at: entry.url)
 
                 } catch let error as CocoaError where error.code == .fileNoSuchFile {
-                    // ...
+                    // Already deleted
 
                 } catch {
                     Logger.default.error("Failed to delete item at '\(entry.url.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
@@ -434,7 +434,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
                     try FileManager.default.removeItem(at: entry.url)
 
                 } catch let error as CocoaError where error.code == .fileNoSuchFile {
-                    // ...
+                    // Already deleted
 
                 } catch {
                     Logger.default.error("Failed to delete item at '\(entry.url.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
@@ -495,7 +495,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             return nil
         }
 
-        // Bump modification date — used as LRU access time
+        // Bump modification date, used as LRU access time
         do {
             try FileManager.default.setAttributes(
                 [

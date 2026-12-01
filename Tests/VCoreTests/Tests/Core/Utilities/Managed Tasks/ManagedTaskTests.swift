@@ -5,12 +5,12 @@
 //  Created by Vakhtang Kontridze on 16/3/26.
 //
 
+// Needs to run on `MainActor` to simulate real-life scenario.
+// `Task`s have `try?` to avoid `CancellationError` for testing purposes.
+
 import Foundation
 import Testing
 @testable import VCore
-
-// Needs to run on `MainActor` to simulate real-life scenario.
-// `Task`s have `try?` to avoid `CancellationError` for testing purposes.
 
 @Suite(.serialized)
 struct ManagedTaskTests {

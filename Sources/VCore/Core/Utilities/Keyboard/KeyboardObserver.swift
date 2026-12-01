@@ -95,12 +95,9 @@ public final class KeyboardObserver {
     public private(set) var offset: CGFloat = 0
 
 #if canImport(UIKit) && !os(watchOS)
-    // The first responder and it's resting frame, captured once per focus.
-    // `UIResponder.keyboardWillShowNotification` fires repeatedly while the container is mid-lift,
-    // usually as input accessory view is attached later, and on `iOS 27` mid-animation,
-    // So re-reading the live frame would feed the applied lift back into the calculation, oscillating the offset.
+    // The first responder and its resting frame, captured once per focus
     @ObservationIgnored private weak var baselineFirstResponderView: UIView?
-    @ObservationIgnored private var baselineViewGlobalFrameMaxY: CGFloat?
+    @ObservationIgnored private var baselineViewGlobalFrameMaxY: CGFloat? // Never re-read, as the show notification re-fires mid-lift
 #endif
 
     /// Animation.
@@ -201,7 +198,7 @@ public final class KeyboardObserver {
                     let liveMaxY: CGFloat = firstResponderViewSuperView.convert(firstResponderView.frame, to: nil).maxY
 
                     // A responder that focuses while the container is already lifted reports a lifted frame,
-                    // so the applied offset is added back to recover the resting position.
+                    // so the applied offset is added back to recover the resting position
                     baselineMaxY = liveMaxY + offset
 
                     baselineFirstResponderView = firstResponderView
