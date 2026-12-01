@@ -17,7 +17,7 @@ struct ManagedTaskTests {
     // MARK: Tests
     @Test
     func testSimpleCall() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task: Task<Void, any Error> = .init { try await store.fetch(tag: 1) }
 
@@ -29,7 +29,7 @@ struct ManagedTaskTests {
 
     @Test
     func testSequentialCallsRunningIndependently() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1) }
 
@@ -48,7 +48,7 @@ struct ManagedTaskTests {
 
     @Test
     func testConcurrentCallsDeduplicating() async throws {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -72,7 +72,7 @@ struct ManagedTaskTests {
 
     @Test
     func testCancel_PrimaryCancels_SecondaryReceivesResult() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -98,7 +98,7 @@ struct ManagedTaskTests {
 
     @Test
     func testCancel_SecondaryCancels_PrimaryReceivesResult() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -124,7 +124,7 @@ struct ManagedTaskTests {
 
     @Test
     func testStoreCancel_OneWaiter() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -143,7 +143,7 @@ struct ManagedTaskTests {
 
     @Test
     func testStoreCancel_MultipleWaiters_OnlyOne() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -169,7 +169,7 @@ struct ManagedTaskTests {
 
     @Test
     func testStoreCancel_MultipleWaiters_Multiple() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -195,7 +195,7 @@ struct ManagedTaskTests {
 
     @Test
     func testFetchAfterForceCancel() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -221,9 +221,9 @@ struct ManagedTaskTests {
 
     // MARK: Types
     @Observable
-    private final class Store: Observable, Sendable { // `Observable` needs to be declared because of nesting issues
+    private final class TestStore: Observable, Sendable { // `Observable` needs to be declared because of nesting issues
         // MARK: Properties
-        @ObservationIgnored private let repository: Repository = .init()
+        @ObservationIgnored private let repository: TestRepository = .init()
 
         private(set) var number: Int?
         private(set) var error: (any Error)?
@@ -251,7 +251,7 @@ struct ManagedTaskTests {
         }
     }
 
-    nonisolated final class Repository: Sendable {
+    nonisolated final class TestRepository: Sendable {
         // MARK: Properties
         private let task: ManagedTask<Int> = .init()
 

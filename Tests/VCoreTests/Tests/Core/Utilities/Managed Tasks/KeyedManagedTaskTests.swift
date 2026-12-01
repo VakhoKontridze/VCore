@@ -17,7 +17,7 @@ struct KeyedManagedTaskTests {
     // MARK: Tests
     @Test
     func testSimpleCall() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task: Task<Void, any Error> = .init { try await store.fetch(id: 1, tag: 1) }
 
@@ -29,7 +29,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testSequentialCallsRunningIndependently() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init { try await store.fetch(id: 1, tag: 1) }
 
@@ -48,7 +48,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testConcurrentCallsSameKey_Deduplicate() async throws {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -74,7 +74,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testConcurrentCallsDifferentKeys_RunIndependently() async throws {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -101,7 +101,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testCancel_PrimaryCancels_SecondaryReceivesResult() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -129,7 +129,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testCancel_SecondaryCancels_PrimaryReceivesResult() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -157,7 +157,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testStoreCancel_OneWaiter() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -177,7 +177,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testStoreCancel_MultipleWaiters_OnlyOne() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -205,7 +205,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testStoreCancel_MultipleWaiters_Multiple() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -237,7 +237,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testStoreCancelAll_Multiple() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -266,7 +266,7 @@ struct KeyedManagedTaskTests {
 
     @Test
     func testFetchAfterForceCancel() async {
-        let store: Store = .init()
+        let store: TestStore = .init()
 
         let task1: Task<Void, any Error> = .init {
             try await store.fetch(
@@ -293,9 +293,9 @@ struct KeyedManagedTaskTests {
 
     // MARK: Types
     @Observable
-    private final class Store: Observable, Sendable { // `Observable` needs to be declared because of nesting issues
+    private final class TestStore: Observable, Sendable { // `Observable` needs to be declared because of nesting issues
         // MARK: Properties
-        @ObservationIgnored private let repository: Repository = .init()
+        @ObservationIgnored private let repository: TestRepository = .init()
 
         private(set) var numbers: [Int: Int] = [:]
         private(set) var error: (any Error)?
@@ -336,7 +336,7 @@ struct KeyedManagedTaskTests {
         }
     }
 
-    nonisolated final class Repository: Sendable {
+    nonisolated final class TestRepository: Sendable {
         // MARK: Properties
         private let task: KeyedManagedTask<Int, Int> = .init()
 

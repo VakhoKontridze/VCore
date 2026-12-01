@@ -11,27 +11,27 @@ import UIKit
 
 nonisolated extension UIImage {
     // Doesn't consider positioning.
-    // Only used for testing purposes when `lhs.size` equals `rhs.size`.
+    // Only used for testing purposes when `leadingImage.size` equals `trailingImage.size`.
     static func mergeHorizontally(
-        _ lhs: UIImage,
-        with rhs: UIImage
+        leadingImage: UIImage,
+        trailingImage: UIImage
     ) -> UIImage {
         let newSize: CGSize = .init(
-            width: lhs.size.width + rhs.size.width,
-            height: max(lhs.size.height, rhs.size.height)
+            width: leadingImage.size.width + trailingImage.size.width,
+            height: max(leadingImage.size.height, trailingImage.size.height)
         )
 
         let renderer: UIGraphicsImageRenderer = .init(size: newSize)
 
         return renderer.image { _ in
-            lhs.draw(
-                in: CGRect(origin: .zero, size: lhs.size)
+            leadingImage.draw(
+                in: CGRect(origin: .zero, size: leadingImage.size)
             )
 
-            rhs.draw(
+            trailingImage.draw(
                 in: CGRect(
-                    origin: CGPoint(x: lhs.size.width, y: 0),
-                    size: rhs.size
+                    origin: CGPoint(x: leadingImage.size.width, y: 0),
+                    size: trailingImage.size
                 )
             )
         }

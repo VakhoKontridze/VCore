@@ -66,7 +66,10 @@ struct UIImageCroppedTests {
             )
         )
 
-        let mergedImage: UIImage = .mergeHorizontally(image1, with: image2)
+        let mergedImage: UIImage = .mergeHorizontally(
+            leadingImage: image1,
+            trailingImage: image2
+        )
 
         let croppedImage: UIImage = mergedImage.cropped(
             to: CGRect(
