@@ -65,7 +65,7 @@ let package: Package = .init(
                 "../../Documentation"
             ],
             resources: [
-                .process("PrivacyInfo.xcprivacy")
+                .process("Resources")
             ],
             swiftSettings: [
                 .defaultIsolation(MainActor.self),
