@@ -75,7 +75,6 @@ nonisolated extension EdgeInsets {
     }
 
 #if canImport(UIKit)
-
     /// Initializes `EdgeInsets` with `UIEdgeInsets`.
     public init(
         _ uiEdgeInsets: UIEdgeInsets
@@ -87,9 +86,7 @@ nonisolated extension EdgeInsets {
             bottom: uiEdgeInsets.bottom
         )
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `EdgeInsets` with `NSEdgeInsets`.
     public init(
         _ nsEdgeInsets: NSEdgeInsets
@@ -101,7 +98,6 @@ nonisolated extension EdgeInsets {
             bottom: nsEdgeInsets.bottom
         )
     }
-
 #endif
 
     // MARK: Mapping
@@ -116,7 +112,6 @@ nonisolated extension EdgeInsets {
     }
 
 #if canImport(UIKit)
-
     /// Converts `EdgeInsets` to `UIEdgeInsets`.
     public var toUIEdgeInsets: UIEdgeInsets {
         .init(
@@ -126,9 +121,7 @@ nonisolated extension EdgeInsets {
             right: trailing
         )
     }
-
 #elseif canImport(AppKit)
-
     /// Converts `EdgeInsets` to `NSEdgeInsets`.
     public var toNSEdgeInsets: NSEdgeInsets {
         .init(
@@ -138,7 +131,6 @@ nonisolated extension EdgeInsets {
             right: trailing
         )
     }
-
 #endif
 
     // MARK: Map

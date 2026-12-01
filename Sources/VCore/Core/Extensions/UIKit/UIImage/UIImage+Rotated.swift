@@ -34,7 +34,6 @@ nonisolated extension UIImage {
         }()
 
 #if os(watchOS)
-
         UIGraphicsBeginImageContextWithOptions(newRect.size, false, scale)
         defer { UIGraphicsEndImageContext() }
 
@@ -58,9 +57,7 @@ nonisolated extension UIImage {
         )
 
         return UIGraphicsGetImageFromCurrentImageContext()
-
 #else
-
         let format: UIGraphicsImageRendererFormat = .init()
         format.scale = scale
 
@@ -82,7 +79,6 @@ nonisolated extension UIImage {
                 )
             )
         }
-
 #endif
     }
 

@@ -61,6 +61,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 
                     return try await operation()
                 }
+
                 entry.task = task
                 state.entries[key] = entry
 
@@ -144,6 +145,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
                 {
                     tasksToCancel.append(task)
                 }
+
                 state.entries[key] = nil
             }
 

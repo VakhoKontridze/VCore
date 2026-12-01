@@ -17,7 +17,6 @@ struct ModalPresenterRootModalView: View {
 
     // MARK: Properties - Keyboard Responsiveness
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS))
-
     private let keyboardObserver: KeyboardObserver
 
     @FocusState private var isFocused: Bool
@@ -34,7 +33,6 @@ struct ModalPresenterRootModalView: View {
             keyboardObserver.offset
         }
     }
-
 #endif
 
     // MARK: Properties - Modal

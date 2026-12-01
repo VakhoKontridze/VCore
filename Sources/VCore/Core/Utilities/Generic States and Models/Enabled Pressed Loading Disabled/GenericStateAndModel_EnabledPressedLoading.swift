@@ -80,14 +80,11 @@ nonisolated public struct GenericStateModel_EnabledPressedLoading<Value> {
     public static var clearUIColors: GenericStateModel_EnabledPressedLoading<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_EnabledPressedLoading` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledPressedLoading<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Initializers - Model Casting

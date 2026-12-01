@@ -86,7 +86,6 @@ nonisolated struct ColorMacro_InitWithHexUInt: ExpressionMacro {
                 .literal
                 .trimmedDescription
                 .replacingOccurrences(of: "0x", with: ""),
-
             let value: UInt = .init(valueString, radix: 16)
         else {
             throw RawStringError("Invalid 'hex' parameter")
@@ -112,7 +111,6 @@ nonisolated struct ColorMacro_InitWithHexUInt: ExpressionMacro {
                 .as(FloatLiteralExprSyntax.self)?
                 .literal
                 .trimmedDescription,
-
             let value: CGFloat = Double(valueString).map({ CGFloat($0) })
         else {
             throw RawStringError("Invalid 'opacity' parameter")

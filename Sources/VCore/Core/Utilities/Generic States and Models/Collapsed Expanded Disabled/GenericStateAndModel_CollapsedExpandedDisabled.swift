@@ -86,19 +86,15 @@ nonisolated public struct GenericStateModel_CollapsedExpandedDisabled<Value> {
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_CollapsedExpandedDisabled` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_CollapsedExpandedDisabled<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_CollapsedExpandedDisabled` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_CollapsedExpandedDisabled<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Map

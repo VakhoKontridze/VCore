@@ -97,7 +97,6 @@ open class ScrollableUIView: UIView {
             scrollView.trailingAnchor.constraint(equalTo: trailingAnchor),
             scrollView.topAnchor.constraint(equalTo: topAnchor),
             scrollView.bottomAnchor.constraint(equalTo: bottomAnchor),
-
             contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor).withPriority(widthConstraintPriority),
             contentView.heightAnchor.constraint(equalTo: scrollView.heightAnchor).withPriority(heightConstraintPriority),
             contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
@@ -130,7 +129,6 @@ open class ScrollableUIView: UIView {
         view1.leadingAnchor.constraint(equalTo: scrollableView.contentView.leadingAnchor),
         view1.trailingAnchor.constraint(equalTo: scrollableView.contentView.trailingAnchor),
         view1.topAnchor.constraint(equalTo: scrollableView.contentView.topAnchor),
-
         view2.heightAnchor.constraint(equalToConstant: 500),
         view2.leadingAnchor.constraint(equalTo: scrollableView.contentView.leadingAnchor),
         view2.trailingAnchor.constraint(equalTo: scrollableView.contentView.trailingAnchor),

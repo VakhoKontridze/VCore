@@ -85,19 +85,15 @@ nonisolated public struct GenericStateModel_EnabledPressedFocusedDisabled<Value>
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_EnabledPressedFocusedDisabled` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledPressedFocusedDisabled<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_EnabledPressedFocusedDisabled` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledPressedFocusedDisabled<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Map

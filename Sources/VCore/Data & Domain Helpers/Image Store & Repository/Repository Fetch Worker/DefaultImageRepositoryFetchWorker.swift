@@ -42,15 +42,12 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         bundle: Bundle?
     ) async throws -> PlatformImage {
 #if canImport(UIKit)
-
         guard
             let image: PlatformImage = .init(named: name, in: bundle, with: nil)
         else {
             throw ImageRepositoryError.failedToCreateImage
         }
-
 #elseif canImport(AppKit)
-
         guard
             let image: PlatformImage =
                 bundle?.image(forResource: name) ??
@@ -58,7 +55,6 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         else {
             throw ImageRepositoryError.failedToCreateImage
         }
-
 #endif
 
         return image

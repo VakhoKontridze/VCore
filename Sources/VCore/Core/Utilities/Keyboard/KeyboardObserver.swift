@@ -145,7 +145,6 @@ public final class KeyboardObserver {
         animated: Bool = true
     ) {
 #if canImport(UIKit) && !os(watchOS)
-
         let systemKeyboardInfo: SystemKeyboardInfo = .init(notification: notification)
         self.systemKeyboardInfo = systemKeyboardInfo
 
@@ -238,7 +237,6 @@ public final class KeyboardObserver {
                 }
             }()
         }
-
 #endif
     }
 
@@ -247,23 +245,15 @@ public final class KeyboardObserver {
         animated: Bool = true
     ) {
 #if canImport(UIKit) && !os(watchOS)
-
         let systemKeyboardInfo: SystemKeyboardInfo = .init(notification: notification)
         self.systemKeyboardInfo = systemKeyboardInfo
 
         let offset: CGFloat? = {
             switch keyboardResponsivenessStrategy {
-            case .none:
-                return nil
-
-            case .offset:
-                return 0
-
-            case .offsetByKeyboardHeight:
-                return 0
-
-            case .offsetByObscuredViewHeight:
-                return 0
+            case .none: return nil
+            case .offset: return 0
+            case .offsetByKeyboardHeight: return 0
+            case .offsetByObscuredViewHeight: return 0
             }
         }()
 
@@ -281,13 +271,11 @@ public final class KeyboardObserver {
                 }
             }()
         }
-
 #endif
     }
 
     // MARK: Keyboard
 #if canImport(UIKit) && !os(watchOS)
-
     private func keyboardWillShow(
         notification: Notification
     ) {
@@ -310,13 +298,11 @@ public final class KeyboardObserver {
 
         offsetHiddenKeyboard(notification: notification)
     }
-
 #endif
 
     // MARK: Subscriptions
     private func addSubscriptions() {
 #if canImport(UIKit) && !os(watchOS)
-
         NotificationCenter.default
             .publisher(for: UIResponder.keyboardWillShowNotification)
             .sink { [weak self] in self?.keyboardWillShow(notification: $0) }
@@ -326,13 +312,11 @@ public final class KeyboardObserver {
             .publisher(for: UIResponder.keyboardWillHideNotification)
             .sink { [weak self] in self?.keyboardWillHide(notification: $0) }
             .store(in: &cancellables)
-
 #endif
     }
 
     // MARK: Helpers
 #if canImport(UIKit) && !os(watchOS)
-
     private func keyWindow(
         from notification: Notification
     ) -> UIWindow? {
@@ -351,7 +335,6 @@ public final class KeyboardObserver {
                 $0.screen == screen
             }
     }
-
 #endif
 
     // MARK: Types

@@ -44,17 +44,14 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     ) async throws -> PlatformImage {
         try await _fetchImage(
             parameter: parameter,
-
             memoryCacheKey: .original(ImageMemoryCacheOriginalKey(parameter: parameter)),
             diskCacheKey: .original(ImageDiskCacheOriginalKey(parameter: parameter)),
             progressMemoryCacheKey: .original(
                 ImageProgressMemoryCacheOriginalKey(parameter: parameter)
             ),
-
             cachePolicy: cachePolicy,
             cacheStorage: cacheStorage,
             progressCacheStorage: progressCacheStorage,
-
             fetchImage: { [weak self] parameter in
                 guard let self else { throw CancellationError() }
 
@@ -74,7 +71,6 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     ) async throws -> PlatformImage {
         try await _fetchImage(
             parameter: parameter,
-
             memoryCacheKey: .resized(
                 ImageMemoryCacheResizedKey(parameter: parameter, size: size)
             ),
@@ -84,29 +80,24 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
             progressMemoryCacheKey: .resized(
                 ImageProgressMemoryCacheResizedKey(parameter: parameter, size: size)
             ),
-
             cachePolicy: cachePolicy,
             cachePolicy_WritesToCache: imageVariantCachingPolicy.contains(.resized),
             cacheStorage: cacheStorage,
             progressCacheStorage: progressCacheStorage,
-
             fetchImage: { [weak self] parameter in
                 guard let self else { throw CancellationError() }
 
                 let originalImage: PlatformImage = try await _fetchImage(
                     parameter: parameter,
-
                     memoryCacheKey: .original(ImageMemoryCacheOriginalKey(parameter: parameter)),
                     diskCacheKey: .original(ImageDiskCacheOriginalKey(parameter: parameter)),
                     progressMemoryCacheKey: .original(
                         ImageProgressMemoryCacheOriginalKey(parameter: parameter)
                     ),
-
                     cachePolicy: .useCache,
                     cachePolicy_WritesToCache: imageVariantCachingPolicy.contains(.original),
                     cacheStorage: cacheStorage,
                     progressCacheStorage: progressCacheStorage,
-
                     fetchImage: fetchImage
                 )
                 try Task.checkCancellation()
@@ -125,16 +116,13 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     @concurrent
     private func _fetchImage(
         parameter: ImageRepositoryParameter,
-
         memoryCacheKey: Key<ImageMemoryCacheOriginalKey, ImageMemoryCacheResizedKey>,
         diskCacheKey: Key<ImageDiskCacheOriginalKey, ImageDiskCacheResizedKey>,
         progressMemoryCacheKey: Key<ImageProgressMemoryCacheOriginalKey, ImageProgressMemoryCacheResizedKey>,
-
         cachePolicy: ImageRepositoryCachePolicy,
         cachePolicy_WritesToCache: Bool = true,
         cacheStorage: ImageRepositoryCacheStorage,
         progressCacheStorage: ImageRepositoryProgressCacheStorage?,
-
         fetchImage: @escaping @Sendable (ImageRepositoryParameter) async throws -> PlatformImage
     ) async throws -> PlatformImage {
         // 1. Reads from cache
@@ -417,21 +405,13 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         image: PlatformImage
     ) async -> PlatformImage {
 #if canImport(UIKit)
-
 #if os(watchOS)
-
         let preparedImage: PlatformImage? = image.byPreparingForDisplayWatchOS()
-
 #else
-
         let preparedImage: PlatformImage? = await image.byPreparingForDisplay()
-
 #endif
-
 #elseif canImport(AppKit)
-
         let preparedImage: PlatformImage? = image.byPreparingForDisplay()
-
 #endif
 
         return preparedImage ?? image
@@ -443,28 +423,21 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         size: CGSize
     ) async throws -> PlatformImage {
 #if canImport(UIKit)
-
 #if os(watchOS)
-
         guard
             let thumbnail: PlatformImage = image.byPreparingThumbnailWatchOS(ofSize: size)
         else {
             throw ImageRepositoryError.failedToResizeImage
         }
-
 #else
-
         guard
             let thumbnail: PlatformImage = await image.byPreparingThumbnail(ofSize: size)
         else {
             throw ImageRepositoryError.failedToResizeImage
         }
         try Task.checkCancellation()
-
 #endif
-
 #elseif canImport(AppKit)
-
         guard
             let thumbnail: PlatformImage = image.byPreparingThumbnail(ofSize: size)
         else {

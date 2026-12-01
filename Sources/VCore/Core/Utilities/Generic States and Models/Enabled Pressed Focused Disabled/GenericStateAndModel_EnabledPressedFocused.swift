@@ -76,19 +76,15 @@ nonisolated public struct GenericStateModel_EnabledPressedFocused<Value> {
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_EnabledPressedFocused` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledPressedFocused<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_EnabledPressedFocused` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledPressedFocused<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Initializers - Model Casting

@@ -65,19 +65,15 @@ nonisolated public struct GenericStateModel_EnabledPressed<Value> {
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_EnabledPressed` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledPressed<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_EnabledPressed` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledPressed<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Map

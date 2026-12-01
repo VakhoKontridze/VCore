@@ -34,7 +34,6 @@ nonisolated extension View {
     let size: CGSize = .init(width: 150, height: 200)
 
 #if canImport(UIKit)
-
     guard
         let uiImage: UIImage = .init(
             size: size,
@@ -49,17 +48,16 @@ nonisolated extension View {
     else {
         return EmptyView()
     }
+
     let image: Image = .init(uiImage: uiImage)
-
 #elseif canImport(AppKit)
-
     guard
         let nsImage: NSImage = .init(size: size, color: NSColor.systemBlue)
     else {
         return EmptyView()
     }
-    let image: Image = .init(nsImage: nsImage)
 
+    let image: Image = .init(nsImage: nsImage)
 #endif
 
     return image

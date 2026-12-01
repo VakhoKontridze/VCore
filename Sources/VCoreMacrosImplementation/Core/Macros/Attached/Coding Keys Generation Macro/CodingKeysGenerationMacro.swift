@@ -31,6 +31,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
                 declaration: declaration,
                 context: context
             )
+
         } catch {
             return []
         }
@@ -91,7 +92,6 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
                 .declName
                 .baseName
                 .trimmedDescription,
-
             let value: AccessLevelModifierKeyword = .init(rawValue: valueString)
         else {
             let error: RawStringError = .init("Invalid 'accessLevelModifier' parameter")
@@ -235,6 +235,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
                 } else {
                     string.append("case \(property.name)")
                 }
+
                 string.append("\n")
             }
 

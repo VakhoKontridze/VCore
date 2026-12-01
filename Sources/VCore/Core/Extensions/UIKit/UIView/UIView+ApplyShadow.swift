@@ -57,6 +57,7 @@ extension UIView {
     let view: UIView = .init()
     view.translatesAutoresizingMaskIntoConstraints = false
     view.backgroundColor = UIColor.systemBlue
+
     view.applyShadow(
         color: UIColor.black.withAlphaComponent(0.3),
         radius: 5,

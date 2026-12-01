@@ -30,6 +30,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
                 declaration: decl,
                 context: context
             )
+
         } catch {
             return []
         }
@@ -121,6 +122,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
                 context: context,
                 diagnose: false // Diagnostics occur within `MemberMacro`
             )
+
         } catch {
             return []
         }
@@ -280,7 +282,6 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
                 .declName
                 .baseName
                 .trimmedDescription,
-
             let value: AccessLevelModifierKeyword = .init(rawValue: valueString)
         else {
             let error: RawStringError = .init("Invalid 'accessLevelModifier' parameter")

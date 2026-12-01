@@ -30,6 +30,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
                 declaration: declaration,
                 context: context
             )
+
         } catch {
             return []
         }
@@ -40,6 +41,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         let rawType: String?
         do {
             rawType = try rawTypeParameter(attribute: node, context: context)
+
         } catch {
             return []
         }
@@ -48,6 +50,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         let conformances: [String]
         do {
             conformances = try conformancesParameter(attribute: node, context: context)
+
         } catch {
             return []
         }
@@ -115,7 +118,6 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
                 .declName
                 .baseName
                 .trimmedDescription,
-
             let value: AccessLevelModifierKeyword = .init(rawValue: valueString)
         else {
             let error: RawStringError = .init("Invalid 'accessLevelModifier' parameter")
@@ -182,6 +184,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
                 .elements
                 .map({ element in
                     var text: String = element.expression.trimmedDescription
+
                     if text.hasSuffix(".self") {
                         text.removeLast(5)
                     }
@@ -274,10 +277,12 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             var string: String = ""
 
             string.append("\(prefixType)enum Name")
+
             if !inheritedTypes.isEmpty {
                 string.append(": ")
                 string.append(inheritedTypes.joined(separator: ", "))
             }
+
             string.append(" {")
             string.append("\n")
 

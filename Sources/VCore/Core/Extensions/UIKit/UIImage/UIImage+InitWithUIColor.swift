@@ -22,7 +22,6 @@ nonisolated extension UIImage {
         color: UIColor
     ) {
 #if os(watchOS)
-
         UIGraphicsBeginImageContextWithOptions(size, false, 1)
         defer { UIGraphicsEndImageContext() }
 
@@ -39,9 +38,7 @@ nonisolated extension UIImage {
         }
 
         self.init(cgImage: cgImage)
-
 #else
-
         let renderer: UIGraphicsImageRenderer = .init(size: size)
 
         let renderedImage: UIImage = renderer.image { _ in
@@ -59,7 +56,6 @@ nonisolated extension UIImage {
         }
 
         self.init(cgImage: cgImage)
-
 #endif
     }
 }

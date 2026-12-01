@@ -65,19 +65,15 @@ nonisolated public struct GenericStateModel_EnabledLoading<Value> {
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_EnabledLoading` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledLoading<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_EnabledLoading` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledLoading<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Map

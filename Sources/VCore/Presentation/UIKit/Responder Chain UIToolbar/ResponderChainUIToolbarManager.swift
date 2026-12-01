@@ -81,6 +81,7 @@ open class ResponderChainUIToolbarManager {
                 onDown: { _ = nextParameters?.responder.becomeFirstResponder() },
                 onDone: { _ = parameters.responder.resignFirstResponder() }
             )
+
             toolbar.arrowUpButton.isEnabled = previousParameters != nil
             toolbar.arrowDownButton.isEnabled = nextParameters != nil
 

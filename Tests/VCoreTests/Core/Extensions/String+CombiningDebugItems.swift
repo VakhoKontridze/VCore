@@ -15,14 +15,9 @@ nonisolated extension String {
         let messages: [String] = items
             .map { item in
                 switch item {
-                case let string as String:
-                    return string
-
-                case let error as any Error:
-                    return String(reflecting: error)
-
-                default:
-                    return String(describing: item)
+                case let string as String: return string
+                case let error as any Error: return String(reflecting: error)
+                default: return String(describing: item)
                 }
             }
             .compactMap { $0.nonEmptyOrWhiteSpace }
@@ -30,6 +25,7 @@ nonisolated extension String {
         var result: String = messages
             .map { $0.last == "." ? String($0.dropLast()) : $0 }
             .joined(separator: ". ")
+
         if !result.isEmpty { result.append(".") }
 
         return result

@@ -29,11 +29,8 @@ enum PublishedPropertyWrapperStorage<Value> {
     // MARK: Helpers
     var value: Value {
         switch self {
-        case .value(let value):
-            value
-
-        case .publisher(let publisher):
-            publisher.subject.value
+        case .value(let value): value
+        case .publisher(let publisher): publisher.subject.value
         }
     }
 

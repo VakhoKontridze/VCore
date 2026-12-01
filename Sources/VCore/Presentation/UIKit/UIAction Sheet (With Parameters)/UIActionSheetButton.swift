@@ -43,6 +43,7 @@ public struct UIActionSheetButton: UIActionSheetButtonProtocol {
         let alertAction: UIAlertAction = .init(title: title, style: style) { _ in
             action?()
         }
+
         alertAction.isEnabled = isEnabled
 
         return alertAction

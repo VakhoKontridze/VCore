@@ -43,6 +43,7 @@ struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalCon
         self.onPresent = onPresent
         self.onDismiss = onDismiss
         self.modalContent = modalContent
+
         self._internalContext = State(
             wrappedValue: ModalPresenterInternalContextRegistrar.shared.resolve(
                 key: ModalPresenterInternalContextKey(link: link)

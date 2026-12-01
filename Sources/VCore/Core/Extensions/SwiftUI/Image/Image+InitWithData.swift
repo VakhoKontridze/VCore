@@ -19,7 +19,6 @@ nonisolated extension Image {
         data: Data
     ) {
 #if canImport(UIKit)
-
         if
             let uiImage: UIImage = .init(data: data)
         {
@@ -29,9 +28,7 @@ nonisolated extension Image {
             Logger.default.error("Failed to initialize 'UIImage' from 'Data' in 'Image.init(data:)'")
             self.init(uiImage: UIImage())
         }
-
 #elseif canImport(AppKit)
-
         if
             let nsImage: NSImage = .init(data: data)
         {
@@ -41,7 +38,6 @@ nonisolated extension Image {
             Logger.default.error("Failed to initialize 'NSImage' from 'Data' in 'Image.init(data:)'")
             self.init(nsImage: NSImage())
         }
-
 #endif
     }
 }

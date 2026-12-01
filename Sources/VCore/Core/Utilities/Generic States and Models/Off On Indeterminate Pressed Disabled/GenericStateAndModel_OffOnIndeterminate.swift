@@ -96,19 +96,15 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_OffOnIndeterminate<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_OffOnIndeterminate<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Initializers - Model Casting

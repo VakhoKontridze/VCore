@@ -114,6 +114,7 @@ nonisolated public enum DataState<Success, Failure> {
                 errors.append(error)
             }
         }
+
         if !errors.isEmpty {
             return .failure(AggregateError(errors))
         }

@@ -72,6 +72,7 @@ extension View {
 
                             return previousValue
                         }()
+
                         let nextValue: Value? = {
                             guard
                                 let wrappedValue: Value = binding.wrappedValue,

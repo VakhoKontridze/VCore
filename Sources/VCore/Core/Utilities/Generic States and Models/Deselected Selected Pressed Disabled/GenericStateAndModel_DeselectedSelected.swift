@@ -88,19 +88,15 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_DeselectedSelected` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_DeselectedSelected<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_DeselectedSelected` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_DeselectedSelected<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Initializers - Model-Casting

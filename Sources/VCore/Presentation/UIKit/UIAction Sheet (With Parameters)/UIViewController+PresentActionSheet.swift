@@ -58,6 +58,7 @@ extension UIViewController {
             button.translatesAutoresizingMaskIntoConstraints = false
             button.setTitle("Present", for: .normal)
             button.setTitleColor(UIColor.systemBlue, for: .normal)
+
             button.addAction(
                 UIAction { [weak self] _ in self?.onPresent() },
                 for: .touchUpInside

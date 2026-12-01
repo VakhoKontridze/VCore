@@ -48,6 +48,7 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
 
                     return try await operation()
                 }
+
                 state.task = task
 
                 return (sessionID, task)

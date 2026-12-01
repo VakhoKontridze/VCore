@@ -65,19 +65,15 @@ nonisolated public struct GenericStateModel_EnabledFocused<Value> {
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_EnabledFocused` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledFocused<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_EnabledFocused` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledFocused<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Map

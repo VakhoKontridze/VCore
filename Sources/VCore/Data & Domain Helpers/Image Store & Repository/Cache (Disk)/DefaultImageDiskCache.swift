@@ -185,6 +185,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
                     includingPropertiesForKeys: nil,
                     options: .skipsHiddenFiles
                 )
+
             } catch {
                 Logger.default.error("Failed to read contents of directory at '\(self.resizedDirectory.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
                 return

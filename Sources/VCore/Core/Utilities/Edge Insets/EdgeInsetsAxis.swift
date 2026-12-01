@@ -54,7 +54,6 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
     }
 
 #if canImport(UIKit)
-
     /// Converts `EdgeInsetsAxis` to `UIEdgeInsets`.
     public var toUIEdgeInsets: UIEdgeInsets {
         .init(
@@ -64,9 +63,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
             right: horizontal
         )
     }
-
 #elseif canImport(AppKit)
-
     /// Converts `EdgeInsetsAxis` to `NSEdgeInsets`.
     public var toNSEdgeInsets: NSEdgeInsets {
         .init(
@@ -76,7 +73,6 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
             right: horizontal
         )
     }
-
 #endif
 
     // MARK: Map

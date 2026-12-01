@@ -91,6 +91,7 @@ open class InnerShadowUIView: UIView {
             $0.shadowColor = UIColor.systemBlue
         }
     )
+
     view.translatesAutoresizingMaskIntoConstraints = false
     view.backgroundColor = UIColor.systemBlue.withAlphaComponent(0.67)
 

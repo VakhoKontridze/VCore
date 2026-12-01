@@ -112,7 +112,6 @@ nonisolated struct ColorMacro_InitWithHexString: ExpressionMacro {
                 .as(FloatLiteralExprSyntax.self)?
                 .literal
                 .trimmedDescription,
-
             let value: CGFloat = Double(valueString).map({ CGFloat($0) })
         else {
             throw RawStringError("Invalid 'opacity' parameter")

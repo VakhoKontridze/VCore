@@ -30,6 +30,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 declaration: declaration,
                 context: context
             )
+
         } catch {
             return []
         }
@@ -40,6 +41,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 attribute: node,
                 context: context
             )
+
         } catch {
             return []
         }
@@ -50,6 +52,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 attribute: node,
                 context: context
             )
+
         } catch {
             return []
         }
@@ -60,6 +63,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 attribute: node,
                 context: context
             )
+
         } catch {
             return []
         }
@@ -67,6 +71,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         let comment: String?
         do {
             comment = try commentParameter(attribute: node, context: context)
+
         } catch {
             return []
         }
@@ -94,6 +99,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 declaration: declaration,
                 context: context
             )
+
         } catch {
             return []
         }
@@ -135,7 +141,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 .declName
                 .baseName
                 .trimmedDescription,
-
             let value: AccessLevelModifierKeyword = .init(rawValue: valueString)
         else {
             let error: RawStringError = .init("Invalid 'accessLevelModifier' parameter")
@@ -271,7 +276,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                                     .declName
                                     .baseName
                                     .trimmedDescription,
-
                                 caseName == "value"
                             {
                                 guard
@@ -297,7 +301,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                                     .declName
                                     .baseName
                                     .trimmedDescription,
-
                                 caseName == "omit"
                             {
                                 return .omit

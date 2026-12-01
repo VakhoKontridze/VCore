@@ -43,6 +43,7 @@ public struct UIAlertButton: UIAlertButtonProtocol {
         let alertAction: UIAlertAction = .init(title: title, style: style) { _ in
             action?()
         }
+
         alertAction.isEnabled = isEnabled
 
         return alertAction

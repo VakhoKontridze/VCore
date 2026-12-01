@@ -20,6 +20,7 @@ struct PaginatedDataStateLoaderTests {
                 .success(Self.page(ids: [3, 4, 5], nextCursor: "b"))
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)
@@ -39,6 +40,7 @@ struct PaginatedDataStateLoaderTests {
                 .success(Self.page(ids: [3], nextCursor: nil))
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)
@@ -62,6 +64,7 @@ struct PaginatedDataStateLoaderTests {
                 .failure(PageFetcher.FetchError())
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)
@@ -88,6 +91,7 @@ struct PaginatedDataStateLoaderTests {
                 .success(Self.page(ids: [2, 3], nextCursor: nil))
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)
@@ -110,6 +114,7 @@ struct PaginatedDataStateLoaderTests {
                 .success(Self.page(ids: [1], nextCursor: nil))
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         _ = try? await loader.load(.onLoad)
@@ -127,6 +132,7 @@ struct PaginatedDataStateLoaderTests {
                 .success(Self.page(ids: [7, 8], nextCursor: "b", total: 12))
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)
@@ -157,6 +163,7 @@ struct PaginatedDataStateLoaderTests {
                 .success(Self.page(ids: [5], nextCursor: nil))
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)
@@ -184,6 +191,7 @@ struct PaginatedDataStateLoaderTests {
                 .failure(URLError(.cancelled))
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)
@@ -211,6 +219,7 @@ struct PaginatedDataStateLoaderTests {
                 .failure(URLError(.cancelled))
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         await #expect(throws: CancellationError.self) {
@@ -230,6 +239,7 @@ struct PaginatedDataStateLoaderTests {
                 .failure(PageFetcher.FetchError())
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)
@@ -253,6 +263,7 @@ struct PaginatedDataStateLoaderTests {
                 .success(Self.page(ids: [9], nextCursor: nil))
             ]
         )
+
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)

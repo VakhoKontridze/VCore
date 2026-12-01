@@ -149,6 +149,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
         let value: Value
         do {
             value = try jsonDecoder.decode(from: data)
+
         } catch {
             Logger.default.error("Failed to decode '\(Value.self)' from 'Data' in 'DefaultUserDefaultsService.getCodable(key:)': \(String(reflecting: error))")
             throw UserDefaultsServiceError.failedToGet
@@ -167,6 +168,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
         let data: Data
         do {
             data = try jsonEncoder.encode(value)
+
         } catch {
             Logger.default.error("Failed to encode '\(Value.self)' to 'Data' in 'DefaultUserDefaultsService.setCodable(key:value:)': \(String(reflecting: error))")
             throw UserDefaultsServiceError.failedToSet

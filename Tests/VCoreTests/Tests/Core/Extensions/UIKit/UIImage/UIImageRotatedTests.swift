@@ -21,12 +21,14 @@ struct UIImageRotatedTests {
                 color: UIColor.red
             )
         )
+
         let image2: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),
                 color: UIColor.blue
             )
         )
+
         let mergedImage: UIImage = .mergeHorizontally(image1, with: image2)
 
         let rotatedImage: UIImage = try #require(

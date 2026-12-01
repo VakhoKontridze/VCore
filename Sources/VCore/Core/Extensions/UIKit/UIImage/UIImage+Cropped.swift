@@ -25,7 +25,6 @@ nonisolated extension UIImage {
         to newRect: CGRect
     ) -> UIImage {
 #if os(watchOS)
-
         let normalizedImage: UIImage = {
             guard imageOrientation != .up else { return self }
 
@@ -40,9 +39,7 @@ nonisolated extension UIImage {
 
             return normalizedImage
         }()
-
 #else
-
         let normalizedImage: UIImage = {
             guard imageOrientation != .up else { return self }
 
@@ -54,13 +51,11 @@ nonisolated extension UIImage {
                 )
             }
         }()
-
 #endif
 
         guard
             newRect.size.width <= normalizedImage.size.width,
             newRect.size.height <= normalizedImage.size.height,
-
             let croppedImage: CGImage = normalizedImage.cgImage?.cropping(
                 to: newRect.applying(
                     CGAffineTransform(scaleX: scale, y: scale)

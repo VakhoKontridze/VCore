@@ -76,19 +76,15 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled<Value> {
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_EnabledFocusedDisabled` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledFocusedDisabled<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_EnabledFocusedDisabled` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledFocusedDisabled<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Initializers - Model Casting

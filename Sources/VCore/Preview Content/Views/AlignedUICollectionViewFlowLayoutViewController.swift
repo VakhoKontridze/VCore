@@ -31,6 +31,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
             layout.minimumInteritemSpacing = 10
 
             layout.scrollDirection = .vertical
+
             layout.sectionInset = UIEdgeInsets(
                 top: 20,
                 left: 0,
@@ -56,6 +57,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
             forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader,
             withReuseIdentifier: String(describing: UICollectionReusableView.self)
         )
+
         collectionView.register(
             UICollectionReusableView.self,
             forSupplementaryViewOfKind: UICollectionView.elementKindSectionFooter,
@@ -89,6 +91,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
 #endif
 
         view.addSubview(collectionView)
+
         NSLayoutConstraint.activate([
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
@@ -121,6 +124,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
                 origin: view.frame.origin,
                 size: CGSize(width: collectionView.frame.size.width, height: 10)
             )
+
             view.backgroundColor = UIColor.red
 
             return view
@@ -136,6 +140,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
                 origin: view.frame.origin,
                 size: CGSize(width: collectionView.frame.size.width, height: 10)
             )
+
             view.backgroundColor = UIColor.blue
 
             return view
