@@ -39,9 +39,7 @@ nonisolated struct JSONEncoderMethodsTests {
 
         let objects2: [Object] = try JSONDecoder().decodeObjectFromJSONArray(jsonArray)
 
-        for i in objects.indices {
-            #expect(objects2[i].key == objects[i].key)
-        }
+        #expect(objects2.map { $0.key } == objects.map { $0.key })
     }
 
     // MARK: Types

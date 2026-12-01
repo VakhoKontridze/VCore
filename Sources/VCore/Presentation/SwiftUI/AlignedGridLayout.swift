@@ -137,8 +137,8 @@ public struct AlignedGridLayout: Layout {
             subviews: subviews
         )
 
-        for (i, rect) in rects.enumerated() {
-            subviews[i].place(
+        for (subview, rect) in zip(subviews, rects) {
+            subview.place(
                 at: rect.origin,
                 proposal: ProposedViewSize(rect.size)
             )
@@ -170,7 +170,7 @@ public struct AlignedGridLayout: Layout {
                     origin.x = boundOrigin.x
 
                     let biggestHeightInGridRow: CGFloat = {
-                        let heights: [CGFloat] = rects[gridRowIndex].map { $0.size.height }
+                        let heights: [CGFloat] = rects[gridRowIndex].map { $0.size.height } // Unsafe
 
                         if
                             let maxHeight: CGFloat = heights.max()
@@ -191,7 +191,7 @@ public struct AlignedGridLayout: Layout {
                     gridRowIndex += 1
 
                 } else {
-                    rects[gridRowIndex].append(rect)
+                    rects[gridRowIndex].append(rect) // Unsafe
                 }
 
                 origin.moveRight(withValue: spacingHorizontal + size.width) // Prepares next row
@@ -211,11 +211,11 @@ public struct AlignedGridLayout: Layout {
                     let offset: CGFloat = {
                         switch horizontalAlignment {
                         case .leading: return 0
-                        case .center: return remainingRowSpacings[i]/2
-                        case .trailing: return remainingRowSpacings[i]
+                        case .center: return remainingRowSpacings[i]/2 // Unsafe
+                        case .trailing: return remainingRowSpacings[i] // Unsafe
                         default:
                             Logger.default.fault("Unhandled 'HorizontalAlignment' '\(String(describing: horizontalAlignment))' in 'AlignedGridLayout'")
-                            return remainingRowSpacings[i]/2
+                            return remainingRowSpacings[i]/2 // Unsafe
                         }
                     }()
 

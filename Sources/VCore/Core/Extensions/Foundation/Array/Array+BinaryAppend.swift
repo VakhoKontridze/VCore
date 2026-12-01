@@ -25,7 +25,7 @@ nonisolated extension Array {
         while start <= end {
             let mid: Int = (start + end) / 2
 
-            if try areInIncreasingOrder(self[mid], element) {
+            if try areInIncreasingOrder(self[mid], element) { // Unsafe (checked above)
                 start = mid + 1
             } else {
                 end = mid - 1

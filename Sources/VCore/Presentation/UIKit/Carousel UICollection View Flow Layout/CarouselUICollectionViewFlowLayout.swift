@@ -290,7 +290,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
                 for: indexPath
             )
 
-            cell.contentView.backgroundColor = data[indexPath.row]
+            cell.contentView.backgroundColor = data[indexPath.row] // Unsafe (DEBUG)
             return cell
         }
     }

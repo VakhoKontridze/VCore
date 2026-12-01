@@ -168,7 +168,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
             return UICollectionViewCell()
         }
 
-        cell.configure(color: data[indexPath.row])
+        cell.configure(color: data[indexPath.row]) // Unsafe (DEBUG)
 
         return cell
     }

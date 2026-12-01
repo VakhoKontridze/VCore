@@ -83,6 +83,9 @@ nonisolated struct MultipartFormDataBuilderTests {
         )
 
 #if canImport(UIKit)
+        let firstGalleryImage: UIImage? = try #require(galleryImages?[safe: 0])
+        let secondGalleryImage: UIImage? = try #require(galleryImages?[safe: 1])
+
         #expect(
             ((result["files"] as? [String: Any])?["profile"] as? String)?.replacingOccurrences(of: imagePrefix, with: "") ==
             profileImage?.jpegData(compressionQuality: 0.25)?.base64EncodedString()
@@ -90,12 +93,12 @@ nonisolated struct MultipartFormDataBuilderTests {
 
         #expect(
             ((result["files"] as? [String: Any])?["gallery[0]"] as? String)?.replacingOccurrences(of: imagePrefix, with: "") ==
-            galleryImages?[0]?.jpegData(compressionQuality: 0.25)?.base64EncodedString()
+            firstGalleryImage?.jpegData(compressionQuality: 0.25)?.base64EncodedString()
         )
 
         #expect(
             ((result["files"] as? [String: Any])?["gallery[1]"] as? String)?.replacingOccurrences(of: imagePrefix, with: "") ==
-            galleryImages?[1]?.jpegData(compressionQuality: 0.25)?.base64EncodedString()
+            secondGalleryImage?.jpegData(compressionQuality: 0.25)?.base64EncodedString()
         )
 #endif
     }

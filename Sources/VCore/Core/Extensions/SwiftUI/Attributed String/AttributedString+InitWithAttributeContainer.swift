@@ -81,28 +81,28 @@ nonisolated extension String {
             if
                 !isInsideTag,
                 index + 2 < count,
-                self[index] == "<",
-                tagNames.contains(self[index+1]),
-                self[index+2] == ">"
+                self[index] == "<", // Unsafe (checked above)
+                tagNames.contains(self[index+1]), // Unsafe (checked above)
+                self[index+2] == ">" // Unsafe (checked above)
             {
                 if !currentSubstring.isEmpty {
                     result.append((tagName: nil, substring: currentSubstring))
                 }
 
                 isInsideTag = true
-                currentTagName = self[index+1]
+                currentTagName = self[index+1] // Unsafe (checked above)
                 currentSubstring = ""
                 index += 3
 
             } else if
                 isInsideTag,
                 index + 4 <= count,
-                self[index] == "<",
-                self[index+1] == "/",
-                self[index+2] == currentTagName,
-                self[index+3] == ">"
+                self[index] == "<", // Unsafe (checked above)
+                self[index+1] == "/", // Unsafe (checked above)
+                self[index+2] == currentTagName, // Unsafe (checked above)
+                self[index+3] == ">" // Unsafe (checked above)
             {
-                result.append((self[index+2], currentSubstring))
+                result.append((self[index+2], currentSubstring)) // Unsafe (checked above)
 
                 isInsideTag = false
                 currentTagName = nil
@@ -110,7 +110,7 @@ nonisolated extension String {
                 index += 4
 
             } else {
-                currentSubstring.append(self[index])
+                currentSubstring.append(self[index]) // Unsafe (checked above)
 
                 index += 1
             }

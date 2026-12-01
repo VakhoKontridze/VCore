@@ -356,7 +356,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
 
             let cell: UICollectionViewCell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath)
 
-            cell.contentView.backgroundColor = data[indexPath.row]
+            cell.contentView.backgroundColor = data[indexPath.row] // Unsafe (DEBUG)
 
             return cell
         }

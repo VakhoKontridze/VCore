@@ -271,7 +271,7 @@ open class InfiniteScrollingUITableView: UITableView {
                 return UITableViewCell()
             }
 
-            cell.textLabel?.text = data[indexPath.row]
+            cell.textLabel?.text = data[indexPath.row] // Unsafe (DEBUG)
 
             return cell
         }

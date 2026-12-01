@@ -23,7 +23,7 @@ nonisolated extension StringProtocol {
                 fatalError()
             }
 
-            return self[index(startIndex, offsetBy: i)]
+            return self[index(startIndex, offsetBy: i)] // Unsafe (checked above)
         }
         set {
             guard i >= 0, i < count else {

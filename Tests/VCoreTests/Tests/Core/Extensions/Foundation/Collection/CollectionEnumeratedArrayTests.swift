@@ -12,13 +12,15 @@ import Testing
 @Suite
 nonisolated struct CollectionEnumeratedArrayTests {
     @Test
-    func test() {
+    func test() throws {
         let characters: [String] = ["A", "B", "C"]
         let enumeratedCharacters: [(offset: Int, element: String)] = characters.enumeratedArray()
 
         for (i, element) in characters.enumerated() {
-            #expect(enumeratedCharacters[i].offset == i)
-            #expect(enumeratedCharacters[i].element == element)
+            let enumeratedCharacter: (offset: Int, element: String) = try #require(enumeratedCharacters[safe: i])
+
+            #expect(enumeratedCharacter.offset == i)
+            #expect(enumeratedCharacter.element == element)
         }
     }
 }

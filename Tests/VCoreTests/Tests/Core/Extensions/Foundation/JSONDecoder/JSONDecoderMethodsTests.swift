@@ -29,8 +29,9 @@ nonisolated struct JSONDecoderMethodsTests {
         let jsonArrayData: Data = try JSONEncoder.encodeAnyToData(jsonArray)
 
         let jsonArray2: [[String: Any]] = try JSONDecoder.decodeJSONArrayFromData(jsonArrayData)
+        let json2: [String: Any] = try #require(jsonArray2.first)
 
-        #expect(jsonArray2[0]["key"] as? String == jsonArray[0]["key"] as? String)
+        #expect(json2["key"] as? String == json["key"] as? String)
     }
 
     @Test
@@ -50,9 +51,7 @@ nonisolated struct JSONDecoderMethodsTests {
 
         let objects2: [Object] = try JSONDecoder().decodeObjectFromJSONArray(objectsJSONArray)
 
-        for i in objects.indices {
-            #expect(objects2[i].key == objects[i].key)
-        }
+        #expect(objects2.map { $0.key } == objects.map { $0.key })
     }
 
     // MARK: Types

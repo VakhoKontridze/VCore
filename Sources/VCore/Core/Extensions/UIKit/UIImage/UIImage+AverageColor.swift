@@ -60,10 +60,10 @@ nonisolated extension UIImage {
             colorSpace: nil
         )
 
-        let red: CGFloat = .init(bitmap[0]) / 255
-        let green: CGFloat = .init(bitmap[1]) / 255
-        let blue: CGFloat = .init(bitmap[2]) / 255
-        let alpha: CGFloat = .init(bitmap[3]) / 255
+        let red: CGFloat = .init(bitmap[0]) / 255 // Unsafe
+        let green: CGFloat = .init(bitmap[1]) / 255 // Unsafe
+        let blue: CGFloat = .init(bitmap[2]) / 255 // Unsafe
+        let alpha: CGFloat = .init(bitmap[3]) / 255 // Unsafe
 
         return UIColor(
             red: red,
