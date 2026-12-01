@@ -68,6 +68,7 @@ Data & Domain Helpers
 - `View.autoLoad(loader:isEnabled:onError:)` method is added, that loads the first page of `PaginatedDataStateLoader` whenever its content is `idle`
 - `ImageRepository.imageFetchWorker`, `ImageRepository.imageMemoryCache`, `ImageRepository.imageDiskCache`, and `ImageRepository.imageProgressMemoryCache` properties are removed, and `DefaultImageRepository` and `MockImageRepository` now hold them privately
 - `originalImageFromMemoryCache(parameter:)`, `resizedImageFromMemoryCache(parameter:size:)`, `copyImagesInCache(sourceParameter:destinationParameter:)`, `deleteOriginalImageFromCache(parameter:)`, `deleteResizedImageFromCache(parameter:size:deleteAllSizes:)`, `deleteAllImagesFromCache(imageMemoryCacheType:imageDiskCacheType:imageProgressMemoryCacheType:)`, and `evictDiskCacheIfNeeded()` methods are added to `ImageRepository`, through which `ImageStore` now reaches the caches
+- `MockImageRepositoryFetchWorker` no longer subclasses `DefaultImageRepositoryFetchWorker`, and forwards to one instead
 
 Presentation
 
