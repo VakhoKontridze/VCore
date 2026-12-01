@@ -15,7 +15,7 @@ import Foundation
 ///         await accountBalance.modify { $0 += amount }
 ///     }
 ///
-public actor AtomicContainer<Value> {
+public actor AtomicContainer<Value> where Value: Sendable {
     // MARK: Properties
     /// Value.
     public var value: Value
@@ -38,7 +38,7 @@ public actor AtomicContainer<Value> {
 
     /// Modifies wrapped value.
     public func modify(
-        _ transform: (inout Value) -> Void
+        _ transform: @Sendable (inout Value) -> Void
     ) {
         transform(&value)
     }

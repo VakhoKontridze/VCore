@@ -15,7 +15,7 @@ import Foundation
 ///         await idGenerator.getAndIncrement()
 ///     }
 ///
-public actor AtomicNumber<Number> where Number: SignedNumeric {
+public actor AtomicNumber<Number> where Number: SignedNumeric & Sendable {
     // MARK: Properties
     private var value: Number
 
@@ -36,7 +36,7 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
     // MARK: Mutating
     /// Modifies current value.
     public func modify(
-        _ modify: (Number) -> Number
+        _ modify: @Sendable (Number) -> Number
     ) {
         value = modify(value)
     }
@@ -68,7 +68,7 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
     // MARK: Mutating and Reading
     /// Modifies current value, and returns it.
     public func modifyAndGet(
-        _ modify: (Number) -> Number
+        _ modify: @Sendable (Number) -> Number
     ) -> Number {
         self.modify(modify)
         return value
@@ -101,7 +101,7 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
     // MARK: Reading and Mutating
     /// Returns current value, and modifies it.
     public func getAndModify(
-        _ modify: (Number) -> Number
+        _ modify: @Sendable (Number) -> Number
     ) -> Number {
         let currentValue: Number = value
         self.modify(modify)

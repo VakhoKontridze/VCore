@@ -35,6 +35,7 @@ Core - Services
 
 Core - Utilities
 
+- `AtomicContainer` and `AtomicNumber` now require `Sendable` values, and a `@Sendable` closure in `modify`
 - `CachedManagedTask.seed(value:)` and `CachedKeyedManagedTask.seed(key:value:)` methods are added, that cache a value obtained outside `run`, such as one returned by a write
 - `CastingError.domain` is changed to `com.vakhtang-kontridze.vcore.casting`
 - `CastingError.code` is changed to `1`
