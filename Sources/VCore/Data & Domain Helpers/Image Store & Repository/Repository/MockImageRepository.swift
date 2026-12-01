@@ -14,17 +14,10 @@ public import AppKit
 /// Mock image repository.
 nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable {
     // MARK: Properties - Dependencies
-    /// Image fetch worker.
-    public let imageFetchWorker: any ImageRepositoryFetchWorker
-
-    /// Image memory cache.
-    public let imageMemoryCache: any ImageMemoryCache
-
-    /// Image disk cache.
-    public let imageDiskCache: any ImageDiskCache
-
-    /// Image progress memory cache.
-    public let imageProgressMemoryCache: any ImageProgressMemoryCache
+    private let imageFetchWorker: any ImageRepositoryFetchWorker
+    private let imageMemoryCache: any ImageMemoryCache
+    private let imageDiskCache: any ImageDiskCache
+    private let imageProgressMemoryCache: any ImageProgressMemoryCache
 
     // MARK: Initializers
     /// Initializes `MockImageRepository`.
@@ -40,7 +33,7 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
         self.imageProgressMemoryCache = imageProgressMemoryCache
     }
 
-    // MARK: Operations
+    // MARK: Operations - Fetch
     /// Fetches original image.
     open func fetchOriginalImage(
         parameter: ImageRepositoryParameter,
@@ -61,6 +54,134 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
         imageVariantCachingPolicy: ImageRepositoryResizedImageVariantCachingPolicy
     ) async throws -> PlatformImage {
         try await fetchImage(parameter: parameter)
+    }
+
+    // MARK: Operations - Memory Cache
+    /// Returns original image from memory cache, if present.
+    open func originalImageFromMemoryCache(
+        parameter: ImageRepositoryParameter
+    ) -> PlatformImage? {
+        imageMemoryCache.get(
+            key: ImageMemoryCacheOriginalKey(
+                parameter: parameter
+            )
+        )
+    }
+
+    /// Returns resized image from memory cache, if present.
+    open func resizedImageFromMemoryCache(
+        parameter: ImageRepositoryParameter,
+        size: CGSize
+    ) -> PlatformImage? {
+        imageMemoryCache.get(
+            key: ImageMemoryCacheResizedKey(
+                parameter: parameter,
+                size: size
+            )
+        )
+    }
+
+    // MARK: Operations - Copy
+    /// Copies original image and all of its resized images in memory and disk caches from one parameter to another.
+    open func copyImagesInCache(
+        sourceParameter: ImageRepositoryParameter,
+        destinationParameter: ImageRepositoryParameter
+    ) {
+        imageMemoryCache.copy(
+            sourceParameter: sourceParameter,
+            destinationParameter: destinationParameter
+        )
+
+        imageDiskCache.copy(
+            sourceParameter: sourceParameter,
+            destinationParameter: destinationParameter
+        )
+    }
+
+    // MARK: Operations - Delete
+    /// Deletes original image from memory and disk caches, and cancels its in-flight fetch.
+    open func deleteOriginalImageFromCache(
+        parameter: ImageRepositoryParameter
+    ) {
+        imageMemoryCache.delete(
+            key: ImageMemoryCacheOriginalKey(
+                parameter: parameter
+            )
+        )
+
+        imageDiskCache.delete(
+            key: ImageDiskCacheOriginalKey(
+                parameter: parameter
+            )
+        )
+
+        imageProgressMemoryCache.cancel(
+            key: ImageProgressMemoryCacheOriginalKey(
+                parameter: parameter
+            )
+        )
+    }
+
+    /// Deletes resized image from memory and disk caches, and cancels its in-flight fetch.
+    open func deleteResizedImageFromCache(
+        parameter: ImageRepositoryParameter,
+        size: CGSize,
+        deleteAllSizes: Bool
+    ) {
+        imageMemoryCache.delete(
+            key: ImageMemoryCacheResizedKey(
+                parameter: parameter,
+                size: size
+            ),
+            deleteAllSizes: deleteAllSizes
+        )
+
+        imageDiskCache.delete(
+            key: ImageDiskCacheResizedKey(
+                parameter: parameter,
+                size: size
+            ),
+            deleteAllSizes: deleteAllSizes
+        )
+
+        imageProgressMemoryCache.cancel(
+            key: ImageProgressMemoryCacheResizedKey(
+                parameter: parameter,
+                size: size
+            ),
+            cancelAllSizes: deleteAllSizes
+        )
+    }
+
+    /// Deletes all images from caches, and cancels in-flight fetches.
+    open func deleteAllImagesFromCache(
+        imageMemoryCacheType: ImageMemoryCacheCacheType?,
+        imageDiskCacheType: ImageDiskCacheCacheType?,
+        imageProgressMemoryCacheType: ImageProgressMemoryCacheCacheType?
+    ) {
+        if let imageMemoryCacheType {
+            imageMemoryCache.deleteAll(
+                type: imageMemoryCacheType
+            )
+        }
+
+        if let imageDiskCacheType {
+            imageDiskCache.deleteAll(
+                type: imageDiskCacheType
+            )
+        }
+
+        if let imageProgressMemoryCacheType {
+            imageProgressMemoryCache.cancelAll(
+                type: imageProgressMemoryCacheType
+            )
+        }
+    }
+
+    // MARK: Operations - Eviction
+    /// Evicts images from disk cache, if it exceeds its limits.
+    open func evictDiskCacheIfNeeded() {
+        imageDiskCache.evictIfNeeded()
     }
 
     // MARK: Helpers

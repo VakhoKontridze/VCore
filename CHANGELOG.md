@@ -32,6 +32,8 @@ Data & Domain Helpers
 - `View.onDataAvailable(_:isEnabled:performsOnlyOnce:perform:)` method is added, that performs an action when `DataState` becomes `success`
 - `QueryDataStateLoader` is added, that holds a `DataState` fetched for an external parameter, with latest-wins loads
 - `PaginatedDataState`, `PaginatedDataStateLoader`, and `PaginatedDataStateLoaderPage` are added, that page through a cursor-based list
+- `ImageRepository.imageFetchWorker`, `ImageRepository.imageMemoryCache`, `ImageRepository.imageDiskCache`, and `ImageRepository.imageProgressMemoryCache` properties are removed, and `DefaultImageRepository` and `MockImageRepository` now hold them privately
+- `originalImageFromMemoryCache(parameter:)`, `resizedImageFromMemoryCache(parameter:size:)`, `copyImagesInCache(sourceParameter:destinationParameter:)`, `deleteOriginalImageFromCache(parameter:)`, `deleteResizedImageFromCache(parameter:size:deleteAllSizes:)`, `deleteAllImagesFromCache(imageMemoryCacheType:imageDiskCacheType:imageProgressMemoryCacheType:)`, and `evictDiskCacheIfNeeded()` methods are added to `ImageRepository`, through which `ImageStore` now reaches the caches
 
 Presentation
 

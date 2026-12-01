@@ -40,21 +40,10 @@ import CryptoKit
 ///
 /// `imageVariantCachingPolicy` specifies what gets cached.
 /// For instance, `original`,  `resized`, or various combinations.
+///
+/// Fetch worker and caches are passed to a conforming type's initializer, and are reached only through its operations.
 nonisolated public protocol ImageRepository: AnyObject, Sendable {
-    // MARK: Properties
-    /// Image fetch worker.
-    var imageFetchWorker: any ImageRepositoryFetchWorker { get }
-
-    /// Image memory cache.
-    var imageMemoryCache: any ImageMemoryCache { get }
-
-    /// Image disk cache.
-    var imageDiskCache: any ImageDiskCache { get }
-
-    /// Image progress memory cache.
-    var imageProgressMemoryCache: any ImageProgressMemoryCache { get }
-
-    // MARK: Operations
+    // MARK: Operations - Fetch
     /// Fetches original image.
     func fetchOriginalImage(
         parameter: ImageRepositoryParameter,
@@ -72,6 +61,55 @@ nonisolated public protocol ImageRepository: AnyObject, Sendable {
         progressCacheStorage: ImageRepositoryProgressCacheStorage?,
         imageVariantCachingPolicy: ImageRepositoryResizedImageVariantCachingPolicy
     ) async throws -> PlatformImage
+
+    // MARK: Operations - Memory Cache
+    /// Returns original image from memory cache, if present.
+    func originalImageFromMemoryCache(
+        parameter: ImageRepositoryParameter
+    ) -> PlatformImage?
+
+    /// Returns resized image from memory cache, if present.
+    func resizedImageFromMemoryCache(
+        parameter: ImageRepositoryParameter,
+        size: CGSize
+    ) -> PlatformImage?
+
+    // MARK: Operations - Copy
+    /// Copies original image and all of its resized images in memory and disk caches from one parameter to another.
+    func copyImagesInCache(
+        sourceParameter: ImageRepositoryParameter,
+        destinationParameter: ImageRepositoryParameter
+    )
+
+    // MARK: Operations - Delete
+    /// Deletes original image from memory and disk caches, and cancels its in-flight fetch.
+    func deleteOriginalImageFromCache(
+        parameter: ImageRepositoryParameter
+    )
+
+    /// Deletes resized image from memory and disk caches, and cancels its in-flight fetch.
+    ///
+    /// If `deleteAllSizes` is `true`, every resized image of the parameter is deleted.
+    func deleteResizedImageFromCache(
+        parameter: ImageRepositoryParameter,
+        size: CGSize,
+        deleteAllSizes: Bool
+    )
+
+    /// Deletes all images from caches, and cancels in-flight fetches.
+    ///
+    /// A `nil` cache type leaves that cache untouched.
+    func deleteAllImagesFromCache(
+        imageMemoryCacheType: ImageMemoryCacheCacheType?,
+        imageDiskCacheType: ImageDiskCacheCacheType?,
+        imageProgressMemoryCacheType: ImageProgressMemoryCacheCacheType?
+    )
+
+    // MARK: Operations - Eviction
+    /// Evicts images from disk cache, if it exceeds its limits.
+    ///
+    /// Enumerates and deletes files, so it should be called off the main actor.
+    func evictDiskCacheIfNeeded()
 }
 
 /// Paremeter.

@@ -49,6 +49,23 @@ import Combine
 ///         }
 ///     }
 ///
+/// Fetch worker and caches are passed to the repository's initializer, and the store reaches them only through `ImageRepository`'s operations.
+///
+///     let parameter: ImageRepositoryParameter = .remote(url: url)
+///
+///     // Shows an already-loaded image in the first frame
+///     image = imageStore.originalImageFromMemoryCache(parameter: parameter)
+///
+///     if image == nil {
+///         image = try await imageStore.fetchOriginalImage(parameter: parameter)
+///     }
+///
+///     // Lets the uploaded image serve its remote parameter immediately
+///     imageStore.copyImagesInCache(
+///         sourceParameter: .local(url: fileURL),
+///         destinationParameter: .remote(url: remoteURL)
+///     )
+///
 public final class ImageStore {
     // MARK: Properties - Dependencies
     /// Image repository.
@@ -167,10 +184,8 @@ public final class ImageStore {
     public func originalImageFromMemoryCache(
         parameter: ImageRepositoryParameter
     ) -> PlatformImage? {
-        imageRepository.imageMemoryCache.get(
-            key: ImageMemoryCacheOriginalKey(
-                parameter: parameter
-            )
+        imageRepository.originalImageFromMemoryCache(
+            parameter: parameter
         )
     }
 
@@ -181,11 +196,9 @@ public final class ImageStore {
         parameter: ImageRepositoryParameter,
         size: CGSize
     ) -> PlatformImage? {
-        imageRepository.imageMemoryCache.get(
-            key: ImageMemoryCacheResizedKey(
-                parameter: parameter,
-                size: size
-            )
+        imageRepository.resizedImageFromMemoryCache(
+            parameter: parameter,
+            size: size
         )
     }
 
@@ -247,12 +260,7 @@ public final class ImageStore {
         sourceParameter: ImageRepositoryParameter,
         destinationParameter: ImageRepositoryParameter
     ) {
-        imageRepository.imageMemoryCache.copy(
-            sourceParameter: sourceParameter,
-            destinationParameter: destinationParameter
-        )
-
-        imageRepository.imageDiskCache.copy(
+        imageRepository.copyImagesInCache(
             sourceParameter: sourceParameter,
             destinationParameter: destinationParameter
         )
@@ -263,22 +271,8 @@ public final class ImageStore {
     public func deleteOriginalImageFromCache(
         parameter: ImageRepositoryParameter
     ) {
-        imageRepository.imageMemoryCache.delete(
-            key: ImageMemoryCacheOriginalKey(
-                parameter: parameter
-            )
-        )
-
-        imageRepository.imageDiskCache.delete(
-            key: ImageDiskCacheOriginalKey(
-                parameter: parameter
-            )
-        )
-
-        imageRepository.imageProgressMemoryCache.cancel(
-            key: ImageProgressMemoryCacheOriginalKey(
-                parameter: parameter
-            )
+        imageRepository.deleteOriginalImageFromCache(
+            parameter: parameter
         )
     }
 
@@ -288,28 +282,10 @@ public final class ImageStore {
         size: CGSize,
         deleteAllSizes: Bool = true
     ) {
-        imageRepository.imageMemoryCache.delete(
-            key: ImageMemoryCacheResizedKey(
-                parameter: parameter,
-                size: size
-            ),
+        imageRepository.deleteResizedImageFromCache(
+            parameter: parameter,
+            size: size,
             deleteAllSizes: deleteAllSizes
-        )
-
-        imageRepository.imageDiskCache.delete(
-            key: ImageDiskCacheResizedKey(
-                parameter: parameter,
-                size: size
-            ),
-            deleteAllSizes: deleteAllSizes
-        )
-
-        imageRepository.imageProgressMemoryCache.cancel(
-            key: ImageProgressMemoryCacheResizedKey(
-                parameter: parameter,
-                size: size
-            ),
-            cancelAllSizes: deleteAllSizes
         )
     }
 
@@ -320,23 +296,11 @@ public final class ImageStore {
         imageDiskCacheType: ImageDiskCacheCacheType?,
         imageProgressMemoryCacheType: ImageProgressMemoryCacheCacheType?
     ) {
-        if let imageMemoryCacheType {
-            imageRepository.imageMemoryCache.deleteAll(
-                type: imageMemoryCacheType
-            )
-        }
-
-        if let imageDiskCacheType {
-            imageRepository.imageDiskCache.deleteAll(
-                type: imageDiskCacheType
-            )
-        }
-
-        if let imageProgressMemoryCacheType {
-            imageRepository.imageProgressMemoryCache.cancelAll(
-                type: imageProgressMemoryCacheType
-            )
-        }
+        imageRepository.deleteAllImagesFromCache(
+            imageMemoryCacheType: imageMemoryCacheType,
+            imageDiskCacheType: imageDiskCacheType,
+            imageProgressMemoryCacheType: imageProgressMemoryCacheType
+        )
     }
 
     // MARK: Eviction
@@ -352,14 +316,14 @@ public final class ImageStore {
         )
 
         Task.detached(priority: .utility) { [self] in
-            imageRepository.imageDiskCache.evictIfNeeded()
+            imageRepository.evictDiskCacheIfNeeded()
             await endEvictionBackgroundTask()
         }
 
 #else
 
         Task.detached(priority: .utility) { [self] in
-            imageRepository.imageDiskCache.evictIfNeeded()
+            imageRepository.evictDiskCacheIfNeeded()
         }
 
 #endif
