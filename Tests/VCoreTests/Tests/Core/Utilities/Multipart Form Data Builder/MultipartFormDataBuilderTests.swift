@@ -23,7 +23,10 @@ nonisolated struct MultipartFormDataBuilderTests {
     @Test
     func test() async throws {
 #if canImport(UIKit)
-        let profileImage: UIImage? = .init(size: CGSize(dimension: 100), color: UIColor.red)
+        let profileImage: UIImage? = .init(
+            size: CGSize(dimension: 100),
+            color: UIColor.red
+        )
 
         let galleryImages: [UIImage?]? = [
             .init(size: CGSize(dimension: 100), color: UIColor.green),

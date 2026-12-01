@@ -143,7 +143,10 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
         guard
             let data: Data = valueAny as? Data
         else {
-            throw CastingError(from: "\(type(of: valueAny))", to: "Data")
+            throw CastingError(
+                from: "\(type(of: valueAny))",
+                to: "Data"
+            )
         }
 
         return data

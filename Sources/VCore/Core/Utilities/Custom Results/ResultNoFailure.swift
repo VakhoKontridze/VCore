@@ -65,8 +65,14 @@ nonisolated public enum ResultNoFailure<Success> {
     /// Returns the success value as a throwing expression.
     public func get() throws -> Success {
         switch self {
-        case .success(let success): success
-        case .failure: throw CastingError(from: "ResultNoFailure", to: String(describing: Success.self))
+        case .success(let success):
+            success
+
+        case .failure:
+            throw CastingError(
+                from: "ResultNoFailure",
+                to: String(describing: Success.self)
+            )
         }
     }
 }

@@ -14,7 +14,11 @@ nonisolated struct DateAgeTests {
     @Test
     func testInvalidDate() throws {
         let birthDate: Date = try #require(
-            Calendar.current.date(byAdding: .second, value: 1, to: Date())
+            Calendar.current.date(
+                byAdding: .second,
+                value: 1,
+                to: Date()
+            )
         )
 
         #expect(birthDate.age(inCalendar: .current) == nil)

@@ -19,8 +19,16 @@ extension UIViewController {
     ///                     title: "Lorem Ipsum",
     ///                     message: "Lorem ipsum dolor sit amet",
     ///                     actions: {
-    ///                         UIActionSheetButton(action: { print("Confirmed") }, title: "Confirm")
-    ///                         UIActionSheetButton(action: { print("Cancelled") }, title: "Cancel", style: .cancel)
+    ///                         UIActionSheetButton(
+    ///                             action: { print("Confirmed") },
+    ///                             title: "Confirm"
+    ///                         )
+    ///
+    ///                         UIActionSheetButton(
+    ///                             action: { print("Cancelled") },
+    ///                             title: "Cancel",
+    ///                             style: .cancel
+    ///                         )
     ///                     }
     ///                 )
     ///             )
@@ -70,8 +78,16 @@ extension UIViewController {
                     title: "Lorem Ipsum",
                     message: "Lorem ipsum dolor sit amet",
                     actions: {
-                        UIActionSheetButton(action: { print("Confirmed") }, title: "Confirm")
-                        UIActionSheetButton(action: { print("Cancelled") }, title: "Cancel", style: .cancel)
+                        UIActionSheetButton(
+                            action: { print("Confirmed") },
+                            title: "Confirm"
+                        )
+
+                        UIActionSheetButton(
+                            action: { print("Cancelled") },
+                            title: "Cancel",
+                            style: .cancel
+                        )
                     }
                 )
             )

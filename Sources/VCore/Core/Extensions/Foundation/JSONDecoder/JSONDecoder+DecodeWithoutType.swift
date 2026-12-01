@@ -17,6 +17,9 @@ nonisolated extension JSONDecoder {
     ) throws -> T
         where T: Decodable
     {
-        try decode(T.self, from: data)
+        try decode(
+            T.self,
+            from: data
+        )
     }
 }

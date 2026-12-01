@@ -64,50 +64,86 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
         let (d, h, m, s) = extractTimeComponents(from: seconds)
 
         if d > 0 {
-            return String(format: "%d\(delimiter)%02d\(delimiter)%02d\(delimiter)%02d", d, h, m, s)
+            return String(
+                format: "%d\(delimiter)%02d\(delimiter)%02d\(delimiter)%02d",
+                d, h, m, s
+            )
         }
 
         if h > 0 {
             if emptySignificantComponentsAreIncluded {
-                return String(format: "0\(delimiter)%02d\(delimiter)%02d\(delimiter)%02d", h, m, s)
+                return String(
+                    format: "0\(delimiter)%02d\(delimiter)%02d\(delimiter)%02d",
+                    h, m, s
+                )
             }
 
             if hourComponentHasTwoDigits {
-                return String(format: "%02d\(delimiter)%02d\(delimiter)%02d", h, m, s)
+                return String(
+                    format: "%02d\(delimiter)%02d\(delimiter)%02d",
+                    h, m, s
+                )
             } else {
-                return String(format: "%d\(delimiter)%02d\(delimiter)%02d", h, m, s)
+                return String(
+                    format: "%d\(delimiter)%02d\(delimiter)%02d",
+                    h, m, s
+                )
             }
         }
 
         if m > 0 {
             if emptySignificantComponentsAreIncluded {
-                return String(format: "0\(delimiter)00\(delimiter)%02d\(delimiter)%02d", m, s)
+                return String(
+                    format: "0\(delimiter)00\(delimiter)%02d\(delimiter)%02d",
+                    m, s
+                )
             }
 
             if minuteComponentHasTwoDigits {
-                return String(format: "%02d\(delimiter)%02d", m, s)
+                return String(
+                    format: "%02d\(delimiter)%02d",
+                    m, s
+                )
             } else {
-                return String(format: "%d\(delimiter)%02d", m, s)
+                return String(
+                    format: "%d\(delimiter)%02d",
+                    m, s
+                )
             }
         }
 
         // if seconds >= 0 { // Checked at the top
         if emptySignificantComponentsAreIncluded {
-            return String(format: "0\(delimiter)00\(delimiter)00\(delimiter)%02d", s)
+            return String(
+                format: "0\(delimiter)00\(delimiter)00\(delimiter)%02d",
+                s
+            )
         }
 
         if minuteComponentIsIncludedIfOnlySecondComponentIsIncluded {
             if minuteComponentHasTwoDigits {
-                return String(format: "00\(delimiter)%02d", s)
+                return String(
+                    format: "00\(delimiter)%02d",
+                    s
+                )
             } else {
-                return String(format: "0\(delimiter)%02d", s)
+                return String(
+                    format: "0\(delimiter)%02d",
+                    s
+                )
             }
         }
 
         if secondComponentHasTwoDigits {
-            return String(format: "%02d", s)
+            return String(
+                format: "%02d",
+                s
+            )
         } else {
-            return String(format: "%d", s)
+            return String(
+                format: "%d",
+                s
+            )
         }
     }
 

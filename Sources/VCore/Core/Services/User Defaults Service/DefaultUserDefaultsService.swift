@@ -76,7 +76,11 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
         else {
             let fromType: any Any.Type = type(of: valueAny)
             Logger.default.error("Failed to cast '\(fromType)' to '\(Value.self)' in 'DefaultUserDefaultsService.get(key:)'")
-            throw CastingError(from: "\(fromType)", to: "\(Value.self)")
+
+            throw CastingError(
+                from: "\(fromType)",
+                to: "\(Value.self)"
+            )
         }
 
         return value

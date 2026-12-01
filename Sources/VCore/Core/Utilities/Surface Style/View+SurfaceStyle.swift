@@ -19,7 +19,10 @@ nonisolated extension View {
     ///     var body: some View {
     ///         Text("Lorem ipsum")
     ///             .padding()
-    ///             .surfaceStyle(.color(Color.blue), in: .capsule)
+    ///             .surfaceStyle(
+    ///                 .color(Color.blue),
+    ///                 in: .capsule
+    ///             )
     ///     }
     ///
     @ViewBuilder

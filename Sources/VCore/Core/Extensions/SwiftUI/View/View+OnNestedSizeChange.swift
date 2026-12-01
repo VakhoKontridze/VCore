@@ -33,7 +33,10 @@ nonisolated extension View {
         action: @escaping (CGSize) -> Void
     ) -> some View {
         self
-            .onPreferenceChange(NestedSizePreferenceKey.self, perform: action)
+            .onPreferenceChange(
+                NestedSizePreferenceKey.self,
+                perform: action
+            )
     }
 
     /// Retrieves nested nested size from child `View` and assigns it on a `Binding`.

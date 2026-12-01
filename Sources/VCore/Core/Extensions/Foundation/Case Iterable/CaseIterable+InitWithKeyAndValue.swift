@@ -22,7 +22,10 @@ nonisolated extension CaseIterable {
     ///         }
     ///     }
     ///
-    ///     let gender: Gender? = .init(key: \.id, value: 2)
+    ///     let gender: Gender? = .init(
+    ///         key: \.id,
+    ///         value: 2
+    ///     )
     ///
     public init?<Property>(
         key keyPath: KeyPath<Self, Property>,

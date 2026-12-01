@@ -57,7 +57,10 @@ nonisolated extension JSONDecoder {
     {
         let data: Data = try JSONSerialization.data(withJSONObject: json, options: options)
 
-        let object: T = try decode(T.self, from: data)
+        let object: T = try decode(
+            T.self,
+            from: data
+        )
 
         return object
     }
@@ -75,7 +78,10 @@ nonisolated extension JSONDecoder {
     {
         let data: Data = try JSONSerialization.data(withJSONObject: jsonArray, options: options)
 
-        let object: T = try decode(T.self, from: data)
+        let object: T = try decode(
+            T.self,
+            from: data
+        )
 
         return object
     }

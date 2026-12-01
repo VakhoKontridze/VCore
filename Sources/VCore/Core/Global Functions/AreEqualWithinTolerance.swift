@@ -9,7 +9,11 @@ import Foundation
 
 /// Returns `Bool` indicating if values are equal within a given tolerance.
 ///
-///     areEqual(3.14, 3.1415, tolerance: pow(10, -2)) // true
+///     areEqual(
+///         3.14,
+///         3.1415,
+///         tolerance: pow(10, -2)
+///     ) // true
 ///
 nonisolated public func areEqual<T>(
     _ lhs: T,

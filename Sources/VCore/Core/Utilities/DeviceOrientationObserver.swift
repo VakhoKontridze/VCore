@@ -37,7 +37,10 @@ public final class DeviceOrientationObserver {
         cancellable = NotificationCenter.default
             .publisher(for: UIDevice.orientationDidChangeNotification)
             .compactMap { _ in UIDevice.current.orientation }
-            .assignWeak(to: \.deviceOrientation, on: self)
+            .assignWeak(
+                to: \.deviceOrientation,
+                on: self
+            )
     }
 }
 

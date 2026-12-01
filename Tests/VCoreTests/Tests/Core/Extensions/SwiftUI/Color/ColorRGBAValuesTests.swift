@@ -23,10 +23,37 @@ nonisolated struct ColorRGBAValuesTests {
         let values = color.rgbaValues
 
         // Direct comparison gives floating-point issues, so equality with tolerance must be used
-        #expect(areEqual(values.red, 0.1, tolerance: pow(10, -5)))
-        #expect(areEqual(values.green, 0.2, tolerance: pow(10, -5)))
-        #expect(areEqual(values.blue, 0.3, tolerance: pow(10, -5)))
-        #expect(areEqual(values.alpha, 0.4, tolerance: pow(10, -5)))
+        #expect(
+            areEqual(
+                values.red,
+                0.1,
+                tolerance: pow(10, -5)
+            )
+        )
+
+        #expect(
+            areEqual(
+                values.green,
+                0.2,
+                tolerance: pow(10, -5)
+            )
+        )
+
+        #expect(
+            areEqual(
+                values.blue,
+                0.3,
+                tolerance: pow(10, -5)
+            )
+        )
+
+        #expect(
+            areEqual(
+                values.alpha,
+                0.4,
+                tolerance: pow(10, -5)
+            )
+        )
     }
 
     @Test
@@ -52,7 +79,14 @@ nonisolated struct ColorRGBAValuesTests {
         #expect(areEqual(components.red, 10, tolerance: accuracy))
         #expect(areEqual(components.green, 20, tolerance: accuracy))
         #expect(areEqual(components.blue, 30, tolerance: accuracy))
-        #expect(areEqual(components.alpha, 0.4, tolerance: pow(10, -5)))
+
+        #expect(
+            areEqual(
+                components.alpha,
+                0.4,
+                tolerance: pow(10, -5)
+            )
+        )
     }
 
     @Test

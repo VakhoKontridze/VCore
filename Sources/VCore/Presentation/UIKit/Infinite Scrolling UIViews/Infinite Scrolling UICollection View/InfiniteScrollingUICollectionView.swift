@@ -44,7 +44,10 @@ public import UIKit
 ///             collectionView.dataSource = self
 ///             collectionView.infiniteScrollingDelegate = self
 ///
-///             collectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "cell")
+///             collectionView.register(
+///                 UICollectionViewCell.self,
+///                 forCellWithReuseIdentifier: "cell"
+///             )
 ///
 ///             return collectionView
 ///         }()
@@ -308,7 +311,10 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
             collectionView.dataSource = self
             collectionView.infiniteScrollingDelegate = self
 
-            collectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "cell")
+            collectionView.register(
+                UICollectionViewCell.self,
+                forCellWithReuseIdentifier: "cell"
+            )
 
             return collectionView
         }()

@@ -15,7 +15,10 @@ public import SwiftUI
 ///     var body: some View {
 ///         Text("Lorem ipsum")
 ///             .padding()
-///             .surfaceStyle(.color(Color.blue), in: .capsule)
+///             .surfaceStyle(
+///                 .color(Color.blue),
+///                 in: .capsule
+///             )
 ///     }
 ///
 /// Liquid Glass requires `anyAppleOS 26.0`, and is unavailable on `visionOS`.
@@ -24,7 +27,10 @@ public import SwiftUI
 ///         if #available(anyAppleOS 26.0, *) {
 ///             Text("Lorem ipsum")
 ///                 .padding()
-///                 .surfaceStyle(.glass(.regular.tint(Color.blue).interactive()), in: .capsule)
+///                 .surfaceStyle(
+///                     .glass(.regular.tint(Color.blue).interactive()),
+///                     in: .capsule
+///                 )
 ///         }
 ///     }
 ///

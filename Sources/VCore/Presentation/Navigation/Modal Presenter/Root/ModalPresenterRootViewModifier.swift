@@ -75,7 +75,10 @@ struct ModalPresenterRootViewModifier: ViewModifier {
             .background {
                 // Read inside `ignoresSafeArea(.keyboard)`, so that keyboard isn't counted as a safe area
                 Color.clear
-                    .onGeometryChange(of: { $0.safeAreaInsets }, action: onSafeAreaInsetsChange)
+                    .onGeometryChange(
+                        of: { $0.safeAreaInsets },
+                        action: onSafeAreaInsetsChange
+                    )
                     .ignoresSafeArea(.keyboard)
             }
             .background {

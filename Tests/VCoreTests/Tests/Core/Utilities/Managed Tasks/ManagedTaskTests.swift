@@ -50,8 +50,19 @@ struct ManagedTaskTests {
     func testConcurrentCallsDeduplicating() async throws {
         let store: Store = .init()
 
-        let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
-        let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2, delay: .milliseconds(200)) }
+        let task1: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 1,
+                delay: .milliseconds(200)
+            )
+        }
+
+        let task2: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 2,
+                delay: .milliseconds(200)
+            )
+        }
 
         _ = try await (task1.value, task2.value)
 
@@ -63,8 +74,19 @@ struct ManagedTaskTests {
     func testCancel_PrimaryCancels_SecondaryReceivesResult() async {
         let store: Store = .init()
 
-        let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
-        let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2, delay: .milliseconds(200)) }
+        let task1: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 1,
+                delay: .milliseconds(200)
+            )
+        }
+
+        let task2: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 2,
+                delay: .milliseconds(200)
+            )
+        }
 
         try? await Task.sleep(for: .milliseconds(50))
         task1.cancel()
@@ -78,8 +100,19 @@ struct ManagedTaskTests {
     func testCancel_SecondaryCancels_PrimaryReceivesResult() async {
         let store: Store = .init()
 
-        let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
-        let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2, delay: .milliseconds(200)) }
+        let task1: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 1,
+                delay: .milliseconds(200)
+            )
+        }
+
+        let task2: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 2,
+                delay: .milliseconds(200)
+            )
+        }
 
         try? await Task.sleep(for: .milliseconds(50))
         task2.cancel()
@@ -93,7 +126,12 @@ struct ManagedTaskTests {
     func testStoreCancel_OneWaiter() async {
         let store: Store = .init()
 
-        let task: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
+        let task: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 1,
+                delay: .milliseconds(200)
+            )
+        }
 
         try? await Task.sleep(for: .milliseconds(50))
         store.reset()
@@ -107,8 +145,19 @@ struct ManagedTaskTests {
     func testStoreCancel_MultipleWaiters_OnlyOne() async {
         let store: Store = .init()
 
-        let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
-        let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2, delay: .milliseconds(200)) }
+        let task1: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 1,
+                delay: .milliseconds(200)
+            )
+        }
+
+        let task2: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 2,
+                delay: .milliseconds(200)
+            )
+        }
 
         try? await Task.sleep(for: .milliseconds(50))
         store.reset(forAllWaiters: false, resetState: false)
@@ -122,8 +171,19 @@ struct ManagedTaskTests {
     func testStoreCancel_MultipleWaiters_Multiple() async {
         let store: Store = .init()
 
-        let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
-        let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2, delay: .milliseconds(200)) }
+        let task1: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 1,
+                delay: .milliseconds(200)
+            )
+        }
+
+        let task2: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 2,
+                delay: .milliseconds(200)
+            )
+        }
 
         try? await Task.sleep(for: .milliseconds(50))
         store.reset()
@@ -137,7 +197,12 @@ struct ManagedTaskTests {
     func testFetchAfterForceCancel() async {
         let store: Store = .init()
 
-        let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
+        let task1: Task<Void, any Error> = .init {
+            try await store.fetch(
+                tag: 1,
+                delay: .milliseconds(200)
+            )
+        }
 
         try? await Task.sleep(for: .milliseconds(50))
         store.reset()

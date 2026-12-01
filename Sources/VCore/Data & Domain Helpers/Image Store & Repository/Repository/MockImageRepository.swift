@@ -154,7 +154,7 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
 
     // MARK: Helpers
     private func fetchImage(
-        parameter: ImageRepositoryParameter,
+        parameter: ImageRepositoryParameter
     ) async throws -> PlatformImage {
         switch parameter.storage {
         case .image(let image):

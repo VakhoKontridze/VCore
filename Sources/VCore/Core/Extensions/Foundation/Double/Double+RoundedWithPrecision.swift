@@ -23,7 +23,11 @@ nonisolated extension Double {
             fatalError()
         }
 
-        let power: Double = pow(10, Double(fractions))
+        let power: Double = pow(
+            10,
+            Double(fractions)
+        )
+
         return (self * power).rounded() / power
     }
 

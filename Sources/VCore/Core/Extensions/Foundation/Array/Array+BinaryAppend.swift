@@ -40,7 +40,11 @@ nonisolated extension Array {
     /// Insert element in appropriate place using a binary append algorithm.
     ///
     ///     var items: [Item] = [...]
-    ///     let index: Int = items.binaryAppend(newItem, by: \.value)
+    ///
+    ///     let index: Int = items.binaryAppend(
+    ///         newItem,
+    ///         by: \.value
+    ///     )
     ///
     @discardableResult
     public mutating func binaryAppend(

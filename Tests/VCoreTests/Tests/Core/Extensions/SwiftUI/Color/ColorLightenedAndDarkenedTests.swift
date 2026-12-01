@@ -26,7 +26,14 @@ nonisolated struct ColorLightenAndDarkenTests {
         #expect(values.red == 0.6)
         #expect(values.green == 0.6)
         #expect(values.blue == 0.6)
-        #expect(areEqual(values.alpha, 1, tolerance: pow(10, -5)))
+
+        #expect(
+            areEqual(
+                values.alpha,
+                1,
+                tolerance: pow(10, -5)
+            )
+        )
     }
 
     @Test
@@ -44,6 +51,13 @@ nonisolated struct ColorLightenAndDarkenTests {
         #expect(values.red == 0.4)
         #expect(values.green == 0.4)
         #expect(values.blue == 0.4)
-        #expect(areEqual(values.alpha, 1, tolerance: pow(10, -5)))
+
+        #expect(
+            areEqual(
+                values.alpha,
+                1,
+                tolerance: pow(10, -5)
+            )
+        )
     }
 }

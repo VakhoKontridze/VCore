@@ -156,7 +156,7 @@ extension View {
         self
             .modalPresenterLink(
                 link: link,
-                isPresented: isPresented,
+                isPresented: isPresented
             ) {
                 Modal(isPresented: isPresented, content: content)
             }

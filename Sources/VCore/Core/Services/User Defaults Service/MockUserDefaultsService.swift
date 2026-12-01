@@ -164,7 +164,10 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
         guard
             let value: Value = valueAny as? Value
         else {
-            throw CastingError(from: "\(type(of: valueAny))", to: "\(Value.self)")
+            throw CastingError(
+                from: "\(type(of: valueAny))",
+                to: "\(Value.self)"
+            )
         }
 
         return value

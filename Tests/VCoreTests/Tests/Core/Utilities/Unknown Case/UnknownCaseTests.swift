@@ -32,7 +32,12 @@ struct UnknownCaseTests {
     func encodesKnownCase() throws {
         let data: Data = try JSONEncoder().encode([FixtureDTO.second])
 
-        #expect(String(decoding: data, as: UTF8.self) == #"["second"]"#)
+        #expect(
+            String(
+                decoding: data,
+                as: UTF8.self
+            ) == #"["second"]"#
+        )
     }
 
     @Test

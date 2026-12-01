@@ -14,10 +14,33 @@ nonisolated struct CaseIterableInitWithKeyAndValueTests {
     // MARK: Tests
     @Test
     func test() {
-        #expect(Gender(key: \.value, value: 0) == nil)
-        #expect(Gender(key: \.value, value: 1) == Gender.male)
-        #expect(Gender(key: \.value, value: 2) == Gender.female)
-        #expect(Gender(key: \.value, value: 3) == nil)
+        #expect(
+            Gender(
+                key: \.value,
+                value: 0
+            ) == nil
+        )
+
+        #expect(
+            Gender(
+                key: \.value,
+                value: 1
+            ) == Gender.male
+        )
+
+        #expect(
+            Gender(
+                key: \.value,
+                value: 2
+            ) == Gender.female
+        )
+
+        #expect(
+            Gender(
+                key: \.value,
+                value: 3
+            ) == nil
+        )
     }
 
     // MARK: Types

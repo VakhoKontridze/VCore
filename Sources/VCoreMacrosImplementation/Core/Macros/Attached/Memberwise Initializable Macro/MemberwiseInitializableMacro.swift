@@ -170,35 +170,38 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         guard
             let value: [String: String] = try dictionaryExpression
                 .content.as(DictionaryElementListSyntax.self)?
-                .reduce(into: [:], { (result, element) in
-                    guard
-                        let key: String = element
-                            .key.as(StringLiteralExprSyntax.self)?
-                            .segments
-                            .first?.as(StringSegmentSyntax.self)?
-                            .content
-                            .trimmedDescription
-                    else {
-                        let error: RawStringError = .init("Invalid key")
-                        context.addDiagnostics(from: error, node: element)
-                        throw error
-                    }
+                .reduce(
+                    into: [:],
+                    { (result, element) in
+                        guard
+                            let key: String = element
+                                .key.as(StringLiteralExprSyntax.self)?
+                                .segments
+                                .first?.as(StringSegmentSyntax.self)?
+                                .content
+                                .trimmedDescription
+                        else {
+                            let error: RawStringError = .init("Invalid key")
+                            context.addDiagnostics(from: error, node: element)
+                            throw error
+                        }
 
-                    guard
-                        let value: String = element
-                            .value.as(StringLiteralExprSyntax.self)?
-                            .segments
-                            .first?.as(StringSegmentSyntax.self)?
-                            .content
-                            .trimmedDescription
-                    else {
-                        let error: RawStringError = .init("Invalid value")
-                        context.addDiagnostics(from: error, node: element)
-                        throw error
-                    }
+                        guard
+                            let value: String = element
+                                .value.as(StringLiteralExprSyntax.self)?
+                                .segments
+                                .first?.as(StringSegmentSyntax.self)?
+                                .content
+                                .trimmedDescription
+                        else {
+                            let error: RawStringError = .init("Invalid value")
+                            context.addDiagnostics(from: error, node: element)
+                            throw error
+                        }
 
-                    result[key] = value
-                })
+                        result[key] = value
+                    }
+                )
         else {
             return [:] // Default value
         }
@@ -231,66 +234,69 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         guard
             let value: [String: MemberwiseInitializableParameterDefaultValue] = try dictionaryExpression
                 .content.as(DictionaryElementListSyntax.self)?
-                .reduce(into: [:], { (result, element) in
-                    guard
-                        let key: String = element
-                            .key.as(StringLiteralExprSyntax.self)?
-                            .segments
-                            .first?.as(StringSegmentSyntax.self)?
-                            .content
-                            .trimmedDescription
-                    else {
-                        let error: RawStringError = .init("Invalid key")
-                        context.addDiagnostics(from: error, node: element)
-                        throw error
-                    }
+                .reduce(
+                    into: [:],
+                    { (result, element) in
+                        guard
+                            let key: String = element
+                                .key.as(StringLiteralExprSyntax.self)?
+                                .segments
+                                .first?.as(StringSegmentSyntax.self)?
+                                .content
+                                .trimmedDescription
+                        else {
+                            let error: RawStringError = .init("Invalid key")
+                            context.addDiagnostics(from: error, node: element)
+                            throw error
+                        }
 
-                    let value: MemberwiseInitializableParameterDefaultValue = try {
-                        if
-                            let caseName: String = element
-                                .value.as(FunctionCallExprSyntax.self)?
-                                .calledExpression.as(MemberAccessExprSyntax.self)?
-                                .declName
-                                .baseName
-                                .trimmedDescription,
-
-                            caseName == "value"
-                        {
-                            guard
-                                let value: String = element
+                        let value: MemberwiseInitializableParameterDefaultValue = try {
+                            if
+                                let caseName: String = element
                                     .value.as(FunctionCallExprSyntax.self)?
-                                    .arguments
-                                    .first?
-                                    .expression
-                                    .trimmedDescription
-                            else {
+                                    .calledExpression.as(MemberAccessExprSyntax.self)?
+                                    .declName
+                                    .baseName
+                                    .trimmedDescription,
+
+                                caseName == "value"
+                            {
+                                guard
+                                    let value: String = element
+                                        .value.as(FunctionCallExprSyntax.self)?
+                                        .arguments
+                                        .first?
+                                        .expression
+                                        .trimmedDescription
+                                else {
+                                    let error: RawStringError = .init("Invalid value")
+                                    context.addDiagnostics(from: error, node: element)
+                                    throw error
+                                }
+
+                                return .value(value)
+
+                            } else if
+                                let caseName: String = element
+                                    .value.as(MemberAccessExprSyntax.self)?
+                                    .declName
+                                    .baseName
+                                    .trimmedDescription,
+
+                                caseName == "omit"
+                            {
+                                return .omit
+
+                            } else {
                                 let error: RawStringError = .init("Invalid value")
                                 context.addDiagnostics(from: error, node: element)
                                 throw error
                             }
+                        }()
 
-                            return .value(value)
-
-                        } else if
-                            let caseName: String = element
-                                .value.as(MemberAccessExprSyntax.self)?
-                                .declName
-                                .baseName
-                                .trimmedDescription,
-
-                            caseName == "omit"
-                        {
-                            return .omit
-
-                        } else {
-                            let error: RawStringError = .init("Invalid value")
-                            context.addDiagnostics(from: error, node: element)
-                            throw error
-                        }
-                    }()
-
-                    result[key] = value
-                })
+                        result[key] = value
+                    }
+                )
         else {
             return [:] // Default value
         }

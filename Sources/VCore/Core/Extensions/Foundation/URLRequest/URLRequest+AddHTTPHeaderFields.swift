@@ -11,7 +11,10 @@ nonisolated extension URLRequest {
     /// Adds `Dictionary` of `String` to `String` to the header fields.
     ///
     ///     var request: URLRequest = ...
-    ///     request.addHTTPHeaderFields(["key": "value"])
+    ///
+    ///     request.addHTTPHeaderFields([
+    ///         "key": "value"
+    ///     ])
     ///
     public mutating func addHTTPHeaderFields(
         _ httpHeaderFields: [String: String?]
@@ -26,7 +29,12 @@ nonisolated extension URLRequest {
     /// Adds `JSON` to the header fields.
     ///
     ///     var request: URLRequest = ...
-    ///     request.addHTTPHeaderFields(json: ["key": "value"])
+    ///
+    ///     request.addHTTPHeaderFields(
+    ///         json: [
+    ///             "key": "value"
+    ///         ]
+    ///     )
     ///
     public mutating func addHTTPHeaderFields(
         json httpHeaderFields: [String: Any]

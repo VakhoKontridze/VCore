@@ -18,7 +18,11 @@ extension UIView {
     ///     }
     ///
     public func dismissKeyboardOnOutsideTap() {
-        let gesture: UITapGestureRecognizer = .init(target: self, action: #selector(endEditingOnOutsideTap))
+        let gesture: UITapGestureRecognizer = .init(
+            target: self,
+            action: #selector(endEditingOnOutsideTap)
+        )
+
         gesture.cancelsTouchesInView = false
 
         addGestureRecognizer(gesture)

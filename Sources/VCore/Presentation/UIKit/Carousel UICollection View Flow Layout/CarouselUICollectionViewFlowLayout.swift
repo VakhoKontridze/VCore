@@ -38,7 +38,10 @@ public import UIKit
 ///         collectionView.delegate = self
 ///         collectionView.dataSource = self
 ///
-///         collectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: String(describing: UICollectionViewCell.self))
+///         collectionView.register(
+///             UICollectionViewCell.self,
+///             forCellWithReuseIdentifier: String(describing: UICollectionViewCell.self)
+///         )
 ///
 ///         return collectionView
 ///     }()
@@ -170,7 +173,10 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         let stride: CGFloat = itemSize.width + minimumLineSpacing
         let offset: CGFloat = scrollView.contentOffset.x - sectionInset.left + stride / 2
 
-        return max(0, Int(floor(offset / stride)))
+        return max(
+            0,
+            Int(floor(offset / stride))
+        )
     }
 
     // MARK: Validation
@@ -288,7 +294,11 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             _ collectionView: UICollectionView,
             cellForItemAt indexPath: IndexPath
         ) -> UICollectionViewCell {
-            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: String(describing: UICollectionViewCell.self), for: indexPath)
+            let cell = collectionView.dequeueReusableCell(
+                withReuseIdentifier: String(describing: UICollectionViewCell.self),
+                for: indexPath
+            )
+
             cell.contentView.backgroundColor = data[indexPath.row]
             return cell
         }

@@ -23,7 +23,10 @@ nonisolated extension Publisher where Failure == Never {
     ///
     ///         private func addSubscriptions() {
     ///             publisher
-    ///                 .assignWeak(to: \.value, on: self)
+    ///                 .assignWeak(
+    ///                     to: \.value,
+    ///                     on: self
+    ///                 )
     ///                 .store(in: &cancellables)
     ///         }
     ///     }

@@ -56,7 +56,10 @@ nonisolated public protocol DataUnit {
 
 nonisolated extension DataUnit {
     public var bytes: Double {
-        pow(Double(Self.base), Double(magnitude))
+        pow(
+            Double(Self.base),
+            Double(magnitude)
+        )
     }
 
     public static func convert<T>(
@@ -66,8 +69,15 @@ nonisolated extension DataUnit {
     ) -> Double
         where T: DataUnit
     {
-        let bytes1: Double = pow(Double(Self.base), Double(unit.magnitude))
-        let bytes2: Double = pow(Double(T.base), Double(newUnit.magnitude))
+        let bytes1: Double = pow(
+            Double(Self.base),
+            Double(unit.magnitude)
+        )
+
+        let bytes2: Double = pow(
+            Double(T.base),
+            Double(newUnit.magnitude)
+        )
 
         return size * (bytes1 / bytes2)
     }

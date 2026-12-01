@@ -81,7 +81,11 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
         else {
             let fromType: AnyObject?.Type = type(of: valueObject)
             Logger.default.error("Failed to cast '\(fromType)' to 'Data' in 'DefaultKeychainService.getData(key:)'")
-            throw CastingError(from: "\(fromType)", to: "Data")
+
+            throw CastingError(
+                from: "\(fromType)",
+                to: "Data"
+            )
         }
 
         return data

@@ -36,7 +36,10 @@ public import UIKit
 ///             tableView.dataSource = self
 ///             tableView.infiniteScrollingDelegate = self
 ///
-///             tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+///             tableView.register(
+///                 UITableViewCell.self,
+///                 forCellReuseIdentifier: "cell"
+///             )
 ///
 ///             return tableView
 ///         }()
@@ -207,7 +210,10 @@ open class InfiniteScrollingUITableView: UITableView {
             tableView.dataSource = self
             tableView.infiniteScrollingDelegate = self
 
-            tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+            tableView.register(
+                UITableViewCell.self,
+                forCellReuseIdentifier: "cell"
+            )
 
             return tableView
         }()

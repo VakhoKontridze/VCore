@@ -50,10 +50,13 @@ extension View {
         _ action: @escaping (URL) -> Void
     ) -> some View {
         self
-            .environment(\.openURL, OpenURLAction { url in
-                action(url)
-                return .handled
-            })
+            .environment(
+                \.openURL,
+                OpenURLAction { url in
+                    action(url)
+                    return .handled
+                }
+            )
     }
 }
 

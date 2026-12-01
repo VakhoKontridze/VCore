@@ -94,20 +94,36 @@ extension View {
                                     label: { Image(systemName: "chevron.up") }
                                 )
                                 .disabled(!upButtonIsEnabled)
-                                .foregroundStyle(appearance.buttonColors.value(for: GenericState_EnabledDisabled(isEnabled: upButtonIsEnabled)))
+                                .foregroundStyle(
+                                    appearance
+                                        .buttonColors
+                                        .value(
+                                            for: GenericState_EnabledDisabled(isEnabled: upButtonIsEnabled)
+                                        )
+                                )
 
                                 Button(
                                     action: { binding.wrappedValue = nextValue },
                                     label: { Image(systemName: "chevron.down") }
                                 )
                                 .disabled(!downButtonIsEnabled)
-                                .foregroundStyle(appearance.buttonColors.value(for: GenericState_EnabledDisabled(isEnabled: downButtonIsEnabled)))
+                                .foregroundStyle(
+                                    appearance
+                                        .buttonColors
+                                        .value(
+                                            for: GenericState_EnabledDisabled(isEnabled: downButtonIsEnabled)
+                                        )
+                                )
                             }
 
                             Spacer() // No need to specify min value, as it's controlled by the operating system
 
                             if appearance.hasDoneButton {
-                                Button(VCoreLocalizationManager.shared.localizationProvider.responderChainToolbarDoneButtonTitle) {
+                                Button(
+                                    VCoreLocalizationManager.shared
+                                        .localizationProvider
+                                        .responderChainToolbarDoneButtonTitle
+                                ) {
                                     binding.wrappedValue = nil
                                 }
                                 .foregroundStyle(appearance.buttonColors.enabled)

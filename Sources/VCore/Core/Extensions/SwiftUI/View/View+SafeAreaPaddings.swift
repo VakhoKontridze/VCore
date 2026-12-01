@@ -17,7 +17,10 @@ nonisolated extension View {
     ///             Color.gray
     ///
     ///             Color.accentColor
-    ///                 .safeAreaPaddings(edges: .all, insets: EdgeInsets(UIDevice.safeAreaInsets))
+    ///                 .safeAreaPaddings(
+    ///                     edges: .all,
+    ///                     insets: EdgeInsets(UIDevice.safeAreaInsets)
+    ///                 )
     ///         }
     ///         .ignoresSafeArea()
     ///     }
@@ -38,9 +41,21 @@ nonisolated extension View {
         insets: EdgeInsets
     ) -> some View {
         self
-            .safeAreaPadding(.leading, edges.contains(.leading) ? insets.leading : 0)
-            .safeAreaPadding(.trailing, edges.contains(.trailing) ? insets.trailing : 0)
-            .safeAreaPadding(.top, edges.contains(.top) ? insets.top : 0)
-            .safeAreaPadding(.bottom, edges.contains(.bottom) ? insets.bottom : 0)
+            .safeAreaPadding(
+                .leading,
+                edges.contains(.leading) ? insets.leading : 0
+            )
+            .safeAreaPadding(
+                .trailing,
+                edges.contains(.trailing) ? insets.trailing : 0
+            )
+            .safeAreaPadding(
+                .top,
+                edges.contains(.top) ? insets.top : 0
+            )
+            .safeAreaPadding(
+                .bottom,
+                edges.contains(.bottom) ? insets.bottom : 0
+            )
     }
 }

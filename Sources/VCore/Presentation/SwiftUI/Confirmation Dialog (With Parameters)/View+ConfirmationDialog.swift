@@ -18,8 +18,16 @@ extension View {
     ///                 title: "Lorem Ipsum",
     ///                 message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
     ///                 actions: {
-    ///                     ConfirmationDialogButton(action: { print("Confirmed") }, title: "Confirm")
-    ///                     ConfirmationDialogButton(action: { print("Cancelled") }, title: "Cancel", role: .cancel)
+    ///                     ConfirmationDialogButton(
+    ///                         action: { print("Confirmed") },
+    ///                         title: "Confirm"
+    ///                     )
+    ///
+    ///                     ConfirmationDialogButton(
+    ///                         action: { print("Cancelled") },
+    ///                         title: "Cancel",
+    ///                         role: .cancel
+    ///                     )
     ///                 }
     ///             )
     ///         }
@@ -73,8 +81,16 @@ extension View {
             title: "Lorem Ipsum",
             message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
             actions: {
-                ConfirmationDialogButton(action: { print("Confirmed") }, title: "Confirm")
-                ConfirmationDialogButton(action: { print("Cancelled") }, title: "Cancel", role: .cancel)
+                ConfirmationDialogButton(
+                    action: { print("Confirmed") },
+                    title: "Confirm"
+                )
+
+                ConfirmationDialogButton(
+                    action: { print("Cancelled") },
+                    title: "Cancel",
+                    role: .cancel
+                )
             }
         )
     }

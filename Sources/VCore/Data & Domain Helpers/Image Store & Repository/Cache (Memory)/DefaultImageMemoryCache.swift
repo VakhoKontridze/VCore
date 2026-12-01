@@ -103,7 +103,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
     /// Deletes resized image.
     open func delete(
         key: ImageMemoryCacheResizedKey,
-        deleteAllSizes: Bool,
+        deleteAllSizes: Bool
     ) {
         queue.sync(flags: .barrier) {
             if deleteAllSizes {
