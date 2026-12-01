@@ -21,8 +21,10 @@ public import SwiftUI
 @available(tvOS, unavailable) // Doesn't follow HIG. Implementation doesn't fully work.
 @available(watchOS, unavailable) // Doesn't follow HIG. Implementation doesn't fully work.
 public struct PlainList<Content>: View where Content: View {
-    // MARK: Properties
+    // MARK: Properties - Appearance
     private let appearance: PlainListAppearance
+
+    // MARK: Properties - Parameters
     private let content: () -> Content
 
     // MARK: Initializers

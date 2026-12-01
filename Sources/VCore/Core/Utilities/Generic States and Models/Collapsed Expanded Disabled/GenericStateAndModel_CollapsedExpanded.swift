@@ -71,6 +71,16 @@ nonisolated public struct GenericStateModel_CollapsedExpanded<Value> {
     /// Expanded value.
     public var expanded: Value
 
+    /// Maps state to model.
+    public func value(
+        for state: GenericState_CollapsedExpanded
+    ) -> Value {
+        switch state {
+        case .collapsed: collapsed
+        case .expanded: expanded
+        }
+    }
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_CollapsedExpanded` with value.
     public init(
@@ -129,15 +139,3 @@ nonisolated extension GenericStateModel_CollapsedExpanded: Equatable where Value
 nonisolated extension GenericStateModel_CollapsedExpanded: Hashable where Value: Hashable {}
 
 nonisolated extension GenericStateModel_CollapsedExpanded: Sendable where Value: Sendable {}
-
-nonisolated extension GenericStateModel_CollapsedExpanded {
-    /// Maps state to model.
-    public func value(
-        for state: GenericState_CollapsedExpanded
-    ) -> Value {
-        switch state {
-        case .collapsed: collapsed
-        case .expanded: expanded
-        }
-    }
-}

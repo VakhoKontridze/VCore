@@ -29,7 +29,7 @@ nonisolated open class MockImageMemoryCache: ImageMemoryCache, @unchecked Sendab
     /// Initializes `MockImageMemoryCache`.
     public init() {}
 
-    // MARK: Operation - Get
+    // MARK: Operations - Get
     /// Gets original image.
     open func get(
         key: ImageMemoryCacheOriginalKey
@@ -44,7 +44,7 @@ nonisolated open class MockImageMemoryCache: ImageMemoryCache, @unchecked Sendab
         image
     }
 
-    // MARK: Operation - Set
+    // MARK: Operations - Set
     /// Sets original image.
     open func set(
         key: ImageMemoryCacheOriginalKey,
@@ -57,7 +57,7 @@ nonisolated open class MockImageMemoryCache: ImageMemoryCache, @unchecked Sendab
         image: PlatformImage
     ) {}
 
-    // MARK: Operation - Delete
+    // MARK: Operations - Delete
     /// Deletes original image.
     open func delete(
         key: ImageMemoryCacheOriginalKey
@@ -69,13 +69,13 @@ nonisolated open class MockImageMemoryCache: ImageMemoryCache, @unchecked Sendab
         deleteAllSizes: Bool
     ) {}
 
-    // MARK: Operation - Delete All
+    // MARK: Operations - Delete All
     /// Deletes all images.
     open func deleteAll(
         type: ImageMemoryCacheCacheType
     ) {}
 
-    // MARK: Operation - Copy
+    // MARK: Operations - Copy
     /// Copies original image and all of its resized images from one parameter to another.
     open func copy(
         sourceParameter: ImageRepositoryParameter,

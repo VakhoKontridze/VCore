@@ -62,7 +62,7 @@ private struct ModalDecoratorViewRepresentable: UIViewRepresentable {
         self.decorate = decorate
     }
 
-    // MARK: Representable
+    // MARK: UI View Representable
     func makeUIView(context: Context) -> ModalDecoratorView {
         .init(decorate: decorate)
     }
@@ -108,7 +108,7 @@ private final class ModalDecoratorView: UIView {
         decorate(transitionViewChild, transitionViewChild?.superview)
     }
 
-    // MARK: Finding Superview
+    // MARK: Helpers
     private static func findSuperview(
         ofView view: UIView,
         where predicate: (UIView) -> Bool

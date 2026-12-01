@@ -10,6 +10,7 @@
 public import UIKit
 
 extension UIView {
+    // MARK: Dismissing Keyboard
     /// Dismisses keyboard on outside tap, by resigning the first responder.
     ///
     ///     override func viewDidLoad() {
@@ -28,6 +29,7 @@ extension UIView {
         addGestureRecognizer(gesture)
     }
 
+    // MARK: Actions
     @objc
     private func endEditingOnOutsideTap() {
         endEditing(true)

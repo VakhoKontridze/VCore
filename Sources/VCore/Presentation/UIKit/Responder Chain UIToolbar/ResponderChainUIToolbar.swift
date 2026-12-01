@@ -57,7 +57,7 @@ open class ResponderChainUIToolbar: UIToolbar {
     /// To change current appearance, use `configure(appearance:)` method.
     public private(set) var appearance: ResponderChainUIToolbarAppearance
 
-    // MARK: Properties - Actions
+    // MARK: Properties - Parameters
     /// Action that runs when arrow up button is tapped.
     open var onUp: (() -> Void)?
 

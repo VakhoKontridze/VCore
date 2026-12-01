@@ -41,7 +41,7 @@ private struct WindowReaderViewRepresentable: UIViewRepresentable {
         self.onMoveToWindow = onMoveToWindow
     }
 
-    // MARK: View Representable
+    // MARK: UI View Representable
     func makeUIView(context: Context) -> WindowReaderView {
         .init(onMoveToWindow: onMoveToWindow)
     }
@@ -70,14 +70,14 @@ private final class WindowReaderView: UIView {
         fatalError()
     }
 
-    // MARK: Events
+    // MARK: Lifecycle
     override func didMoveToWindow() {
         super.didMoveToWindow()
 
         notify()
     }
 
-    // MARK: Notification
+    // MARK: Helpers
     private func notify() {
         guard let window else { return }
         let identifier: ObjectIdentifier = .init(window)

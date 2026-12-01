@@ -84,7 +84,7 @@ public final class ImageStore {
         addSubscriptions()
     }
 
-    // MARK: Fetch - Platform Image
+    // MARK: Operations
     /// Fetches original image.
     public func fetchOriginalImage(
         parameter: ImageRepositoryParameter,
@@ -119,7 +119,6 @@ public final class ImageStore {
         )
     }
 
-    // MARK: Fetch - Image
     /// Fetches original image.
     public func fetchOriginalImage(
         parameter: ImageRepositoryParameter,
@@ -172,7 +171,6 @@ public final class ImageStore {
         return image2
     }
 
-    // MARK: Memory Cache - Platform Image
     /// Returns original image from memory cache, if present.
     ///
     /// Synchronous, so a view can show an already-loaded image in its first frame.
@@ -192,7 +190,6 @@ public final class ImageStore {
         imageRepository.resizedImageFromMemoryCache(parameter: parameter, size: size)
     }
 
-    // MARK: Memory Cache - Image
     /// Returns original image from memory cache, if present.
     ///
     /// Synchronous, so a view can show an already-loaded image in its first frame.
@@ -236,7 +233,6 @@ public final class ImageStore {
         return image2
     }
 
-    // MARK: Copy
     /// Copies original image and all of its resized images in cache from one parameter to another.
     ///
     /// Lets an image already loaded for one parameter serve another one immediately,
@@ -251,7 +247,6 @@ public final class ImageStore {
         )
     }
 
-    // MARK: Delete
     /// Deletes original image from cache.
     public func deleteOriginalImageFromCache(
         parameter: ImageRepositoryParameter
@@ -272,7 +267,6 @@ public final class ImageStore {
         )
     }
 
-    // MARK: Delete All
     /// Deletes all images from cache.
     public func deleteAllImagesFromCache(
         imageMemoryCacheType: ImageMemoryCacheCacheType?,
@@ -286,7 +280,32 @@ public final class ImageStore {
         )
     }
 
-    // MARK: Eviction
+    // MARK: Subscriptions
+    private func addSubscriptions() {
+#if canImport(UIKit)
+#if os(watchOS)
+        NotificationCenter.default
+            .publisher(for: WKApplication.didEnterBackgroundNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.evictDiskCache() }
+            .store(in: &cancellables)
+#else
+        NotificationCenter.default
+            .publisher(for: UIApplication.didEnterBackgroundNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.evictDiskCache() }
+            .store(in: &cancellables)
+#endif
+#elseif canImport(AppKit)
+        NotificationCenter.default
+            .publisher(for: NSApplication.didResignActiveNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.evictDiskCache() }
+            .store(in: &cancellables)
+#endif
+    }
+
+    // MARK: Helpers
     // Eviction enumerates and deletes files, so it runs in the background instead of on the main actor
     private func evictDiskCache() {
 #if canImport(UIKit) && !os(watchOS)
@@ -316,29 +335,4 @@ public final class ImageStore {
         evictionBackgroundTaskID = .invalid
     }
 #endif
-
-    // MARK: Subscriptions
-    private func addSubscriptions() {
-#if canImport(UIKit)
-#if os(watchOS)
-        NotificationCenter.default
-            .publisher(for: WKApplication.didEnterBackgroundNotification)
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in self?.evictDiskCache() }
-            .store(in: &cancellables)
-#else
-        NotificationCenter.default
-            .publisher(for: UIApplication.didEnterBackgroundNotification)
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in self?.evictDiskCache() }
-            .store(in: &cancellables)
-#endif
-#elseif canImport(AppKit)
-        NotificationCenter.default
-            .publisher(for: NSApplication.didResignActiveNotification)
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in self?.evictDiskCache() }
-            .store(in: &cancellables)
-#endif
-    }
 }

@@ -79,20 +79,6 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
         }
     }
 
-    // MARK: Version String
-    /// Version string.
-    public func versionString(
-        showsPatch: Bool = false
-    ) -> String {
-        if showsPatch {
-            "\(major).\(minor).\(patchUnwrapped)"
-        } else if let patch {
-            "\(major).\(minor).\(patch)"
-        } else {
-            "\(major).\(minor)"
-        }
-    }
-
     // MARK: Equatable
     public static func == (lhs: Self, rhs: Self) -> Bool {
         isEqual(
@@ -116,4 +102,18 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
 
     // MARK: Custom String Convertible
     public var description: String { versionString() }
+
+    // MARK: Version String
+    /// Version string.
+    public func versionString(
+        showsPatch: Bool = false
+    ) -> String {
+        if showsPatch {
+            "\(major).\(minor).\(patchUnwrapped)"
+        } else if let patch {
+            "\(major).\(minor).\(patch)"
+        } else {
+            "\(major).\(minor)"
+        }
+    }
 }

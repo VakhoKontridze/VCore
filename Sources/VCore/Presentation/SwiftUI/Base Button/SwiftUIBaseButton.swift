@@ -73,8 +73,10 @@ public import SwiftUI
 ///     }
 ///
 public struct SwiftUIBaseButton<Label>: View where Label: View {
-    // MARK: Properties
+    // MARK: Properties - Appearance
     private let appearance: SwiftUIBaseButtonAppearance
+
+    // MARK: Properties - Parameters
     private let action: () -> Void
     private let label: (SwiftUIBaseButtonState) -> Label
 

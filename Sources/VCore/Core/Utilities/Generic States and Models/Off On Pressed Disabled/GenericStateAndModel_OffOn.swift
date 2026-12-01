@@ -69,6 +69,16 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
     /// On value.
     public var on: Value
 
+    /// Maps state to model.
+    public func value(
+        for state: GenericState_OffOn
+    ) -> Value {
+        switch state {
+        case .off: off
+        case .on: on
+        }
+    }
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOn` with value.
     public init(
@@ -141,15 +151,3 @@ nonisolated extension GenericStateModel_OffOn: Equatable where Value: Equatable 
 nonisolated extension GenericStateModel_OffOn: Hashable where Value: Hashable {}
 
 nonisolated extension GenericStateModel_OffOn: Sendable where Value: Sendable {}
-
-nonisolated extension GenericStateModel_OffOn {
-    /// Maps state to model.
-    public func value(
-        for state: GenericState_OffOn
-    ) -> Value {
-        switch state {
-        case .off: off
-        case .on: on
-        }
-    }
-}

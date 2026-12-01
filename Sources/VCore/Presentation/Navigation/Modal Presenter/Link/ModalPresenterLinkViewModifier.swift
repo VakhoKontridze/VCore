@@ -9,23 +9,23 @@ import Combine
 import SwiftUI
 
 struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalContent: View {
-    // MARK: Properties - Link
-    private let link: ModalPresenterLink
-
     // MARK: Properties - Appearance
     private let appearance: ModalPresenterLinkAppearance
 
     // MARK: Properties - State
     @Binding private var isPresented: Bool
 
-    // MARK: Properties - Actions
+    // MARK: Properties - Action
     private let onPresent: (() -> Void)?
     private let onDismiss: (() -> Void)?
 
     // MARK: Properties - Content
     private let modalContent: () -> ModalContent
 
-    // MARK: Properties - Context
+    // MARK: Properties - Link
+    private let link: ModalPresenterLink
+
+    // MARK: Properties - Presentation
     @State private var internalContext: ModalPresenterInternalContext
 
     // MARK: Initializers

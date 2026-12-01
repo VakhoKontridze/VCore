@@ -112,79 +112,6 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
     // MARK: Properties
     let storage: Storage
 
-    // MARK: Initializers
-    private init(
-        _ storage: Storage
-    ) {
-        self.storage = storage
-    }
-
-    /// Image
-    public static func image(
-        image: PlatformImage
-    ) -> Self {
-        .init(.image(image: image))
-    }
-
-    /// Data.
-    public static func data(
-        data: Data
-    ) -> Self {
-        .init(.data(data: data))
-    }
-
-    /// Asset from `Bundle`.
-    public static func asset(
-        name: String,
-        bundle: Bundle? = nil
-    ) -> Self {
-        .init(
-            .asset(name: name, bundle: bundle)
-        )
-    }
-
-    /// Local image.
-    public static func local(
-        url: URL
-    ) -> Self {
-        .init(.local(url: url))
-    }
-
-    /// Remote image.
-    public static func remote(
-        url: URL
-    ) -> Self {
-        .init(.remote(url: url))
-    }
-
-#if !os(watchOS)
-    /// `Photos` asset.
-    public static func photo(
-        asset: PHAsset
-    ) -> Self {
-        .init(.photo_Asset(asset: asset))
-    }
-#endif
-
-#if !os(tvOS) && !os(watchOS)
-    /// `Photos` item.
-    public static func photo(
-        item: PhotosPickerItem
-    ) -> Self {
-        .init(.photo_Item(item: item))
-    }
-#endif
-
-#if !os(watchOS)
-    /// `Photos` asset identifier.
-    public static func photo(
-        assetIdentifier: String
-    ) -> Self {
-        .init(.photo_AssetIdentifier(assetIdentifier: assetIdentifier))
-    }
-#endif
-
-    // MARK: Properties
     /// Cost of caching image.
     public var cacheCost: Int {
         switch storage {
@@ -314,6 +241,78 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
         }
     }
 
+    // MARK: Initializers
+    private init(
+        _ storage: Storage
+    ) {
+        self.storage = storage
+    }
+
+    /// Image
+    public static func image(
+        image: PlatformImage
+    ) -> Self {
+        .init(.image(image: image))
+    }
+
+    /// Data.
+    public static func data(
+        data: Data
+    ) -> Self {
+        .init(.data(data: data))
+    }
+
+    /// Asset from `Bundle`.
+    public static func asset(
+        name: String,
+        bundle: Bundle? = nil
+    ) -> Self {
+        .init(
+            .asset(name: name, bundle: bundle)
+        )
+    }
+
+    /// Local image.
+    public static func local(
+        url: URL
+    ) -> Self {
+        .init(.local(url: url))
+    }
+
+    /// Remote image.
+    public static func remote(
+        url: URL
+    ) -> Self {
+        .init(.remote(url: url))
+    }
+
+#if !os(watchOS)
+    /// `Photos` asset.
+    public static func photo(
+        asset: PHAsset
+    ) -> Self {
+        .init(.photo_Asset(asset: asset))
+    }
+#endif
+
+#if !os(tvOS) && !os(watchOS)
+    /// `Photos` item.
+    public static func photo(
+        item: PhotosPickerItem
+    ) -> Self {
+        .init(.photo_Item(item: item))
+    }
+#endif
+
+#if !os(watchOS)
+    /// `Photos` asset identifier.
+    public static func photo(
+        assetIdentifier: String
+    ) -> Self {
+        .init(.photo_AssetIdentifier(assetIdentifier: assetIdentifier))
+    }
+#endif
+
     // MARK: Types
     nonisolated enum Storage: Hashable {
         case image(image: PlatformImage)
@@ -372,16 +371,16 @@ nonisolated public enum ImageRepositoryCachePolicy: Sendable {
 /// Cache storage.
 @OptionSetRepresentation
 nonisolated public struct ImageRepositoryCacheStorage: Sendable {
-    // MARK: Options
-    nonisolated private enum Options: Int {
-        case memory
-        case disk
-    }
-
     // MARK: Initializers
     /// Default value.
     public static var `default`: Self {
         .all
+    }
+
+    // MARK: Types
+    nonisolated private enum Options: Int {
+        case memory
+        case disk
     }
 }
 
@@ -401,15 +400,15 @@ nonisolated public enum ImageRepositoryProgressCacheStorage: Sendable {
 /// Resized image variant caching policy.
 @OptionSetRepresentation
 nonisolated public struct ImageRepositoryResizedImageVariantCachingPolicy: Sendable {
-    // MARK: Options
-    nonisolated private enum Options: Int {
-        case original
-        case resized
-    }
-
     // MARK: Initializers
     /// Default value.
     public static var `default`: Self {
         .all
+    }
+
+    // MARK: Types
+    nonisolated private enum Options: Int {
+        case original
+        case resized
     }
 }

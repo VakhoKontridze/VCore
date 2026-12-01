@@ -53,6 +53,17 @@ nonisolated public struct GenericStateModel_EnabledPressedLoading<Value> {
     /// Loading value.
     public var loading: Value
 
+    /// Maps state to model.
+    public func value(
+        for state: GenericState_EnabledPressedLoading
+    ) -> Value {
+        switch state {
+        case .enabled: enabled
+        case .pressed: pressed
+        case .loading: loading
+        }
+    }
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledPressedLoading` with value.
     public init(
@@ -113,16 +124,3 @@ nonisolated extension GenericStateModel_EnabledPressedLoading: Equatable where V
 nonisolated extension GenericStateModel_EnabledPressedLoading: Hashable where Value: Hashable {}
 
 nonisolated extension GenericStateModel_EnabledPressedLoading: Sendable where Value: Sendable {}
-
-nonisolated extension GenericStateModel_EnabledPressedLoading {
-    /// Maps state to model.
-    public func value(
-        for state: GenericState_EnabledPressedLoading
-    ) -> Value {
-        switch state {
-        case .enabled: enabled
-        case .pressed: pressed
-        case .loading: loading
-        }
-    }
-}

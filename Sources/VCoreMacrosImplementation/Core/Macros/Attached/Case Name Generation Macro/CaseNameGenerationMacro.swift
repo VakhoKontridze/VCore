@@ -16,6 +16,7 @@ import SwiftSyntaxMacros
 import VCoreShared
 
 nonisolated struct CaseNameGenerationMacro: MemberMacro {
+    // MARK: Member Macro
     static func expansion(
         of node: AttributeSyntax,
         providingMembersOf declaration: some DeclGroupSyntax,
@@ -295,7 +296,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         return result
     }
 
-    // MARK: Cases
+    // MARK: Helpers
     private static func cases(
         member: MemberBlockItemSyntax
     ) -> [CaseData]? {

@@ -16,7 +16,7 @@ public import AppKit
 /// Shares an in-flight operation between callers with the same key,
 /// and cancels it only when the last waiter is cancelled.
 nonisolated public protocol ImageProgressMemoryCache: AnyObject, Sendable {
-    // MARK: Operation - Run
+    // MARK: Operations - Run
     /// Runs operation for original image, or joins an in-flight one with the same key.
     func run(
         key: ImageProgressMemoryCacheOriginalKey,
@@ -29,7 +29,7 @@ nonisolated public protocol ImageProgressMemoryCache: AnyObject, Sendable {
         operation: @Sendable @escaping () async throws -> PlatformImage
     ) async throws -> PlatformImage
 
-    // MARK: Operation - Cancel
+    // MARK: Operations - Cancel
     /// Cancels in-flight original image for all waiters.
     func cancel(
         key: ImageProgressMemoryCacheOriginalKey
@@ -41,7 +41,7 @@ nonisolated public protocol ImageProgressMemoryCache: AnyObject, Sendable {
         cancelAllSizes: Bool
     )
 
-    // MARK: Operation - Cancel All
+    // MARK: Operations - Cancel All
     /// Cancels all in-flight images for all waiters.
     func cancelAll(
         type: ImageProgressMemoryCacheCacheType
@@ -51,7 +51,7 @@ nonisolated public protocol ImageProgressMemoryCache: AnyObject, Sendable {
 /// Image cache type.
 @OptionSetRepresentation
 nonisolated public struct ImageProgressMemoryCacheCacheType: Sendable {
-    private enum Options: Int {
+    nonisolated private enum Options: Int {
         case original
         case resized
     }

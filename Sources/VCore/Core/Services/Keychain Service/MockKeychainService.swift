@@ -64,7 +64,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
         }
     }
 
-    // MARK: Operations
+    // MARK: Operations - Codable
     /// Returns `Codable` associated with the key.
     open func getCodable<Value>(
         key: String

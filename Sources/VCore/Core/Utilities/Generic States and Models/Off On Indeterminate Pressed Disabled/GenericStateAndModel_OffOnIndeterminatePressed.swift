@@ -87,6 +87,20 @@ nonisolated public struct GenericStateModel_OffOnIndeterminatePressed<Value> {
     /// Pressed (indeterminate) value.
     public var pressedIndeterminate: Value
 
+    /// Maps state to model.
+    public func value(
+        for state: GenericState_OffOnIndeterminatePressed
+    ) -> Value {
+        switch state {
+        case .off: off
+        case .on: on
+        case .indeterminate: indeterminate
+        case .pressedOff: pressedOff
+        case .pressedOn: pressedOn
+        case .pressedIndeterminate: pressedIndeterminate
+        }
+    }
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnIndeterminatePressed` with value.
     public init(
@@ -160,19 +174,3 @@ nonisolated extension GenericStateModel_OffOnIndeterminatePressed: Equatable whe
 nonisolated extension GenericStateModel_OffOnIndeterminatePressed: Hashable where Value: Hashable {}
 
 nonisolated extension GenericStateModel_OffOnIndeterminatePressed: Sendable where Value: Sendable {}
-
-nonisolated extension GenericStateModel_OffOnIndeterminatePressed {
-    /// Maps state to model.
-    public func value(
-        for state: GenericState_OffOnIndeterminatePressed
-    ) -> Value {
-        switch state {
-        case .off: off
-        case .on: on
-        case .indeterminate: indeterminate
-        case .pressedOff: pressedOff
-        case .pressedOn: pressedOn
-        case .pressedIndeterminate: pressedIndeterminate
-        }
-    }
-}

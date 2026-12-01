@@ -85,8 +85,10 @@ public struct PlainDisclosureGroup<Label, Content>: View
         )
     }
 
-    // MARK: Properties - Label and Content
+    // MARK: Properties - Label
     private let label: () -> Label
+
+    // MARK: Properties - Content
     private let content: () -> Content
 
     // MARK: Initializers

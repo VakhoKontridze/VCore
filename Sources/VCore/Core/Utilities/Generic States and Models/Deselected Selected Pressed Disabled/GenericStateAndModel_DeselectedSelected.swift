@@ -71,6 +71,16 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
     /// Selected value.
     public var selected: Value
 
+    /// Maps state to model.
+    public func value(
+        for state: GenericState_DeselectedSelected
+    ) -> Value {
+        switch state {
+        case .deselected: deselected
+        case .selected: selected
+        }
+    }
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_DeselectedSelected` with value.
     public init(
@@ -143,15 +153,3 @@ nonisolated extension GenericStateModel_DeselectedSelected: Equatable where Valu
 nonisolated extension GenericStateModel_DeselectedSelected: Hashable where Value: Hashable {}
 
 nonisolated extension GenericStateModel_DeselectedSelected: Sendable where Value: Sendable {}
-
-nonisolated extension GenericStateModel_DeselectedSelected {
-    /// Maps state to model.
-    public func value(
-        for state: GenericState_DeselectedSelected
-    ) -> Value {
-        switch state {
-        case .deselected: deselected
-        case .selected: selected
-        }
-    }
-}

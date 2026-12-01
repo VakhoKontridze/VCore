@@ -38,7 +38,10 @@ public import SwiftUI
 ///     }
 ///
 public struct SheetContentWrappingContainerView<Content>: View where Content: View {
-    // MARK: Properties - Appearance
+    // MARK: Properties - Parameters
+    private let content: () -> Content
+
+    // MARK: Properties - Presentation Detents
     @State private var height: CGFloat?
     private var presentationDetents: Set<PresentationDetent> {
         if let height {
@@ -48,10 +51,7 @@ public struct SheetContentWrappingContainerView<Content>: View where Content: Vi
         }
     }
 
-    // MARK: Properties - Content
-    private let content: () -> Content
-
-    // MARK: Properties
+    // MARK: Initializers
     /// Initializes `SheetContentWrappingContainerView` with content.
     public init(
         @ViewBuilder content: @escaping () -> Content

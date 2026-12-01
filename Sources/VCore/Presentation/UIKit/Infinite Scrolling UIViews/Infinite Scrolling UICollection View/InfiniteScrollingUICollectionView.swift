@@ -322,25 +322,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
             return collectionView
         }()
 
-        // MARK: Lifecycle
-        override func viewDidLoad() {
-            super.viewDidLoad()
-
-            view.backgroundColor = UIColor.systemBackground
-
-            view.addSubview(collectionView)
-
-            NSLayoutConstraint.activate([
-                collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-                collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-                collectionView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-                collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-            ])
-
-            collectionView.reloadData()
-        }
-
-        // MARK: Properties
+        // MARK: UI Collection View Delegate Flow Layout
         func collectionView(
             _ collectionView: UICollectionView,
             layout collectionViewLayout: UICollectionViewLayout,
@@ -352,12 +334,12 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
             )
         }
 
-        // MARK: Scroll View Delegate
+        // MARK: UI Scroll View Delegate
         func scrollViewDidScroll(_ scrollView: UIScrollView) {
             collectionView.detectPaginationFromScrollViewDidScroll(scrollView)
         }
 
-        // MARK: Collection View Data Source
+        // MARK: UI Collection View Data Source
         func collectionView(
             _ collectionView: UICollectionView,
             numberOfItemsInSection section: Int
@@ -386,7 +368,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
             self.collectionView.viewForSupplementaryElement(kind: kind, at: indexPath)
         }
 
-        // MARK: Infinite Scrolling Table View Delegate
+        // MARK: Infinite Scrolling UI Collection View Delegate
         func collectionViewDidScrollToBottom(sender infiniteScrollingCollectionView: InfiniteScrollingUICollectionView) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
                 guard let self else { return }
@@ -396,6 +378,24 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
                 collectionView.paginationState = .canPaginate
                 collectionView.reloadData()
             }
+        }
+
+        // MARK: Lifecycle
+        override func viewDidLoad() {
+            super.viewDidLoad()
+
+            view.backgroundColor = UIColor.systemBackground
+
+            view.addSubview(collectionView)
+
+            NSLayoutConstraint.activate([
+                collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                collectionView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+                collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+            ])
+
+            collectionView.reloadData()
         }
     }
 

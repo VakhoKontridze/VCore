@@ -13,7 +13,7 @@ public import AppKit
 
 /// Image memory cache.
 nonisolated public protocol ImageMemoryCache: AnyObject, Sendable {
-    // MARK: Operation - Get
+    // MARK: Operations - Get
     /// Gets original image.
     func get(
         key: ImageMemoryCacheOriginalKey
@@ -24,7 +24,7 @@ nonisolated public protocol ImageMemoryCache: AnyObject, Sendable {
         key: ImageMemoryCacheResizedKey
     ) -> PlatformImage?
 
-    // MARK: Operation - Set
+    // MARK: Operations - Set
     /// Sets original image.
     func set(
         key: ImageMemoryCacheOriginalKey,
@@ -37,7 +37,7 @@ nonisolated public protocol ImageMemoryCache: AnyObject, Sendable {
         image: PlatformImage
     )
 
-    // MARK: Operation - Delete
+    // MARK: Operations - Delete
     /// Deletes original image.
     func delete(
         key: ImageMemoryCacheOriginalKey
@@ -49,13 +49,13 @@ nonisolated public protocol ImageMemoryCache: AnyObject, Sendable {
         deleteAllSizes: Bool
     )
 
-    // MARK: Operation - Delete All
+    // MARK: Operations - Delete All
     /// Deletes all images.
     func deleteAll(
         type: ImageMemoryCacheCacheType
     )
 
-    // MARK: Operation - Copy
+    // MARK: Operations - Copy
     /// Copies original image and all of its resized images from one parameter to another.
     func copy(
         sourceParameter: ImageRepositoryParameter,
@@ -66,7 +66,7 @@ nonisolated public protocol ImageMemoryCache: AnyObject, Sendable {
 /// Image cache type.
 @OptionSetRepresentation
 nonisolated public struct ImageMemoryCacheCacheType: Sendable {
-    private enum Options: Int {
+    nonisolated private enum Options: Int {
         case original
         case resized
     }

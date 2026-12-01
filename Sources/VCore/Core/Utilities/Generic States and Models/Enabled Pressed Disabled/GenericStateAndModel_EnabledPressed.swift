@@ -43,6 +43,16 @@ nonisolated public struct GenericStateModel_EnabledPressed<Value> {
     /// Pressed value.
     public var pressed: Value
 
+    /// Maps state to model.
+    public func value(
+        for state: GenericState_EnabledPressed
+    ) -> Value {
+        switch state {
+        case .enabled: enabled
+        case .pressed: pressed
+        }
+    }
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledPressed` with value.
     public init(
@@ -93,15 +103,3 @@ nonisolated extension GenericStateModel_EnabledPressed: Equatable where Value: E
 nonisolated extension GenericStateModel_EnabledPressed: Hashable where Value: Hashable {}
 
 nonisolated extension GenericStateModel_EnabledPressed: Sendable where Value: Sendable {}
-
-nonisolated extension GenericStateModel_EnabledPressed {
-    /// Maps state to model.
-    public func value(
-        for state: GenericState_EnabledPressed
-    ) -> Value {
-        switch state {
-        case .enabled: enabled
-        case .pressed: pressed
-        }
-    }
-}

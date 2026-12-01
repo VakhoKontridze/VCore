@@ -41,7 +41,7 @@ private struct InterfaceOrientationReaderView: UIViewControllerRepresentable {
         self.onChange = onChange
     }
 
-    // MARK: View Controller Representable
+    // MARK: UI View Controller Representable
     func makeUIViewController(context: Context) -> _InterfaceOrientationReaderViewController {
         .init(onChange: onChange)
     }
@@ -70,14 +70,7 @@ private final class _InterfaceOrientationReaderViewController: UIViewController 
         fatalError()
     }
 
-    // MARK: Events
-    override func didMove(toParent parent: UIViewController?) {
-        super.didMove(toParent: parent)
-
-        notify()
-    }
-
-    // MARK: Content Container
+    // MARK: UI Content Container
     override func viewWillTransition(
         to size: CGSize,
         with coordinator: any UIViewControllerTransitionCoordinator
@@ -96,7 +89,14 @@ private final class _InterfaceOrientationReaderViewController: UIViewController 
         notify()
     }
 
-    // MARK: Notification
+    // MARK: Lifecycle
+    override func didMove(toParent parent: UIViewController?) {
+        super.didMove(toParent: parent)
+
+        notify()
+    }
+
+    // MARK: Helpers
     private func notify() {
         guard
             let interfaceOrientation: UIInterfaceOrientation = view.window?.windowScene?.interfaceOrientation,

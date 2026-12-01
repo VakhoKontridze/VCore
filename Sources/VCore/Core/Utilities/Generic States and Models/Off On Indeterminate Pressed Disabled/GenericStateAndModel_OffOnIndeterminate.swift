@@ -78,6 +78,17 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
     /// Indeterminate value.
     public var indeterminate: Value
 
+    /// Maps state to model.
+    public func value(
+        for state: GenericState_OffOnIndeterminate
+    ) -> Value {
+        switch state {
+        case .off: off
+        case .on: on
+        case .indeterminate: indeterminate
+        }
+    }
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnIndeterminate` with value.
     public init(
@@ -152,16 +163,3 @@ nonisolated extension GenericStateModel_OffOnIndeterminate: Equatable where Valu
 nonisolated extension GenericStateModel_OffOnIndeterminate: Hashable where Value: Hashable {}
 
 nonisolated extension GenericStateModel_OffOnIndeterminate: Sendable where Value: Sendable {}
-
-nonisolated extension GenericStateModel_OffOnIndeterminate {
-    /// Maps state to model.
-    public func value(
-        for state: GenericState_OffOnIndeterminate
-    ) -> Value {
-        switch state {
-        case .off: off
-        case .on: on
-        case .indeterminate: indeterminate
-        }
-    }
-}

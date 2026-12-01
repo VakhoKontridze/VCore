@@ -10,6 +10,7 @@
 public import UIKit
 
 nonisolated extension UIImage {
+    // MARK: Transforms
     /// Scales `UIImage` to specified width.
     ///
     ///     let image: UIImage = .init(named: "Image")!
@@ -42,6 +43,7 @@ nonisolated extension UIImage {
         )
     }
 
+    // MARK: Helpers
     private func scaled(
         toSize newSize: CGSize
     ) -> UIImage? {

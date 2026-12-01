@@ -42,18 +42,18 @@ nonisolated public protocol BaseErrorProtocol: Error, LocalizedError, CustomNSEr
 }
 
 nonisolated extension BaseErrorProtocol {
-    // LocalizedError
+    // MARK: Localized Error
     public var errorDescription: String? { description }
     public var failureReason: String? { nil }
     public var recoverySuggestion: String? { nil }
     public var helpAnchor: String? { nil }
     public var localizedDescription: String { description }
 
-    // NSError & CustomNSError
+    // MARK: Custom NS Error
     public static var errorDomain: String { domain }
     public var errorCode: Int { code }
 
-    // Equatable
+    // MARK: Equatable
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.code == rhs.code
     }

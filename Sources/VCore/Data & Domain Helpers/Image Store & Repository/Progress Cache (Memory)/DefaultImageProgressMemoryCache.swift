@@ -21,7 +21,7 @@ nonisolated open class DefaultImageProgressMemoryCache: ImageProgressMemoryCache
     /// Initializes `DefaultImageProgressMemoryCache`.
     public init() {}
 
-    // MARK: Operation - Run
+    // MARK: Operations - Run
     /// Runs operation for original image, or joins an in-flight one with the same key.
     open func run(
         key: ImageProgressMemoryCacheOriginalKey,
@@ -38,7 +38,7 @@ nonisolated open class DefaultImageProgressMemoryCache: ImageProgressMemoryCache
         try await resizedTask.run(key: key, operation: operation)
     }
 
-    // MARK: Operation - Cancel
+    // MARK: Operations - Cancel
     /// Cancels in-flight original image for all waiters.
     open func cancel(
         key: ImageProgressMemoryCacheOriginalKey
@@ -61,7 +61,7 @@ nonisolated open class DefaultImageProgressMemoryCache: ImageProgressMemoryCache
         }
     }
 
-    // MARK: Operation - Cancel All
+    // MARK: Operations - Cancel All
     /// Cancels all in-flight images for all waiters.
     open func cancelAll(
         type: ImageProgressMemoryCacheCacheType

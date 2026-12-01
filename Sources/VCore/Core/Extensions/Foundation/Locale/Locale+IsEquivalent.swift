@@ -8,6 +8,7 @@
 public import Foundation
 
 nonisolated extension Locale {
+    // MARK: Comparing
     /// Returns `Bool` indicated if two `Locale`s are equivalent.
     ///
     /// During comparison, `region?.identifier` and `language.script?.identifier`
@@ -49,6 +50,7 @@ nonisolated extension Locale {
         return true
     }
 
+    // MARK: Helpers
     private var regionIdentifierOrCurrent: String? { region?.identifier ?? Locale.current.region?.identifier }
 
     private var languageScriptIdentifierOrCurrent: String? { language.script?.identifier ?? Locale.current.language.script?.identifier }

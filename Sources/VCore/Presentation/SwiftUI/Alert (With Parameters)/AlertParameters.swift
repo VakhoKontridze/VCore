@@ -22,7 +22,7 @@ public struct AlertParameters {
     /// Attributes.
     public var attributes: [String: Any]
 
-    // MARK: Parameters
+    // MARK: Initializers
     /// Initializes `AlertParameters`.
     public init(
         title: String?,

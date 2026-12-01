@@ -53,6 +53,17 @@ nonisolated public struct GenericStateModel_EnabledPressedFocused<Value> {
     /// Focused value.
     public var focused: Value
 
+    /// Maps state to model.
+    public func value(
+        for state: GenericState_EnabledPressedFocused
+    ) -> Value {
+        switch state {
+        case .enabled: enabled
+        case .pressed: pressed
+        case .focused: focused
+        }
+    }
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledPressedFocused` with value.
     public init(
@@ -113,16 +124,3 @@ nonisolated extension GenericStateModel_EnabledPressedFocused: Equatable where V
 nonisolated extension GenericStateModel_EnabledPressedFocused: Hashable where Value: Hashable {}
 
 nonisolated extension GenericStateModel_EnabledPressedFocused: Sendable where Value: Sendable {}
-
-nonisolated extension GenericStateModel_EnabledPressedFocused {
-    /// Maps state to model.
-    public func value(
-        for state: GenericState_EnabledPressedFocused
-    ) -> Value {
-        switch state {
-        case .enabled: enabled
-        case .pressed: pressed
-        case .focused: focused
-        }
-    }
-}
