@@ -1,0 +1,21 @@
+{
+  "configurations" : [
+    {
+      "id" : "8E6CCD33-C910-46CF-AA11-8236D64AF01A",
+      "name" : "Configuration 1",
+      "options" : {}
+    }
+  ],
+  "defaultOptions" : {},
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "VCoreTests",
+        "name" : "VCoreTests"
+      }
+    }
+  ],
+  "version" : 1
+}
