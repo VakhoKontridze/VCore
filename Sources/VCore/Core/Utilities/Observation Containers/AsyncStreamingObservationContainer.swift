@@ -89,7 +89,7 @@ public final class AsyncStreamingObservationContainer<Value> where Value: Sendab
         self._value = value
     }
 
-    deinit {
+    isolated deinit {
         for continuation in continuations {
             continuation.continuation.finish()
         }
