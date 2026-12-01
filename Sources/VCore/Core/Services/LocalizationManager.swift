@@ -6,6 +6,7 @@
 //
 
 public import Foundation
+import os
 import OSLog
 
 /// Object that manages localization without interfacing with identifiers and `UserDefaults`.
@@ -56,7 +57,7 @@ import OSLog
 ///     }
 ///
 @Observable
-public final class LocalizationManager {
+nonisolated public final class LocalizationManager: @unchecked Sendable {
     // MARK: Properties - Singleton
     /// Shared instance of `LocalizationManager`.
     public static let shared: LocalizationManager = .init()
@@ -73,12 +74,12 @@ public final class LocalizationManager {
     /// Default `Locale` that will be retrieved in the absence of current value.
     public var defaultLocale: Locale {
         get {
-            _defaultLocale
+            lock.withLock { _defaultLocale }
         }
         set {
             _ = Self.validateLocaleIsAdded(newValue)
 
-            _defaultLocale = newValue
+            lock.withLock { _defaultLocale = newValue }
         }
     }
 
@@ -88,16 +89,21 @@ public final class LocalizationManager {
     /// Current `Locale`.
     public var currentLocale: Locale {
         get {
-            _currentLocale
+            lock.withLock { _currentLocale }
         }
         set {
-            guard newValue != _currentLocale else { return }
-            _ = Self.validateLocaleIsAdded(newValue)
+            lock.withLock {
+                guard newValue != _currentLocale else { return }
+                _ = Self.validateLocaleIsAdded(newValue)
 
-            _currentLocale = newValue
-            Self.setCurrentLocaleToUserDefaults(newValue)
+                _currentLocale = newValue
+                Self.setCurrentLocaleToUserDefaults(newValue)
+            }
         }
     }
+
+    // MARK: Properties - Lock
+    private let lock: OSAllocatedUnfairLock<Void> = .init()
 
     // MARK: Initializers
     private init() {

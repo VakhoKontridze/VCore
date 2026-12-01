@@ -29,6 +29,7 @@ Core - Services
 
 - `KeychainServiceError.domain` is changed to `com.vakhtang-kontridze.vcore.keychain-service`
 - `UserDefaultsServiceError.domain` is changed to `com.vakhtang-kontridze.vcore.user-defaults-service`
+- `LocalizationManager` is no longer main-actor isolated, and synchronizes its state with a lock, so that it can localize from `nonisolated` code
 - Issue with `MockKeychainService.setCodable(key:value:)` and `MockKeychainService.getCodable(key:)` deadlocking is fixed
 - Issue with `MockUserDefaultsService.setCodable(key:value:)` reading `jsonEncoder` without synchronization is fixed
 
