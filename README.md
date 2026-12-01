@@ -185,21 +185,19 @@ Macro that adds `CodingKeys` to a declaration:
 
 ```swift
 @CodingKeysGeneration
-nonisolated struct GetPostGatewayOutput: Decodable {
-    @CKGProperty let id: Int
-    @CKGProperty("userId") let userID: Int
-    @CKGProperty let title: String
-    @CKGProperty let body: String
+nonisolated struct PlayerSettings: Codable { // Stored in `UserDefaults`
+    @CKGProperty let volume: Double
+    @CKGProperty("autoPlay") let isAutoplayEnabled: Bool // Legacy key
+    @CKGProperty let playbackRate: Double
     
-    var attributes: [String: Any] = [:]
+    var hasUnsavedChanges: Bool = false
 }
 
 // Generates
-internal nonsiolated enum CodingKeys: String, CodingKey {
-    case id = "id"
-    case userID = "userId"
-    case title = "title"
-    case body = "body"
+internal nonisolated enum CodingKeys: String, CodingKey {
+    case volume
+    case isAutoplayEnabled = "autoPlay"
+    case playbackRate
 }
 ```
 
