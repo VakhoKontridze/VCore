@@ -40,7 +40,7 @@ nonisolated public enum GenericState_OffOnIndeterminate: Int, Sendable, CaseIter
         }
     }
 
-    // MARK: Next State
+    // MARK: Transitions
     /// Goes to the next state.
     public mutating func setNextState() {
         switch self {
@@ -145,7 +145,7 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
         self.init(off: model.off, on: model.on, indeterminate: model.indeterminate)
     }
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_OffOnIndeterminate`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

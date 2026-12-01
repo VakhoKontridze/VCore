@@ -27,7 +27,7 @@ nonisolated public enum LayoutDirectionVertical: Int, Sendable, CaseIterable {
         }
     }
 
-    // MARK: Reversing
+    // MARK: Transforms
     /// Returns reversed dimension.
     public func reversed() -> Self {
         switch self {

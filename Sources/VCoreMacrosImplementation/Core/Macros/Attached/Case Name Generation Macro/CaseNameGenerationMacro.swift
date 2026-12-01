@@ -85,7 +85,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         )
     }
 
-    // MARK: Macro Parameters
+    // MARK: Helpers - Macro Parameters
     private static func accessLevelModifierParameter(
         attribute: AttributeSyntax,
         declaration: some DeclGroupSyntax,
@@ -208,7 +208,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         declaration.modifiers.contains { $0.name.tokenKind == .keyword(.nonisolated) }
     }
 
-    // MARK: Result
+    // MARK: Helpers - Result
     private static func result(
         accessLevelModifier: AccessLevelModifierKeyword,
         isNonIsolated: Bool,
@@ -296,7 +296,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         return result
     }
 
-    // MARK: Helpers
+    // MARK: Helpers - Cases
     private static func cases(
         member: MemberBlockItemSyntax
     ) -> [CaseData]? {

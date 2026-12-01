@@ -60,7 +60,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         )
     }
 
-    // MARK: Macro Parameters
+    // MARK: Helpers - Macro Parameters
     private static func accessLevelModifierParameter(
         attribute: AttributeSyntax,
         declaration: some DeclGroupSyntax,
@@ -105,7 +105,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         declaration.modifiers.contains { $0.name.tokenKind == .keyword(.nonisolated) }
     }
 
-    // MARK: Parameters
+    // MARK: Helpers - Parameters
     private static func property(
         member: MemberBlockItemSyntax,
         context: some MacroExpansionContext
@@ -205,7 +205,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         return PropertyData(name: propertyName, key: propertyKey)
     }
 
-    // MARK: Result
+    // MARK: Helpers - Result
     private static func result(
         accessLevelModifier: AccessLevelModifierKeyword,
         isNonIsolated: Bool,

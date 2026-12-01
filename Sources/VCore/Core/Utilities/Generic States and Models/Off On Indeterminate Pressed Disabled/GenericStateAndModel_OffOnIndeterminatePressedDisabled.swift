@@ -54,7 +54,7 @@ nonisolated public enum GenericState_OffOnIndeterminatePressedDisabled: Int, Sen
         }
     }
 
-    // MARK: Next State
+    // MARK: Transitions
     /// Goes to the next state.
     public mutating func setNextState() {
         switch self {
@@ -149,7 +149,7 @@ nonisolated public struct GenericStateModel_OffOnIndeterminatePressedDisabled<Va
     }
 #endif
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_OffOnIndeterminatePressedDisabled`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

@@ -43,6 +43,7 @@ nonisolated extension MultipartFormDataBuilder {
             return data
         }
 
+        // MARK: Helpers
         private func appendElement(
             key: String,
             element: (any AnyMultipartFormDataFile)?,

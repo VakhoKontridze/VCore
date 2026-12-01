@@ -44,7 +44,7 @@ nonisolated public protocol KeychainService: AnyObject, Sendable {
         key: String
     ) throws
 
-    // MARK: Subscript
+    // MARK: Subscripts
     subscript(
         _ key: String
     ) -> Data? {

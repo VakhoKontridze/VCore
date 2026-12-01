@@ -71,7 +71,7 @@ nonisolated public final class ImageProgressMemoryCacheOriginalKey: NSObject, Se
         self.parameter = parameter
     }
 
-    // MARK: Equality
+    // MARK: NS Object Protocol
     override public var hash: Int { parameter.hashValue }
 
     override public func isEqual(_ object: Any?) -> Bool {
@@ -122,7 +122,7 @@ nonisolated public final class ImageProgressMemoryCacheResizedKey: NSObject, Sen
         )
     }
 
-    // MARK: Equality
+    // MARK: NS Object Protocol
     override public var hash: Int {
         var hasher: Hasher = .init()
         hasher.combine(parameter)

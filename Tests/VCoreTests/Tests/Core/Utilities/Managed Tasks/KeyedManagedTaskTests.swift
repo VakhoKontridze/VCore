@@ -300,7 +300,7 @@ struct KeyedManagedTaskTests {
         private(set) var numbers: [Int: Int] = [:]
         private(set) var error: (any Error)?
 
-        // MARK: Fetch
+        // MARK: Operations
         func fetch(
             id: Int,
             tag: Int,
@@ -340,7 +340,7 @@ struct KeyedManagedTaskTests {
         // MARK: Properties
         private var task: KeyedManagedTask<Int, Int> = .init()
 
-        // MARK: Fetch
+        // MARK: Operations
         func fetch(
             id: Int,
             tag: Int,

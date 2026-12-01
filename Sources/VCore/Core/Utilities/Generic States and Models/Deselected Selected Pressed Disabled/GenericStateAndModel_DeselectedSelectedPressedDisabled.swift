@@ -46,7 +46,7 @@ nonisolated public enum GenericState_DeselectedSelectedPressedDisabled: Int, Sen
         }
     }
 
-    // MARK: Next State
+    // MARK: Transitions
     /// Goes to the next state.
     public mutating func setNextState() {
         switch self {
@@ -129,7 +129,7 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressedDisabled<Va
     }
 #endif
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_DeselectedSelectedPressedDisabled`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

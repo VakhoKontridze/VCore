@@ -10,7 +10,7 @@ import Foundation
 /// Custom parameter attribute that constructs views from closures.
 @resultBuilder
 public struct ConfirmationDialogButtonBuilder {
-    // MARK: Build Blocks
+    // MARK: Result Builder
     public static func buildBlock() -> Result {
         []
     }

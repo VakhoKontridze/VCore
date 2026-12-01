@@ -21,7 +21,7 @@ nonisolated extension MultipartFormDataBuilder {
             self.boundary = boundary
         }
 
-        // MARK: Build
+        // MARK: Building
         func build(
             json: [String: Any]
         ) throws -> Data {
@@ -43,6 +43,7 @@ nonisolated extension MultipartFormDataBuilder {
             return data
         }
 
+        // MARK: Helpers
         private func appendElement(
             key: String,
             element: Any,

@@ -128,7 +128,24 @@ public final class LocalizationManager {
         }()
     }
 
-    // MARK: User Defaults
+    // MARK: Operations
+    /// Returns localized `String` from the given table and `Bundle`.
+    public func localize(
+        _ key: String,
+        table: String? = nil,
+        bundle: Bundle? = nil,
+        comment: StaticString? = nil
+    ) -> String {
+        .init(
+            localized: String.LocalizationValue(key),
+            table: table,
+            bundle: bundle,
+            locale: currentLocale,
+            comment: comment
+        )
+    }
+
+    // MARK: Helpers
     private static func getCurrentLocaleFromUserDefaults() -> Locale? {
         guard
             let identifier: String = (UserDefaults.standard.object(forKey: "AppleLanguages") as? [String])?.first,
@@ -148,24 +165,6 @@ public final class LocalizationManager {
         UserDefaults.standard.set([locale.identifier], forKey: "AppleLanguages")
     }
 
-    // MARK: Localization
-    /// Returns localized `String` from the given table and `Bundle`.
-    public func localize(
-        _ key: String,
-        table: String? = nil,
-        bundle: Bundle? = nil,
-        comment: StaticString? = nil
-    ) -> String {
-        .init(
-            localized: String.LocalizationValue(key),
-            table: table,
-            bundle: bundle,
-            locale: currentLocale,
-            comment: comment
-        )
-    }
-
-    // MARK: Validation
     private static func validateLocaleIsAdded(
         _ locale: Locale
     ) -> Bool {

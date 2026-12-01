@@ -155,7 +155,7 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
         return string(from: seconds)
     }
 
-    // MARK: Time Components
+    // MARK: Helpers
     private func timeComponents(
         seconds: Int
     ) -> (d: Int, h: Int, m: Int, s: Int) {

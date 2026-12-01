@@ -228,7 +228,7 @@ struct ManagedTaskTests {
         private(set) var number: Int?
         private(set) var error: (any Error)?
 
-        // MARK: Fetch
+        // MARK: Operations
         func fetch(
             tag: Int,
             delay: Duration? = nil
@@ -255,7 +255,7 @@ struct ManagedTaskTests {
         // MARK: Properties
         private var task: ManagedTask<Int> = .init()
 
-        // MARK: Fetch
+        // MARK: Operations
         func fetch(
             tag: Int,
             delay: Duration?

@@ -113,7 +113,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
         try deleteData(key: key)
     }
 
-    // MARK: Subscript
+    // MARK: Subscripts
     open subscript(
         key: String
     ) -> Data? {

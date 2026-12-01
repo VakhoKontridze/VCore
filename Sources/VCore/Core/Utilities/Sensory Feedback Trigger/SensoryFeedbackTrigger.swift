@@ -18,13 +18,12 @@ public final class SensoryFeedbackTrigger {
     /// Initializes `SensoryFeedbackTrigger`.
     public init() {}
 
-    // MARK: Trigger
+    // MARK: Triggering
     /// Triggers a feedback.
     public func trigger() {
         value &+= 1
     }
 
-    // MARK: Callable Object
     /// Triggers a feedback.
     public func callAsFunction() {
         trigger()

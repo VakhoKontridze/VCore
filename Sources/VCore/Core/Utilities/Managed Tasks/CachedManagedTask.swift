@@ -19,7 +19,7 @@ nonisolated public final class CachedManagedTask<Success>: Sendable where Succes
     /// Initializes `CachedManagedTask`.
     public init() {}
 
-    // MARK: API
+    // MARK: Operations
     /// Value.
     public var value: Success? { lock.withLock { $0 } }
 

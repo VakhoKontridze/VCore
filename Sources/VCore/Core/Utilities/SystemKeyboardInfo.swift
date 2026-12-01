@@ -26,6 +26,29 @@ nonisolated public struct SystemKeyboardInfo: Sendable {
     /// Animation options that the system uses to animate the keyboard onto or off the screen.
     public var animationOptions: UIView.AnimationOptions
 
+    /// Non-zero animation duration.
+    ///
+    /// If keyboard is already shown, but first responder changes, animation duration returned by the `Notification` will be `0`.
+    /// In that case, this value can be used to perform additional animation.
+    public var nonZeroAnimationDuration: TimeInterval {
+        if animationDuration != 0 {
+            animationDuration
+        } else {
+            Self.defaultAnimationDuration
+        }
+    }
+
+    // MARK: Properties - Defaults
+    /// Default animation duration.
+    ///
+    /// If keyboard is already shown, but first responder changes, animation duration returned by the `Notification` will be `0`.
+    /// In that case, this value can be used to perform additional animation.
+    /// Alternately, consider checking out `nonZeroAnimationDuration`.
+    public static let defaultAnimationDuration: TimeInterval = 0.25
+
+    /// Default animation options.
+    public static let defaultAnimationOptions: UIView.AnimationOptions = .init(rawValue: 7 << 16)
+
     // MARK: Initializers
     /// Initializes `SystemKeyboardInfo` with `Notification`.
     public init(
@@ -52,30 +75,6 @@ nonisolated public struct SystemKeyboardInfo: Sendable {
                 Self.defaultAnimationOptions
             }
         }()
-    }
-
-    // MARK: Default Values
-    /// Default animation duration.
-    ///
-    /// If keyboard is already shown, but first responder changes, animation duration returned by the `Notification` will be `0`.
-    /// In that case, this value can be used to perform additional animation.
-    /// Alternately, consider checking out `nonZeroAnimationDuration`.
-    public static let defaultAnimationDuration: TimeInterval = 0.25
-
-    /// Default animation options.
-    public static let defaultAnimationOptions: UIView.AnimationOptions = .init(rawValue: 7 << 16)
-
-    // MARK: Other Values
-    /// Non-zero animation duration.
-    ///
-    /// If keyboard is already shown, but first responder changes, animation duration returned by the `Notification` will be `0`.
-    /// In that case, this value can be used to perform additional animation.
-    public var nonZeroAnimationDuration: TimeInterval {
-        if animationDuration != 0 {
-            animationDuration
-        } else {
-            Self.defaultAnimationDuration
-        }
     }
 }
 

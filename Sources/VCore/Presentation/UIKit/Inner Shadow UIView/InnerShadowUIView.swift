@@ -68,7 +68,7 @@ open class InnerShadowUIView: UIView {
         layer.addSublayer(shapeLayer)
     }
 
-    // MARK: Configuration - Appearance
+    // MARK: Configuration
     /// Configures `InnerShadowUIView` with `InnerShadowUIViewAppearance`.
     open func configure(
         appearance: InnerShadowUIViewAppearance

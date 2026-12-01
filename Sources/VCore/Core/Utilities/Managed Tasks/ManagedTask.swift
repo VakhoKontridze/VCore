@@ -17,7 +17,7 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
     /// Initializes `ManagedTask`.
     public init() {}
 
-    // MARK: API
+    // MARK: Operations
     /// Runs the operation, or joins an existing in-flight operation if one exists.
     /// If the caller is cancelled, it detaches without affecting other waiters.
     public func run(

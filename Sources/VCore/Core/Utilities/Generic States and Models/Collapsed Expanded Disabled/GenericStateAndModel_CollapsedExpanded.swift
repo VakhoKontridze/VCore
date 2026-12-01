@@ -37,7 +37,7 @@ nonisolated public enum GenericState_CollapsedExpanded: Int, Sendable, CaseItera
         }
     }
 
-    // MARK: Next State
+    // MARK: Transitions
     /// Goes to the next state.
     public mutating func setNextState() {
         switch self {
@@ -122,7 +122,7 @@ nonisolated public struct GenericStateModel_CollapsedExpanded<Value> {
         self.init(collapsed: model.collapsed, expanded: model.expanded)
     }
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_CollapsedExpanded`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

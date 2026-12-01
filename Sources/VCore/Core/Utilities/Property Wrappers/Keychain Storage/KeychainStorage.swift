@@ -59,7 +59,7 @@ public struct KeychainStorage<Value>: DynamicProperty where Value: Codable {
         self.init(wrappedValue: nil, key, keychainService: keychainService)
     }
 
-    // MARK: Observable Object Support
+    // MARK: Subscripts
     @available(*, unavailable, message: "'KeychainStorage' is only available on properties of 'struct's. Use 'PublishedKeychainStorage' instead.")
     public static subscript<EnclosingSelf>(
         _enclosingInstance instance: EnclosingSelf,

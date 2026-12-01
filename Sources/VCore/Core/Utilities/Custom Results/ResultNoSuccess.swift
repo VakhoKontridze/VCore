@@ -41,7 +41,7 @@ nonisolated public enum ResultNoSuccess<Failure> where Failure: Error {
         }
     }
 
-    // MARK: Methods
+    // MARK: Transforms
     /// Returns a new result, mapping any failure value using the given transformation.
     public func mapError<NewFailure>(
         _ transform: (Failure) -> NewFailure

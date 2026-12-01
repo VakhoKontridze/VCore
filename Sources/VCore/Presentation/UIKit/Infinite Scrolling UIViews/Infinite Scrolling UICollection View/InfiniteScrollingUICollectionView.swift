@@ -206,7 +206,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         )
     }
 
-    // MARK: Detection
+    // MARK: Pagination
     /// Detects pagination on scroll.
     open func detectPaginationFromScrollViewDidScroll(
         _ scrollView: UIScrollView
@@ -253,7 +253,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         return footer
     }
 
-    // MARK: Pagination
+    // MARK: Helpers
     private func paginate() {
         guard paginationState.isCanPaginate else { return }
 
@@ -261,7 +261,6 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         infiniteScrollingDelegate?.collectionViewDidScrollToBottom(sender: self)
     }
 
-    // MARK: Activity Indicator
     private func setActivityIndicatorState() {
         switch paginationState {
         case .loading:

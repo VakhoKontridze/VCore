@@ -11,7 +11,7 @@ public import UIKit
 
 /// Layout object that organizes items into a grid with a right alignment.
 open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
-    // MARK: Item Attributes
+    // MARK: Collection View Layout
     override open func layoutAttributesForElements(in rect: CGRect) -> [UICollectionViewLayoutAttributes]? {
         guard
             let layoutAttributes = super.layoutAttributesForElements(in: rect)?
@@ -32,7 +32,6 @@ open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         return layoutAttributes
     }
 
-    // MARK: Item Attributes
     override open func layoutAttributesForItem(at indexPath: IndexPath) -> UICollectionViewLayoutAttributes? {
         guard
             let collectionView,

@@ -32,7 +32,7 @@ nonisolated public struct CarouselUICollectionViewFlowLayoutItemSize: Sendable {
         self.height = height
     }
 
-    // MARK: Size in Container
+    // MARK: Size Calculation
     func size(
         containerSize: CGSize
     ) -> CGSize {

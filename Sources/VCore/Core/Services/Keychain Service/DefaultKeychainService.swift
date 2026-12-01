@@ -192,7 +192,7 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
         try deleteData(key: key)
     }
 
-    // MARK: Subscript
+    // MARK: Subscripts
     open subscript(
         _ key: String
     ) -> Data? {

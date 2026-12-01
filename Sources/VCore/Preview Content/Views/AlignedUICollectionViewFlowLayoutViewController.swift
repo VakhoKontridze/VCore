@@ -102,7 +102,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
         collectionView.reloadData()
     }
 
-    // MARK: Collection View DataSource
+    // MARK: Collection View Data Source
     func numberOfSections(in collectionView: UICollectionView) -> Int {
         2
     }

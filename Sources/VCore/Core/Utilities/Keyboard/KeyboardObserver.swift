@@ -121,7 +121,7 @@ public final class KeyboardObserver {
         addSubscriptions()
     }
 
-    // MARK: API
+    // MARK: Operations
     /// Recalculates offset.
     public func reposition(
         animated: Bool = true
@@ -136,7 +136,48 @@ public final class KeyboardObserver {
         }
     }
 
-    // MARK: Offset
+    // MARK: Actions
+#if canImport(UIKit) && !os(watchOS)
+    private func onKeyboardWillShow(
+        notification: Notification
+    ) {
+        self.notification = notification
+
+        isVisible = true
+
+        offsetVisibleKeyboard(notification: notification)
+    }
+
+    private func onKeyboardWillHide(
+        notification: Notification
+    ) {
+        self.notification = notification
+
+        isVisible = false
+
+        baselineFirstResponderView = nil
+        baselineViewGlobalFrameMaxY = nil
+
+        offsetHiddenKeyboard(notification: notification)
+    }
+#endif
+
+    // MARK: Subscriptions
+    private func addSubscriptions() {
+#if canImport(UIKit) && !os(watchOS)
+        NotificationCenter.default
+            .publisher(for: UIResponder.keyboardWillShowNotification)
+            .sink { [weak self] in self?.onKeyboardWillShow(notification: $0) }
+            .store(in: &cancellables)
+
+        NotificationCenter.default
+            .publisher(for: UIResponder.keyboardWillHideNotification)
+            .sink { [weak self] in self?.onKeyboardWillHide(notification: $0) }
+            .store(in: &cancellables)
+#endif
+    }
+
+    // MARK: Helpers
     private func offsetVisibleKeyboard(
         notification: Notification,
         animated: Bool = true
@@ -269,48 +310,6 @@ public final class KeyboardObserver {
 #endif
     }
 
-    // MARK: Keyboard
-#if canImport(UIKit) && !os(watchOS)
-    private func onKeyboardWillShow(
-        notification: Notification
-    ) {
-        self.notification = notification
-
-        isVisible = true
-
-        offsetVisibleKeyboard(notification: notification)
-    }
-
-    private func onKeyboardWillHide(
-        notification: Notification
-    ) {
-        self.notification = notification
-
-        isVisible = false
-
-        baselineFirstResponderView = nil
-        baselineViewGlobalFrameMaxY = nil
-
-        offsetHiddenKeyboard(notification: notification)
-    }
-#endif
-
-    // MARK: Subscriptions
-    private func addSubscriptions() {
-#if canImport(UIKit) && !os(watchOS)
-        NotificationCenter.default
-            .publisher(for: UIResponder.keyboardWillShowNotification)
-            .sink { [weak self] in self?.onKeyboardWillShow(notification: $0) }
-            .store(in: &cancellables)
-
-        NotificationCenter.default
-            .publisher(for: UIResponder.keyboardWillHideNotification)
-            .sink { [weak self] in self?.onKeyboardWillHide(notification: $0) }
-            .store(in: &cancellables)
-#endif
-    }
-
-    // MARK: Helpers
 #if canImport(UIKit) && !os(watchOS)
     private func keyWindow(
         notification: Notification

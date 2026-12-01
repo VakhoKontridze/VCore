@@ -17,7 +17,7 @@ final class ModalPresenterInternalContextRegistrar {
     // MARK: Initializers
     private init() {}
 
-    // MARK: Resolution
+    // MARK: Resolving
     func resolve(
         key: ModalPresenterInternalContextKey
     ) -> ModalPresenterInternalContext {

@@ -23,7 +23,7 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         itemLayoutAttributes = [:]
     }
 
-    // MARK: Item Attributes
+    // MARK: Collection View Layout
     override open func layoutAttributesForElements(in rect: CGRect) -> [UICollectionViewLayoutAttributes]? {
         guard let collectionView else { return nil }
 
@@ -51,7 +51,6 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         return updatedItemLayoutAttributes
     }
 
-    // MARK: Item Attribute
     override open func layoutAttributesForItem(at indexPath: IndexPath) -> UICollectionViewLayoutAttributes? {
         guard
             let collectionView,

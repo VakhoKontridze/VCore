@@ -41,7 +41,7 @@ public actor SessionManager {
         self.id = id
     }
 
-    // MARK: Management
+    // MARK: Operations
     /// Current ID.
     public var currentID: Int { id }
 

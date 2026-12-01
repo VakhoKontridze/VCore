@@ -48,7 +48,7 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
         }
     }
 
-    // MARK: Reversing
+    // MARK: Transforms
     /// Returns reversed dimension.
     public func reversed() -> Self {
         switch self {
@@ -100,7 +100,6 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
         }
     }
 
-    // MARK: Stack Layout
     /// Creates stack `Layout` based on axis of direction.
     ///
     /// For `leftToRight` or `rightToLeft`, `HStackLayout` will be used.

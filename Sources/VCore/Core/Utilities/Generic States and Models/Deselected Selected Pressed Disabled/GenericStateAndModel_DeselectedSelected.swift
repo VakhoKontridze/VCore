@@ -37,7 +37,7 @@ nonisolated public enum GenericState_DeselectedSelected: Int, Sendable, CaseIter
         }
     }
 
-    // MARK: Next State
+    // MARK: Transitions
     /// Goes to the next state.
     public mutating func setNextState() {
         switch self {
@@ -114,7 +114,7 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
     }
 #endif
 
-    // MARK: Initializers - Model-Casting
+    // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedDisabled`.
     public init(
         _ model: GenericStateModel_DeselectedSelectedDisabled<Value>
@@ -136,7 +136,7 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
         self.init(deselected: model.deselected, selected: model.selected)
     }
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_DeselectedSelected`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

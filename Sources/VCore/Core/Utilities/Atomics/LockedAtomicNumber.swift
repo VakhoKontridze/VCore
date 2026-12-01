@@ -41,13 +41,13 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable w
         self.value = value
     }
 
-    // MARK: Accessors
+    // MARK: Reading
     /// Gets current value.
     public func get() -> Number {
         value
     }
 
-    // MARK: Mutators
+    // MARK: Mutating
     /// Modifies current value.
     public func modify(
         _ modify: (Number) -> Number
@@ -81,7 +81,7 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable w
         add(-1)
     }
 
-    // MARK: Get and Pre-Mutators
+    // MARK: Mutating and Reading
     /// Modifies current value, and returns it.
     public func modifyAndGet(
         _ modify: (Number) -> Number
@@ -116,7 +116,7 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable w
         addAndGet(-1)
     }
 
-    // MARK: Get and Post-Mutators
+    // MARK: Reading and Mutating
     /// Returns current value, and modifies it.
     public func getAndModify(
         _ modify: (Number) -> Number

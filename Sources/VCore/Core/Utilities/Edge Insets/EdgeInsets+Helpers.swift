@@ -133,7 +133,7 @@ nonisolated extension EdgeInsets {
     }
 #endif
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `EdgeInsets`  containing the results of mapping the given closure over the values.
     public func map(
         _ transform: (CGFloat) throws -> CGFloat
@@ -146,7 +146,6 @@ nonisolated extension EdgeInsets {
         )
     }
 
-    // MARK: Inset
     /// Insets `EdgeInsets` by a given value.
     public func insetBy(
         inset: CGFloat

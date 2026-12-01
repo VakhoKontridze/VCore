@@ -173,7 +173,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
         }
     }
 
-    // MARK: Parameters
+    // MARK: Helpers - Parameters
     private static func decodeExpansion(
         attribute: AttributeSyntax,
         declaration: some DeclGroupSyntax,
@@ -248,7 +248,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
         )
     }
 
-    // MARK: Macro Parameters
+    // MARK: Helpers - Macro Parameters
     private static func accessLevelModifierParameter(
         attribute: AttributeSyntax,
         declaration: some DeclGroupSyntax,

@@ -113,7 +113,7 @@ nonisolated public struct GenericStateModel_EnabledPressedDisabled<Value> {
         self.init(enabled: model.enabled, pressed: model.pressed, disabled: model.disabled)
     }
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_EnabledPressedDisabled`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

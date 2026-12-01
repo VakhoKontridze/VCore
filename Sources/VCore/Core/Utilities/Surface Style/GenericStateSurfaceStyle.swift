@@ -137,7 +137,7 @@ nonisolated public struct GenericStateSurfaceStyle<Colors> {
             .init(variant: .clear, tintColors: nil, isInteractive: false)
         }
 
-        // MARK: Configuration
+        // MARK: Modifiers
         /// Returns copy tinted with state-bound `Colors`.
         public func tint(
             _ colors: Colors?

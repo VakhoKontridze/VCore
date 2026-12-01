@@ -113,7 +113,7 @@ nonisolated public struct SurfaceStyle: Equatable, Hashable, Sendable {
             .init(variant: .clear, tintColor: nil, isInteractive: false)
         }
 
-        // MARK: Configuration
+        // MARK: Modifiers
         /// Returns copy tinted with `Color`.
         public func tint(
             _ color: Color?

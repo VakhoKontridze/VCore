@@ -41,7 +41,7 @@ nonisolated public enum GenericState_OffOnPressed: Int, Sendable, CaseIterable {
         }
     }
 
-    // MARK: Next State
+    // MARK: Transitions
     /// Goes to the next state.
     public mutating func setNextState() {
         switch self {
@@ -129,7 +129,7 @@ nonisolated public struct GenericStateModel_OffOnPressed<Value> {
         )
     }
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_OffOnPressed`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

@@ -64,7 +64,7 @@ public struct PublishedKeychainStorage<Value>: DynamicProperty where Value: Coda
         self.init(wrappedValue: nil, key, keychainService: keychainService)
     }
 
-    // MARK: Observable Object Support
+    // MARK: Subscripts
     public static subscript<EnclosingSelf>(
         _enclosingInstance instance: EnclosingSelf,
         wrapped wrappedKeyPath: ReferenceWritableKeyPath<EnclosingSelf, Value>,

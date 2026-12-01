@@ -39,7 +39,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
         self.bottom = 0
     }
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `EdgeInsetsVertical`  containing the results of mapping the given closure over the values.
     public func map(
         _ transform: (CGFloat) throws -> CGFloat
@@ -50,7 +50,6 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
         )
     }
 
-    // MARK: Inset
     /// Insets `EdgeInsetsVertical` by a given value.
     public func insetBy(
         inset: CGFloat

@@ -28,7 +28,7 @@ nonisolated public struct PaginatedDataState<Element, Failure, Source, Cursor> {
     /// Total number of rows, if known.
     public var total: Int?
 
-    // MARK: Properties - Helpers
+    // MARK: Properties - Derived
     /// Indicates if next page spinner is visible.
     public var isNextPageSpinnerVisible: Bool {
         isPaginationEnabled_CursorState &&
@@ -93,7 +93,7 @@ nonisolated public struct PaginatedDataState<Element, Failure, Source, Cursor> {
     /// Initializes `PaginatedDataState`.
     public init() {}
 
-    // MARK: Reset
+    // MARK: Mutating
     /// Resets selected parts of the state.
     public mutating func reset(
         resetSuccess: Bool = true,

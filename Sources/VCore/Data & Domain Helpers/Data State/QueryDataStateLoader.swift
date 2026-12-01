@@ -55,7 +55,7 @@ public final class QueryDataStateLoader<Value> {
     /// Initializes `QueryDataStateLoader`.
     public init() {}
 
-    // MARK: API
+    // MARK: Operations
     /// Drives `state` from `operation`, cache-first.
     ///
     /// Call it from `View` when the parameter changes.
@@ -182,7 +182,7 @@ public final class QueryDataStateLoader<Value> {
         state = .idle
     }
 
-    // MARK: Supersede
+    // MARK: Helpers
     @discardableResult
     private func supersede() -> UInt64 {
         task?.cancel()

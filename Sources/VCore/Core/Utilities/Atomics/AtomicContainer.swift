@@ -28,7 +28,7 @@ public actor AtomicContainer<Value> {
         self.value = value
     }
 
-    // MARK: Mutators
+    // MARK: Mutating
     /// Sets wrapped value to specified value.
     public func setValue(
         to value: Value

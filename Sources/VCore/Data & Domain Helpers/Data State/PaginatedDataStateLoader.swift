@@ -86,7 +86,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
         self.fetch = fetch
     }
 
-    // MARK: API
+    // MARK: Operations
     /// Loads a page.
     ///
     /// Call it from `View`. Overlapping calls are dropped, except a refresh, which supersedes the page in flight.

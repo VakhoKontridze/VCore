@@ -75,7 +75,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
     }
 #endif
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `EdgeInsetsAxis`  containing the results of mapping the given closure over the values.
     public func map(
         _ transform: (CGFloat) throws -> CGFloat
@@ -86,7 +86,6 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
         )
     }
 
-    // MARK: Inset
     /// Insets `EdgeInsetsAxis` by a given value.
     public func insetBy(
         inset: CGFloat

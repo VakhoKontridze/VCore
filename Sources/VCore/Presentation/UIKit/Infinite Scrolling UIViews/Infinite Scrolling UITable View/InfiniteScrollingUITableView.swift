@@ -146,7 +146,7 @@ open class InfiniteScrollingUITableView: UITableView {
         }
     }
 
-    // MARK: Detection
+    // MARK: Pagination
     /// Detects pagination on scroll.
     open func detectPaginationFromScrollViewDidScroll(
         _ scrollView: UIScrollView
@@ -163,7 +163,7 @@ open class InfiniteScrollingUITableView: UITableView {
         paginate()
     }
 
-    // MARK: Pagination
+    // MARK: Helpers
     private func paginate() {
         guard paginationState.isCanPaginate else { return }
 
@@ -204,7 +204,11 @@ open class InfiniteScrollingUITableView: UITableView {
         UITableViewDelegate, UITableViewDataSource,
         InfiniteScrollingUITableViewDelegate
     {
-        // MARK: Subviews
+        // MARK: Properties
+        private lazy var data: [String] = page
+        private var page: [String] = (1...5).map { String($0) }
+
+        // MARK: Properties - Subviews
         private lazy var tableView: InfiniteScrollingUITableView = {
             let tableView: InfiniteScrollingUITableView = .init()
 
@@ -221,10 +225,6 @@ open class InfiniteScrollingUITableView: UITableView {
 
             return tableView
         }()
-
-        // MARK: Properties
-        private lazy var data: [String] = page
-        private var page: [String] = (1...5).map { String($0) }
 
         // MARK: Lifecycle
         override func viewDidLoad() {

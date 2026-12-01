@@ -108,7 +108,7 @@ nonisolated public struct GenericStateModel_EnabledPressedLoadingDisabled<Value>
     }
 #endif
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_EnabledPressedLoadingDisabled`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

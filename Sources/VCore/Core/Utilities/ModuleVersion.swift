@@ -103,7 +103,7 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
     // MARK: Custom String Convertible
     public var description: String { versionString() }
 
-    // MARK: Version String
+    // MARK: Formatting
     /// Version string.
     public func versionString(
         showsPatch: Bool = false

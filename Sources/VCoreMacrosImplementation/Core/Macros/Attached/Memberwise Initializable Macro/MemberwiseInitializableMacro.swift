@@ -109,7 +109,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         )
     }
 
-    // MARK: Macro Parameters
+    // MARK: Helpers - Macro Parameters
     private static func accessLevelModifierParameter(
         attribute: AttributeSyntax,
         declaration: some DeclGroupSyntax,
@@ -391,7 +391,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         return value
     }
 
-    // MARK: Parameters
+    // MARK: Helpers - Parameters
     private static func parameters(
         externalParameterNamesStrings: [String: String],
         parameterDefaultValuesStrings: [String: MemberwiseInitializableParameterDefaultValue],
@@ -589,7 +589,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         )
     }
 
-    // MARK: Result
+    // MARK: Helpers - Result
     private static func result(
         accessLevelModifier: AccessLevelModifierKeyword,
         parameters: [ParameterData],

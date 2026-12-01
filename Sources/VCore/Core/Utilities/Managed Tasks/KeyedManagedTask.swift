@@ -21,7 +21,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
     /// Initializes `KeyedManagedTask`.
     public init() {}
 
-    // MARK: API
+    // MARK: Operations
     /// Keys with an in-flight operation.
     public var keys: [Key] { lock.withLock { Array($0.entries.keys) } }
 

@@ -40,7 +40,7 @@ nonisolated public enum ResultNoFailure<Success> {
         }
     }
 
-    // MARK: Methods
+    // MARK: Transforms
     /// Returns a new result, mapping any success value using the given transformation.
     public func map<NewSuccess>(
         _ transform: (Success) -> NewSuccess
@@ -62,6 +62,7 @@ nonisolated public enum ResultNoFailure<Success> {
         }
     }
 
+    // MARK: Reading
     /// Returns the success value as a throwing expression.
     public func get() throws -> Success {
         switch self {

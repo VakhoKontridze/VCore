@@ -86,7 +86,7 @@ nonisolated public struct GenericStateModel_EnabledFocused<Value> {
     }
 #endif
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_EnabledFocused`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

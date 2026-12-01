@@ -23,7 +23,7 @@ final class ModalPresenterRootWorkManager {
     // MARK: Initializers
     init() {}
 
-    // MARK: API
+    // MARK: Operations
     func addWork(
         _ work: Work
     ) {
@@ -38,6 +38,7 @@ final class ModalPresenterRootWorkManager {
         executeWork()
     }
 
+    // MARK: Helpers
     private func executeWork() {
         guard isEnabled else { return }
         guard !isRunning else { return }

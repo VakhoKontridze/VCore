@@ -53,7 +53,7 @@ nonisolated public enum DataState<Success, Failure> {
     /// Value failed to fetch.
     case failure(Failure)
 
-    // MARK: Get & Set - Success
+    // MARK: Properties
     /// Fetched value, if present.
     public var success: Success? {
         if case .success(let success) = self {
@@ -70,6 +70,7 @@ nonisolated public enum DataState<Success, Failure> {
         }
     }
 
+    // MARK: Mutating
     /// Mutates fetched value in place, if present, and returns the result of the transform.
     ///
     ///     projectsState.mutate { projects in
@@ -90,7 +91,7 @@ nonisolated public enum DataState<Success, Failure> {
         return transformed
     }
 
-    // MARK: Aggregate
+    // MARK: Aggregating
     /// Aggregates several `DataState`s into one.
     ///
     /// Result is `failure` if any input failed, `loading` if any is loading, `idle` if any is idle,

@@ -23,7 +23,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
     /// Initializes `CachedKeyedManagedTask`.
     public init() {}
 
-    // MARK: API
+    // MARK: Operations
     /// Cached values.
     public var values: [Key: Success] { lock.withLock { $0.entries } }
 

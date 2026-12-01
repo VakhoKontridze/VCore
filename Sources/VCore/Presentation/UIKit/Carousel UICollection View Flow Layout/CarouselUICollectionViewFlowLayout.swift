@@ -175,7 +175,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         )
     }
 
-    // MARK: Validation
+    // MARK: Helpers
     private func isValid(
         collectionView: UICollectionView
     ) -> Bool {
@@ -202,7 +202,6 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         return true
     }
 
-    // MARK: Helpers
     private func delegateSupportsSizeForItem(
         flowDelegate: any UICollectionViewDelegateFlowLayout
     ) -> Bool {

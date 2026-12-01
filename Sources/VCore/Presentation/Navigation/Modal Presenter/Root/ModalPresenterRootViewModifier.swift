@@ -68,8 +68,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
     // MARK: Body
     func body(content: Content) -> some View {
         content
-            // --- Reading Environment ---
-            .onPlatformInterfaceOrientationChange { interfaceOrientation = $0 }
+            // --- Gestures ---
             .background {
                 // Read inside `ignoresSafeArea(.keyboard)`, so that keyboard isn't counted as a safe area
                 Color.clear
@@ -86,10 +85,11 @@ struct ModalPresenterRootViewModifier: ViewModifier {
                     .onGeometryChange(of: { $0.safeAreaInsets.bottom }) { keyboardInclusiveSafeAreaInsetBottom = $0 }
             }
 
-            // --- UI ---
+            // --- Child Scenes ---
             .overlay { layerView }
 
-            // --- Handling Work ---
+            // --- Actions ---
+            .onPlatformInterfaceOrientationChange { interfaceOrientation = $0 }
             .onReceive(internalContext.presentSubject) { workManager.addWork(.present($0)) }
             .onReceive(internalContext.updateSubject) { workManager.addWork(.update($0)) }
             .onReceive(internalContext.dismissSubject) { workManager.addWork(.dismiss($0)) }

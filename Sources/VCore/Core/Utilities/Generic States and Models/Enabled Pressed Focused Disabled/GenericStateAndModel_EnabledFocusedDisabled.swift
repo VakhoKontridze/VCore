@@ -106,7 +106,7 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled<Value> {
         self.init(enabled: model.enabled, focused: model.focused, disabled: model.disabled)
     }
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_EnabledFocusedDisabled`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

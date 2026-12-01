@@ -68,7 +68,7 @@ open class ResponderChainUIToolbarManager {
         reloadData()
     }
 
-    // MARK: Reload Data
+    // MARK: Helpers
     private func reloadData() {
         for (i, parameters) in responderParameters.enumerated() {
             let previousParameters: ResponderChainUIToolbarResponderParameters? = responderParameters[safe: i-1]
