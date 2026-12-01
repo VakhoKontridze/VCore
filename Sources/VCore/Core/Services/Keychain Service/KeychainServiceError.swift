@@ -8,6 +8,8 @@
 import Foundation
 
 /// Error that occurs during the operations in `KeychainService`.
+///
+/// Description is read from `VCoreLocalizationProvider`.
 @MemberwiseInitializable(accessLevelModifier: .private)
 nonisolated public struct KeychainServiceError: BaseErrorProtocol {
     // MARK: Properties
@@ -20,7 +22,7 @@ nonisolated public struct KeychainServiceError: BaseErrorProtocol {
     public static var failedToGet: Self {
         .init(
             code: 1,
-            description: "Data cannot be retrieved from 'Security' framework"
+            description: VCoreLocalizationManager.shared.localizationProvider.keychainServiceErrorFailedToGetDescription
         )
     }
 
@@ -28,7 +30,7 @@ nonisolated public struct KeychainServiceError: BaseErrorProtocol {
     public static var failedToSet: Self {
         .init(
             code: 2,
-            description: "Data cannot be set to 'Security' framework"
+            description: VCoreLocalizationManager.shared.localizationProvider.keychainServiceErrorFailedToSetDescription
         )
     }
 
@@ -36,7 +38,7 @@ nonisolated public struct KeychainServiceError: BaseErrorProtocol {
     public static var failedToDelete: Self {
         .init(
             code: 3,
-            description: "Data cannot be deleted from 'Security' framework"
+            description: VCoreLocalizationManager.shared.localizationProvider.keychainServiceErrorFailedToDeleteDescription
         )
     }
 }

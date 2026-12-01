@@ -9,7 +9,8 @@ import Foundation
 
 /// Error that combines several errors, such as the failures of `DataState.aggregate(_:)`.
 ///
-/// Description joins descriptions of every error into one paragraph.
+/// Description joins descriptions of every error into one paragraph,
+/// and returns description of a single error as it is.
 nonisolated public struct AggregateError: BaseErrorProtocol {
     // MARK: Properties
     public static let domain: String = "com.vakhtang-kontridze.vcore.aggregate"
@@ -34,22 +35,24 @@ nonisolated public struct AggregateError: BaseErrorProtocol {
 
 nonisolated extension [String] {
     fileprivate func joinedAsParagraph() -> String {
-        self
-            .compactMap { element in
-                let element: String = element.trimmingCharacters(in: .whitespacesAndNewlines)
+        let elements: [String] = self
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
 
-                guard !element.isEmpty else {
-                    return nil
-                }
+        guard elements.count > 1 else { // One sentence takes no trailing period
+            return elements.first ?? ""
+        }
 
+        return elements
+            .map { element in
                 if
                     let last: Character = element.last,
                     ".!?".contains(last)
                 {
-                    return element
+                    element
 
                 } else {
-                    return element + "."
+                    element + "."
                 }
             }
             .joined(separator: " ")

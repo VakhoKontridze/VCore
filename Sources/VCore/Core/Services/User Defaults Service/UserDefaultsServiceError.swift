@@ -8,6 +8,8 @@
 import Foundation
 
 /// Error that occurs during the operations in `UserDefaultsService`.
+///
+/// Description is read from `VCoreLocalizationProvider`.
 @MemberwiseInitializable(accessLevelModifier: .private)
 nonisolated public struct UserDefaultsServiceError: BaseErrorProtocol {
     // MARK: Properties
@@ -20,7 +22,7 @@ nonisolated public struct UserDefaultsServiceError: BaseErrorProtocol {
     public static var failedToGet: Self {
         .init(
             code: 1,
-            description: "Data cannot be retrieved from 'UserDefaults'"
+            description: VCoreLocalizationManager.shared.localizationProvider.userDefaultsServiceErrorFailedToGetDescription
         )
     }
 
@@ -28,7 +30,7 @@ nonisolated public struct UserDefaultsServiceError: BaseErrorProtocol {
     public static var failedToSet: Self {
         .init(
             code: 2,
-            description: "Data cannot be set to 'UserDefaults'"
+            description: VCoreLocalizationManager.shared.localizationProvider.userDefaultsServiceErrorFailedToSetDescription
         )
     }
 
@@ -36,7 +38,7 @@ nonisolated public struct UserDefaultsServiceError: BaseErrorProtocol {
     public static var failedToDelete: Self {
         .init(
             code: 3,
-            description: "Data cannot be deleted from 'UserDefaults'"
+            description: VCoreLocalizationManager.shared.localizationProvider.userDefaultsServiceErrorFailedToDeleteDescription
         )
     }
 }

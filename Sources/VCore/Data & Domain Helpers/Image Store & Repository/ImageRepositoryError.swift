@@ -8,6 +8,8 @@
 import Foundation
 
 /// Error that occurs during the operations in `ImageRepository`.
+///
+/// Description is read from `VCoreLocalizationProvider`.
 @MemberwiseInitializable(accessLevelModifier: .private)
 nonisolated public struct ImageRepositoryError: BaseErrorProtocol {
     // MARK: Properties
@@ -20,7 +22,7 @@ nonisolated public struct ImageRepositoryError: BaseErrorProtocol {
     public static var imageNotInCache: Self {
         .init(
             code: 1,
-            description: "Image not found in cache"
+            description: VCoreLocalizationManager.shared.localizationProvider.imageRepositoryErrorImageNotInCacheDescription
         )
     }
 
@@ -28,7 +30,7 @@ nonisolated public struct ImageRepositoryError: BaseErrorProtocol {
     public static var failedToCreateImage: Self {
         .init(
             code: 2,
-            description: "Failed to create image"
+            description: VCoreLocalizationManager.shared.localizationProvider.imageRepositoryErrorFailedToCreateImageDescription
         )
     }
 
@@ -36,7 +38,7 @@ nonisolated public struct ImageRepositoryError: BaseErrorProtocol {
     public static var failedToResizeImage: Self {
         .init(
             code: 3,
-            description: "Failed to resize image"
+            description: VCoreLocalizationManager.shared.localizationProvider.imageRepositoryErrorFailedToResizeImageDescription
         )
     }
 }

@@ -4,7 +4,20 @@
 
 API
 
+- `VCoreLocalizationProvider.castingErrorDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.imageRepositoryErrorImageNotInCacheDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.imageRepositoryErrorFailedToCreateImageDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.imageRepositoryErrorFailedToResizeImageDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.keychainServiceErrorFailedToGetDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.keychainServiceErrorFailedToSetDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.keychainServiceErrorFailedToDeleteDescription` property is added, with a default English value
 - `VCoreLocalizationProvider.unknownCaseEncodingErrorDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.userDefaultsServiceErrorFailedToGetDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.userDefaultsServiceErrorFailedToSetDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.userDefaultsServiceErrorFailedToDeleteDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.withTimeoutErrorTimeoutDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.withTimeoutErrorFailedToGetResultDescription` property is added, with a default English value
+- `CastingError`, `ImageRepositoryError`, `KeychainServiceError`, `UserDefaultsServiceError`, and `WithTimeoutError` now read their descriptions from `VCoreLocalizationProvider`, so that an app can localize them
 
 Core - Extensions
 
@@ -21,6 +34,7 @@ Core - Utilities
 
 - `CachedManagedTask.seed(value:)` and `CachedKeyedManagedTask.seed(key:value:)` methods are added, that cache a value obtained outside `run`, such as one returned by a write
 - `CastingError.domain` is changed to `com.vakhtang-kontridze.vcore.casting`
+- `CastingError.fromType` and `CastingError.toType` properties are added, and `CastingError.description` no longer names the types
 - `UnknownCaseDecodable` is added, that decodes a raw value it doesn't know as `unknown`, instead of throwing
 - `UnknownCaseCodable` is added, that also throws `UnknownCaseEncodingError.unknownCase` when `unknown` is encoded
 - `UnknownCaseEncodingError` is added

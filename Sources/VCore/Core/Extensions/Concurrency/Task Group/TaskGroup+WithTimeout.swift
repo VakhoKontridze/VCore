@@ -73,6 +73,8 @@ public func withTimeout<ResultType>(
 }
 
 /// Error that occurs during the operation in `withTimeout(...)`.
+///
+/// Description is read from `VCoreLocalizationProvider`.
 @MemberwiseInitializable(accessLevelModifier: .private)
 nonisolated public struct WithTimeoutError: BaseErrorProtocol {
     // MARK: Properties
@@ -85,7 +87,7 @@ nonisolated public struct WithTimeoutError: BaseErrorProtocol {
     public static var timeout: Self {
         .init(
             code: 1,
-            description: "Asynchronous operation timed out"
+            description: VCoreLocalizationManager.shared.localizationProvider.withTimeoutErrorTimeoutDescription
         )
     }
 
@@ -93,7 +95,7 @@ nonisolated public struct WithTimeoutError: BaseErrorProtocol {
     public static var failedToGetResult: Self {
         .init(
             code: 2,
-            description: "Failed to get a result from the asynchronous operation in the given time frame"
+            description: VCoreLocalizationManager.shared.localizationProvider.withTimeoutErrorFailedToGetResultDescription
         )
     }
 }
