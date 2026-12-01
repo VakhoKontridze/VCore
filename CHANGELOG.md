@@ -44,6 +44,8 @@ Core - Utilities
 - `Decoder.containsUnknownKeys(knownKeys:type:)` method is added, that indicates if keyed container holds keys this build doesn't know
 - `ManagedTask.run(operation:)` and `KeyedManagedTask.run(key:operation:)` now throw `CancellationError` for a cancelled waiter, or after a reset cancels the operation, instead of returning the shared result
 - `ManagedTask`, `KeyedManagedTask`, `CachedManagedTask`, and `CachedKeyedManagedTask` now report a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
+- `PlatformInterfaceOrientation` now conforms to `Sendable`
+- `PublishedPropertyWrapperPublisher` is now `nonisolated`
 
 Data & Domain Helpers
 

@@ -9,7 +9,7 @@
 
 import UIKit
 
-extension UIImage {
+nonisolated extension UIImage {
     // Doesn't consider positioning.
     // Only used for testing purposes when `lhs.size` equals `rhs.size`.
     static func mergeHorizontally(

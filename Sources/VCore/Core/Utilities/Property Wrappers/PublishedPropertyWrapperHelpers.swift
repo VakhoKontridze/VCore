@@ -9,7 +9,7 @@ public import Combine
 import Foundation
 
 @propertyWrapper
-final class PublishedPropertyWrapperBox<Value> {
+nonisolated final class PublishedPropertyWrapperBox<Value> {
     // MARK: Properties
     var wrappedValue: PublishedPropertyWrapperStorage<Value>
 
@@ -21,7 +21,7 @@ final class PublishedPropertyWrapperBox<Value> {
     }
 }
 
-enum PublishedPropertyWrapperStorage<Value> {
+nonisolated enum PublishedPropertyWrapperStorage<Value> {
     // MARK: Cases
     case value(Value)
     case publisher(PublishedPropertyWrapperPublisher<Value>)
@@ -57,7 +57,7 @@ enum PublishedPropertyWrapperStorage<Value> {
 }
 
 /// Publisher for properties in published property wrappers.
-public struct PublishedPropertyWrapperPublisher<Value>: Publisher {
+nonisolated public struct PublishedPropertyWrapperPublisher<Value>: Publisher {
     // MARK: Properties
     let subject: CurrentValueSubject<Value, Never>
 

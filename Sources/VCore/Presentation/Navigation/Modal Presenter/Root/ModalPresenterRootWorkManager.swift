@@ -53,7 +53,7 @@ final class ModalPresenterRootWorkManager {
     }
 
     // MARK: Types
-    enum Work {
+    nonisolated enum Work {
         case present(ModalPresenterInternalContext.PresentationData)
         case update(ModalPresenterInternalContext.UpdateData)
         case dismiss(ModalPresenterInternalContext.DismissData)

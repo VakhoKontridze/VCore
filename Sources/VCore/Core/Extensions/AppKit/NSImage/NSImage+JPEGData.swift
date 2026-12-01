@@ -9,12 +9,12 @@
 
 public import AppKit
 
-extension NSImage {
+nonisolated extension NSImage {
     /// Returns `Data` that contains the image in JPEG format.
     ///
     ///     let data: Data = image.jpegData(compressionQuality: 0.9)
     ///
-    nonisolated public func jpegData(
+    public func jpegData(
         compressionQuality: CGFloat
     ) -> Data? {
         guard

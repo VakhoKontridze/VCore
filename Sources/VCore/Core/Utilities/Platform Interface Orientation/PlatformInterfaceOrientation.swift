@@ -10,7 +10,7 @@ public import UIKit
 #endif
 
 /// Platform interface orientation.
-nonisolated public enum PlatformInterfaceOrientation {
+nonisolated public enum PlatformInterfaceOrientation: Sendable {
     // MARK: Cases
     /// Portrait.
     case portrait

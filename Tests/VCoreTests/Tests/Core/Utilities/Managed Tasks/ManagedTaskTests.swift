@@ -251,9 +251,9 @@ struct ManagedTaskTests {
         }
     }
 
-    nonisolated final class Repository: @unchecked Sendable {
+    nonisolated final class Repository: Sendable {
         // MARK: Properties
-        private var task: ManagedTask<Int> = .init()
+        private let task: ManagedTask<Int> = .init()
 
         // MARK: Operations
         func fetch(
