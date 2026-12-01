@@ -25,6 +25,10 @@ Core - Extensions
 - `withTimeout(of:isolation:timeout:timeoutError:operation:)` now reports a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
 - `View` extension methods are now main-actor isolated, inheriting isolation from `View`, instead of being marked `nonisolated`
 
+Core - Global Functions
+
+- `TODO(_:)` and `FIXME(_:)` now log their message at `critical` level before calling `fatalError`, which no longer carries the message
+
 Core - Services
 
 - `KeychainServiceError.domain` is changed to `com.vakhtang-kontridze.vcore.keychain-service`

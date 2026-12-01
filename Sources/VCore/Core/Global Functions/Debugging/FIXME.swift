@@ -6,8 +6,9 @@
 //
 
 import Foundation
+import OSLog
 
-/// Calls `fatalError` because feature is not implemented.
+/// Logs message at `critical` level and calls `fatalError` because feature is not implemented.
 ///
 ///     func doSomething() {
 ///         FIXME()
@@ -16,8 +17,11 @@ import Foundation
 nonisolated public func FIXME(
     _ message: String? = nil
 ) -> Never {
-    var string: String = "FIXME not implemented"
-    message.map { string += ": \($0)" }
+    if let message {
+        Logger.default.critical("'FIXME' not implemented: '\(message)'")
+    } else {
+        Logger.default.critical("'FIXME' not implemented")
+    }
 
-    fatalError(string)
+    fatalError()
 }
