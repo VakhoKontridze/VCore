@@ -22,7 +22,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         conformingTo protocols: [TypeSyntax],
         in context: some MacroExpansionContext
     ) throws -> [DeclSyntax] {
-        // Macro parameters
         let accessLevelModifier: AccessLevelModifierKeyword
         do {
             accessLevelModifier = try accessLevelModifierParameter(
@@ -88,7 +87,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             return []
         }
 
-        // Parameters
         let parameters: [ParameterData]
         do {
             parameters = try Self.parameters(
@@ -104,7 +102,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             return []
         }
 
-        // Macro expansion result
         return result(
             accessLevelModifier: accessLevelModifier,
             parameters: parameters,
@@ -161,7 +158,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 .toArgumentListGetAssociatedValue()?
                 .first(where: { $0.label?.trimmedDescription == "externalParameterNames" })
         else {
-            return [:] // Default value
+            return [:]
         }
 
         guard
@@ -215,7 +212,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                     }
                 )
         else {
-            return [:] // Default value
+            return [:]
         }
 
         return value
@@ -231,7 +228,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 .toArgumentListGetAssociatedValue()?
                 .first(where: { $0.label?.trimmedDescription == "parameterDefaultValues" })
         else {
-            return [:] // Default value
+            return [:]
         }
 
         guard
@@ -316,7 +313,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                     }
                 )
         else {
-            return [:] // Default value
+            return [:]
         }
 
         return value
@@ -332,7 +329,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 .toArgumentListGetAssociatedValue()?
                 .first(where: { $0.label?.trimmedDescription == "excludedParameters" })
         else {
-            return [] // Default value
+            return []
         }
 
         guard
@@ -377,7 +374,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 .toArgumentListGetAssociatedValue()?
                 .first(where: { $0.label?.trimmedDescription == "comment" })
         else {
-            return nil // Default value
+            return nil
         }
 
         guard
@@ -403,7 +400,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         declaration: some DeclGroupSyntax,
         context: some MacroExpansionContext
     ) throws -> [ParameterData] {
-        // Parameters
         var parameters: [ParameterData] = try declaration
             .memberBlock
             .members
@@ -473,7 +469,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             }
         }
 
-        // Result
         return parameters
     }
 
@@ -514,7 +509,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             return nil
         }
 
-        // Constant flag
         let isPropertyConstant: Bool = propertyDeclaration.bindingSpecifier.tokenKind == .keyword(Keyword.let)
 
         // Skips stored initialized properties
@@ -532,10 +526,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             return nil
         }
 
-        // Property name
         let propertyName: String = propertyBinding.pattern.trimmedDescription
 
-        // Parameter name
         let externalParameterNames: String? = {
             if
                 let specifiedExternalParameterNames: String = externalParameterNamesStrings[propertyName]
@@ -546,7 +538,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             }
         }()
 
-        // Property type
         guard
             let propertyType: String = propertyBinding.typeAnnotation?.type.trimmedDescription
         else {
@@ -555,10 +546,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             throw error
         }
 
-        // Function type flag
         let isPropertyFunctionType: Bool = propertyType.contains("->")
 
-        // Parameter attributes
         let parameterAttributes: String? = {
             if isPropertyFunctionType {
                 return propertyDeclaration.attributes.trimmedDescription.nonEmpty
@@ -567,10 +556,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             }
         }()
 
-        // Optional flag
         let isPropertyOptional: Bool = propertyBinding.typeAnnotation?.type.is(OptionalTypeSyntax.self) == true
 
-        // Parameter default value
         let parameterDefaultValue: String? = {
             if
                 let specifiedDefaultValue: MemberwiseInitializableParameterDefaultValue = parameterDefaultValuesStrings[propertyName]
@@ -591,7 +578,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             }
         }()
 
-        // Result
         return ParameterData(
             attributes: parameterAttributes,
             externalName: externalParameterNames,

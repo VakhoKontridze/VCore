@@ -156,8 +156,8 @@ public struct AlignedGridLayout: Layout {
         // Positions subviews in a grid so that they fit horizontally.
         // If a row doesn't fit, it's moved to a new line.
         do {
-            var gridRowIndex: Int = 0 // Current grid index
-            var origin: CGPoint = boundOrigin // Current subview origin
+            var gridRowIndex: Int = 0
+            var origin: CGPoint = boundOrigin
 
             for subview in subviews {
                 let size: CGSize = subview.sizeThatFits(.unspecified)

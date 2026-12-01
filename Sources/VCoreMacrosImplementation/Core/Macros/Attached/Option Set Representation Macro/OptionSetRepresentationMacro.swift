@@ -35,7 +35,6 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
             return []
         }
 
-        // `Option` `enum` cases
         let optionEnumCases: [EnumCaseElementSyntax] = expansionData
             .optionsEnumDeclaration
             .memberBlock
@@ -43,7 +42,6 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
             .compactMap { $0.decl.as(EnumCaseDeclSyntax.self) }
             .flatMap { $0.elements } // Retrieves all cases from the same line
 
-        // Macro expansion result
         return memberResult(expansionData: expansionData, optionEnumCases: optionEnumCases)
     }
 
@@ -127,7 +125,6 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
             return []
         }
 
-        // Macro expansion result
         return try extensionResult(
             type: type,
             expansionData: expansionData,
@@ -242,7 +239,6 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
             throw error
         }
 
-        // Macro expansion result
         return ExpansionData(
             accessLevelModifier: accessLevelModifier,
             isNonIsolated: isNonIsolated,

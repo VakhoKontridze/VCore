@@ -23,7 +23,6 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         conformingTo protocols: [TypeSyntax],
         in context: some MacroExpansionContext
     ) throws -> [DeclSyntax] {
-        // Macro parameters
         let accessLevelModifier: AccessLevelModifierKeyword
         do {
             accessLevelModifier = try accessLevelModifierParameter(
@@ -38,7 +37,6 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
 
         let isNonIsolated: Bool = isNonIsolated(declaration: declaration)
 
-        // Properties
         var properties: [PropertyData] = []
         for member in declaration.memberBlock.members {
             do {
@@ -55,7 +53,6 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
             }
         }
 
-        // Macro expansion result
         return result(
             accessLevelModifier: accessLevelModifier,
             isNonIsolated: isNonIsolated,
@@ -165,7 +162,6 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
             throw error
         }
 
-        // Property name
         guard
             let propertyName: String = propertyBinding
                 .pattern
@@ -178,7 +174,6 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
             throw error
         }
 
-        // Property key
         let propertyKey: String? = try {
             guard
                 let parameter: LabeledExprSyntax = propertyMacro
@@ -186,7 +181,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
                     .as(LabeledExprListSyntax.self)?
                     .first // Only one argument, with no name
             else {
-                return nil // Default value
+                return nil
             }
 
             guard
@@ -207,7 +202,6 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
             return value
         }()
 
-        // Result
         return PropertyData(name: propertyName, key: propertyKey)
     }
 

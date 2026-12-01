@@ -20,21 +20,18 @@ nonisolated struct ColorMacro_InitWithHexString: ExpressionMacro {
         of node: some FreestandingMacroExpansionSyntax,
         in context: some MacroExpansionContext
     ) throws -> ExprSyntax {
-        // Macro parameters
         let colorSpaceString: String = try colorSpaceParameter(node: node)
 
         let hex: String = try hexParameter(node: node)
 
         let opacity: CGFloat = try opacityParameter(node: node)
 
-        // RGB values
         guard
             let rgbValues: (red: CGFloat, green: CGFloat, blue: CGFloat) = hex._hexColorRGBValues()
         else {
             throw RawStringError("Invalid 'hex' parameter")
         }
 
-        // Macro expansion result
         return
             """
             Color(
@@ -55,7 +52,7 @@ nonisolated struct ColorMacro_InitWithHexString: ExpressionMacro {
                 .arguments
                 .first(where: { $0.label?.trimmedDescription == nil })
         else {
-            return "sRGB" // Default value
+            return "sRGB"
         }
 
         guard
@@ -103,7 +100,7 @@ nonisolated struct ColorMacro_InitWithHexString: ExpressionMacro {
                 .arguments
                 .first(where: { $0.label?.trimmedDescription == "opacity" })
         else {
-            return 1 // Default value
+            return 1
         }
 
         guard

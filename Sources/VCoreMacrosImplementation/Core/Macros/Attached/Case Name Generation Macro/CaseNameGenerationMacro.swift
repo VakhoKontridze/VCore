@@ -22,7 +22,6 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         conformingTo protocols: [TypeSyntax],
         in context: some MacroExpansionContext
     ) throws -> [DeclSyntax] {
-        // Macro parameters
         let accessLevelModifier: AccessLevelModifierKeyword
         do {
             accessLevelModifier = try accessLevelModifierParameter(
@@ -37,7 +36,6 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
 
         let isNonIsolated: Bool = isNonIsolated(declaration: declaration)
 
-        // Raw type parameter
         let rawType: String?
         do {
             rawType = try rawTypeParameter(attribute: node, context: context)
@@ -46,7 +44,6 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             return []
         }
 
-        // Conformances parameters
         let conformances: [String]
         do {
             conformances = try conformancesParameter(attribute: node, context: context)
@@ -67,7 +64,6 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             return []
         }
 
-        // Cases
         var cases: [CaseData] = []
         for member in declaration.memberBlock.members {
             guard
@@ -79,7 +75,6 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             cases.append(contentsOf: cases_)
         }
 
-        // Result
         return result(
             accessLevelModifier: accessLevelModifier,
             isNonIsolated: isNonIsolated,
@@ -138,7 +133,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
                 .toArgumentListGetAssociatedValue()?
                 .first(where: { $0.label?.trimmedDescription == "rawType" })
         else {
-            return nil // Default value
+            return nil
         }
 
         guard
@@ -174,7 +169,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
                 .toArgumentListGetAssociatedValue()?
                 .first(where: { $0.label?.trimmedDescription == "conformances" })
         else {
-            return [] // Default value
+            return []
         }
 
         guard
@@ -311,18 +306,14 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             return nil
         }
 
-        // Collects results
         var result: [CaseData] = []
 
         for element in enumCaseDeclaration.elements {
-            // Name
             let caseName: String = element.name.trimmedDescription
 
-            // Result
             result.append(CaseData(name: caseName))
         }
 
-        // Result
         return result
     }
 

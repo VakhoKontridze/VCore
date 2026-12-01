@@ -19,7 +19,6 @@ nonisolated struct URLMacro_InitWithString: ExpressionMacro {
         of node: some FreestandingMacroExpansionSyntax,
         in context: some MacroExpansionContext
     ) throws -> ExprSyntax {
-        // Macro parameters
         let (urlString, urlStringExpression): (String, ExprSyntax) = try urlStringParameter(
             node: node
         )
@@ -31,7 +30,6 @@ nonisolated struct URLMacro_InitWithString: ExpressionMacro {
             throw RawStringError("Invalid 'urlString' parameter")
         }
 
-        // Macro expansion result
         return "URL(string: \(urlStringExpression))!" // Checked in advance
     }
 
