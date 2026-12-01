@@ -51,6 +51,15 @@ nonisolated public protocol VCoreLocalizationProvider {
 
     /// Localized value for `done` button in `ResponderChainUIToolbar` and `View.responderChainToolbar(...)`.
     var responderChainToolbarDoneButtonTitle: String { get }
+
+    /// Localized value for description of `UnknownCaseEncodingError.unknownCase`.
+    ///
+    /// Default implementation returns an English value.
+    var unknownCaseEncodingErrorDescription: String { get }
+}
+
+nonisolated extension VCoreLocalizationProvider {
+    public var unknownCaseEncodingErrorDescription: String { "This holds a value this version of the app doesn't support. Update the app to save it." }
 }
 
 /// Defaults VCore localization provider.
@@ -68,4 +77,7 @@ nonisolated public struct DefaultVCoreLocalizationProvider: VCoreLocalizationPro
 
     /// Localized value for `done` button in `ResponderChainUIToolbar` and `View.responderChainToolbar(...)`.
     public var responderChainToolbarDoneButtonTitle: String { "Done" }
+
+    /// Localized value for description of `UnknownCaseEncodingError.unknownCase`.
+    public var unknownCaseEncodingErrorDescription: String { "This holds a value this version of the app doesn't support. Update the app to save it." }
 }

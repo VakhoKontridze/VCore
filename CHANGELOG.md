@@ -2,6 +2,14 @@
 
 ### 9.3.0(120)
 
+API
+
+- `VCoreLocalizationProvider.unknownCaseEncodingErrorDescription` property is added, with a default English value
+
+Core - Extensions
+
+- `ProcessInfo.isTestsRun` property is added, that indicates if process is running for tests, when `XCTestConfigurationFilePath` is set
+
 Core - Services
 
 - `KeychainServiceError.domain` is changed to `com.vakhtang-kontridze.vcore.keychain-service`
@@ -11,6 +19,19 @@ Core - Utilities
 
 - `CachedManagedTask.seed(value:)` and `CachedKeyedManagedTask.seed(key:value:)` methods are added, that cache a value obtained outside `run`, such as one returned by a write
 - `CastingError.domain` is changed to `com.vakhtang-kontridze.vcore.casting`
+- `UnknownCaseDecodable` is added, that decodes a raw value it doesn't know as `unknown`, instead of throwing
+- `UnknownCaseCodable` is added, that also throws `UnknownCaseEncodingError.unknownCase` when `unknown` is encoded
+- `UnknownCaseEncodingError` is added
+
+Data & Domain Helpers
+
+- `DataState` is added, that describes `idle`, `loading`, `success`, and `failure` states of a fetched value, with `mutate(_:)` and `aggregate(_:)` methods
+- `AggregateError` is added, that combines failures of `DataState.aggregate(_:)`
+- `fetchDataState(object:state:task:isRefresh:fetch:)` and `fetchDataState(object:states:key:task:isRefresh:fetch:)` global functions are added, that fill a `DataState` through `ManagedTask` or `KeyedManagedTask`
+- `View.autoLoad(_:isEnabled:perform:)` method is added, that performs an action whenever `DataState` is `idle`
+- `View.onDataAvailable(_:isEnabled:performsOnlyOnce:perform:)` method is added, that performs an action when `DataState` becomes `success`
+- `QueryDataStateLoader` is added, that holds a `DataState` fetched for an external parameter, with latest-wins loads
+- `PaginatedDataState`, `PaginatedDataStateLoader`, and `PaginatedDataStateLoaderPage` are added, that page through a cursor-based list
 
 Presentation
 
