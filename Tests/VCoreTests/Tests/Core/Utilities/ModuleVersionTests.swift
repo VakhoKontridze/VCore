@@ -26,11 +26,11 @@ nonisolated struct ModuleVersionTests {
     @Test
     func testEquatable() {
         let versions: [ModuleVersion] = [
-            .init(1, 0),
-            .init(1, 0, 1),
-            .init(1, 0, 2),
-            .init(1, 1),
-            .init(2, 0)
+            ModuleVersion(1, 0),
+            ModuleVersion(1, 0, 1),
+            ModuleVersion(1, 0, 2),
+            ModuleVersion(1, 1),
+            ModuleVersion(2, 0)
         ]
 
         for i in 0..<versions.count {

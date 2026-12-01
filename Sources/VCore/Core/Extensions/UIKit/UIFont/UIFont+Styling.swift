@@ -40,12 +40,16 @@ import SwiftUI
         Text("Lorem ipsum")
             .font(Font(font))
 
-        if let font = font.withItalicStyling() {
+        if
+            let font: UIFont = font.withItalicStyling()
+        {
             Text("Lorem ipsum")
                 .font(Font(font))
         }
 
-        if let font = font.withBoldStyling() {
+        if
+            let font: UIFont = font.withBoldStyling()
+        {
             Text("Lorem ipsum")
                 .font(Font(font))
         }

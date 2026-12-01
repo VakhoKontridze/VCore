@@ -21,7 +21,11 @@ nonisolated extension UIColor {
         hex string: String,
         alpha: CGFloat = 1
     ) {
-        guard let values = string._hexColorRGBValues() else { return nil }
+        guard
+            let values: (red: CGFloat, green: CGFloat, blue: CGFloat) = string._hexColorRGBValues()
+        else {
+            return nil
+        }
 
         self.init(
             red: values.red,
@@ -41,7 +45,11 @@ nonisolated extension UIColor {
         displayP3Hex string: String,
         alpha: CGFloat = 1
     ) {
-        guard let values = string._hexColorRGBValues() else { return nil }
+        guard
+            let values: (red: CGFloat, green: CGFloat, blue: CGFloat) = string._hexColorRGBValues()
+        else {
+            return nil
+        }
 
         self.init(
             displayP3Red: values.red,
@@ -63,7 +71,7 @@ nonisolated extension UIColor {
         hex uInt: UInt,
         alpha: CGFloat = 1
     ) {
-        let values = uInt._hexColorRGBValues()
+        let values: (red: CGFloat, green: CGFloat, blue: CGFloat) = uInt._hexColorRGBValues()
 
         self.init(
             red: values.red,
@@ -83,7 +91,7 @@ nonisolated extension UIColor {
         displayP3Hex uInt: UInt,
         alpha: CGFloat = 1
     ) {
-        let values = uInt._hexColorRGBValues()
+        let values: (red: CGFloat, green: CGFloat, blue: CGFloat) = uInt._hexColorRGBValues()
 
         self.init(
             displayP3Red: values.red,

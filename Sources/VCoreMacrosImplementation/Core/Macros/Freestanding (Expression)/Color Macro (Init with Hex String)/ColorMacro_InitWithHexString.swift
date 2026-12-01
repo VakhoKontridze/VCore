@@ -29,7 +29,7 @@ nonisolated struct ColorMacro_InitWithHexString: ExpressionMacro {
 
         // RGB values
         guard
-            let rgbValues = hex._hexColorRGBValues()
+            let rgbValues: (red: CGFloat, green: CGFloat, blue: CGFloat) = hex._hexColorRGBValues()
         else {
             throw RawStringError("Invalid 'hex' parameter")
         }

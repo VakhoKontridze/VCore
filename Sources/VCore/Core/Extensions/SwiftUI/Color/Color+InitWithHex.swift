@@ -20,7 +20,11 @@ nonisolated extension Color {
         hex string: String,
         opacity: CGFloat = 1
     ) {
-        guard let values = string._hexColorRGBValues() else { return nil }
+        guard
+            let values: (red: CGFloat, green: CGFloat, blue: CGFloat) = string._hexColorRGBValues()
+        else {
+            return nil
+        }
 
         self.init(
             colorSpace,
@@ -44,7 +48,7 @@ nonisolated extension Color {
         hex uInt: UInt,
         opacity: CGFloat = 1
     ) {
-        let values = uInt._hexColorRGBValues()
+        let values: (red: CGFloat, green: CGFloat, blue: CGFloat) = uInt._hexColorRGBValues()
 
         self.init(
             colorSpace,

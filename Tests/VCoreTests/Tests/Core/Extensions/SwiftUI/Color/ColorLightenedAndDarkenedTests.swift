@@ -20,7 +20,7 @@ nonisolated struct ColorLightenAndDarkenTests {
             opacity: 1
         )
 
-        let values = color.lightened(by: 0.1).rgbaValues
+        let values: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = color.lightened(by: 0.1).rgbaValues
 
         // Direct comparison gives floating-point issues, so equality with tolerance must be used
         #expect(values.red == 0.6)
@@ -45,7 +45,7 @@ nonisolated struct ColorLightenAndDarkenTests {
             opacity: 1
         )
 
-        let values = color.darkened(by: 0.1).rgbaValues
+        let values: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = color.darkened(by: 0.1).rgbaValues
 
         // Direct comparison gives floating-point issues, so equality with tolerance must be used
         #expect(values.red == 0.4)

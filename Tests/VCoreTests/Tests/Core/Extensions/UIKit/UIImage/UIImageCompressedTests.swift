@@ -18,7 +18,7 @@ nonisolated struct UIImageCompressedTests {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),
-                color: UIColor.red
+                color: .red
             )
         )
 

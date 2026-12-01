@@ -292,7 +292,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             _ collectionView: UICollectionView,
             cellForItemAt indexPath: IndexPath
         ) -> UICollectionViewCell {
-            let cell = collectionView.dequeueReusableCell(
+            let cell: UICollectionViewCell = collectionView.dequeueReusableCell(
                 withReuseIdentifier: String(describing: UICollectionViewCell.self),
                 for: indexPath
             )

@@ -368,7 +368,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         ) -> UICollectionViewCell {
             self.collectionView.detectPaginationFromCollectionViewCellForItem()
 
-            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath)
+            let cell: UICollectionViewCell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath)
 
             cell.contentView.backgroundColor = data[indexPath.row]
 

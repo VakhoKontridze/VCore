@@ -19,7 +19,7 @@ struct UIViewControllerWithTabBarItemTests {
             title: "Lorem Ipsum",
             image: UIImage(
                 size: CGSize(dimension: 24),
-                color: UIColor.systemBlue
+                color: .systemBlue
             ),
             tag: 0
         )

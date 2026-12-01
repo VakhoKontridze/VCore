@@ -259,7 +259,11 @@ open class InfiniteScrollingUITableView: UITableView {
         ) -> UITableViewCell {
             self.tableView.detectPaginationFromTableViewCellForRow()
 
-            guard let cell = tableView.dequeueReusableCell(withIdentifier: "cell") else { return .init() }
+            guard
+                let cell: UITableViewCell = tableView.dequeueReusableCell(withIdentifier: "cell")
+            else {
+                return UITableViewCell()
+            }
 
             cell.textLabel?.text = data[indexPath.row]
 

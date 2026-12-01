@@ -125,7 +125,9 @@ public struct TouchSensitiveContainer<Content>: View where Content: View {
         _ delay: TimeInterval,
         block: @escaping () -> Void
     ) {
-        if let delay = delay.nonZero {
+        if
+            let delay: TimeInterval = delay.nonZero
+        {
             executeWithDelayTask?.cancel()
             executeWithDelayTask = Task {
                 do {

@@ -44,7 +44,7 @@ open class CapsuleUIImageView: UIImageView {
     guard
         let image: UIImage = .init(
             size: CGSize(dimension: 100),
-            color: UIColor.systemBlue
+            color: .systemBlue
         )
     else {
         return UIView()

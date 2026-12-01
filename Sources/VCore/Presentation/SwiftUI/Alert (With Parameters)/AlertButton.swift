@@ -43,7 +43,7 @@ public struct AlertButton: AlertButtonProtocol {
     public func disabled(
         _ disabled: Bool
     ) -> Self {
-        var button = self
+        var button: Self = self
         button.isEnabled = !disabled
         return button
     }

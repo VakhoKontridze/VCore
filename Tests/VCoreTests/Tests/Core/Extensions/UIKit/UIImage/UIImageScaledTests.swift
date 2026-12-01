@@ -18,7 +18,7 @@ nonisolated struct UIImageScaledTests {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 100, height: 200),
-                color: UIColor.red
+                color: .red
             )
         )
 
@@ -34,7 +34,7 @@ nonisolated struct UIImageScaledTests {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 200, height: 100),
-                color: UIColor.red
+                color: .red
             )
         )
 
@@ -50,7 +50,7 @@ nonisolated struct UIImageScaledTests {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 100, height: 200),
-                color: UIColor.red
+                color: .red
             )
         )
 
@@ -66,7 +66,7 @@ nonisolated struct UIImageScaledTests {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 200, height: 100),
-                color: UIColor.red
+                color: .red
             )
         )
 
@@ -82,7 +82,7 @@ nonisolated struct UIImageScaledTests {
         let image1: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 100, height: 200),
-                color: UIColor.red
+                color: .red
             )
         )
 
@@ -92,7 +92,7 @@ nonisolated struct UIImageScaledTests {
         let image2: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 200, height: 100),
-                color: UIColor.red
+                color: .red
             )
         )
 
@@ -105,7 +105,7 @@ nonisolated struct UIImageScaledTests {
         let image1: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 100, height: 200),
-                color: UIColor.red
+                color: .red
             )
         )
 
@@ -115,7 +115,7 @@ nonisolated struct UIImageScaledTests {
         let image2: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 200, height: 100),
-                color: UIColor.red
+                color: .red
             )
         )
 

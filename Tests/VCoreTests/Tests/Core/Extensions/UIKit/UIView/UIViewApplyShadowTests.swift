@@ -18,7 +18,7 @@ struct UIViewApplyShadowTests {
         let view: UIView = .init()
 
         view.applyShadow(
-            color: UIColor.black,
+            color: .black,
             radius: 5,
             offset: CGSize(width: 0, height: 5)
         )
@@ -35,7 +35,7 @@ struct UIViewApplyShadowTests {
 
         view.roundCornersAndApplyShadow(
             cornerRadius: 10,
-            color: UIColor.black,
+            color: .black,
             radius: 5,
             offset: CGSize(width: 0, height: 5)
         )

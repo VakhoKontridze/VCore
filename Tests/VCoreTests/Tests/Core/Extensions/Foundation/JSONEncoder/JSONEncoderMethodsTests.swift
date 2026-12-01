@@ -34,7 +34,7 @@ nonisolated struct JSONEncoderMethodsTests {
 
     @Test
     func testObjectsToJSONArray() throws {
-        let objects: [Object] = [.init(key: "value1"), .init(key: "value2")]
+        let objects: [Object] = [Object(key: "value1"), Object(key: "value2")]
         let jsonArray: [[String: Any]] = try JSONEncoder().encodeObjectToJSONArray(objects)
 
         let objects2: [Object] = try JSONDecoder().decodeObjectFromJSONArray(jsonArray)

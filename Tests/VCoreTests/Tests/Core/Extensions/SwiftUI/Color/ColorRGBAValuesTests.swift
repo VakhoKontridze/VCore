@@ -20,7 +20,7 @@ nonisolated struct ColorRGBAValuesTests {
             opacity: 0.4
         )
 
-        let values = color.rgbaValues
+        let values: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = color.rgbaValues
 
         // Direct comparison gives floating-point issues, so equality with tolerance must be used
         #expect(
@@ -73,7 +73,7 @@ nonisolated struct ColorRGBAValuesTests {
             opacity: 0.4
         )
 
-        let components = color.rgbaComponents
+        let components: (red: Int, green: Int, blue: Int, alpha: CGFloat) = color.rgbaComponents
 
         // Direct comparison gives color accuracy and floating-point issues on macOS, so equality with tolerance must be used
         #expect(areEqual(components.red, 10, tolerance: accuracy))

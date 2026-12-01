@@ -17,7 +17,7 @@ nonisolated extension Set {
     public func toggling(
         _ element: Element
     ) -> Self {
-        var set = self
+        var set: Self = self
         set.toggle(element)
         return set
     }

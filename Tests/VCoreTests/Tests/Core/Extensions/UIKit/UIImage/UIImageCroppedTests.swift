@@ -18,7 +18,7 @@ struct UIImageCroppedTests {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),
-                color: UIColor.red
+                color: .red
             )
         )
 
@@ -39,7 +39,7 @@ struct UIImageCroppedTests {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),
-                color: UIColor.red
+                color: .red
             )
         )
 
@@ -55,14 +55,14 @@ struct UIImageCroppedTests {
         let image1: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),
-                color: UIColor.red
+                color: .red
             )
         )
 
         let image2: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),
-                color: UIColor.blue
+                color: .blue
             )
         )
 

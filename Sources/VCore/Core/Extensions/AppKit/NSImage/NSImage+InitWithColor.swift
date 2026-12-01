@@ -14,7 +14,7 @@ nonisolated extension NSImage {
     ///
     ///     let image: NSImage = .init(
     ///         size: CGSize(dimension: 100),
-    ///         color: NSColor.systemBlue
+    ///         color: .systemBlue
     ///     )!
     ///
     public convenience init?(
@@ -40,7 +40,7 @@ import SwiftUI
     guard
         let image: NSImage = .init(
             size: CGSize(dimension: 100),
-            color: NSColor.systemBlue
+            color: .systemBlue
         )
     else {
         return EmptyView()

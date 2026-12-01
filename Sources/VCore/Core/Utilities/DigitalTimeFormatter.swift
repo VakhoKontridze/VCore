@@ -61,7 +61,7 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
     ) -> String? {
         guard seconds >= 0 else { return nil }
 
-        let (d, h, m, s) = extractTimeComponents(from: seconds)
+        let (d, h, m, s): (Int, Int, Int, Int) = extractTimeComponents(from: seconds)
 
         if d > 0 {
             return String(

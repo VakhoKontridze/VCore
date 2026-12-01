@@ -34,7 +34,7 @@ nonisolated struct ImageInitWithDataTests {
         let nsImage: NSImage = try #require(
             NSImage(
                 size: CGSize(dimension: 100),
-                color: NSColor.systemBlue
+                color: .systemBlue
             )
         )
 

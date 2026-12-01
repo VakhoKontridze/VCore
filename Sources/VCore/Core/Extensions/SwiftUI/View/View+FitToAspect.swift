@@ -52,7 +52,7 @@ nonisolated extension View {
     let image: Image = .init(uiImage: uiImage)
 #elseif canImport(AppKit)
     guard
-        let nsImage: NSImage = .init(size: size, color: NSColor.systemBlue)
+        let nsImage: NSImage = .init(size: size, color: .systemBlue)
     else {
         return EmptyView()
     }

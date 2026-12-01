@@ -14,7 +14,7 @@ nonisolated extension UIImage {
     ///
     ///     let image: UIImage = .init(
     ///         size: CGSize(dimension: 100),
-    ///         color: UIColor.systemBlue
+    ///         color: .systemBlue
     ///     )!
     ///
     public convenience init?(

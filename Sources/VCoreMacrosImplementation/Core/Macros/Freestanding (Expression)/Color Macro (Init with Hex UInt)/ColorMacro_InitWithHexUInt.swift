@@ -28,7 +28,7 @@ nonisolated struct ColorMacro_InitWithHexUInt: ExpressionMacro {
         let opacity: CGFloat = try opacityParameter(node: node)
 
         // RGB values
-        let rgbValues = hex._hexColorRGBValues()
+        let rgbValues: (red: CGFloat, green: CGFloat, blue: CGFloat) = hex._hexColorRGBValues()
 
         // Macro expansion result
         return

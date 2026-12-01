@@ -137,7 +137,7 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             var index: Int = indexPath.row
 
             while true {
-                let previousIndex = index - 1
+                let previousIndex: Int = index - 1
                 guard previousIndex >= 0 else { break }
 
                 let previousIndexPath: IndexPath = .init(row: previousIndex, section: indexPath.section)
@@ -152,7 +152,7 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         }()
 
         do {
-            var currentIndex = indexOfFirstItemInRow
+            var currentIndex: Int = indexOfFirstItemInRow
             while true {
                 guard currentIndex <= collectionView.numberOfItems(inSection: indexPath.section) - 1 else { break }
 

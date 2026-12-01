@@ -46,12 +46,16 @@ import SwiftUI
         Text("Lorem ipsum")
             .font(Font(font))
 
-        if let font = font.withItalicStyling() {
+        if
+            let font: NSFont = font.withItalicStyling()
+        {
             Text("Lorem ipsum")
                 .font(Font(font))
         }
 
-        if let font = font.withBoldStyling() {
+        if
+            let font: NSFont = font.withBoldStyling()
+        {
             Text("Lorem ipsum")
                 .font(Font(font))
         }
