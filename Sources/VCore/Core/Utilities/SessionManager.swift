@@ -77,11 +77,8 @@ public actor SessionManager {
 ///         }
 ///     }
 ///
-nonisolated public final class GlobalSessionManager { // No `@globalActor` needed
-    // MARK: Properties
+@Uninitializable
+nonisolated public struct GlobalSessionManager { // No `@globalActor` needed
     /// Shared instance of `SessionManager`.
     public static let shared: SessionManager = .init()
-
-    // MARK: Initializers
-    private init() {}
 }

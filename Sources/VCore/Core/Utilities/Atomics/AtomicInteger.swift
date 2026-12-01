@@ -24,11 +24,8 @@ public typealias AtomicInteger = AtomicNumber<Int>
 ///         await GlobalAtomicInteger.shared.getAndIncrement()
 ///     }
 ///
-nonisolated public final class GlobalAtomicInteger { // No `@globalActor` needed
-    // MARK: Properties
+@Uninitializable
+nonisolated public struct GlobalAtomicInteger { // No `@globalActor` needed
     /// Shared instance of `AtomicInteger`.
     public static let shared: AtomicInteger = .init()
-
-    // MARK: Initializers
-    private init() {}
 }

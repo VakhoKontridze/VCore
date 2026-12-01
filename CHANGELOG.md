@@ -44,6 +44,7 @@ Core - Utilities
 - `CastingError.domain` is changed to `com.vakhtang-kontridze.vcore.casting`
 - `CastingError.code` is changed to `1`
 - `CastingError.fromType` and `CastingError.toType` properties are added, and `CastingError.description` no longer names the types
+- `GlobalAtomicInteger` and `GlobalSessionManager` are now `struct`s that can't be initialized
 - `UnknownCaseDecodable` is added, that decodes a raw value it doesn't know as `unknown`, instead of throwing
 - `UnknownCaseCodable` is added, that also throws `UnknownCaseEncodingError.unknownCase` when `unknown` is encoded
 - `UnknownCaseEncodingError` is added
