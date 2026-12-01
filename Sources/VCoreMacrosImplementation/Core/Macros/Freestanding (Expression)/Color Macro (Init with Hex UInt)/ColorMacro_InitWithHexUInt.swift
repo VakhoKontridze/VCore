@@ -21,17 +21,11 @@ nonisolated struct ColorMacro_InitWithHexUInt: ExpressionMacro {
         in context: some MacroExpansionContext
     ) throws -> ExprSyntax {
         // Macro parameters
-        let colorSpaceString: String = try colorSpaceParameter(
-            node: node
-        )
+        let colorSpaceString: String = try colorSpaceParameter(node: node)
 
-        let hex: UInt = try hexParameter(
-            node: node
-        )
+        let hex: UInt = try hexParameter(node: node)
 
-        let opacity: CGFloat = try opacityParameter(
-            node: node
-        )
+        let opacity: CGFloat = try opacityParameter(node: node)
 
         // RGB values
         let rgbValues = hex._hexColorRGBValues()

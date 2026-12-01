@@ -61,11 +61,7 @@ nonisolated public struct SurfaceStyle: Equatable, Hashable, Sendable {
     public static func color(
         _ color: Color
     ) -> Self {
-        .init(
-            .color(
-                color: color
-            )
-        )
+        .init(.color(color: color))
     }
 
     /// Liquid Glass surface.
@@ -74,11 +70,7 @@ nonisolated public struct SurfaceStyle: Equatable, Hashable, Sendable {
     public static func glass(
         _ configuration: GlassConfiguration = .regular
     ) -> Self {
-        .init(
-            .glass(
-                configuration: configuration
-            )
-        )
+        .init(.glass(configuration: configuration))
     }
 
     // MARK: Types
@@ -115,11 +107,7 @@ nonisolated public struct SurfaceStyle: Equatable, Hashable, Sendable {
         /// Clear glass.
         ///
         /// Content should remain legible by adding a dimming layer beneath the glass.
-        public static let clear: Self = .init(
-            variant: .clear,
-            tintColor: nil,
-            isInteractive: false
-        )
+        public static let clear: Self = .init(variant: .clear, tintColor: nil, isInteractive: false)
 
         // MARK: Configuration
         /// Returns copy tinted with `Color`.

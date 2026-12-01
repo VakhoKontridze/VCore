@@ -132,16 +132,10 @@ public final class KeyboardObserver {
         guard let notification else { return }
 
         if isVisible {
-            offsetVisibleKeyboard(
-                notification: notification,
-                animated: animated
-            )
+            offsetVisibleKeyboard(notification: notification, animated: animated)
 
         } else {
-            offsetHiddenKeyboard(
-                notification: notification,
-                animated: animated
-            )
+            offsetHiddenKeyboard(notification: notification, animated: animated)
         }
     }
 
@@ -291,9 +285,7 @@ public final class KeyboardObserver {
 
         isVisible = true
 
-        offsetVisibleKeyboard(
-            notification: notification
-        )
+        offsetVisibleKeyboard(notification: notification)
     }
 
     private func keyboardWillHide(
@@ -306,9 +298,7 @@ public final class KeyboardObserver {
         baselineFirstResponderView = nil
         baselineViewGlobalFrameMaxY = nil
 
-        offsetHiddenKeyboard(
-            notification: notification
-        )
+        offsetHiddenKeyboard(notification: notification)
     }
 
 #endif

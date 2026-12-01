@@ -17,11 +17,7 @@ struct UIViewRoundCornersTests {
     func test() {
         let view: UIView = .init()
 
-        view.roundCorners(
-            .layerAllCorners,
-            by: 10,
-            curve: .circular
-        )
+        view.roundCorners(.layerAllCorners, by: 10, curve: .circular)
 
         #expect(view.layer.maskedCorners == .layerAllCorners)
         #expect(view.layer.cornerRadius == 10)

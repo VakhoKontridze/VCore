@@ -128,22 +128,14 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
     public static func image(
         image: PlatformImage
     ) -> Self {
-        .init(
-            .image(
-                image: image
-            )
-        )
+        .init(.image(image: image))
     }
 
     /// Data.
     public static func data(
         data: Data
     ) -> Self {
-        .init(
-            .data(
-                data: data
-            )
-        )
+        .init(.data(data: data))
     }
 
     /// Asset from `Bundle`.
@@ -152,10 +144,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
         bundle: Bundle? = nil
     ) -> Self {
         .init(
-            .asset(
-                name: name,
-                bundle: bundle
-            )
+            .asset(name: name, bundle: bundle)
         )
     }
 
@@ -163,22 +152,14 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
     public static func local(
         url: URL
     ) -> Self {
-        .init(
-            .local(
-                url: url
-            )
-        )
+        .init(.local(url: url))
     }
 
     /// Remote image.
     public static func remote(
         url: URL
     ) -> Self {
-        .init(
-            .remote(
-                url: url
-            )
-        )
+        .init(.remote(url: url))
     }
 
 #if !os(watchOS)
@@ -186,11 +167,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
     public static func photo(
         asset: PHAsset
     ) -> Self {
-        .init(
-            .photo_Asset(
-                asset: asset
-            )
-        )
+        .init(.photo_Asset(asset: asset))
     }
 #endif
 
@@ -199,11 +176,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
     public static func photo(
         item: PhotosPickerItem
     ) -> Self {
-        .init(
-            .photo_Item(
-                item: item
-            )
-        )
+        .init(.photo_Item(item: item))
     }
 #endif
 
@@ -212,11 +185,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
     public static func photo(
         assetIdentifier: String
     ) -> Self {
-        .init(
-            .photo_AssetIdentifier(
-                assetIdentifier: assetIdentifier
-            )
-        )
+        .init(.photo_AssetIdentifier(assetIdentifier: assetIdentifier))
     }
 #endif
 

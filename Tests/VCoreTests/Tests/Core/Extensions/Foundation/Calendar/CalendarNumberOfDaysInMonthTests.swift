@@ -31,10 +31,7 @@ nonisolated struct CalendarNumberOfDaysInMonthTests {
             let numberOfDaysInMonth1: Int? = Calendar
                 .current
                 .date(
-                    from: DateComponents(
-                        year: year,
-                        month: i
-                    )
+                    from: DateComponents(year: year, month: i)
                 )
                 .flatMap { Calendar.current.numberOfDaysInMonth(date: $0) }
 

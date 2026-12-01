@@ -12,9 +12,7 @@ import OSLog
 nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @unchecked Sendable {
     // MARK: Properties - Singleton
     /// Shared instance of `DefaultUserDefaultsService`.
-    public static let shared: DefaultUserDefaultsService = .init(
-        userDefaults: .standard
-    )
+    public static let shared: DefaultUserDefaultsService = .init(userDefaults: .standard)
 
     // MARK: Properties - UserDefaults
     /// `UserDefaults` store.
@@ -125,19 +123,14 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
     )
         where Value: RawRepresentable
     {
-        set(
-            key: key,
-            value: value.rawValue
-        )
+        set(key: key, value: value.rawValue)
     }
 
     /// Deletes `RawRepresentable` associated with the key.
     open func deleteRawRepresentable(
         key: String
     ) {
-        delete(
-            key: key
-        )
+        delete(key: key)
     }
 
     // MARK: Operations - Codable
@@ -175,18 +168,13 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
             throw UserDefaultsServiceError.failedToSet
         }
 
-        set(
-            key: key,
-            value: data
-        )
+        set(key: key, value: data)
     }
 
     /// Deletes `Codable` associated with the key.
     open func deleteCodable(
         key: String
     ) {
-        delete(
-            key: key
-        )
+        delete(key: key)
     }
 }

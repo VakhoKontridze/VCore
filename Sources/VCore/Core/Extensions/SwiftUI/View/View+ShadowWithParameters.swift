@@ -25,18 +25,12 @@ nonisolated extension View {
         parameters: SwiftUIDropShadowParameters
     ) -> some View {
         self
-            .shadow(
-                color: parameters.color,
-                radius: parameters.radius,
-                offset: parameters.offset
-            )
+            .shadow(color: parameters.color, radius: parameters.radius, offset: parameters.offset)
     }
 }
 
 /// Model that can be used to apply shadow to `View`.
-@MemberwiseInitializable(
-    comment: "/// Initializes `SwiftUIDropShadowParameters` with parameters."
-)
+@MemberwiseInitializable(comment: "/// Initializes `SwiftUIDropShadowParameters` with parameters.")
 public struct SwiftUIDropShadowParameters {
     /// Shadow color.
     public var color: Color

@@ -31,10 +31,7 @@ struct UIImageRotatedTests {
 
         let rotatedImage: UIImage = try #require(
             mergedImage.rotated(
-                by: Measurement(
-                    value: 90,
-                    unit: .degrees
-                )
+                by: Measurement(value: 90, unit: .degrees)
             )
         )
 
@@ -45,9 +42,7 @@ struct UIImageRotatedTests {
             )
         )
 
-        let croppedImageAverageColor: UIColor = try #require(
-            croppedImage.averageColor
-        )
+        let croppedImageAverageColor: UIColor = try #require(croppedImage.averageColor)
 
         #expect(croppedImageAverageColor == UIColor.red)
     }

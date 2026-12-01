@@ -20,11 +20,7 @@ nonisolated extension View {
         alignment: Alignment = .center
     ) -> some View {
         self
-            .frame(
-                width: dimension,
-                height: dimension,
-                alignment: alignment
-            )
+            .frame(width: dimension, height: dimension, alignment: alignment)
     }
 
     /// Positions `View` within an invisible frame with the specified size.
@@ -39,10 +35,6 @@ nonisolated extension View {
         alignment: Alignment = .center
     ) -> some View {
         self
-            .frame(
-                width: size?.width,
-                height: size?.height,
-                alignment: alignment
-            )
+            .frame(width: size?.width, height: size?.height, alignment: alignment)
     }
 }

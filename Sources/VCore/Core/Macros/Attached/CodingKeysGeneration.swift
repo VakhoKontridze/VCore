@@ -30,10 +30,7 @@ import Foundation
 @attached(member, names: named(CodingKeys))
 public macro CodingKeysGeneration(
     accessLevelModifier: AccessLevelModifierKeyword? = nil
-) = #externalMacro(
-    module: "VCoreMacrosImplementation",
-    type: "CodingKeysGenerationMacro"
-)
+) = #externalMacro(module: "VCoreMacrosImplementation", type: "CodingKeysGenerationMacro")
 
 /// Attaches custom `Codable` key to a property.
 ///
@@ -41,7 +38,4 @@ public macro CodingKeysGeneration(
 @attached(peer)
 public macro CKGProperty(
     _ key: String? = nil
-) = #externalMacro(
-    module: "VCoreMacrosImplementation",
-    type: "CKGPropertyMacro"
-)
+) = #externalMacro(module: "VCoreMacrosImplementation", type: "CKGPropertyMacro")

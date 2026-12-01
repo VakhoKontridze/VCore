@@ -13,7 +13,12 @@ import Testing
 nonisolated struct ColorRGBAValuesTests {
     @Test
     func testValues() {
-        let color: Color = .init(red: 0.1, green: 0.2, blue: 0.3, opacity: 0.4)
+        let color: Color = .init(
+            red: 0.1,
+            green: 0.2,
+            blue: 0.3,
+            opacity: 0.4
+        )
 
         let values = color.rgbaValues
 
@@ -34,7 +39,12 @@ nonisolated struct ColorRGBAValuesTests {
 #endif
         }()
 
-        let color: Color = .init(red: 10.0/255, green: 20.0/255, blue: 30.0/255, opacity: 0.4)
+        let color: Color = .init(
+            red: 10.0/255,
+            green: 20.0/255,
+            blue: 30.0/255,
+            opacity: 0.4
+        )
 
         let components = color.rgbaComponents
 

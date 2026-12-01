@@ -140,10 +140,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     ) {
         guard prepareRetry() else { return }
 
-        load(
-            state.fetchSource ?? .onLoad,
-            onError: onError
-        )
+        load(state.fetchSource ?? .onLoad, onError: onError)
     }
 
     /// Re-runs the failed page with the source that started it, turns auto-paging back on, and returns the rows and rethrows.

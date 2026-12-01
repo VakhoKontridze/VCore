@@ -29,7 +29,4 @@ import Foundation
 @attached(extension, conformances: OptionSet)
 public macro OptionSetRepresentation(
     accessLevelModifier: AccessLevelModifierKeyword? = nil
-) = #externalMacro(
-    module: "VCoreMacrosImplementation",
-    type: "OptionSetRepresentationMacro"
-)
+) = #externalMacro(module: "VCoreMacrosImplementation", type: "OptionSetRepresentationMacro")

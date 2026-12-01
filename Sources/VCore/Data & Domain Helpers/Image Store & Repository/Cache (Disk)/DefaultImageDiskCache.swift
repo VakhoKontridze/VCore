@@ -44,16 +44,10 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
         self.rootURL = rootURL
 
         self.originalDirectory = rootURL
-            .appending(
-                path: "original",
-                directoryHint: .isDirectory
-            )
+            .appending(path: "original", directoryHint: .isDirectory)
 
         self.resizedDirectory = rootURL
-            .appending(
-                path: "resized",
-                directoryHint: .isDirectory
-            )
+            .appending(path: "resized", directoryHint: .isDirectory)
 
         self.configuration = configuration
     }
@@ -81,10 +75,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
     public convenience init(
         configuration: Configuration = .default
     ) {
-        self.init(
-            rootURL: Self.defaultRootURL,
-            configuration: configuration
-        )
+        self.init(rootURL: Self.defaultRootURL, configuration: configuration)
     }
 
     // MARK: Operation - Get
@@ -98,10 +89,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             return nil
         }
 
-        let url: URL = fileURL(
-            directory: originalDirectory,
-            filename: filename
-        )
+        let url: URL = fileURL(directory: originalDirectory, filename: filename)
 
         return read(url: url)
     }
@@ -116,10 +104,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             return nil
         }
 
-        let url: URL = fileURL(
-            directory: resizedDirectory,
-            filename: filename
-        )
+        let url: URL = fileURL(directory: resizedDirectory, filename: filename)
 
         return read(url: url)
     }
@@ -136,16 +121,9 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             return
         }
 
-        let url: URL = fileURL(
-            directory: originalDirectory,
-            filename: filename
-        )
+        let url: URL = fileURL(directory: originalDirectory, filename: filename)
 
-        write(
-            url: url,
-            image: image,
-            quality: configuration.originalCompressionQuality
-        )
+        write(url: url, image: image, quality: configuration.originalCompressionQuality)
     }
 
     /// Sets resized image.
@@ -159,16 +137,9 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             return
         }
 
-        let url: URL = fileURL(
-            directory: resizedDirectory,
-            filename: filename
-        )
+        let url: URL = fileURL(directory: resizedDirectory, filename: filename)
 
-        write(
-            url: url,
-            image: image,
-            quality: configuration.resizedCompressionQuality
-        )
+        write(url: url, image: image, quality: configuration.resizedCompressionQuality)
     }
 
     // MARK: Operation - Delete
@@ -182,10 +153,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             return
         }
 
-        let url: URL = fileURL(
-            directory: originalDirectory,
-            filename: filename
-        )
+        let url: URL = fileURL(directory: originalDirectory, filename: filename)
 
         do {
             try FileManager.default.removeItem(at: url)
@@ -247,10 +215,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
                 return
             }
 
-            let url: URL = fileURL(
-                directory: resizedDirectory,
-                filename: filename
-            )
+            let url: URL = fileURL(directory: resizedDirectory, filename: filename)
 
             do {
                 try FileManager.default.removeItem(at: url)
@@ -311,14 +276,8 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
         let destinationHash: String = sha256(destinationIdentifier)
 
         copyFile(
-            sourceURL: fileURL(
-                directory: originalDirectory,
-                filename: sourceHash
-            ),
-            destinationURL: fileURL(
-                directory: originalDirectory,
-                filename: destinationHash
-            )
+            sourceURL: fileURL(directory: originalDirectory, filename: sourceHash),
+            destinationURL: fileURL(directory: originalDirectory, filename: destinationHash)
         )
 
         let fileURLs: [URL]
@@ -378,10 +337,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
         }
 
         do {
-            try FileManager.default.copyItem(
-                at: sourceURL,
-                to: destinationURL
-            )
+            try FileManager.default.copyItem(at: sourceURL, to: destinationURL)
 
         } catch {
             Logger.default.error("Failed to copy item at '\(sourceURL.path(percentEncoded: false))' to '\(destinationURL.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
@@ -551,9 +507,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             Logger.default.error("Failed to set attributes to file at '\(url.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
         }
 
-        let image: PlatformImage? = .init(
-            contentsOfFile: url.path()
-        )
+        let image: PlatformImage? = .init(contentsOfFile: url.path())
 
         return image
     }

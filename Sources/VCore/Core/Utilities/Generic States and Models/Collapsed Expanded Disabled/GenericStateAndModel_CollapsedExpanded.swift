@@ -108,10 +108,7 @@ nonisolated public struct GenericStateModel_CollapsedExpanded<Value> {
     public init(
         _ model: GenericStateModel_CollapsedExpandedDisabled<Value>
     ) {
-        self.init(
-            collapsed: model.collapsed,
-            expanded: model.expanded
-        )
+        self.init(collapsed: model.collapsed, expanded: model.expanded)
     }
 
     // MARK: Map

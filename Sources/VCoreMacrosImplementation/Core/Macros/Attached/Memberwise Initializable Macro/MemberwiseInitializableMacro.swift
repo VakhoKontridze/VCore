@@ -66,10 +66,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         let comment: String?
         do {
-            comment = try commentParameter(
-                attribute: node,
-                context: context
-            )
+            comment = try commentParameter(attribute: node, context: context)
         } catch {
             return []
         }
@@ -78,7 +75,10 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         guard
             !declaration.is(EnumDeclSyntax.self)
         else {
-            let error: RawStringError = .init("'MemberwiseInitializable' macro cannot be applied to 'enum's")
+            let error: RawStringError = .init(
+                "'MemberwiseInitializable' macro cannot be applied to 'enum's"
+            )
+
             context.addDiagnostics(from: error, node: node)
             return []
         }

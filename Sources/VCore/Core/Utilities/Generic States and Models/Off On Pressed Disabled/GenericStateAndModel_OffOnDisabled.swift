@@ -49,9 +49,7 @@ nonisolated public enum GenericState_OffOnDisabled: Int, Sendable, CaseIterable 
 }
 
 /// Model containing generic state-bound values.
-@MemberwiseInitializable(
-    comment: "/// Initializes `GenericStateModel_OffOnDisabled` with values."
-)
+@MemberwiseInitializable(comment: "/// Initializes `GenericStateModel_OffOnDisabled` with values.")
 nonisolated public struct GenericStateModel_OffOnDisabled<Value> {
     // MARK: Properties
     /// Off value.
@@ -106,11 +104,7 @@ nonisolated public struct GenericStateModel_OffOnDisabled<Value> {
     public init(
         _ model: GenericStateModel_OffOnPressedDisabled<Value>
     ) {
-        self.init(
-            off: model.off,
-            on: model.on,
-            disabled: model.disabled
-        )
+        self.init(off: model.off, on: model.on, disabled: model.disabled)
     }
 
     // MARK: Map

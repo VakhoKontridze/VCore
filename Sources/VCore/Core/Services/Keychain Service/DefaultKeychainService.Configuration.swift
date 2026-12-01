@@ -52,11 +52,7 @@ nonisolated extension DefaultKeychainService {
 
         /// Default value.
         public static var `default`: Self {
-            .init(
-                getQuery: .default,
-                setQuery: .default,
-                deleteQuery: .default
-            )
+            .init(getQuery: .default, setQuery: .default, deleteQuery: .default)
         }
 
         // MARK: Types
@@ -88,9 +84,7 @@ nonisolated extension DefaultKeychainService {
 
             /// Default value.
             public static var `default`: Self {
-                .init(
-                    query: defaultQuery
-                )
+                .init(query: defaultQuery)
             }
 
             // MARK: Building
@@ -128,9 +122,7 @@ nonisolated extension DefaultKeychainService {
 
             /// Default value.
             public static var `default`: Self {
-                .init(
-                    query: defaultQuery
-                )
+                .init(query: defaultQuery)
             }
 
             // MARK: Building
@@ -169,9 +161,7 @@ nonisolated extension DefaultKeychainService {
 
             /// Default value.
             public static var `default`: Self {
-                .init(
-                    query: defaultQuery
-                )
+                .init(query: defaultQuery)
             }
 
             // MARK: Building

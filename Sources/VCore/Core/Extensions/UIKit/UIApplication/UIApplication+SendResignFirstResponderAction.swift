@@ -16,7 +16,12 @@ extension UIApplication {
     ///
     public func sendResignFirstResponderAction() {
         let resign: Selector = #selector(UIResponder.resignFirstResponder)
-        _ = sendAction(resign, to: nil, from: nil, for: nil)
+        _ = sendAction(
+            resign,
+            to: nil,
+            from: nil,
+            for: nil
+        )
     }
 }
 

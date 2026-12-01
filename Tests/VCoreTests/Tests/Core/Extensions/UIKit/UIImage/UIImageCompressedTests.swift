@@ -22,13 +22,9 @@ nonisolated struct UIImageCompressedTests {
             )
         )
 
-        let imageData: Data = try #require(
-            image.jpegData(compressionQuality: 1)
-        )
+        let imageData: Data = try #require(image.jpegData(compressionQuality: 1))
 
-        let compressedImage: UIImage = try #require(
-            image.jpegCompressed(quality: 0.75)
-        )
+        let compressedImage: UIImage = try #require(image.jpegCompressed(quality: 0.75))
 
         let compressedImageData: Data = try #require(
             compressedImage.jpegData(compressionQuality: 1)

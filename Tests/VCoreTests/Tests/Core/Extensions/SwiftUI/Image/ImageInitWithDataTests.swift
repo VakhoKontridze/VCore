@@ -28,9 +28,7 @@ nonisolated struct ImageInitWithDataTests {
             )
         )
 
-        let data: Data = try #require(
-            uiImage.jpegData(compressionQuality: 1)
-        )
+        let data: Data = try #require(uiImage.jpegData(compressionQuality: 1))
 
         let _: Image = .init(data: data) // Checks that no crashes occur
 
@@ -43,9 +41,7 @@ nonisolated struct ImageInitWithDataTests {
             )
         )
 
-        let data: Data = try #require(
-            nsImage.tiffRepresentation
-        )
+        let data: Data = try #require(nsImage.tiffRepresentation)
 
         let _: Image = .init(data: data) // Checks that no crashes occur
 

@@ -17,9 +17,7 @@ nonisolated struct NSFontStylingTests {
     func testItalic() throws {
         let font: NSFont = .systemFont(ofSize: 13)
 
-        let italicFont: NSFont = try #require(
-            font.withItalicStyling()
-        )
+        let italicFont: NSFont = try #require(font.withItalicStyling())
 
         #expect(italicFont.fontDescriptor.symbolicTraits.contains(.italic))
     }
@@ -28,9 +26,7 @@ nonisolated struct NSFontStylingTests {
     func testBold() throws {
         let font: NSFont = .systemFont(ofSize: 13)
 
-        let boldFont: NSFont = try #require(
-            font.withBoldStyling()
-        )
+        let boldFont: NSFont = try #require(font.withBoldStyling())
 
         #expect(boldFont.fontDescriptor.symbolicTraits.contains(.bold))
     }

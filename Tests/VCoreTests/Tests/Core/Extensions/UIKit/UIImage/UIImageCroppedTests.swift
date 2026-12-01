@@ -29,9 +29,7 @@ struct UIImageCroppedTests {
             )
         )
 
-        let croppedImageAverageColor: UIColor = try #require(
-            croppedImage.averageColor
-        )
+        let croppedImageAverageColor: UIColor = try #require(croppedImage.averageColor)
 
         #expect(croppedImageAverageColor == UIColor.red)
     }
@@ -47,9 +45,7 @@ struct UIImageCroppedTests {
 
         let croppedImage: UIImage = image.cropped(to: CGSize(dimension: 50))
 
-        let croppedImageAverageColor: UIColor = try #require(
-            croppedImage.averageColor
-        )
+        let croppedImageAverageColor: UIColor = try #require(croppedImage.averageColor)
 
         #expect(croppedImageAverageColor == UIColor.red)
     }
@@ -77,9 +73,7 @@ struct UIImageCroppedTests {
             )
         )
 
-        let croppedImageAverageColor: UIColor = try #require(
-            croppedImage.averageColor
-        )
+        let croppedImageAverageColor: UIColor = try #require(croppedImage.averageColor)
 
         #expect(croppedImageAverageColor == UIColor.red)
     }

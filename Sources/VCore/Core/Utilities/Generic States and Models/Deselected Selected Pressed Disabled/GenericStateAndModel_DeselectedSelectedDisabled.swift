@@ -106,11 +106,7 @@ nonisolated public struct GenericStateModel_DeselectedSelectedDisabled<Value> {
     public init(
         _ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>
     ) {
-        self.init(
-            deselected: model.deselected,
-            selected: model.selected,
-            disabled: model.disabled
-        )
+        self.init(deselected: model.deselected, selected: model.selected, disabled: model.disabled)
     }
 
     // MARK: Map

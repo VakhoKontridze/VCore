@@ -104,7 +104,13 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
                 (collectionView.bounds.size.width - itemSize.width) / 2
             }
         }()
-        sectionInset = UIEdgeInsets(top: 0, left: inset, bottom: 0, right: inset)
+
+        sectionInset = UIEdgeInsets(
+            top: 0,
+            left: inset,
+            bottom: 0,
+            right: inset
+        )
 
         collectionView.decelerationRate = .fast
     }
@@ -126,9 +132,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             let collectionView,
             let layoutAttributes: [UICollectionViewLayoutAttributes] = layoutAttributesForElements(in: collectionView.bounds)
         else {
-            return super.targetContentOffset(
-                forProposedContentOffset: proposedContentOffset
-            )
+            return super.targetContentOffset(forProposedContentOffset: proposedContentOffset)
         }
 
         let midSide: CGFloat = collectionView.bounds.size.width / 2
@@ -225,10 +229,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
                 spacing: spacing
             )
 
-            let collectionView: UICollectionView = .init(
-                frame: .zero,
-                collectionViewLayout: layout
-            )
+            let collectionView: UICollectionView = .init(frame: .zero, collectionViewLayout: layout)
 
             collectionView.translatesAutoresizingMaskIntoConstraints = false
 

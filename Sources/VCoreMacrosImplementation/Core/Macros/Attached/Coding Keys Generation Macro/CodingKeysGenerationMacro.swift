@@ -35,19 +35,14 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
             return []
         }
 
-        let isNonIsolated: Bool = isNonIsolated(
-            declaration: declaration
-        )
+        let isNonIsolated: Bool = isNonIsolated(declaration: declaration)
 
         // Properties
         var properties: [PropertyData] = []
         for member in declaration.memberBlock.members {
             do {
                 guard
-                    let property: PropertyData = try property(
-                        member: member,
-                        context: context
-                    )
+                    let property: PropertyData = try property(member: member, context: context)
                 else {
                     continue
                 }
@@ -135,7 +130,10 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         guard
             let propertyDeclaration: VariableDeclSyntax = member.decl.as(VariableDeclSyntax.self)
         else {
-            let error: RawStringError = .init("'CKGProperty' macro can only be applied to variables")
+            let error: RawStringError = .init(
+                "'CKGProperty' macro can only be applied to variables"
+            )
+
             context.addDiagnostics(from: error, node: propertyMacro)
             throw error
         }
@@ -154,7 +152,10 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         guard
             propertyBinding.accessorBlock == nil
         else {
-            let error: RawStringError = .init("'CKGProperty' macro can not be applied to computed properties")
+            let error: RawStringError = .init(
+                "'CKGProperty' macro can not be applied to computed properties"
+            )
+
             context.addDiagnostics(from: error, node: propertyMacro)
             throw error
         }
@@ -198,10 +199,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         }()
 
         // Result
-        return PropertyData(
-            name: propertyName,
-            key: propertyKey
-        )
+        return PropertyData(name: propertyName, key: propertyKey)
     }
 
     // MARK: Result

@@ -41,10 +41,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
         key: String
     ) throws -> Data {
         try lock.withLockUnchecked { state in
-            try storedData(
-                state: state,
-                key: key
-            )
+            try storedData(state: state, key: key)
         }
     }
 
@@ -75,10 +72,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
         where Value: Decodable
     {
         try lock.withLockUnchecked { state in
-            let data: Data = try storedData(
-                state: state,
-                key: key
-            )
+            let data: Data = try storedData(state: state, key: key)
 
             let value: Value
             do {
@@ -116,9 +110,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
     open func deleteCodable(
         key: String
     ) throws {
-        try deleteData(
-            key: key
-        )
+        try deleteData(key: key)
     }
 
     // MARK: Subscript

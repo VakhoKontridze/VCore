@@ -39,10 +39,7 @@ import SwiftUI
 
 #Preview {
     Color(
-        UIColor.red.mix(
-            with: .blue,
-            by: 0.5
-        )
+        UIColor.red.mix(with: .blue, by: 0.5)
     )
 }
 

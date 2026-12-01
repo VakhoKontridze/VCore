@@ -13,7 +13,12 @@ import Testing
 nonisolated struct ColorLightenAndDarkenTests {
     @Test
     func testLightened() {
-        let color: Color = .init(red: 0.5, green: 0.5, blue: 0.5, opacity: 1)
+        let color: Color = .init(
+            red: 0.5,
+            green: 0.5,
+            blue: 0.5,
+            opacity: 1
+        )
 
         let values = color.lightened(by: 0.1).rgbaValues
 
@@ -26,7 +31,12 @@ nonisolated struct ColorLightenAndDarkenTests {
 
     @Test
     func testDarkened() {
-        let color: Color = .init(red: 0.5, green: 0.5, blue: 0.5, opacity: 1)
+        let color: Color = .init(
+            red: 0.5,
+            green: 0.5,
+            blue: 0.5,
+            opacity: 1
+        )
 
         let values = color.darkened(by: 0.1).rgbaValues
 

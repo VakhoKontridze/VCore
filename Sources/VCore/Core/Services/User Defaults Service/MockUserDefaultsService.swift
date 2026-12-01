@@ -41,10 +41,7 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
         key: String
     ) throws -> Value {
         try lock.withLockUnchecked { state in
-            try storedValue(
-                state: state,
-                key: key
-            )
+            try storedValue(state: state, key: key)
         }
     }
 
@@ -75,10 +72,7 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
         where Value: RawRepresentable
     {
         try lock.withLockUnchecked { state in
-            let rawValue: Value.RawValue = try storedValue(
-                state: state,
-                key: key
-            )
+            let rawValue: Value.RawValue = try storedValue(state: state, key: key)
 
             guard
                 let value: Value = .init(rawValue: rawValue)
@@ -97,19 +91,14 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
     )
         where Value: RawRepresentable
     {
-        set(
-            key: key,
-            value: value.rawValue
-        )
+        set(key: key, value: value.rawValue)
     }
 
     /// Deletes `RawRepresentable` associated with the key.
     open func deleteRawRepresentable(
         key: String
     ) {
-        delete(
-            key: key
-        )
+        delete(key: key)
     }
 
     // MARK: Operations - Codable
@@ -120,10 +109,7 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
         where Value: Decodable
     {
         try lock.withLockUnchecked { state in
-            let data: Data = try storedValue(
-                state: state,
-                key: key
-            )
+            let data: Data = try storedValue(state: state, key: key)
 
             let value: Value
             do {
@@ -161,9 +147,7 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
     open func deleteCodable(
         key: String
     ) {
-        delete(
-            key: key
-        )
+        delete(key: key)
     }
 
     // MARK: Helpers

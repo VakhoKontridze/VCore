@@ -95,11 +95,7 @@ nonisolated public struct GenericStateModel_EnabledPressedLoading<Value> {
     public init(
         _ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>
     ) {
-        self.init(
-            enabled: model.enabled,
-            pressed: model.pressed,
-            loading: model.loading
-        )
+        self.init(enabled: model.enabled, pressed: model.pressed, loading: model.loading)
     }
 
     // MARK: Map

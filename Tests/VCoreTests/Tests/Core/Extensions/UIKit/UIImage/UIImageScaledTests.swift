@@ -22,14 +22,10 @@ nonisolated struct UIImageScaledTests {
             )
         )
 
-        let scaledDownImage: UIImage = try #require(
-            image.scaled(toWidth: 50)
-        )
+        let scaledDownImage: UIImage = try #require(image.scaled(toWidth: 50))
         #expect(scaledDownImage.size == CGSize(width: 50, height: 100))
 
-        let scaledUpImage: UIImage = try #require(
-            image.scaled(toWidth: 200)
-        )
+        let scaledUpImage: UIImage = try #require(image.scaled(toWidth: 200))
         #expect(scaledUpImage.size == CGSize(width: 200, height: 400))
     }
 
@@ -42,14 +38,10 @@ nonisolated struct UIImageScaledTests {
             )
         )
 
-        let scaledDownImage: UIImage = try #require(
-            image.scaled(toHeight: 50)
-        )
+        let scaledDownImage: UIImage = try #require(image.scaled(toHeight: 50))
         #expect(scaledDownImage.size == CGSize(width: 100, height: 50))
 
-        let scaledUpImage: UIImage = try #require(
-            image.scaled(toHeight: 200)
-        )
+        let scaledUpImage: UIImage = try #require(image.scaled(toHeight: 200))
         #expect(scaledUpImage.size == CGSize(width: 400, height: 200))
     }
 
@@ -62,14 +54,10 @@ nonisolated struct UIImageScaledTests {
             )
         )
 
-        let scaledImage: UIImage = try #require(
-            image.scaledDown(toWidth: 100)
-        )
+        let scaledImage: UIImage = try #require(image.scaledDown(toWidth: 100))
         #expect(scaledImage.size == CGSize(width: 100, height: 200))
 
-        let scaledDownImage: UIImage = try #require(
-            image.scaledDown(toWidth: 50)
-        )
+        let scaledDownImage: UIImage = try #require(image.scaledDown(toWidth: 50))
         #expect(scaledDownImage.size == CGSize(width: 50, height: 100))
     }
 
@@ -82,14 +70,10 @@ nonisolated struct UIImageScaledTests {
             )
         )
 
-        let scaledImage: UIImage = try #require(
-            image.scaledDown(toHeight: 100)
-        )
+        let scaledImage: UIImage = try #require(image.scaledDown(toHeight: 100))
         #expect(scaledImage.size == CGSize(width: 200, height: 100))
 
-        let scaledDownImage: UIImage = try #require(
-            image.scaledDown(toHeight: 50)
-        )
+        let scaledDownImage: UIImage = try #require(image.scaledDown(toHeight: 50))
         #expect(scaledDownImage.size == CGSize(width: 100, height: 50))
     }
 
@@ -102,9 +86,7 @@ nonisolated struct UIImageScaledTests {
             )
         )
 
-        let scaledImageW: UIImage = try #require(
-            image1.scaledDown(toMinDimension: 50)
-        )
+        let scaledImageW: UIImage = try #require(image1.scaledDown(toMinDimension: 50))
         #expect(scaledImageW.size == CGSize(width: 50, height: 100))
 
         let image2: UIImage = try #require(
@@ -114,9 +96,7 @@ nonisolated struct UIImageScaledTests {
             )
         )
 
-        let scaledImageH: UIImage = try #require(
-            image2.scaledDown(toMinDimension: 50)
-        )
+        let scaledImageH: UIImage = try #require(image2.scaledDown(toMinDimension: 50))
         #expect(scaledImageH.size == CGSize(width: 100, height: 50))
     }
 
@@ -129,9 +109,7 @@ nonisolated struct UIImageScaledTests {
             )
         )
 
-        let scaledImageW: UIImage = try #require(
-            image1.scaledDown(toMaxDimension: 50)
-        )
+        let scaledImageW: UIImage = try #require(image1.scaledDown(toMaxDimension: 50))
         #expect(scaledImageW.size == CGSize(width: 25, height: 50))
 
         let image2: UIImage = try #require(
@@ -141,9 +119,7 @@ nonisolated struct UIImageScaledTests {
             )
         )
 
-        let scaledImageH: UIImage = try #require(
-            image2.scaledDown(toMaxDimension: 50)
-        )
+        let scaledImageH: UIImage = try #require(image2.scaledDown(toMaxDimension: 50))
         #expect(scaledImageH.size == CGSize(width: 50, height: 25))
     }
 }

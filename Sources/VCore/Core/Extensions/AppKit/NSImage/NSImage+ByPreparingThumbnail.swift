@@ -19,19 +19,12 @@ nonisolated extension NSImage {
         ofSize size: CGSize
     ) -> NSImage? {
         guard
-            let cgImage: CGImage = cgImage(
-                forProposedRect: nil,
-                context: nil,
-                hints: nil
-            )
+            let cgImage: CGImage = cgImage(forProposedRect: nil, context: nil, hints: nil)
         else {
             return nil
         }
 
-        let thumbnail: NSImage = .init(
-            size: size,
-            flipped: false
-        ) { frame in
+        let thumbnail: NSImage = .init(size: size, flipped: false) { frame in
             guard
                 let context: CGContext = NSGraphicsContext.current?.cgContext
             else {

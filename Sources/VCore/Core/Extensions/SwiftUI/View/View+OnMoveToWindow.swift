@@ -24,9 +24,7 @@ extension View {
     ) -> some View {
         self
             .background {
-                WindowReaderViewRepresentable(
-                    onMoveToWindow: action
-                )
+                WindowReaderViewRepresentable(onMoveToWindow: action)
                 .allowsHitTesting(false) // Avoids blocking gestures
             }
     }
@@ -45,9 +43,7 @@ private struct WindowReaderViewRepresentable: UIViewRepresentable {
 
     // MARK: View Representable
     func makeUIView(context: Context) -> WindowReaderView {
-        .init(
-            onMoveToWindow: onMoveToWindow
-        )
+        .init(onMoveToWindow: onMoveToWindow)
     }
 
     func updateUIView(

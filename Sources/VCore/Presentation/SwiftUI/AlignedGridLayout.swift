@@ -182,10 +182,7 @@ public struct AlignedGridLayout: Layout {
                     origin.moveDown(withValue: biggestHeightInGridRow + spacingVertical)
                 }
 
-                let rect: CGRect = .init(
-                    origin: origin,
-                    size: size
-                )
+                let rect: CGRect = .init(origin: origin, size: size)
 
                 if isOutOfBoundsHorizontally {
                     rects.append([rect])

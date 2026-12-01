@@ -40,9 +40,7 @@ open class LeftAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
 #if DEBUG
 
 #Preview {
-    AlignedUICollectionViewFlowLayoutViewController(
-        layout: LeftAlignedUICollectionViewFlowLayout()
-    )
+    AlignedUICollectionViewFlowLayoutViewController(layout: LeftAlignedUICollectionViewFlowLayout())
 }
 
 #endif

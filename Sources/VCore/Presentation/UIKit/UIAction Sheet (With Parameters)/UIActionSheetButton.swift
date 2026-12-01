@@ -40,10 +40,7 @@ public struct UIActionSheetButton: UIActionSheetButtonProtocol {
 
     // MARK: Button Protocol
     public func makeBody() -> UIAlertAction {
-        let alertAction: UIAlertAction = .init(
-            title: title,
-            style: style
-        ) { _ in
+        let alertAction: UIAlertAction = .init(title: title, style: style) { _ in
             action?()
         }
         alertAction.isEnabled = isEnabled

@@ -25,18 +25,12 @@ extension UIImage {
 
         return renderer.image { _ in
             lhs.draw(
-                in: CGRect(
-                    origin: .zero,
-                    size: lhs.size
-                )
+                in: CGRect(origin: .zero, size: lhs.size)
             )
 
             rhs.draw(
                 in: CGRect(
-                    origin: CGPoint(
-                        x: lhs.size.width,
-                        y: 0
-                    ),
+                    origin: CGPoint(x: lhs.size.width, y: 0),
                     size: rhs.size
                 )
             )

@@ -41,7 +41,4 @@ public macro CaseNameGeneration(
     accessLevelModifier: AccessLevelModifierKeyword? = nil,
     rawType: Any.Type? = nil,
     conformances: [Any.Type] = []
-) = #externalMacro(
-    module: "VCoreMacrosImplementation",
-    type: "CaseNameGenerationMacro"
-)
+) = #externalMacro(module: "VCoreMacrosImplementation", type: "CaseNameGenerationMacro")

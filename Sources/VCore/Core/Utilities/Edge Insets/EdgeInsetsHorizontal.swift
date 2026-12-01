@@ -8,9 +8,7 @@
 public import SwiftUI
 
 /// Edge insets containing `leading` and `trailing` values.
-@MemberwiseInitializable(
-    comment: "/// Initializes `EdgeInsetsHorizontal` with values."
-)
+@MemberwiseInitializable(comment: "/// Initializes `EdgeInsetsHorizontal` with values.")
 nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
     // MARK: Properties - Base
     /// Leading value.
@@ -78,20 +76,14 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
     public func insetBy(
         leading leadingInset: CGFloat
     ) -> Self {
-        .init(
-            leading: leading + leadingInset,
-            trailing: trailing
-        )
+        .init(leading: leading + leadingInset, trailing: trailing)
     }
 
     /// Insets `EdgeInsetsHorizontal` by a given trailing value.
     public func insetBy(
         trailing trailingInset: CGFloat
     ) -> Self {
-        .init(
-            leading: leading,
-            trailing: trailing + trailingInset
-        )
+        .init(leading: leading, trailing: trailing + trailingInset)
     }
 
     // MARK: Operators

@@ -32,10 +32,7 @@ nonisolated extension ImageProgressMemoryCache {
         cancel: Bool
     ) {
         if cancel {
-            self.cancel(
-                key: key,
-                cancelAllSizes: deleteAllSizes
-            )
+            self.cancel(key: key, cancelAllSizes: deleteAllSizes)
         }
     }
 

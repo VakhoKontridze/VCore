@@ -51,10 +51,7 @@ nonisolated extension UIImage {
         defer { UIGraphicsEndImageContext() }
 
         draw(
-            in: CGRect(
-                origin: .zero,
-                size: newSize
-            )
+            in: CGRect(origin: .zero, size: newSize)
         )
 
         return UIGraphicsGetImageFromCurrentImageContext()
@@ -64,17 +61,11 @@ nonisolated extension UIImage {
         let format: UIGraphicsImageRendererFormat = .init()
         format.scale = 1
 
-        let renderer: UIGraphicsImageRenderer = .init(
-            size: newSize,
-            format: format
-        )
+        let renderer: UIGraphicsImageRenderer = .init(size: newSize, format: format)
 
         return renderer.image { _ in
             draw(
-                in: CGRect(
-                    origin: .zero,
-                    size: newSize
-                )
+                in: CGRect(origin: .zero, size: newSize)
             )
         }
 

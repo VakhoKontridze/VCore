@@ -92,15 +92,9 @@ public struct SwiftUIBaseButton<Label>: View where Label: View {
 
     // MARK: Body
     public var body: some View {
-        Button(
-            action: action,
-            label: EmptyView.init
-        )
+        Button(action: action, label: EmptyView.init)
         .buttonStyle(
-            SwiftUIBaseButtonStyle(
-                appearance: appearance,
-                label: label
-            )
+            SwiftUIBaseButtonStyle(appearance: appearance, label: label)
         )
     }
 }

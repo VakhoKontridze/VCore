@@ -31,9 +31,7 @@ nonisolated struct MultipartFormDataBuilderTests {
         ]
 #endif
 
-        let jsonObject: JSONPart = .init(
-            key: "value"
-        )
+        let jsonObject: JSONPart = .init(key: "value")
 
 #if canImport(UIKit)
         let files: [String: (any AnyMultipartFormDataFile)?] = [

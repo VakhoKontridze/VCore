@@ -81,10 +81,7 @@ public final class PaddedUIView: UIView {
     ) {
         self.init(view: view)
 
-        setMargins(
-            horizontal: horizontalMargins,
-            vertical: verticalMargins
-        )
+        setMargins(horizontal: horizontalMargins, vertical: verticalMargins)
     }
 
     /// Initializes `PaddedUIView` with underlying view and margins.
@@ -94,9 +91,7 @@ public final class PaddedUIView: UIView {
     ) {
         self.init(view: view)
 
-        setMargins(
-            margin: margin
-        )
+        setMargins(margin: margin)
     }
 
     /// Initializes `PaddedUIView` with underlying view and margins.
@@ -106,9 +101,7 @@ public final class PaddedUIView: UIView {
     ) {
         self.init(view: view)
 
-        setMargins(
-            edgeInsets: edgeInsets
-        )
+        setMargins(edgeInsets: edgeInsets)
     }
 
     @available(*, unavailable)

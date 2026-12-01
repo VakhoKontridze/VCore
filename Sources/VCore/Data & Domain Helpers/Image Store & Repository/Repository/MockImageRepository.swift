@@ -61,11 +61,7 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
     open func originalImageFromMemoryCache(
         parameter: ImageRepositoryParameter
     ) -> PlatformImage? {
-        imageMemoryCache.get(
-            key: ImageMemoryCacheOriginalKey(
-                parameter: parameter
-            )
-        )
+        imageMemoryCache.get(key: ImageMemoryCacheOriginalKey(parameter: parameter))
     }
 
     /// Returns resized image from memory cache, if present.
@@ -74,10 +70,7 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
         size: CGSize
     ) -> PlatformImage? {
         imageMemoryCache.get(
-            key: ImageMemoryCacheResizedKey(
-                parameter: parameter,
-                size: size
-            )
+            key: ImageMemoryCacheResizedKey(parameter: parameter, size: size)
         )
     }
 
@@ -103,22 +96,12 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
     open func deleteOriginalImageFromCache(
         parameter: ImageRepositoryParameter
     ) {
-        imageMemoryCache.delete(
-            key: ImageMemoryCacheOriginalKey(
-                parameter: parameter
-            )
-        )
+        imageMemoryCache.delete(key: ImageMemoryCacheOriginalKey(parameter: parameter))
 
-        imageDiskCache.delete(
-            key: ImageDiskCacheOriginalKey(
-                parameter: parameter
-            )
-        )
+        imageDiskCache.delete(key: ImageDiskCacheOriginalKey(parameter: parameter))
 
         imageProgressMemoryCache.cancel(
-            key: ImageProgressMemoryCacheOriginalKey(
-                parameter: parameter
-            )
+            key: ImageProgressMemoryCacheOriginalKey(parameter: parameter)
         )
     }
 
@@ -129,26 +112,17 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
         deleteAllSizes: Bool
     ) {
         imageMemoryCache.delete(
-            key: ImageMemoryCacheResizedKey(
-                parameter: parameter,
-                size: size
-            ),
+            key: ImageMemoryCacheResizedKey(parameter: parameter, size: size),
             deleteAllSizes: deleteAllSizes
         )
 
         imageDiskCache.delete(
-            key: ImageDiskCacheResizedKey(
-                parameter: parameter,
-                size: size
-            ),
+            key: ImageDiskCacheResizedKey(parameter: parameter, size: size),
             deleteAllSizes: deleteAllSizes
         )
 
         imageProgressMemoryCache.cancel(
-            key: ImageProgressMemoryCacheResizedKey(
-                parameter: parameter,
-                size: size
-            ),
+            key: ImageProgressMemoryCacheResizedKey(parameter: parameter, size: size),
             cancelAllSizes: deleteAllSizes
         )
     }
@@ -160,21 +134,15 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
         imageProgressMemoryCacheType: ImageProgressMemoryCacheCacheType?
     ) {
         if let imageMemoryCacheType {
-            imageMemoryCache.deleteAll(
-                type: imageMemoryCacheType
-            )
+            imageMemoryCache.deleteAll(type: imageMemoryCacheType)
         }
 
         if let imageDiskCacheType {
-            imageDiskCache.deleteAll(
-                type: imageDiskCacheType
-            )
+            imageDiskCache.deleteAll(type: imageDiskCacheType)
         }
 
         if let imageProgressMemoryCacheType {
-            imageProgressMemoryCache.cancelAll(
-                type: imageProgressMemoryCacheType
-            )
+            imageProgressMemoryCache.cancelAll(type: imageProgressMemoryCacheType)
         }
     }
 

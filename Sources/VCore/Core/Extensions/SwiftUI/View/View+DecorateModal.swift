@@ -45,9 +45,7 @@ extension View {
     ) -> some View {
         self
             .background {
-                ModalDecoratorViewRepresentable(
-                    decorate: decorate
-                )
+                ModalDecoratorViewRepresentable(decorate: decorate)
                 .allowsHitTesting(false) // Avoids blocking gestures
             }
     }
@@ -66,9 +64,7 @@ private struct ModalDecoratorViewRepresentable: UIViewRepresentable {
 
     // MARK: Representable
     func makeUIView(context: Context) -> ModalDecoratorView {
-        .init(
-            decorate: decorate
-        )
+        .init(decorate: decorate)
     }
 
     func updateUIView(
@@ -109,10 +105,7 @@ private final class ModalDecoratorView: UIView {
             $0.superview?.isUITransitionView == true
         }
 
-        decorate(
-            transitionViewChild,
-            transitionViewChild?.superview
-        )
+        decorate(transitionViewChild, transitionViewChild?.superview)
     }
 
     // MARK: Finding Superview

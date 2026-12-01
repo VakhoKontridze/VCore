@@ -45,20 +45,10 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         try await _fetchImage(
             parameter: parameter,
 
-            memoryCacheKey: .original(
-                ImageMemoryCacheOriginalKey(
-                    parameter: parameter
-                )
-            ),
-            diskCacheKey: .original(
-                ImageDiskCacheOriginalKey(
-                    parameter: parameter
-                )
-            ),
+            memoryCacheKey: .original(ImageMemoryCacheOriginalKey(parameter: parameter)),
+            diskCacheKey: .original(ImageDiskCacheOriginalKey(parameter: parameter)),
             progressMemoryCacheKey: .original(
-                ImageProgressMemoryCacheOriginalKey(
-                    parameter: parameter
-                )
+                ImageProgressMemoryCacheOriginalKey(parameter: parameter)
             ),
 
             cachePolicy: cachePolicy,
@@ -86,22 +76,13 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
             parameter: parameter,
 
             memoryCacheKey: .resized(
-                ImageMemoryCacheResizedKey(
-                    parameter: parameter,
-                    size: size
-                )
+                ImageMemoryCacheResizedKey(parameter: parameter, size: size)
             ),
             diskCacheKey: .resized(
-                ImageDiskCacheResizedKey(
-                    parameter: parameter,
-                    size: size
-                )
+                ImageDiskCacheResizedKey(parameter: parameter, size: size)
             ),
             progressMemoryCacheKey: .resized(
-                ImageProgressMemoryCacheResizedKey(
-                    parameter: parameter,
-                    size: size
-                )
+                ImageProgressMemoryCacheResizedKey(parameter: parameter, size: size)
             ),
 
             cachePolicy: cachePolicy,
@@ -115,20 +96,10 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                 let originalImage: PlatformImage = try await _fetchImage(
                     parameter: parameter,
 
-                    memoryCacheKey: .original(
-                        ImageMemoryCacheOriginalKey(
-                            parameter: parameter
-                        )
-                    ),
-                    diskCacheKey: .original(
-                        ImageDiskCacheOriginalKey(
-                            parameter: parameter
-                        )
-                    ),
+                    memoryCacheKey: .original(ImageMemoryCacheOriginalKey(parameter: parameter)),
+                    diskCacheKey: .original(ImageDiskCacheOriginalKey(parameter: parameter)),
                     progressMemoryCacheKey: .original(
-                        ImageProgressMemoryCacheOriginalKey(
-                            parameter: parameter
-                        )
+                        ImageProgressMemoryCacheOriginalKey(parameter: parameter)
                     ),
 
                     cachePolicy: .useCache,
@@ -274,11 +245,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     open func originalImageFromMemoryCache(
         parameter: ImageRepositoryParameter
     ) -> PlatformImage? {
-        imageMemoryCache.get(
-            key: ImageMemoryCacheOriginalKey(
-                parameter: parameter
-            )
-        )
+        imageMemoryCache.get(key: ImageMemoryCacheOriginalKey(parameter: parameter))
     }
 
     /// Returns resized image from memory cache, if present.
@@ -287,10 +254,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         size: CGSize
     ) -> PlatformImage? {
         imageMemoryCache.get(
-            key: ImageMemoryCacheResizedKey(
-                parameter: parameter,
-                size: size
-            )
+            key: ImageMemoryCacheResizedKey(parameter: parameter, size: size)
         )
     }
 
@@ -316,22 +280,12 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     open func deleteOriginalImageFromCache(
         parameter: ImageRepositoryParameter
     ) {
-        imageMemoryCache.delete(
-            key: ImageMemoryCacheOriginalKey(
-                parameter: parameter
-            )
-        )
+        imageMemoryCache.delete(key: ImageMemoryCacheOriginalKey(parameter: parameter))
 
-        imageDiskCache.delete(
-            key: ImageDiskCacheOriginalKey(
-                parameter: parameter
-            )
-        )
+        imageDiskCache.delete(key: ImageDiskCacheOriginalKey(parameter: parameter))
 
         imageProgressMemoryCache.cancel(
-            key: ImageProgressMemoryCacheOriginalKey(
-                parameter: parameter
-            )
+            key: ImageProgressMemoryCacheOriginalKey(parameter: parameter)
         )
     }
 
@@ -342,26 +296,17 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         deleteAllSizes: Bool
     ) {
         imageMemoryCache.delete(
-            key: ImageMemoryCacheResizedKey(
-                parameter: parameter,
-                size: size
-            ),
+            key: ImageMemoryCacheResizedKey(parameter: parameter, size: size),
             deleteAllSizes: deleteAllSizes
         )
 
         imageDiskCache.delete(
-            key: ImageDiskCacheResizedKey(
-                parameter: parameter,
-                size: size
-            ),
+            key: ImageDiskCacheResizedKey(parameter: parameter, size: size),
             deleteAllSizes: deleteAllSizes
         )
 
         imageProgressMemoryCache.cancel(
-            key: ImageProgressMemoryCacheResizedKey(
-                parameter: parameter,
-                size: size
-            ),
+            key: ImageProgressMemoryCacheResizedKey(parameter: parameter, size: size),
             cancelAllSizes: deleteAllSizes
         )
     }
@@ -373,21 +318,15 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         imageProgressMemoryCacheType: ImageProgressMemoryCacheCacheType?
     ) {
         if let imageMemoryCacheType {
-            imageMemoryCache.deleteAll(
-                type: imageMemoryCacheType
-            )
+            imageMemoryCache.deleteAll(type: imageMemoryCacheType)
         }
 
         if let imageDiskCacheType {
-            imageDiskCache.deleteAll(
-                type: imageDiskCacheType
-            )
+            imageDiskCache.deleteAll(type: imageDiskCacheType)
         }
 
         if let imageProgressMemoryCacheType {
-            imageProgressMemoryCache.cancelAll(
-                type: imageProgressMemoryCacheType
-            )
+            imageProgressMemoryCache.cancelAll(type: imageProgressMemoryCacheType)
         }
     }
 

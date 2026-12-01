@@ -27,10 +27,7 @@ nonisolated open class DefaultImageProgressMemoryCache: ImageProgressMemoryCache
         key: ImageProgressMemoryCacheOriginalKey,
         operation: @Sendable @escaping () async throws -> PlatformImage
     ) async throws -> PlatformImage {
-        try await originalTask.run(
-            key: key,
-            operation: operation
-        )
+        try await originalTask.run(key: key, operation: operation)
     }
 
     /// Runs operation for resized image, or joins an in-flight one with the same key.
@@ -38,10 +35,7 @@ nonisolated open class DefaultImageProgressMemoryCache: ImageProgressMemoryCache
         key: ImageProgressMemoryCacheResizedKey,
         operation: @Sendable @escaping () async throws -> PlatformImage
     ) async throws -> PlatformImage {
-        try await resizedTask.run(
-            key: key,
-            operation: operation
-        )
+        try await resizedTask.run(key: key, operation: operation)
     }
 
     // MARK: Operation - Cancel
@@ -49,10 +43,7 @@ nonisolated open class DefaultImageProgressMemoryCache: ImageProgressMemoryCache
     open func cancel(
         key: ImageProgressMemoryCacheOriginalKey
     ) {
-        originalTask.reset(
-            key: key,
-            cancelForAllWaiters: true
-        )
+        originalTask.reset(key: key, cancelForAllWaiters: true)
     }
 
     /// Cancels in-flight resized image for all waiters.
@@ -62,17 +53,11 @@ nonisolated open class DefaultImageProgressMemoryCache: ImageProgressMemoryCache
     ) {
         if cancelAllSizes {
             for key in resizedTask.keys.filter({ $0.parameter == key.parameter }) {
-                resizedTask.reset(
-                    key: key,
-                    cancelForAllWaiters: true
-                )
+                resizedTask.reset(key: key, cancelForAllWaiters: true)
             }
 
         } else {
-            resizedTask.reset(
-                key: key,
-                cancelForAllWaiters: true
-            )
+            resizedTask.reset(key: key, cancelForAllWaiters: true)
         }
     }
 
@@ -82,15 +67,11 @@ nonisolated open class DefaultImageProgressMemoryCache: ImageProgressMemoryCache
         type: ImageProgressMemoryCacheCacheType
     ) {
         if type.contains(.original) {
-            originalTask.resetAll(
-                cancelForAllWaiters: true
-            )
+            originalTask.resetAll(cancelForAllWaiters: true)
         }
 
         if type.contains(.resized) {
-            resizedTask.resetAll(
-                cancelForAllWaiters: true
-            )
+            resizedTask.resetAll(cancelForAllWaiters: true)
         }
     }
 }

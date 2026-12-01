@@ -52,9 +52,7 @@ nonisolated public enum GenericState_OffOnPressed: Int, Sendable, CaseIterable {
 }
 
 /// Model containing generic state-bound values.
-@MemberwiseInitializable(
-    comment: "/// Initializes `GenericStateModel_OffOnPressed` with values."
-)
+@MemberwiseInitializable(comment: "/// Initializes `GenericStateModel_OffOnPressed` with values.")
 nonisolated public struct GenericStateModel_OffOnPressed<Value> {
     // MARK: Properties
     /// Off value.

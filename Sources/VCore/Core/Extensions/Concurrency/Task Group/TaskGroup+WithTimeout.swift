@@ -45,10 +45,7 @@ public func withTimeout<ResultType>(
 ) async throws -> ResultType
     where ResultType: Sendable
 {
-    try await withThrowingTaskGroup(
-        of: resultType,
-        isolation: isolation
-    ) { group in
+    try await withThrowingTaskGroup(of: resultType, isolation: isolation) { group in
         defer { group.cancelAll() }
 
         group.addTask {

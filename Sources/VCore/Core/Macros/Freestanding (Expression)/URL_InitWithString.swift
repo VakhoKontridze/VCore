@@ -14,7 +14,4 @@ public import Foundation
 @freestanding(expression)
 public macro url(
     _ urlString: String
-) -> URL = #externalMacro(
-    module: "VCoreMacrosImplementation",
-    type: "URLMacro_InitWithString"
-)
+) -> URL = #externalMacro(module: "VCoreMacrosImplementation", type: "URLMacro_InitWithString")

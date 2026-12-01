@@ -43,10 +43,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
             .flatMap { $0.elements } // Retrieves all cases from the same line
 
         // Macro expansion result
-        return memberResult(
-            expansionData: expansionData,
-            optionEnumCases: optionEnumCases
-        )
+        return memberResult(expansionData: expansionData, optionEnumCases: optionEnumCases)
     }
 
     private static func memberResult(
@@ -190,15 +187,16 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
             diagnose: diagnose
         )
 
-        let isNonIsolated: Bool = isNonIsolated(
-            declaration: declaration
-        )
+        let isNonIsolated: Bool = isNonIsolated(declaration: declaration)
 
         // Limits declaration to `struct`s
         guard
             let structDeclaration: StructDeclSyntax = declaration.as(StructDeclSyntax.self)
         else {
-            let error: RawStringError = .init("'OptionSetRepresentation' macro can only be applied to 'struct's")
+            let error: RawStringError = .init(
+                "'OptionSetRepresentation' macro can only be applied to 'struct's"
+            )
+
             if diagnose { context.addDiagnostics(from: error, node: declaration) }
             throw error
         }

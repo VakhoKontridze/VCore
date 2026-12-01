@@ -32,10 +32,7 @@ extension View {
                 loader.state.contentGate,
                 isEnabled: isEnabled,
                 perform: {
-                    loader.load(
-                        .onLoad,
-                        onError: onError
-                    )
+                    loader.load(.onLoad, onError: onError)
                 }
             )
     }

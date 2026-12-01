@@ -24,9 +24,7 @@ extension View {
     ) -> some View {
         self
             .background {
-                InterfaceOrientationReaderView(
-                    onChange: action
-                )
+                InterfaceOrientationReaderView(onChange: action)
                 .allowsHitTesting(false) // Avoids blocking gestures
             }
     }
@@ -45,9 +43,7 @@ private struct InterfaceOrientationReaderView: UIViewControllerRepresentable {
 
     // MARK: View Controller Representable
     func makeUIViewController(context: Context) -> _InterfaceOrientationReaderViewController {
-        .init(
-            onChange: onChange
-        )
+        .init(onChange: onChange)
     }
 
     func updateUIViewController(

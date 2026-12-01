@@ -34,9 +34,7 @@ nonisolated public enum GenericState_EnabledFocused: Int, Sendable, CaseIterable
 }
 
 /// Model containing generic state-bound values.
-@MemberwiseInitializable(
-    comment: "/// Initializes `GenericStateModel_EnabledFocused` with values."
-)
+@MemberwiseInitializable(comment: "/// Initializes `GenericStateModel_EnabledFocused` with values.")
 nonisolated public struct GenericStateModel_EnabledFocused<Value> {
     // MARK: Properties
     /// Enabled value.

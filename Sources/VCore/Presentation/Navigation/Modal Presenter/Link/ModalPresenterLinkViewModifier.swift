@@ -45,9 +45,7 @@ struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalCon
         self.modalContent = modalContent
         self._internalContext = State(
             wrappedValue: ModalPresenterInternalContextRegistrar.shared.resolve(
-                key: ModalPresenterInternalContextKey(
-                    link: link
-                )
+                key: ModalPresenterInternalContextKey(link: link)
             )
         )
     }
@@ -160,10 +158,7 @@ extension View {
                 link: link,
                 isPresented: isPresented,
             ) {
-                Modal(
-                    isPresented: isPresented,
-                    content: content
-                )
+                Modal(isPresented: isPresented, content: content)
             }
     }
 }

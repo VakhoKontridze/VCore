@@ -31,13 +31,15 @@ final class AlignedUICollectionViewFlowLayoutViewController:
             layout.minimumInteritemSpacing = 10
 
             layout.scrollDirection = .vertical
-            layout.sectionInset = UIEdgeInsets(top: 20, left: 0, bottom: 20, right: 0)
+            layout.sectionInset = UIEdgeInsets(
+                top: 20,
+                left: 0,
+                bottom: 20,
+                right: 0
+            )
         }
 
-        let collectionView: UICollectionView = .init(
-            frame: .zero,
-            collectionViewLayout: layout
-        )
+        let collectionView: UICollectionView = .init(frame: .zero, collectionViewLayout: layout)
 
         collectionView.translatesAutoresizingMaskIntoConstraints = false
 

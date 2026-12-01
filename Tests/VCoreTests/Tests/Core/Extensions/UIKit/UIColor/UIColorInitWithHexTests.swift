@@ -17,7 +17,12 @@ nonisolated final class UIColorInitWithHexTests {
     func testString() {
         #expect(
             UIColor(hex: "#007AFF") ==
-            UIColor(red: 0/255, green: 122/255, blue: 255/255, alpha: 1)
+            UIColor(
+                red: 0/255,
+                green: 122/255,
+                blue: 255/255,
+                alpha: 1
+            )
         )
 
         #expect(
@@ -27,7 +32,12 @@ nonisolated final class UIColorInitWithHexTests {
 
         #expect(
             UIColor(hex: "007AFF") ==
-            UIColor(red: 0/255, green: 122/255, blue: 255/255, alpha: 1)
+            UIColor(
+                red: 0/255,
+                green: 122/255,
+                blue: 255/255,
+                alpha: 1
+            )
         )
     }
 
@@ -35,12 +45,22 @@ nonisolated final class UIColorInitWithHexTests {
     func testUInt() {
         #expect(
             UIColor(hex: 0x007AFF) ==
-            UIColor(red: 0/255, green: 122/255, blue: 255/255, alpha: 1)
+            UIColor(
+                red: 0/255,
+                green: 122/255,
+                blue: 255/255,
+                alpha: 1
+            )
         )
 
         #expect(
             UIColor(hex: 0x000000007AFF) == // +0(6)
-            UIColor(red: 0/255, green: 122/255, blue: 255/255, alpha: 1)
+            UIColor(
+                red: 0/255,
+                green: 122/255,
+                blue: 255/255,
+                alpha: 1
+            )
         )
     }
 }

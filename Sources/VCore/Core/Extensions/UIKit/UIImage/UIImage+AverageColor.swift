@@ -61,7 +61,12 @@ nonisolated extension UIImage {
         let blue: CGFloat = .init(bitmap[2]) / 255
         let alpha: CGFloat = .init(bitmap[3]) / 255
 
-        return UIColor(red: red, green: green, blue: blue, alpha: alpha)
+        return UIColor(
+            red: red,
+            green: green,
+            blue: blue,
+            alpha: alpha
+        )
     }
 }
 

@@ -38,10 +38,7 @@ public macro MemberwiseInitializable(
     parameterDefaultValues: [String: MemberwiseInitializableParameterDefaultValue] = [:],
     excludedParameters: [String] = [],
     comment: String? = nil
-) = #externalMacro(
-    module: "VCoreMacrosImplementation",
-    type: "MemberwiseInitializableMacro"
-)
+) = #externalMacro(module: "VCoreMacrosImplementation", type: "MemberwiseInitializableMacro")
 
 /// Default parameter value in `MemberwiseInitializable`.
 nonisolated public enum MemberwiseInitializableParameterDefaultValue {

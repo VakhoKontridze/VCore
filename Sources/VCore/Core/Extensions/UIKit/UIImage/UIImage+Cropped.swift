@@ -33,10 +33,7 @@ nonisolated extension UIImage {
             defer { UIGraphicsEndImageContext() }
 
             draw(
-                in: CGRect(
-                    origin: .zero,
-                    size: size
-                )
+                in: CGRect(origin: .zero, size: size)
             )
 
             let normalizedImage: UIImage = UIGraphicsGetImageFromCurrentImageContext() ?? self
@@ -53,10 +50,7 @@ nonisolated extension UIImage {
 
             return renderer.image { _ in
                 draw(
-                    in: CGRect(
-                        origin: .zero,
-                        size: size
-                    )
+                    in: CGRect(origin: .zero, size: size)
                 )
             }
         }()
@@ -69,21 +63,14 @@ nonisolated extension UIImage {
 
             let croppedImage: CGImage = normalizedImage.cgImage?.cropping(
                 to: newRect.applying(
-                    CGAffineTransform(
-                        scaleX: scale,
-                        y: scale
-                    )
+                    CGAffineTransform(scaleX: scale, y: scale)
                 )
             )
         else {
             return self
         }
 
-        return UIImage(
-            cgImage: croppedImage,
-            scale: scale,
-            orientation: .up
-        )
+        return UIImage(cgImage: croppedImage, scale: scale, orientation: .up)
     }
 
     /// Returns `UIImage`cropped with size starting at the origin.
@@ -101,10 +88,7 @@ nonisolated extension UIImage {
         to newSize: CGSize
     ) -> UIImage {
         cropped(
-            to: CGRect(
-                origin: .zero,
-                size: newSize
-            )
+            to: CGRect(origin: .zero, size: newSize)
         )
     }
 }

@@ -47,11 +47,7 @@ extension UIView {
     ) {
         layer.cornerRadius = cornerRadius
         layer.cornerCurve = curve
-        applyShadow(
-            color: color,
-            radius: radius,
-            offset: offset
-        )
+        applyShadow(color: color, radius: radius, offset: offset)
     }
 }
 

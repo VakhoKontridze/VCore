@@ -96,22 +96,14 @@ nonisolated public struct GenericStateModel_EnabledPressedDisabled<Value> {
     public init(
         _ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>
     ) {
-        self.init(
-            enabled: model.enabled,
-            pressed: model.pressed,
-            disabled: model.disabled
-        )
+        self.init(enabled: model.enabled, pressed: model.pressed, disabled: model.disabled)
     }
 
     /// Initializes `GenericStateModel_EnabledPressedDisabled` with `GenericStateModel_EnabledPressedFocusedDisabled`.
     public init(
         _ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>
     ) {
-        self.init(
-            enabled: model.enabled,
-            pressed: model.pressed,
-            disabled: model.disabled
-        )
+        self.init(enabled: model.enabled, pressed: model.pressed, disabled: model.disabled)
     }
 
     // MARK: Map

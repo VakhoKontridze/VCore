@@ -165,7 +165,11 @@ nonisolated final class CodingKeysGenerationMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "'CKGProperty' macro can only be applied to variables", line: 3, column: 5)
+                DiagnosticSpec(
+                    message: "'CKGProperty' macro can only be applied to variables",
+                    line: 3,
+                    column: 5
+                )
             ],
             macros: macros
         )
@@ -186,7 +190,11 @@ nonisolated final class CodingKeysGenerationMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "Only one property declaration is allowed per line", line: 3, column: 5)
+                DiagnosticSpec(
+                    message: "Only one property declaration is allowed per line",
+                    line: 3,
+                    column: 5
+                )
             ],
             macros: macros
         )
@@ -244,7 +252,11 @@ nonisolated final class CodingKeysGenerationMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "'CKGProperty' macro can not be applied to computed properties", line: 3, column: 5)
+                DiagnosticSpec(
+                    message: "'CKGProperty' macro can not be applied to computed properties",
+                    line: 3,
+                    column: 5
+                )
             ],
             macros: macros
         )

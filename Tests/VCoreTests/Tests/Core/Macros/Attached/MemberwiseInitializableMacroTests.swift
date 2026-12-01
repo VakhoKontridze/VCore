@@ -299,7 +299,11 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "Only one property declaration is allowed per line", line: 3, column: 5)
+                DiagnosticSpec(
+                    message: "Only one property declaration is allowed per line",
+                    line: 3,
+                    column: 5
+                )
             ],
             macros: macros
         )
@@ -419,7 +423,11 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "Invalid 'externalParameterNames' parameter. 'b' is not a property of the declaration.", line: 1, column: 1)
+                DiagnosticSpec(
+                    message: "Invalid 'externalParameterNames' parameter. 'b' is not a property of the declaration.",
+                    line: 1,
+                    column: 1
+                )
             ],
             macros: macros
         )
@@ -533,7 +541,11 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "Invalid 'parameterDefaultValues' parameter. 'b' is not a property of the declaration.", line: 1, column: 1)
+                DiagnosticSpec(
+                    message: "Invalid 'parameterDefaultValues' parameter. 'b' is not a property of the declaration.",
+                    line: 1,
+                    column: 1
+                )
             ],
             macros: macros
         )
@@ -590,7 +602,11 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "'0' can not be used as a wildcard value", line: 1, column: 1)
+                DiagnosticSpec(
+                    message: "'0' can not be used as a wildcard value",
+                    line: 1,
+                    column: 1
+                )
             ],
             macros: macros
         )
@@ -639,7 +655,11 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "Invalid 'excludedParameters' parameter. 'b' is not a property of the declaration.", line: 1, column: 1)
+                DiagnosticSpec(
+                    message: "Invalid 'excludedParameters' parameter. 'b' is not a property of the declaration.",
+                    line: 1,
+                    column: 1
+                )
             ],
             macros: macros
         )
@@ -716,7 +736,11 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 nonisolated enum Model {}
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "'MemberwiseInitializable' macro cannot be applied to 'enum's", line: 1, column: 1)
+                DiagnosticSpec(
+                    message: "'MemberwiseInitializable' macro cannot be applied to 'enum's",
+                    line: 1,
+                    column: 1
+                )
             ],
             macros: macros
         )

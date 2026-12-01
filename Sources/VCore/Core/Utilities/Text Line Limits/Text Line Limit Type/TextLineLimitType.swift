@@ -28,11 +28,7 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
     public static func fixed(
         _ lineLimit: Int?
     ) -> Self {
-        .init(
-            .fixed(
-                lineLimit: lineLimit
-            )
-        )
+        .init(.fixed(lineLimit: lineLimit))
     }
 
     /// Fixed line limit with reserved space.
@@ -41,10 +37,7 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
         reservesSpace: Bool
     ) -> Self {
         .init(
-            .fixedSpaceReserved(
-                lineLimit: lineLimit,
-                reservesSpace: reservesSpace
-            )
+            .fixedSpaceReserved(lineLimit: lineLimit, reservesSpace: reservesSpace)
         )
     }
 
@@ -52,33 +45,21 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
     public static func partialRangeThrough(
         _ range: PartialRangeThrough<Int>
     ) -> Self {
-        .init(
-            .partialRangeThrough(
-                range: range
-            )
-        )
+        .init(.partialRangeThrough(range: range))
     }
 
     /// Partial range (from) line limit.
     public static func partialRangeFrom(
         _ range: PartialRangeFrom<Int>
     ) -> Self {
-        .init(
-            .partialRangeFrom(
-                range: range
-            )
-        )
+        .init(.partialRangeFrom(range: range))
     }
 
     /// Closed range line limit.
     public static func closedRange(
         _ range: ClosedRange<Int>
     ) -> Self {
-        .init(
-            .closedRange(
-                range: range
-            )
-        )
+        .init(.closedRange(range: range))
     }
 
     // MARK: Types

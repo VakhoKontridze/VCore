@@ -184,9 +184,7 @@ public final class ImageStore {
     public func originalImageFromMemoryCache(
         parameter: ImageRepositoryParameter
     ) -> PlatformImage? {
-        imageRepository.originalImageFromMemoryCache(
-            parameter: parameter
-        )
+        imageRepository.originalImageFromMemoryCache(parameter: parameter)
     }
 
     /// Returns resized image from memory cache, if present.
@@ -196,10 +194,7 @@ public final class ImageStore {
         parameter: ImageRepositoryParameter,
         size: CGSize
     ) -> PlatformImage? {
-        imageRepository.resizedImageFromMemoryCache(
-            parameter: parameter,
-            size: size
-        )
+        imageRepository.resizedImageFromMemoryCache(parameter: parameter, size: size)
     }
 
     // MARK: Memory Cache - Image
@@ -210,9 +205,7 @@ public final class ImageStore {
         parameter: ImageRepositoryParameter
     ) -> Image? {
         guard
-            let image: PlatformImage = originalImageFromMemoryCache(
-                parameter: parameter
-            )
+            let image: PlatformImage = originalImageFromMemoryCache(parameter: parameter)
         else {
             return nil
         }
@@ -234,10 +227,7 @@ public final class ImageStore {
         size: CGSize
     ) -> Image? {
         guard
-            let image: PlatformImage = resizedImageFromMemoryCache(
-                parameter: parameter,
-                size: size
-            )
+            let image: PlatformImage = resizedImageFromMemoryCache(parameter: parameter, size: size)
         else {
             return nil
         }
@@ -271,9 +261,7 @@ public final class ImageStore {
     public func deleteOriginalImageFromCache(
         parameter: ImageRepositoryParameter
     ) {
-        imageRepository.deleteOriginalImageFromCache(
-            parameter: parameter
-        )
+        imageRepository.deleteOriginalImageFromCache(parameter: parameter)
     }
 
     /// Deletes resized image from cache.

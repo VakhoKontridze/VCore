@@ -31,10 +31,7 @@ public struct AlertButton: AlertButtonProtocol {
     public func makeBody(
         animateOut: @escaping (/*completion*/ (() -> Void)?) -> Void
     ) -> AnyView {
-        Button(
-            title,
-            role: role
-        ) {
+        Button(title, role: role) {
             animateOut(/*completion: */action)
         }
         .disabled(!isEnabled)

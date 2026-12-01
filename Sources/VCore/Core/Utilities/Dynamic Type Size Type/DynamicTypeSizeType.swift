@@ -23,66 +23,42 @@ nonisolated public struct DynamicTypeSizeType: Equatable, Sendable {
     public static func fixed(
         _ size: DynamicTypeSize
     ) -> Self {
-        self.init(
-            .fixed(
-                size: size
-            )
-        )
+        self.init(.fixed(size: size))
     }
 
     /// Partial range (up to) `DynamicTypeSize`.
     public static func partialRangeUpTo(
         _ range: PartialRangeUpTo<DynamicTypeSize>
     ) -> Self {
-        self.init(
-            .partialRangeUpTo(
-                range: range
-            )
-        )
+        self.init(.partialRangeUpTo(range: range))
     }
 
     /// Partial range (through) `DynamicTypeSize`.
     public static func partialRangeThrough(
         _ range: PartialRangeThrough<DynamicTypeSize>
     ) -> Self {
-        self.init(
-            .partialRangeThrough(
-                range: range
-            )
-        )
+        self.init(.partialRangeThrough(range: range))
     }
 
     /// Partial range (from) `DynamicTypeSize`.
     public static func partialRangeFrom(
         _ range: PartialRangeFrom<DynamicTypeSize>
     ) -> Self {
-        self.init(
-            .partialRangeFrom(
-                range: range
-            )
-        )
+        self.init(.partialRangeFrom(range: range))
     }
 
     /// Range `DynamicTypeSize`.
     public static func range(
         _ range: Range<DynamicTypeSize>
     ) -> Self {
-        self.init(
-            .range(
-                range: range
-            )
-        )
+        self.init(.range(range: range))
     }
 
     /// Closed range `DynamicTypeSize`.
     public static func closedRange(
         _ range: ClosedRange<DynamicTypeSize>
     ) -> Self {
-        self.init(
-            .closedRange(
-                range: range
-            )
-        )
+        self.init(.closedRange(range: range))
     }
 
     // MARK: Types

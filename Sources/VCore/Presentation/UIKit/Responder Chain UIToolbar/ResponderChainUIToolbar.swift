@@ -107,10 +107,7 @@ open class ResponderChainUIToolbar: UIToolbar {
         self.appearance = appearance
 
         super.init(
-            frame: CGRect(
-                origin: .zero,
-                size: size
-            )
+            frame: CGRect(origin: .zero, size: size)
         )
 
         configure(appearance: appearance)
@@ -124,10 +121,7 @@ open class ResponderChainUIToolbar: UIToolbar {
         onDown: (() -> Void)?,
         onDone: (() -> Void)?
     ) {
-        self.init(
-            appearance: appearance,
-            size: size
-        )
+        self.init(appearance: appearance, size: size)
 
         self.onUp = onUp
         self.onDown = onDown

@@ -12,9 +12,7 @@ import Testing
 // Needs to run on `MainActor` to simulate real-life scenario.
 // `Task`s have `try?` to avoid `CancellationError` for testing purposes.
 
-@Suite(
-    .serialized
-)
+@Suite(.serialized)
 struct ManagedTaskTests {
     // MARK: Tests
     @Test
@@ -180,9 +178,7 @@ struct ManagedTaskTests {
             forAllWaiters: Bool = true,
             resetState: Bool = true
         ) {
-            repository.reset(
-                forAllWaiters: forAllWaiters
-            )
+            repository.reset(forAllWaiters: forAllWaiters)
 
             if resetState {
                 number = nil
@@ -211,9 +207,7 @@ struct ManagedTaskTests {
         func reset(
             forAllWaiters: Bool
         ) {
-            task.reset(
-                cancelForAllWaiters: forAllWaiters
-            )
+            task.reset(cancelForAllWaiters: forAllWaiters)
         }
     }
 }

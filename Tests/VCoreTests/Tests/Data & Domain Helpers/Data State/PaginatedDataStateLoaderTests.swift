@@ -312,11 +312,7 @@ struct PaginatedDataStateLoaderTests {
                 request: "all",
                 pageSize: PaginatedDataStateLoaderTests.pageSize,
                 fetch: { [self] (request, cursor, limit) in
-                    try await fetch(
-                        request: request,
-                        cursor: cursor,
-                        limit: limit
-                    )
+                    try await fetch(request: request, cursor: cursor, limit: limit)
                 }
             )
         }

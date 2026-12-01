@@ -34,17 +34,12 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             return []
         }
 
-        let isNonIsolated: Bool = isNonIsolated(
-            declaration: declaration
-        )
+        let isNonIsolated: Bool = isNonIsolated(declaration: declaration)
 
         // Raw type parameter
         let rawType: String?
         do {
-            rawType = try rawTypeParameter(
-                attribute: node,
-                context: context
-            )
+            rawType = try rawTypeParameter(attribute: node, context: context)
         } catch {
             return []
         }
@@ -52,10 +47,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         // Conformances parameters
         let conformances: [String]
         do {
-            conformances = try conformancesParameter(
-                attribute: node,
-                context: context
-            )
+            conformances = try conformancesParameter(attribute: node, context: context)
         } catch {
             return []
         }
@@ -64,7 +56,10 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         guard
             declaration.is(EnumDeclSyntax.self)
         else {
-            let error: RawStringError = .init("'CaseNameGeneration' macro can only be applied to 'enum's")
+            let error: RawStringError = .init(
+                "'CaseNameGeneration' macro can only be applied to 'enum's"
+            )
+
             context.addDiagnostics(from: error, node: declaration)
             return []
         }
@@ -317,11 +312,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             let caseName: String = element.name.trimmedDescription
 
             // Result
-            result.append(
-                CaseData(
-                    name: caseName
-                )
-            )
+            result.append(CaseData(name: caseName))
         }
 
         // Result

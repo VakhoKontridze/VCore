@@ -20,11 +20,7 @@ extension View {
     public func stableRefreshable(
         action: @escaping () async -> Void
     ) -> some View {
-        modifier(
-            StableRefreshableModifier(
-                action: action
-            )
-        )
+        modifier(StableRefreshableModifier(action: action))
     }
 }
 

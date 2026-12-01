@@ -24,11 +24,7 @@ nonisolated struct DateAgeTests {
     func testValidDate() throws {
         let birthDate: Date = try #require(
             Calendar.current.date(
-                from: DateComponents(
-                    year: 1_970,
-                    month: 1,
-                    day: 1
-                )
+                from: DateComponents(year: 1_970, month: 1, day: 1)
             )
         )
 

@@ -72,11 +72,7 @@ nonisolated public struct GenericStateSurfaceStyle<Colors> {
     public static func color(
         _ colors: Colors
     ) -> Self {
-        .init(
-            .color(
-                colors: colors
-            )
-        )
+        .init(.color(colors: colors))
     }
 
     /// Liquid Glass surface.
@@ -85,11 +81,7 @@ nonisolated public struct GenericStateSurfaceStyle<Colors> {
     public static func glass(
         _ configuration: GlassConfiguration = .regular
     ) -> Self {
-        .init(
-            .glass(
-                configuration: configuration
-            )
-        )
+        .init(.glass(configuration: configuration))
     }
 
     // MARK: Mapping
@@ -100,9 +92,7 @@ nonisolated public struct GenericStateSurfaceStyle<Colors> {
         switch storage {
         case .color(let colors):
             SurfaceStyle(
-                .color(
-                    color: resolveColor(colors)
-                )
+                .color(color: resolveColor(colors))
             )
 
         case .glass(let configuration):
@@ -137,22 +127,14 @@ nonisolated public struct GenericStateSurfaceStyle<Colors> {
 
         /// Regular glass.
         public static var regular: Self {
-            .init(
-                variant: .regular,
-                tintColors: nil,
-                isInteractive: false
-            )
+            .init(variant: .regular, tintColors: nil, isInteractive: false)
         }
 
         /// Clear glass.
         ///
         /// Content should remain legible by adding a dimming layer beneath the glass.
         public static var clear: Self {
-            .init(
-                variant: .clear,
-                tintColors: nil,
-                isInteractive: false
-            )
+            .init(variant: .clear, tintColors: nil, isInteractive: false)
         }
 
         // MARK: Configuration

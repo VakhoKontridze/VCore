@@ -16,7 +16,13 @@ nonisolated struct NSColorRGBAValuesTests {
     @Test
     func testValues() {
         #expect(
-            NSColor(red: 0.1, green: 0.2, blue: 0.3, alpha: 0.4).rgbaValues ==
+            NSColor(
+                red: 0.1,
+                green: 0.2,
+                blue: 0.3,
+                alpha: 0.4
+            )
+            .rgbaValues ==
             (0.1, 0.2, 0.3, 0.4)
         )
     }
@@ -24,7 +30,13 @@ nonisolated struct NSColorRGBAValuesTests {
     @Test
     func testComponents() {
         #expect(
-            NSColor(red: 10.0/255, green: 20.0/255, blue: 30.0/255, alpha: 0.5).rgbaComponents ==
+            NSColor(
+                red: 10.0/255,
+                green: 20.0/255,
+                blue: 30.0/255,
+                alpha: 0.5
+            )
+            .rgbaComponents ==
             (10, 20, 30, 0.5)
         )
     }

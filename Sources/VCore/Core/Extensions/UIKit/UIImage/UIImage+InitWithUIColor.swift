@@ -29,10 +29,7 @@ nonisolated extension UIImage {
         color.setFill()
 
         UIRectFill(
-            CGRect(
-                origin: .zero,
-                size: size
-            )
+            CGRect(origin: .zero, size: size)
         )
 
         guard let cgImage: CGImage = UIGraphicsGetImageFromCurrentImageContext()?.cgImage else { return nil }
@@ -40,18 +37,13 @@ nonisolated extension UIImage {
 
 #else
 
-        let renderer: UIGraphicsImageRenderer = .init(
-            size: size
-        )
+        let renderer: UIGraphicsImageRenderer = .init(size: size)
 
         let renderedImage: UIImage = renderer.image { _ in
             color.setFill()
 
             UIRectFill(
-                CGRect(
-                    origin: .zero,
-                    size: size
-                )
+                CGRect(origin: .zero, size: size)
             )
         }
 

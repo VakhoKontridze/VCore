@@ -14,9 +14,7 @@ import OSLog
 nonisolated open class DefaultKeychainService: KeychainService, @unchecked Sendable {
     // MARK: Properties - Singleton
     /// Shared instance of `DefaultKeychainService` that uses `default` configuration.
-    public static let shared: DefaultKeychainService = .init(
-        configuration: .default
-    )
+    public static let shared: DefaultKeychainService = .init(configuration: .default)
 
     // MARK: Properties - Configuration
     /// Configuration.
@@ -126,10 +124,7 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
     open func deleteData(
         key: String
     ) throws {
-        try deleteData(
-            key: key,
-            logsError: true
-        )
+        try deleteData(key: key, logsError: true)
     }
 
     private func deleteData(
@@ -183,19 +178,14 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
             throw KeychainServiceError.failedToSet
         }
 
-        try setData(
-            key: key,
-            value: data
-        )
+        try setData(key: key, value: data)
     }
 
     /// Deletes `Codable` associated with the key.
     open func deleteCodable(
         key: String
     ) throws {
-        try deleteData(
-            key: key
-        )
+        try deleteData(key: key)
     }
 
     // MARK: Subscript

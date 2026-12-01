@@ -367,7 +367,11 @@ nonisolated final class CaseNameGenerationMacroTests: XCTestCase {
                 nonisolated struct Model {}
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "'CaseNameGeneration' macro can only be applied to 'enum's", line: 1, column: 1)
+                DiagnosticSpec(
+                    message: "'CaseNameGeneration' macro can only be applied to 'enum's",
+                    line: 1,
+                    column: 1
+                )
             ],
             macros: macros
         )

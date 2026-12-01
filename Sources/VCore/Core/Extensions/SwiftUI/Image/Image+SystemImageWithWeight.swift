@@ -69,10 +69,7 @@ nonisolated extension Image {
                 accessibilityDescription: nil
             )?
             .withSymbolConfiguration(
-                NSImage.SymbolConfiguration(
-                    pointSize: NSFont.systemFontSize,
-                    weight: weight
-                )
+                NSImage.SymbolConfiguration(pointSize: NSFont.systemFontSize, weight: weight)
             )
         else {
             return nil

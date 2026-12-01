@@ -68,9 +68,7 @@ nonisolated public final class CachedManagedTask<Success>: Sendable where Succes
         cancelForAllWaiters: Bool,
         clearCache: Bool
     ) {
-        task.reset(
-            cancelForAllWaiters: cancelForAllWaiters
-        )
+        task.reset(cancelForAllWaiters: cancelForAllWaiters)
 
         if clearCache {
             lock.withLock { state in

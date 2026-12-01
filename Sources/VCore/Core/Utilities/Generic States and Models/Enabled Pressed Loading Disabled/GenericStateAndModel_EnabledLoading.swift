@@ -34,9 +34,7 @@ nonisolated public enum GenericState_EnabledLoading: Int, Sendable, CaseIterable
 }
 
 /// Model containing generic state-bound values.
-@MemberwiseInitializable(
-    comment: "/// Initializes `GenericStateModel_EnabledLoading` with values."
-)
+@MemberwiseInitializable(comment: "/// Initializes `GenericStateModel_EnabledLoading` with values.")
 nonisolated public struct GenericStateModel_EnabledLoading<Value> {
     // MARK: Properties
     /// Enabled value.

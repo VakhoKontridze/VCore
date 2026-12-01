@@ -60,10 +60,7 @@ nonisolated extension UIImage {
         let format: UIGraphicsImageRendererFormat = .init()
         format.scale = scale
 
-        let renderer: UIGraphicsImageRenderer = .init(
-            size: newRect.size,
-            format: format
-        )
+        let renderer: UIGraphicsImageRenderer = .init(size: newRect.size, format: format)
 
         return renderer.image { context in
             let cgContext: CGContext = context.cgContext
@@ -94,10 +91,7 @@ nonisolated extension UIImage {
         byRadians radians: CGFloat
     ) -> UIImage? {
         rotated(
-            by: Measurement(
-                value: radians,
-                unit: .radians
-            )
+            by: Measurement(value: radians, unit: .radians)
         )
     }
 
@@ -110,10 +104,7 @@ nonisolated extension UIImage {
         byDegrees degrees: CGFloat
     ) -> UIImage? {
         rotated(
-            by: Measurement(
-                value: degrees,
-                unit: .degrees
-            )
+            by: Measurement(value: degrees, unit: .degrees)
         )
     }
 }

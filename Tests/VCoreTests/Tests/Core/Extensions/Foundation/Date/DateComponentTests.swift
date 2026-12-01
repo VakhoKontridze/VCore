@@ -15,9 +15,7 @@ nonisolated struct DateComponentTests {
     func testComponent() throws {
         let dateComponents: DateComponents = .init(year: 1_970, month: 1, day: 1)
 
-        let date: Date = try #require(
-            Calendar.current.date(from: dateComponents)
-        )
+        let date: Date = try #require(Calendar.current.date(from: dateComponents))
 
         #expect(date.component(.year) == dateComponents.year)
         #expect(date.component(.month) == dateComponents.month)
@@ -28,9 +26,7 @@ nonisolated struct DateComponentTests {
     func testComponents() throws {
         let dateComponents: DateComponents = .init(year: 1_970, month: 1, day: 1)
 
-        let date: Date = try #require(
-            Calendar.current.date(from: dateComponents)
-        )
+        let date: Date = try #require(Calendar.current.date(from: dateComponents))
 
         #expect(
             date.components([.year, .month, .day]) ==

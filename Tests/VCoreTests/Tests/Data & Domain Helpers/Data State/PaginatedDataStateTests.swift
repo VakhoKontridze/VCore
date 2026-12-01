@@ -86,10 +86,7 @@ struct PaginatedDataStateTests {
         state.nextPageState = .loading
         state.total = 10
 
-        state.reset(
-            resetSuccess: false,
-            resetTotal: false
-        )
+        state.reset(resetSuccess: false, resetTotal: false)
 
         #expect(state.success == [1])
         #expect(state.fetchSource == nil)

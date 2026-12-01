@@ -15,9 +15,6 @@ nonisolated extension CGSize {
     public init(
         dimension: CGFloat
     ) {
-        self.init(
-            width: dimension,
-            height: dimension
-        )
+        self.init(width: dimension, height: dimension)
     }
 }

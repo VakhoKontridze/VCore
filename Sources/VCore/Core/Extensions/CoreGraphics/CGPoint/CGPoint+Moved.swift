@@ -16,10 +16,7 @@ nonisolated extension CGPoint {
     public func movedLeft(
         withValue value: CGFloat
     ) -> CGPoint {
-        .init(
-            x: x - value,
-            y: y
-        )
+        .init(x: x - value, y: y)
     }
 
     /// Moves `CGPoint` left with a given constant.
@@ -43,10 +40,7 @@ nonisolated extension CGPoint {
     public func movedRight(
         withValue value: CGFloat
     ) -> CGPoint {
-        .init(
-            x: x + value,
-            y: y
-        )
+        .init(x: x + value, y: y)
     }
 
     /// Moves `CGPoint` right with a given constant.
@@ -70,10 +64,7 @@ nonisolated extension CGPoint {
     public func movedUp(
         withValue value: CGFloat
     ) -> CGPoint {
-        .init(
-            x: x,
-            y: y - value
-        )
+        .init(x: x, y: y - value)
     }
 
     /// Moves `CGPoint` up with a given constant.
@@ -97,10 +88,7 @@ nonisolated extension CGPoint {
     public func movedDown(
         withValue value: CGFloat
     ) -> CGPoint {
-        .init(
-            x: x,
-            y: y + value
-        )
+        .init(x: x, y: y + value)
     }
 
     /// Moves `CGPoint` down with a given constant.

@@ -21,20 +21,13 @@ nonisolated extension NSImage {
     public func byPreparingForDisplay() -> NSImage? {
         guard
             representations.contains(where: { $0.pixelsWide > 0 && $0.pixelsHigh > 0 }),
-            let cgImage: CGImage = cgImage(
-                forProposedRect: nil,
-                context: nil,
-                hints: nil
-            ),
+            let cgImage: CGImage = cgImage(forProposedRect: nil, context: nil, hints: nil),
             let decodedCGImage: CGImage = cgImage.decoded()
         else {
             return nil
         }
 
-        let image: NSImage = .init(
-            cgImage: decodedCGImage,
-            size: size
-        )
+        let image: NSImage = .init(cgImage: decodedCGImage, size: size)
         image.isTemplate = isTemplate
 
         return image

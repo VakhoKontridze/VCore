@@ -114,18 +114,12 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
     ) -> AnyLayout {
         if isHorizontal {
             AnyLayout(
-                HStackLayout(
-                    alignment: alignmentVertical,
-                    spacing: spacing
-                )
+                HStackLayout(alignment: alignmentVertical, spacing: spacing)
             )
 
         } else {
             AnyLayout(
-                VStackLayout(
-                    alignment: alignmentHorizontal,
-                    spacing: spacing
-                )
+                VStackLayout(alignment: alignmentHorizontal, spacing: spacing)
             )
         }
     }

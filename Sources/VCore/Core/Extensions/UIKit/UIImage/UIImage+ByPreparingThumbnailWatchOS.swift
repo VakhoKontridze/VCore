@@ -48,11 +48,7 @@ nonisolated extension UIImage {
             return nil
         }
 
-        return UIImage(
-            cgImage: scaledCGImage,
-            scale: scale,
-            orientation: imageOrientation
-        )
+        return UIImage(cgImage: scaledCGImage, scale: scale, orientation: imageOrientation)
     }
 }
 

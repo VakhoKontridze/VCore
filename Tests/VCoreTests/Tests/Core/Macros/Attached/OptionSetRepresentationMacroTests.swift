@@ -85,7 +85,11 @@ nonisolated final class OptionSetRepresentationMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "'OptionSetRepresentation' macro can only be applied to 'struct's", line: 1, column: 1)
+                DiagnosticSpec(
+                    message: "'OptionSetRepresentation' macro can only be applied to 'struct's",
+                    line: 1,
+                    column: 1
+                )
             ],
             macros: macros
         )
@@ -198,7 +202,11 @@ nonisolated final class OptionSetRepresentationMacroTests: XCTestCase {
                 nonisolated struct Gender {}
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "Options 'enum' listing all the options not found", line: 1, column: 1)
+                DiagnosticSpec(
+                    message: "Options 'enum' listing all the options not found",
+                    line: 1,
+                    column: 1
+                )
             ],
             macros: macros
         )
@@ -225,7 +233,11 @@ nonisolated final class OptionSetRepresentationMacroTests: XCTestCase {
                 }
                 """,
             diagnostics: [
-                DiagnosticSpec(message: "Options 'enum' doesn't have a raw type", line: 3, column: 5)
+                DiagnosticSpec(
+                    message: "Options 'enum' doesn't have a raw type",
+                    line: 3,
+                    column: 5
+                )
             ],
             macros: macros
         )

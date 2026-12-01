@@ -55,9 +55,7 @@ nonisolated extension Binding<GenericState_OffOn> {
 }
 
 /// Model containing generic state-bound values.
-@MemberwiseInitializable(
-    comment: "/// Initializes `GenericStateModel_OffOn` with values."
-)
+@MemberwiseInitializable(comment: "/// Initializes `GenericStateModel_OffOn` with values.")
 nonisolated public struct GenericStateModel_OffOn<Value> {
     // MARK: Properties
     /// Off value.
@@ -108,30 +106,21 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
     public init(
         _ model: GenericStateModel_OffOnDisabled<Value>
     ) {
-        self.init(
-            off: model.off,
-            on: model.on
-        )
+        self.init(off: model.off, on: model.on)
     }
 
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnPressed`.
     public init(
         _ model: GenericStateModel_OffOnPressed<Value>
     ) {
-        self.init(
-            off: model.off,
-            on: model.on
-        )
+        self.init(off: model.off, on: model.on)
     }
 
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnPressedDisabled`.
     public init(
         _ model: GenericStateModel_OffOnPressedDisabled<Value>
     ) {
-        self.init(
-            off: model.off,
-            on: model.on
-        )
+        self.init(off: model.off, on: model.on)
     }
 
     // MARK: Map

@@ -38,7 +38,12 @@ nonisolated extension CGImage {
 
         context.draw(
             self,
-            in: CGRect(x: 0, y: 0, width: width, height: height)
+            in: CGRect(
+                x: 0,
+                y: 0,
+                width: width,
+                height: height
+            )
         )
 
         return context.makeImage()

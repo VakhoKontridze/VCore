@@ -18,7 +18,4 @@ public macro color(
     _ colorSpace: Color.RGBColorSpace = .sRGB,
     hex uInt: UInt,
     opacity: CGFloat = 1
-) -> Color = #externalMacro(
-    module: "VCoreMacrosImplementation",
-    type: "ColorMacro_InitWithHexUInt"
-)
+) -> Color = #externalMacro(module: "VCoreMacrosImplementation", type: "ColorMacro_InitWithHexUInt")

@@ -73,11 +73,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         image: PlatformImage
     ) {
         queue.sync(flags: .barrier) {
-            originalCache.setObject(
-                image,
-                forKey: key,
-                cost: image.cacheCost
-            )
+            originalCache.setObject(image, forKey: key, cost: image.cacheCost)
             originalCacheKeys.insert(key)
         }
     }
@@ -88,11 +84,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         image: PlatformImage
     ) {
         queue.sync(flags: .barrier) {
-            resizedCache.setObject(
-                image,
-                forKey: key,
-                cost: image.cacheCost
-            )
+            resizedCache.setObject(image, forKey: key, cost: image.cacheCost)
             resizedCacheKeys.insert(key)
         }
     }
@@ -156,20 +148,14 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         queue.sync(flags: .barrier) {
             if
                 let image: PlatformImage = originalCache.object(
-                    forKey: ImageMemoryCacheOriginalKey(
-                        parameter: sourceParameter
-                    )
+                    forKey: ImageMemoryCacheOriginalKey(parameter: sourceParameter)
                 )
             {
                 let destinationKey: ImageMemoryCacheOriginalKey = .init(
                     parameter: destinationParameter
                 )
 
-                originalCache.setObject(
-                    image,
-                    forKey: destinationKey,
-                    cost: image.cacheCost
-                )
+                originalCache.setObject(image, forKey: destinationKey, cost: image.cacheCost)
                 originalCacheKeys.insert(destinationKey)
             }
 
@@ -188,11 +174,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
                     height: sourceKey.height
                 )
 
-                resizedCache.setObject(
-                    image,
-                    forKey: destinationKey,
-                    cost: image.cacheCost
-                )
+                resizedCache.setObject(image, forKey: destinationKey, cost: image.cacheCost)
                 resizedCacheKeys.insert(destinationKey)
             }
         }

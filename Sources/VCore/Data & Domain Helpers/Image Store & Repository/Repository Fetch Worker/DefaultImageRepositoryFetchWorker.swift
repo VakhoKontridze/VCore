@@ -34,9 +34,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
     open func fetchImage(
         data: Data
     ) async throws -> PlatformImage {
-        try makeImage(
-            data: data
-        )
+        try makeImage(data: data)
     }
 
     open func fetchAssetImage(

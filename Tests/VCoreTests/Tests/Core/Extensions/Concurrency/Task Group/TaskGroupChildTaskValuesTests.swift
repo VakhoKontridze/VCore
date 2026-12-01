@@ -27,9 +27,7 @@ nonisolated struct TaskGroupChildTaskValuesTests {
                 group.addTask {
                     try? await Task.sleep(for: .milliseconds(100))
 
-                    return Item(
-                        value: url.absoluteString
-                    )
+                    return Item(value: url.absoluteString)
                 }
             }
 
@@ -57,9 +55,7 @@ nonisolated struct TaskGroupChildTaskValuesTests {
                 group.addTask {
                     try? await Task.sleep(for: .milliseconds(100))
 
-                    return Item(
-                        value: url.absoluteString
-                    )
+                    return Item(value: url.absoluteString)
                 }
             }
 

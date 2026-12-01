@@ -46,10 +46,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
             return success
         }
 
-        let success: Success = try await task.run(
-            key: key,
-            operation: operation
-        )
+        let success: Success = try await task.run(key: key, operation: operation)
         try Task.checkCancellation()
 
         lock.withLock { state in
@@ -85,10 +82,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
         cancelForAllWaiters: Bool,
         clearCache: Bool
     ) {
-        task.reset(
-            key: key,
-            cancelForAllWaiters: cancelForAllWaiters
-        )
+        task.reset(key: key, cancelForAllWaiters: cancelForAllWaiters)
 
         if clearCache {
             lock.withLock { state in
@@ -105,9 +99,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
         cancelForAllWaiters: Bool,
         clearCache: Bool
     ) {
-        task.resetAll(
-            cancelForAllWaiters: cancelForAllWaiters
-        )
+        task.resetAll(cancelForAllWaiters: cancelForAllWaiters)
 
         if clearCache {
             lock.withLock { state in

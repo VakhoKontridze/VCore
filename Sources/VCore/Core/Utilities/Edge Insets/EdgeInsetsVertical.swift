@@ -8,9 +8,7 @@
 public import SwiftUI
 
 /// Edge insets containing `top` and `bottom` values.
-@MemberwiseInitializable(
-    comment: "/// Initializes `EdgeInsetsVertical` with values."
-)
+@MemberwiseInitializable(comment: "/// Initializes `EdgeInsetsVertical` with values.")
 nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
     // MARK: Properties - Base
     /// Top value.
@@ -78,20 +76,14 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
     public func insetBy(
         top topInset: CGFloat
     ) -> Self {
-        .init(
-            top: top + topInset,
-            bottom: bottom
-        )
+        .init(top: top + topInset, bottom: bottom)
     }
 
     /// Insets `EdgeInsetsVertical` by a given bottom value.
     public func insetBy(
         bottom bottomInset: CGFloat
     ) -> Self {
-        .init(
-            top: top,
-            bottom: bottom + bottomInset
-        )
+        .init(top: top, bottom: bottom + bottomInset)
     }
 
     // MARK: Operators

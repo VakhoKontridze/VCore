@@ -47,10 +47,7 @@ public struct TouchSensitiveContainer<Content>: View where Content: View {
     @Environment(\.isEnabled) private var isEnabled: Bool
     @State private var isPressed: Bool = false
     private var internalState: TouchSensitiveContainerInternalState {
-        .init(
-            isEnabled: isEnabled,
-            isPressed: isPressed
-        )
+        .init(isEnabled: isEnabled, isPressed: isPressed)
     }
 
     // MARK: Properties - Action

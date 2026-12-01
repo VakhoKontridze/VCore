@@ -54,9 +54,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
 
         self._internalContext = State(
             wrappedValue: ModalPresenterInternalContextRegistrar.shared.resolve(
-                key: ModalPresenterInternalContextKey(
-                    root: root
-                )
+                key: ModalPresenterInternalContextKey(root: root)
             )
         )
 
@@ -211,9 +209,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
             id: presentationData.link.linkID,
             appearance: presentationData.appearance,
             view: presentationData.view,
-            context: ModalPresenterContext(
-                link: presentationData.link
-            )
+            context: ModalPresenterContext(link: presentationData.link)
         )
 
         modals.append(modal)
