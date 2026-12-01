@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Draws `SurfaceStyle` behind the `View`, within shape.
     ///
     /// Content is not clipped to shape.

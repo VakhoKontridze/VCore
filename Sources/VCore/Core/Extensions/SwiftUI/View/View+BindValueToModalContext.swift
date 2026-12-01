@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Binds value to modal context by applying an empty `onChange` modifier to the value.
     ///
     /// Can be used to avoid using `Binding` modifiers when presenting modals.

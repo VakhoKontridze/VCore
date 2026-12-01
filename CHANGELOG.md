@@ -23,6 +23,7 @@ Core - Extensions
 
 - `ProcessInfo.isTestsRun` property is added, that indicates if process is running for tests, when `XCTestConfigurationFilePath` is set
 - `withTimeout(of:isolation:timeout:timeoutError:operation:)` now reports a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
+- `View` extension methods are now main-actor isolated, inheriting isolation from `View`, instead of being marked `nonisolated`
 
 Core - Services
 

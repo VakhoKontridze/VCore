@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Draws `GenericStateSurfaceStyle` behind the `View`, within shape, with colors resolved for state.
     ///
     /// Content is not clipped to shape.

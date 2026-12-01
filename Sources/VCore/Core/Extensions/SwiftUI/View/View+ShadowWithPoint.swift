@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Adds a shadow to this view.
     ///
     ///     var body: some View {

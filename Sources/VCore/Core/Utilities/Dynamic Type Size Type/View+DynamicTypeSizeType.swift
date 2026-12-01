@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Sets `DynamicTypeSize` based on `DynamicTypeSizeType`.
     ///
     ///     var body: some View {

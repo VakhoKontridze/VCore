@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Sets line limit based on `TextLineLimitType`.
     ///
     ///     var body: some View {

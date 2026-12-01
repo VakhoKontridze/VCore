@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Constrains `View`'s dimensions to the specified aspect ratio without stretching it.
     ///
     ///     Image("Image")

@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Adds an action to be performed when size from nested child changed.
     ///
     /// Can be used for wrapping `TabView` to it's content.

@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Applies a transformation to a `View`.
     ///
     /// This method should be used with caution, since any changes to the condition will cause view state to be reset.

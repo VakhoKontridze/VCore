@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Adds a specific padding amount to each edge of `View` from `EdgeInsetsAxis`.
     ///
     ///     let insets: EdgeInsetsAxis = .init(

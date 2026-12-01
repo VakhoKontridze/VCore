@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Adds an action to be performed when a value, created from a `GeometryProxy`, changes.
     ///
     ///     var body: some View {

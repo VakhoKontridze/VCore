@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Wraps `View` with a type eraser.
     ///
     ///     Color.accentColor.eraseToAnyView()

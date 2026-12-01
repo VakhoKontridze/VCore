@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-nonisolated extension View {
+extension View {
     /// Adds a shadow to the `View` with parameters.
     ///
     ///     let parameters: SwiftUIDropShadowParameters = .init(
