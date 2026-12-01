@@ -53,7 +53,7 @@ public func fetchDataState<Object, Success>(
             success = try await fetch()
             try Task.checkCancellation()
 
-        } catch let error as CancellationError {
+        } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
             // A reset followed by a write-through, or a refresh, leaves a state that this cancelled run doesn't own
             if
                 case .loading = object[keyPath: state]
@@ -61,7 +61,7 @@ public func fetchDataState<Object, Success>(
                 object[keyPath: state] = .idle
             }
 
-            throw error
+            throw CancellationError()
 
         } catch {
             // A failed refresh keeps the value already shown. The caller still gets the error to report.
@@ -125,7 +125,7 @@ public func fetchDataState<Object, Key, Success>(
             success = try await fetch()
             try Task.checkCancellation()
 
-        } catch let error as CancellationError {
+        } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
             // A reset followed by a write-through, or a refresh, leaves a state that this cancelled run doesn't own
             if
                 case .loading = object[keyPath: states][key]
@@ -133,7 +133,7 @@ public func fetchDataState<Object, Key, Success>(
                 object[keyPath: states][key] = .idle
             }
 
-            throw error
+            throw CancellationError()
 
         } catch {
             // A failed refresh keeps the value already shown. The caller still gets the error to report.

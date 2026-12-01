@@ -22,6 +22,7 @@ API
 Core - Extensions
 
 - `ProcessInfo.isTestsRun` property is added, that indicates if process is running for tests, when `XCTestConfigurationFilePath` is set
+- `withTimeout(of:isolation:timeout:timeoutError:operation:)` now reports a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
 
 Core - Services
 
@@ -42,6 +43,7 @@ Core - Utilities
 - `UnknownCaseRepresentable` is added, that marks a domain `enum` with an `unknown` case, with `isUnknown` and `knownCases` properties
 - `Decoder.containsUnknownKeys(knownKeys:type:)` method is added, that indicates if keyed container holds keys this build doesn't know
 - `ManagedTask.run(operation:)` and `KeyedManagedTask.run(key:operation:)` now throw `CancellationError` for a cancelled waiter, or after a reset cancels the operation, instead of returning the shared result
+- `ManagedTask`, `KeyedManagedTask`, `CachedManagedTask`, and `CachedKeyedManagedTask` now report a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
 
 Data & Domain Helpers
 

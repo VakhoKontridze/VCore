@@ -49,7 +49,12 @@ public func withTimeout<ResultType>(
         defer { group.cancelAll() }
 
         group.addTask {
-            try await operation()
+            do {
+                return try await operation()
+
+            } catch let error as URLError where error.code == .cancelled {
+                throw CancellationError() // URLSession's cancellation, from an `operation` that bypasses the network layer
+            }
         }
 
         group.addTask {

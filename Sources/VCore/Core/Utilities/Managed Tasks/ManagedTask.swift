@@ -46,8 +46,14 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
                         }
                     }
 
-                    let success: Success = try await operation()
-                    try Task.checkCancellation()
+                    let success: Success
+                    do {
+                        success = try await operation()
+                        try Task.checkCancellation()
+
+                    } catch let error as URLError where error.code == .cancelled {
+                        throw CancellationError() // URLSession's cancellation, from an `operation` that bypasses the network layer
+                    }
 
                     return success
                 }

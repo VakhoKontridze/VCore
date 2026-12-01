@@ -106,7 +106,7 @@ public final class QueryDataStateLoader<Value> {
                 value = try await operation()
                 try Task.checkCancellation()
 
-            } catch is CancellationError {
+            } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
                 return // Superseded or cancelled. Superseding caller owns `state`.
 
             } catch {
@@ -151,12 +151,12 @@ public final class QueryDataStateLoader<Value> {
             value = try await operation()
             try Task.checkCancellation()
 
-        } catch let error as CancellationError {
+        } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
             if token == activeToken {
                 state = .idle
             }
 
-            throw error
+            throw CancellationError()
 
         } catch {
             if
