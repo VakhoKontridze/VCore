@@ -27,7 +27,9 @@ extension UIViewController {
     ///         }
     ///     }
     ///
-    public func presentAlert(parameters: UIAlertParameters) {
+    public func presentAlert(
+        parameters: UIAlertParameters
+    ) {
         present(
             UIAlertController(parameters: parameters),
             animated: true,

@@ -15,7 +15,9 @@ nonisolated extension Image {
     ///         Image(data: data)
     ///     }
     ///
-    public init(data: Data) {
+    public init(
+        data: Data
+    ) {
 #if canImport(UIKit)
 
         if let uiImage: UIImage = .init(data: data) {

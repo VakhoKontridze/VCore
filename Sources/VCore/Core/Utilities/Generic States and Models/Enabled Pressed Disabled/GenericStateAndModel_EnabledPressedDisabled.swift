@@ -93,7 +93,9 @@ nonisolated public struct GenericStateModel_EnabledPressedDisabled<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_EnabledPressedDisabled` with `GenericStateModel_EnabledPressedLoadingDisabled`.
-    public init(_ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>
+    ) {
         self.init(
             enabled: model.enabled,
             pressed: model.pressed,
@@ -102,7 +104,9 @@ nonisolated public struct GenericStateModel_EnabledPressedDisabled<Value> {
     }
 
     /// Initializes `GenericStateModel_EnabledPressedDisabled` with `GenericStateModel_EnabledPressedFocusedDisabled`.
-    public init(_ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>
+    ) {
         self.init(
             enabled: model.enabled,
             pressed: model.pressed,
@@ -131,7 +135,9 @@ nonisolated extension GenericStateModel_EnabledPressedDisabled: Sendable where V
 
 nonisolated extension GenericStateModel_EnabledPressedDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledPressedDisabled) -> Value {
+    public func value(
+        for state: GenericState_EnabledPressedDisabled
+    ) -> Value {
         switch state {
         case .enabled: enabled
         case .pressed: pressed

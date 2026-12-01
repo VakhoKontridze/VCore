@@ -93,7 +93,9 @@ nonisolated public struct GenericStateModel_EnabledLoadingDisabled<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_EnabledLoadingDisabled` with `GenericStateModel_EnabledPressedLoadingDisabled`.
-    public init(_ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>
+    ) {
         self.init(
             enabled: model.enabled,
             loading: model.loading,
@@ -122,7 +124,9 @@ nonisolated extension GenericStateModel_EnabledLoadingDisabled: Sendable where V
 
 nonisolated extension GenericStateModel_EnabledLoadingDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledLoadingDisabled) -> Value {
+    public func value(
+        for state: GenericState_EnabledLoadingDisabled
+    ) -> Value {
         switch state {
         case .enabled: enabled
         case .loading: loading

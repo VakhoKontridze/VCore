@@ -63,7 +63,9 @@ nonisolated extension EdgeInsets {
     }
 
     /// Initializes `EdgeInsets` with `NSDirectionalEdgeInsets`.
-    public init(_ nsEdgeInsets: NSDirectionalEdgeInsets) {
+    public init(
+        _ nsEdgeInsets: NSDirectionalEdgeInsets
+    ) {
         self.init(
             leading: nsEdgeInsets.leading,
             trailing: nsEdgeInsets.trailing,
@@ -75,7 +77,9 @@ nonisolated extension EdgeInsets {
 #if canImport(UIKit)
 
     /// Initializes `EdgeInsets` with `UIEdgeInsets`.
-    public init(_ uiEdgeInsets: UIEdgeInsets) {
+    public init(
+        _ uiEdgeInsets: UIEdgeInsets
+    ) {
         self.init(
             leading: uiEdgeInsets.left,
             trailing: uiEdgeInsets.right,
@@ -87,7 +91,9 @@ nonisolated extension EdgeInsets {
 #elseif canImport(AppKit)
 
     /// Initializes `EdgeInsets` with `NSEdgeInsets`.
-    public init(_ nsEdgeInsets: NSEdgeInsets) {
+    public init(
+        _ nsEdgeInsets: NSEdgeInsets
+    ) {
         self.init(
             leading: nsEdgeInsets.left,
             trailing: nsEdgeInsets.right,

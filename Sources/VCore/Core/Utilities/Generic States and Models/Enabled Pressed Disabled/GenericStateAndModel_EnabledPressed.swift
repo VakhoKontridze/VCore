@@ -23,7 +23,9 @@ nonisolated public enum GenericState_EnabledPressed: Int, Sendable, CaseIterable
 
     // MARK: Initializers
     /// Initializes `GenericState_EnabledPressed` with flag.
-    public init(isPressed: Bool) {
+    public init(
+        isPressed: Bool
+    ) {
         switch isPressed {
         case false: self = .enabled
         case true: self = .pressed
@@ -100,7 +102,9 @@ nonisolated extension GenericStateModel_EnabledPressed: Sendable where Value: Se
 
 nonisolated extension GenericStateModel_EnabledPressed {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledPressed) -> Value {
+    public func value(
+        for state: GenericState_EnabledPressed
+    ) -> Value {
         switch state {
         case .enabled: enabled
         case .pressed: pressed

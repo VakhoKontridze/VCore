@@ -21,7 +21,9 @@ nonisolated extension View {
     ///             .shadow(parameters: parameters)
     ///     }
     ///
-    public func shadow(parameters: SwiftUIDropShadowParameters) -> some View {
+    public func shadow(
+        parameters: SwiftUIDropShadowParameters
+    ) -> some View {
         self
             .shadow(
                 color: parameters.color,

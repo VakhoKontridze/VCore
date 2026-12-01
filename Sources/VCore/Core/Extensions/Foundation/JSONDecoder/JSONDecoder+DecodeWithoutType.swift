@@ -12,7 +12,11 @@ nonisolated extension JSONDecoder {
     ///
     ///     let model: Model = try JSONDecoder().decode(from: data)
     ///
-    public func decode<T>(from data: Data) throws -> T where T: Decodable {
+    public func decode<T>(
+        from data: Data
+    ) throws -> T
+        where T: Decodable
+    {
         try decode(T.self, from: data)
     }
 }

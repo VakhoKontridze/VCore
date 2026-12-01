@@ -15,7 +15,9 @@ nonisolated extension Double {
     ///
     ///     let rounded2: Double = 3.1415.rounded(fractions: 3) // 3.142
     ///
-    public func rounded(fractions: Int) -> Double {
+    public func rounded(
+        fractions: Int
+    ) -> Double {
         guard fractions >= 0 else {
             Logger.default.critical("'fractions' must be greater than or equal to '0' in 'Double.rounded(fractions:)'")
             fatalError()
@@ -33,7 +35,9 @@ nonisolated extension Double {
     ///     var num2: Double = 3.1415
     ///     num2.round(fractions: 3) // 3.142
     ///
-    public mutating func round(fractions: Int) {
+    public mutating func round(
+        fractions: Int
+    ) {
         self = rounded(fractions: fractions)
     }
 }

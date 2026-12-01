@@ -110,7 +110,9 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressed<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_DeselectedSelectedPressed` with `GenericStateModel_DeselectedSelectedPressedDisabled`.
-    public init(_ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>
+    ) {
         self.init(
             deselected: model.deselected,
             selected: model.selected,
@@ -141,7 +143,9 @@ nonisolated extension GenericStateModel_DeselectedSelectedPressed: Sendable wher
 
 nonisolated extension GenericStateModel_DeselectedSelectedPressed {
     /// Maps state to model.
-    public func value(for state: GenericState_DeselectedSelectedPressed) -> Value {
+    public func value(
+        for state: GenericState_DeselectedSelectedPressed
+    ) -> Value {
         switch state {
         case .deselected: deselected
         case .selected: selected

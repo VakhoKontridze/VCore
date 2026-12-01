@@ -12,7 +12,9 @@ nonisolated extension Array {
     ///
     ///     [1, 2].appending(3) // [1, 2, 3]
     ///
-    public func appending(_ newElement: Element) -> Self {
+    public func appending(
+        _ newElement: Element
+    ) -> Self {
         self + CollectionOfOne(newElement)
     }
 }

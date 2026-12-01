@@ -12,7 +12,9 @@ nonisolated extension Array {
     ///
     ///     [2, 3].prepending(1) // [1, 2, 3]
     ///
-    public func prepending(_ newElement: Element) -> Self {
+    public func prepending(
+        _ newElement: Element
+    ) -> Self {
         CollectionOfOne(newElement) + self
     }
 
@@ -22,7 +24,9 @@ nonisolated extension Array {
     ///     numbers.prepend(1)
     ///     // [1, 2, 3]
     ///
-    public mutating func prepend(_ newElement: Element) {
+    public mutating func prepend(
+        _ newElement: Element
+    ) {
         insert(newElement, at: 0)
     }
 }

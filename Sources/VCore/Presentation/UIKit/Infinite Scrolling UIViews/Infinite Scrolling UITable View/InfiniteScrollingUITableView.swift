@@ -145,7 +145,9 @@ open class InfiniteScrollingUITableView: UITableView {
 
     // MARK: Detection
     /// Detects pagination on scroll.
-    open func detectPaginationFromScrollViewDidScroll(_ scrollView: UIScrollView) {
+    open func detectPaginationFromScrollViewDidScroll(
+        _ scrollView: UIScrollView
+    ) {
         guard scrollView.didScrollToBottom(offset: appearance.paginationOffset) else { return }
 
         paginate()
@@ -238,11 +240,17 @@ open class InfiniteScrollingUITableView: UITableView {
         }
 
         // MARK: Table View Delegate
-        func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        func tableView(
+            _ tableView: UITableView,
+            numberOfRowsInSection section: Int
+        ) -> Int {
             data.count
         }
 
-        func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        func tableView(
+            _ tableView: UITableView,
+            cellForRowAt indexPath: IndexPath
+        ) -> UITableViewCell {
             self.tableView.detectPaginationFromTableViewCellForRow()
 
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "cell") else { return .init() }

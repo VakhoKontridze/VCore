@@ -20,7 +20,9 @@ extension NSLayoutConstraint {
     ///         view.widthAnchor.constraint(equalToConstant: 100).withPriority(.defaultHigh)
     ///     ])
     ///
-    public func withPriority(_ priority: UILayoutPriority?) -> NSLayoutConstraint {
+    public func withPriority(
+        _ priority: UILayoutPriority?
+    ) -> NSLayoutConstraint {
         self.priority = priority ?? .required
         return self
     }
@@ -33,7 +35,9 @@ extension NSLayoutConstraint {
     ///         view.widthAnchor.constraint(equalToConstant: 100).withPriority(.defaultHigh)
     ///     ])
     ///
-    public func withPriority(_ priority: Priority?) -> NSLayoutConstraint {
+    public func withPriority(
+        _ priority: Priority?
+    ) -> NSLayoutConstraint {
         self.priority = priority ?? .required
         return self
     }
@@ -45,7 +49,9 @@ extension NSLayoutConstraint {
     ///         view.widthAnchor.constraint(equalToConstant: 100).withPriority(500)
     ///     ])
     ///
-    public func withPriority(_ value: CGFloat?) -> NSLayoutConstraint {
+    public func withPriority(
+        _ value: CGFloat?
+    ) -> NSLayoutConstraint {
 #if canImport(UIKit)
         self.priority = value.map { UILayoutPriority(Float($0)) } ?? .required
 #elseif canImport(AppKit)

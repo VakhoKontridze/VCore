@@ -20,7 +20,9 @@ nonisolated extension View {
     ///             .padding(insets)
     ///     }
     ///
-    public func padding(_ insets: EdgeInsetsHorizontal) -> some View {
+    public func padding(
+        _ insets: EdgeInsetsHorizontal
+    ) -> some View {
         self
             .padding(.leading, insets.leading)
             .padding(.trailing, insets.trailing)

@@ -72,7 +72,9 @@ nonisolated extension NSColor {
     ///     let color2: NSColor = .red
     ///     let isEqual: Bool = color1.isRGBAEqual(to: color2) // true
     ///
-    public func isRGBAEqual(to otherColor: NSColor) -> Bool {
+    public func isRGBAEqual(
+        to otherColor: NSColor
+    ) -> Bool {
         VCore::isEqual(
             rgbaValues,
             to: otherColor.rgbaValues,

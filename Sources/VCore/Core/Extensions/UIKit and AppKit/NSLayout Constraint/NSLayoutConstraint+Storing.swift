@@ -22,7 +22,9 @@ nonisolated extension NSLayoutConstraint {
     ///             .storing(in: &tableViewLeadingConstraint)
     ///     ])
     ///
-    public func storing(in container: inout NSLayoutConstraint?) -> NSLayoutConstraint {
+    public func storing(
+        in container: inout NSLayoutConstraint?
+    ) -> NSLayoutConstraint {
         container = self
         return self
     }

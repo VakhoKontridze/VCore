@@ -24,13 +24,17 @@ nonisolated struct ModalPresenterInternalContextKey {
         }()
     }
 
-    init(root: ModalPresenterRoot) {
+    init(
+        root: ModalPresenterRoot
+    ) {
         self.init(
             rootID: root.rootID
         )
     }
 
-    init(link: ModalPresenterLink) {
+    init(
+        link: ModalPresenterLink
+    ) {
         self.init(
             rootID: link.rootID
         )

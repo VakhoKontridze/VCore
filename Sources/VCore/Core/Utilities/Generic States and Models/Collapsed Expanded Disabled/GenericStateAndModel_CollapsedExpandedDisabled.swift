@@ -122,7 +122,9 @@ nonisolated extension GenericStateModel_CollapsedExpandedDisabled: Sendable wher
 
 nonisolated extension GenericStateModel_CollapsedExpandedDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_CollapsedExpandedDisabled) -> Value {
+    public func value(
+        for state: GenericState_CollapsedExpandedDisabled
+    ) -> Value {
         switch state {
         case .collapsed: collapsed
         case .expanded: expanded

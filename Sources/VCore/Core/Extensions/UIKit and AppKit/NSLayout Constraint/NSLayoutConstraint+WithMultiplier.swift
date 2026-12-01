@@ -22,7 +22,9 @@ extension NSLayoutConstraint {
     ///             .withMultiplier(0.5)
     ///     ])
     ///
-    public func withMultiplier(_ multiplier: CGFloat) -> NSLayoutConstraint {
+    public func withMultiplier(
+        _ multiplier: CGFloat
+    ) -> NSLayoutConstraint {
         .init(
             item: firstItem as Any,
             attribute: firstAttribute,

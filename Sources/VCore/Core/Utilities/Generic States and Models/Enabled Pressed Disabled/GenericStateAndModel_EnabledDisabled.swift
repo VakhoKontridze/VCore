@@ -84,7 +84,9 @@ nonisolated public struct GenericStateModel_EnabledDisabled<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledPressedDisabled`.
-    public init(_ model: GenericStateModel_EnabledPressedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_EnabledPressedDisabled<Value>
+    ) {
         self.init(
             enabled: model.enabled,
             disabled: model.disabled
@@ -92,7 +94,9 @@ nonisolated public struct GenericStateModel_EnabledDisabled<Value> {
     }
 
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledFocusedDisabled`.
-    public init(_ model: GenericStateModel_EnabledFocusedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_EnabledFocusedDisabled<Value>
+    ) {
         self.init(
             enabled: model.enabled,
             disabled: model.disabled
@@ -100,7 +104,9 @@ nonisolated public struct GenericStateModel_EnabledDisabled<Value> {
     }
 
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledPressedLoadingDisabled`.
-    public init(_ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>
+    ) {
         self.init(
             enabled: model.enabled,
             disabled: model.disabled
@@ -108,7 +114,9 @@ nonisolated public struct GenericStateModel_EnabledDisabled<Value> {
     }
 
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledPressedFocusedDisabled`.
-    public init(_ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>
+    ) {
         self.init(
             enabled: model.enabled,
             disabled: model.disabled
@@ -135,7 +143,9 @@ nonisolated extension GenericStateModel_EnabledDisabled: Sendable where Value: S
 
 nonisolated extension GenericStateModel_EnabledDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledDisabled) -> Value {
+    public func value(
+        for state: GenericState_EnabledDisabled
+    ) -> Value {
         switch state {
         case .enabled: enabled
         case .disabled: disabled

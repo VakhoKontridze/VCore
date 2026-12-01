@@ -12,7 +12,9 @@ nonisolated extension CGSize {
     ///
     ///     let size: CGSize = .init(dimension: 100)
     ///
-    public init(dimension: CGFloat) {
+    public init(
+        dimension: CGFloat
+    ) {
         self.init(
             width: dimension,
             height: dimension

@@ -83,7 +83,9 @@ public final class AsyncStreamingObservationContainer<Value> where Value: Sendab
 
     // MARK: Initializers
     /// Initializes `AsyncStreamingObservationContainer` with value.
-    public init(_ value: Value) {
+    public init(
+        _ value: Value
+    ) {
         self._value = value
     }
 
@@ -99,7 +101,9 @@ nonisolated private final class ContinuationHolder<Value>: Sendable {
     let continuation: AsyncStream<Value>.Continuation
 
     // MARK: Initializers
-    init(_ continuation: AsyncStream<Value>.Continuation) {
+    init(
+        _ continuation: AsyncStream<Value>.Continuation
+    ) {
         self.continuation = continuation
     }
 }

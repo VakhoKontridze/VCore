@@ -23,7 +23,9 @@ nonisolated public enum GenericState_EnabledLoading: Int, Sendable, CaseIterable
 
     // MARK: Initializers
     /// Initializes `GenericState_EnabledLoading` with flag.
-    public init(isLoading: Bool) {
+    public init(
+        isLoading: Bool
+    ) {
         switch isLoading {
         case false: self = .enabled
         case true: self = .loading
@@ -100,7 +102,9 @@ nonisolated extension GenericStateModel_EnabledLoading: Sendable where Value: Se
 
 nonisolated extension GenericStateModel_EnabledLoading {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledLoading) -> Value {
+    public func value(
+        for state: GenericState_EnabledLoading
+    ) -> Value {
         switch state {
         case .enabled: enabled
         case .loading: loading

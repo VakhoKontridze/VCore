@@ -54,7 +54,9 @@ public actor SessionManager {
     }
 
     /// Validates ID against latest generated ID.
-    public func isValidID(_ id: Int) -> Bool {
+    public func isValidID(
+        _ id: Int
+    ) -> Bool {
         self.id == id
     }
 }

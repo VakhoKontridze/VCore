@@ -67,7 +67,10 @@ nonisolated extension View {
 nonisolated private struct NestedSizePreferenceKey: PreferenceKey {
     static let defaultValue: CGSize = .zero
 
-    static func reduce(value: inout CGSize, nextValue: () -> CGSize) {
+    static func reduce(
+        value: inout CGSize,
+        nextValue: () -> CGSize
+    ) {
         value = nextValue()
     }
 }

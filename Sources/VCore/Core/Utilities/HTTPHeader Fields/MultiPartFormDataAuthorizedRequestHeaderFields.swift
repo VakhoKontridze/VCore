@@ -33,7 +33,10 @@ nonisolated public struct MultipartFormDataAuthorizedRequestHeaderFields: Sendab
 
     // MARK: Initializers
     /// Initializes `MultipartFormDataAuthorizedRequestHeaderFields` with boundary and token.
-    public init(boundary: String, token: String) {
+    public init(
+        boundary: String,
+        token: String
+    ) {
         self.contentType = "multipart/form-data; boundary=\(boundary)"
         self.authorization = "Bearer \(token)"
     }

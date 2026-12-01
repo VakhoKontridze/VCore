@@ -127,7 +127,9 @@ nonisolated public struct GenericStateModel_OffOnIndeterminatePressed<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_OffOnIndeterminatePressed` with `GenericStateModel_OffOnIndeterminatePressedDisabled`.
-    public init(_ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>
+    ) {
         self.init(
             off: model.off,
             on: model.on,
@@ -162,7 +164,9 @@ nonisolated extension GenericStateModel_OffOnIndeterminatePressed: Sendable wher
 
 nonisolated extension GenericStateModel_OffOnIndeterminatePressed {
     /// Maps state to model.
-    public func value(for state: GenericState_OffOnIndeterminatePressed) -> Value {
+    public func value(
+        for state: GenericState_OffOnIndeterminatePressed
+    ) -> Value {
         switch state {
         case .off: off
         case .on: on

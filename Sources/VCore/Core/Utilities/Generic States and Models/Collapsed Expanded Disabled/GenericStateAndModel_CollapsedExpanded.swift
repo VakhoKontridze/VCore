@@ -44,7 +44,9 @@ nonisolated public enum GenericState_CollapsedExpanded: Int, Sendable, CaseItera
 
 nonisolated extension Binding<GenericState_CollapsedExpanded> {
     /// Initializes `GenericState_CollapsedExpanded` with `Bool`.
-    public init(isExpanded: Binding<Bool>) {
+    public init(
+        isExpanded: Binding<Bool>
+    ) {
         self.init(
             get: { GenericState_CollapsedExpanded(isExpanded: isExpanded.wrappedValue) },
             set: { isExpanded.wrappedValue = $0 == .expanded }
@@ -103,7 +105,9 @@ nonisolated public struct GenericStateModel_CollapsedExpanded<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_CollapsedExpanded` with `GenericStateModel_CollapsedExpandedDisabled`.
-    public init(_ model: GenericStateModel_CollapsedExpandedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_CollapsedExpandedDisabled<Value>
+    ) {
         self.init(
             collapsed: model.collapsed,
             expanded: model.expanded
@@ -130,7 +134,9 @@ nonisolated extension GenericStateModel_CollapsedExpanded: Sendable where Value:
 
 nonisolated extension GenericStateModel_CollapsedExpanded {
     /// Maps state to model.
-    public func value(for state: GenericState_CollapsedExpanded) -> Value {
+    public func value(
+        for state: GenericState_CollapsedExpanded
+    ) -> Value {
         switch state {
         case .collapsed: collapsed
         case .expanded: expanded

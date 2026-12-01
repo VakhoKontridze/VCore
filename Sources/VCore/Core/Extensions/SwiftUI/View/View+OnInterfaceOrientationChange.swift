@@ -50,7 +50,10 @@ private struct InterfaceOrientationReaderView: UIViewControllerRepresentable {
         )
     }
 
-    func updateUIViewController(_ uiViewController: _InterfaceOrientationReaderViewController, context: Context) {}
+    func updateUIViewController(
+        _ uiViewController: _InterfaceOrientationReaderViewController,
+        context: Context
+    ) {}
 }
 
 private final class _InterfaceOrientationReaderViewController: UIViewController {
@@ -79,13 +82,19 @@ private final class _InterfaceOrientationReaderViewController: UIViewController 
     }
 
     // MARK: Content Container
-    override func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator) {
+    override func viewWillTransition(
+        to size: CGSize,
+        with coordinator: any UIViewControllerTransitionCoordinator
+    ) {
         super.viewWillTransition(to: size, with: coordinator)
 
         notify()
     }
 
-    override func willTransition(to newCollection: UITraitCollection, with coordinator: any UIViewControllerTransitionCoordinator) {
+    override func willTransition(
+        to newCollection: UITraitCollection,
+        with coordinator: any UIViewControllerTransitionCoordinator
+    ) {
         super.willTransition(to: newCollection, with: coordinator)
 
         notify()

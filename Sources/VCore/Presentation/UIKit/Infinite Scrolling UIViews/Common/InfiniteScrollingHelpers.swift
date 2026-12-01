@@ -10,7 +10,9 @@
 import UIKit
 
 extension UIScrollView {
-    func didScrollToBottom(offset: CGFloat) -> Bool {
+    func didScrollToBottom(
+        offset: CGFloat
+    ) -> Bool {
         guard contentOffset.y > 0 else { return false }
 
         let didScrollToBottom: Bool =

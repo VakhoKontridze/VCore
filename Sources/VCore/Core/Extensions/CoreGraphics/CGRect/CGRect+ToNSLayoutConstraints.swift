@@ -20,7 +20,9 @@ nonisolated extension CGRect {
     ///
     ///     let constant: CGFloat = rect.rightConstraintConstant(in: view.frame.size.width)
     ///
-    public func rightConstraintConstant(in width: CGFloat) -> CGFloat {
+    public func rightConstraintConstant(
+        in width: CGFloat
+    ) -> CGFloat {
         width - size.width - origin.x
     }
 
@@ -36,7 +38,9 @@ nonisolated extension CGRect {
     ///
     ///     let constant: CGFloat = rect.bottomConstraintConstant(in: view.frame.size.height)
     ///
-    public func bottomConstraintConstant(in height: CGFloat) -> CGFloat {
+    public func bottomConstraintConstant(
+        in height: CGFloat
+    ) -> CGFloat {
         height - size.height - origin.y
     }
 

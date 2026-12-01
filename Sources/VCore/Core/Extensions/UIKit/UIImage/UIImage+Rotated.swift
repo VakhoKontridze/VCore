@@ -15,7 +15,9 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let rotatedImage: UIImage? = image.rotated(by: Measurement(value: 90, unit: .degrees))
     ///
-    public func rotated(by angle: Measurement<UnitAngle>) -> UIImage? {
+    public func rotated(
+        by angle: Measurement<UnitAngle>
+    ) -> UIImage? {
         let radians: CGFloat = .init(angle.converted(to: .radians).value)
 
         let newRect: CGRect = {
@@ -88,7 +90,9 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let rotatedImage: UIImage? = image.rotated(byRadians: .pi / 2)
     ///
-    public func rotated(byRadians radians: CGFloat) -> UIImage? {
+    public func rotated(
+        byRadians radians: CGFloat
+    ) -> UIImage? {
         rotated(
             by: Measurement(
                 value: radians,
@@ -102,7 +106,9 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let rotatedImage: UIImage? = image.rotated(byDegrees: 90)
     ///
-    public func rotated(byDegrees degrees: CGFloat) -> UIImage? {
+    public func rotated(
+        byDegrees degrees: CGFloat
+    ) -> UIImage? {
         rotated(
             by: Measurement(
                 value: degrees,

@@ -141,7 +141,9 @@ nonisolated extension GenericStateModel_DeselectedSelectedPressedDisabled: Senda
 
 nonisolated extension GenericStateModel_DeselectedSelectedPressedDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_DeselectedSelectedPressedDisabled) -> Value {
+    public func value(
+        for state: GenericState_DeselectedSelectedPressedDisabled
+    ) -> Value {
         switch state {
         case .deselected: deselected
         case .selected: selected

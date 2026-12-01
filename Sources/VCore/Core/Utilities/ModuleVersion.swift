@@ -44,7 +44,9 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
     }
 
     /// Initializes `ModuleVersion` with `String`.
-    public init?(string: String?) {
+    public init?(
+        string: String?
+    ) {
         guard
             let string,
             string.contains(only: Self.allowedCharacters)
@@ -74,7 +76,9 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
 
     // MARK: Version String
     /// Version string.
-    public func versionString(showsPatch: Bool = false) -> String {
+    public func versionString(
+        showsPatch: Bool = false
+    ) -> String {
         if showsPatch {
             "\(major).\(minor).\(patchUnwrapped)"
         } else if let patch {

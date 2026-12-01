@@ -35,7 +35,8 @@ nonisolated public protocol DataUnit {
     ///     DecimalDataUnit.convert(1, .GB, to: BinaryDataUnit.MiB) // 953.674...
     ///
     static func convert<T>(
-        _ size: Double, _ unit: Self,
+        _ size: Double,
+        _ unit: Self,
         to newUnit: T
     ) -> Double
         where T: DataUnit
@@ -47,7 +48,8 @@ nonisolated public protocol DataUnit {
     ///     DecimalDataUnit.convert(1, .GB, to: .MB) // 1000
     ///
     static func convert(
-        _ size: Double, _ unit: Self,
+        _ size: Double,
+        _ unit: Self,
         to newUnit: Self
     ) -> Double
 }
@@ -58,7 +60,8 @@ nonisolated extension DataUnit {
     }
 
     public static func convert<T>(
-        _ size: Double, _ unit: Self,
+        _ size: Double,
+        _ unit: Self,
         to newUnit: T
     ) -> Double
         where T: DataUnit
@@ -70,7 +73,8 @@ nonisolated extension DataUnit {
     }
 
     public static func convert(
-        _ size: Double, _ unit: Self,
+        _ size: Double,
+        _ unit: Self,
         to newUnit: Self
     ) -> Double {
         let base: Double = .init(Self.base)

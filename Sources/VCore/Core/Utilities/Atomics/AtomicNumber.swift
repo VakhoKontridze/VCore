@@ -21,7 +21,9 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
 
     // MARK: Initializers
     /// Initializes `AtomicNumber` with an initial value.
-    public init(value: Number = .zero) { // `zero` used instead of `0` to avoid automatically inferring `Int`
+    public init(
+        value: Number = .zero // `zero` used instead of `0` to avoid automatically inferring `Int`
+    ) {
         self.value = value
     }
 
@@ -33,17 +35,23 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
 
     // MARK: Mutators
     /// Modifies current value.
-    public func modify(_ modify: (Number) -> Number) {
+    public func modify(
+        _ modify: (Number) -> Number
+    ) {
         value = modify(value)
     }
 
     /// Sets current value to a given value.
-    public func set(_ newValue: Number) {
+    public func set(
+        _ newValue: Number
+    ) {
         modify { _ in newValue }
     }
 
     /// Adds a given value to current value.
-    public func add(_ valueToAdd: Number) {
+    public func add(
+        _ valueToAdd: Number
+    ) {
         modify { $0 + valueToAdd }
     }
 
@@ -59,18 +67,24 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
 
     // MARK: Get and Pre-Mutators
     /// Modifies current value, and returns it.
-    public func modifyAndGet(_ modify: (Number) -> Number) -> Number {
+    public func modifyAndGet(
+        _ modify: (Number) -> Number
+    ) -> Number {
         self.modify(modify)
         return value
     }
 
     /// Sets current value to a given value, and returns it.
-    public func setAndGet(_ newValue: Number) -> Number {
+    public func setAndGet(
+        _ newValue: Number
+    ) -> Number {
         modifyAndGet { _ in newValue }
     }
 
     /// Adds a given value to current value, and returns it.
-    public func addAndGet(_ valueToAdd: Number) -> Number {
+    public func addAndGet(
+        _ valueToAdd: Number
+    ) -> Number {
         modifyAndGet { $0 + valueToAdd }
     }
 
@@ -86,19 +100,25 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
 
     // MARK: Get and Post-Mutators
     /// Returns current value, and modifies it.
-    public func getAndModify(_ modify: (Number) -> Number) -> Number {
+    public func getAndModify(
+        _ modify: (Number) -> Number
+    ) -> Number {
         let currentValue: Number = value
         self.modify(modify)
         return currentValue
     }
 
     /// Returns current value, and sets it to a given value.
-    public func getAndSet(_ newValue: Number) -> Number {
+    public func getAndSet(
+        _ newValue: Number
+    ) -> Number {
         getAndModify { _ in newValue }
     }
 
     /// Returns current value, and adds a given value to it.
-    public func getAndAdd(_ valueToAdd: Number) -> Number {
+    public func getAndAdd(
+        _ valueToAdd: Number
+    ) -> Number {
         getAndModify { $0 + valueToAdd }
     }
 

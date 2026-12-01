@@ -27,7 +27,9 @@ extension UIViewController {
     ///         }
     ///     }
     ///
-    public func presentActionSheet(parameters: UIActionSheetParameters) {
+    public func presentActionSheet(
+        parameters: UIActionSheetParameters
+    ) {
         present(
             UIAlertController(parameters: parameters),
             animated: true,

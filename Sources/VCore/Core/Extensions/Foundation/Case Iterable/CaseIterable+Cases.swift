@@ -20,7 +20,9 @@ nonisolated extension CaseIterable where Self: Hashable {
     ///     let current: CardinalDirection = .east
     ///     let next: CardinalDirection? = current.aCase(offsetBy: 1) // south
     ///
-    public func aCase(offsetBy distance: Int) -> Self? {
+    public func aCase(
+        offsetBy distance: Int
+    ) -> Self? {
         guard
             let currentIndex: AllCases.Index = Self.allCases.firstIndex(of: self)
         else {

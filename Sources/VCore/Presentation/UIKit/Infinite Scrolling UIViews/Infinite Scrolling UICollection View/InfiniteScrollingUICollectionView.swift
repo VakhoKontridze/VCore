@@ -205,7 +205,9 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
 
     // MARK: Detection
     /// Detects pagination on scroll.
-    open func detectPaginationFromScrollViewDidScroll(_ scrollView: UIScrollView) {
+    open func detectPaginationFromScrollViewDidScroll(
+        _ scrollView: UIScrollView
+    ) {
         guard scrollView.didScrollToBottom(offset: appearance.paginationOffset) else { return }
 
         paginate()
@@ -219,7 +221,10 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
     }
 
     /// Returns `UIActivityIndicator`.
-    open func viewForSupplementaryElement(kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
+    open func viewForSupplementaryElement(
+        kind: String,
+        at indexPath: IndexPath
+    ) -> UICollectionReusableView {
         guard numberOfSections <= 1 else {
             Logger.default.critical("'numberOfSections' must be set to '1' when using 'InfiniteScrollingUICollectionView'")
             return UICollectionReusableView()
@@ -344,11 +349,17 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         }
 
         // MARK: Collection View Data Source
-        func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        func collectionView(
+            _ collectionView: UICollectionView,
+            numberOfItemsInSection section: Int
+        ) -> Int {
             data.count
         }
 
-        func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        func collectionView(
+            _ collectionView: UICollectionView,
+            cellForItemAt indexPath: IndexPath
+        ) -> UICollectionViewCell {
             self.collectionView.detectPaginationFromCollectionViewCellForItem()
 
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath)

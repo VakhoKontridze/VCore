@@ -48,7 +48,9 @@ nonisolated public enum GenericState_OffOnIndeterminate: Int, Sendable, CaseIter
 
 nonisolated extension Binding<GenericState_OffOnIndeterminate> {
     /// Initializes `GenericState_OOI` with `Bool`.
-    public init(isOn: Binding<Bool>) {
+    public init(
+        isOn: Binding<Bool>
+    ) {
         self.init(
             get: { GenericState_OffOnIndeterminate(isOn: isOn.wrappedValue) },
             set: { isOn.wrappedValue = $0 == .on }
@@ -111,7 +113,9 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `GenericStateModel_OffOnIndeterminateDisabled`.
-    public init(_ model: GenericStateModel_OffOnIndeterminateDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_OffOnIndeterminateDisabled<Value>
+    ) {
         self.init(
             off: model.off,
             on: model.on,
@@ -120,7 +124,9 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
     }
 
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `GenericStateModel_OffOnIndeterminatePressed`.
-    public init(_ model: GenericStateModel_OffOnIndeterminatePressed<Value>) {
+    public init(
+        _ model: GenericStateModel_OffOnIndeterminatePressed<Value>
+    ) {
         self.init(
             off: model.off,
             on: model.on,
@@ -129,7 +135,9 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
     }
 
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `GenericStateModel_OffOnIndeterminatePressedDisabled`.
-    public init(_ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>
+    ) {
         self.init(
             off: model.off,
             on: model.on,
@@ -158,7 +166,9 @@ nonisolated extension GenericStateModel_OffOnIndeterminate: Sendable where Value
 
 nonisolated extension GenericStateModel_OffOnIndeterminate {
     /// Maps state to model.
-    public func value(for state: GenericState_OffOnIndeterminate) -> Value {
+    public func value(
+        for state: GenericState_OffOnIndeterminate
+    ) -> Value {
         switch state {
         case .off: off
         case .on: on

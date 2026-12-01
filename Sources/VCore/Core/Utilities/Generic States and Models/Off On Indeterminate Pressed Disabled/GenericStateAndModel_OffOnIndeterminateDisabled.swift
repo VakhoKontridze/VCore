@@ -29,7 +29,10 @@ nonisolated public enum GenericState_OffOnIndeterminateDisabled: Int, Sendable, 
 
     // MARK: Initializers
     /// Initializes `GenericState_OffOnPressedDisabled` with flags.
-    public init(isEnabled: Bool, state: GenericState_OffOnIndeterminate) {
+    public init(
+        isEnabled: Bool,
+        state: GenericState_OffOnIndeterminate
+    ) {
         switch (isEnabled, state) {
         case (false, _): self = .disabled
         case (true, .off): self = .off
@@ -109,7 +112,9 @@ nonisolated public struct GenericStateModel_OffOnIndeterminateDisabled<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_OffOnIndeterminateDisabled` with `GenericStateModel_OffOnIndeterminatePressedDisabled`.
-    public init(_ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>
+    ) {
         self.init(
             off: model.off,
             on: model.on,
@@ -140,7 +145,9 @@ nonisolated extension GenericStateModel_OffOnIndeterminateDisabled: Sendable whe
 
 nonisolated extension GenericStateModel_OffOnIndeterminateDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_OffOnIndeterminateDisabled) -> Value {
+    public func value(
+        for state: GenericState_OffOnIndeterminateDisabled
+    ) -> Value {
         switch state {
         case .off: off
         case .on: on

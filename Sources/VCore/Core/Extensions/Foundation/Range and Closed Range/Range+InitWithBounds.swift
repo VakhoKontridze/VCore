@@ -12,7 +12,10 @@ nonisolated extension Range {
     ///
     ///     let range: Range<Int> = .init(lower: 1, upper: 10)
     ///
-    public init(lower: Bound, upper: Bound) {
+    public init(
+        lower: Bound,
+        upper: Bound
+    ) {
         self = lower..<upper
     }
 }

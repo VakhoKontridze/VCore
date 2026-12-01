@@ -60,7 +60,9 @@ open class ResponderChainUIToolbarManager {
 
     // MARK: Configuration
     /// Sets and configures responders.
-    open func setResponders(_ responderParameters: [ResponderChainUIToolbarResponderParameters]) {
+    open func setResponders(
+        _ responderParameters: [ResponderChainUIToolbarResponderParameters]
+    ) {
         self.responderParameters = responderParameters
 
         reloadData()

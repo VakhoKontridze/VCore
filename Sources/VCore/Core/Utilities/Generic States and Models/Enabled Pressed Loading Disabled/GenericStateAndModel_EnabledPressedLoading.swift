@@ -26,7 +26,10 @@ nonisolated public enum GenericState_EnabledPressedLoading: Int, Sendable, CaseI
 
     // MARK: Initializers
     /// Initializes `GenericState_EnabledPressedLoading` with flags.
-    public init(isPressed: Bool, isLoading: Bool) {
+    public init(
+        isPressed: Bool,
+        isLoading: Bool
+    ) {
         switch (isPressed, isLoading) {
         case (false, false): self = .enabled
         case (true, false): self = .pressed
@@ -89,7 +92,9 @@ nonisolated public struct GenericStateModel_EnabledPressedLoading<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_EnabledPressedLoading` with `GenericStateModel_EnabledPressedLoadingDisabled`.
-    public init(_ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>
+    ) {
         self.init(
             enabled: model.enabled,
             pressed: model.pressed,
@@ -118,7 +123,9 @@ nonisolated extension GenericStateModel_EnabledPressedLoading: Sendable where Va
 
 nonisolated extension GenericStateModel_EnabledPressedLoading {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledPressedLoading) -> Value {
+    public func value(
+        for state: GenericState_EnabledPressedLoading
+    ) -> Value {
         switch state {
         case .enabled: enabled
         case .pressed: pressed

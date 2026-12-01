@@ -193,7 +193,9 @@ struct ModalPresenterRootViewModifier: ViewModifier {
     }
 
     // MARK: Actions - Internal
-    private func onSafeAreaInsetsChange(_ safeAreaInsets: EdgeInsets) {
+    private func onSafeAreaInsetsChange(
+        _ safeAreaInsets: EdgeInsets
+    ) {
         self.safeAreaInsets = safeAreaInsets
 
         didReadSafeAreaInsets = true

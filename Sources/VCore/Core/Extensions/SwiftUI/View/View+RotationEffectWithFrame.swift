@@ -22,7 +22,9 @@ extension View {
     ///     }
     ///     .border(.green)
     ///
-    public func rotationEffectWithFrame(_ angle: Angle) -> some View {
+    public func rotationEffectWithFrame(
+        _ angle: Angle
+    ) -> some View {
         modifier(RotationEffectWithFrameViewModifier(angle: angle))
     }
 }
@@ -42,7 +44,9 @@ private struct RotationEffectWithFrameViewModifier: ViewModifier {
     }
 
     // MARK: Initializers
-    init(angle: Angle) {
+    init(
+        angle: Angle
+    ) {
         self.angle = angle
     }
 

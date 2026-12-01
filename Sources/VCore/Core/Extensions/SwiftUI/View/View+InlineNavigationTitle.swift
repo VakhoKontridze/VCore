@@ -17,7 +17,9 @@ nonisolated extension View {
     ///             .inlineNavigationTitle("Home")
     ///     }
     ///
-    public func inlineNavigationTitle(_ title: String) -> some View {
+    public func inlineNavigationTitle(
+        _ title: String
+    ) -> some View {
         self
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
@@ -30,7 +32,9 @@ nonisolated extension View {
     ///             .inlineNavigationTitle("Home")
     ///     }
     ///
-    public func inlineNavigationTitle(_ titleKey: LocalizedStringKey) -> some View {
+    public func inlineNavigationTitle(
+        _ titleKey: LocalizedStringKey
+    ) -> some View {
         self
             .navigationTitle(titleKey)
             .navigationBarTitleDisplayMode(.inline)

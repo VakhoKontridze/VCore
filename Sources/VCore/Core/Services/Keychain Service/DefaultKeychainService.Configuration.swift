@@ -80,7 +80,9 @@ nonisolated extension DefaultKeychainService {
 
             // MARK: Initializers
             /// Initializes `GetQuery` with query.
-            public init(query: [String: Any]) {
+            public init(
+                query: [String: Any]
+            ) {
                 self.query = query
             }
 
@@ -118,7 +120,9 @@ nonisolated extension DefaultKeychainService {
 
             // MARK: Initializers
             /// Initializes `SetQuery` with query.
-            public init(query: [String: Any]) {
+            public init(
+                query: [String: Any]
+            ) {
                 self.query = query
             }
 
@@ -157,7 +161,9 @@ nonisolated extension DefaultKeychainService {
 
             // MARK: Initializers
             /// Initializes `DeleteQuery` with query.
-            public init(query: [String: Any]) {
+            public init(
+                query: [String: Any]
+            ) {
                 self.query = query
             }
 

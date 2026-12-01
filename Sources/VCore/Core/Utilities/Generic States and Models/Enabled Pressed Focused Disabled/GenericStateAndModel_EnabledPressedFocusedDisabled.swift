@@ -122,7 +122,9 @@ nonisolated extension GenericStateModel_EnabledPressedFocusedDisabled: Sendable 
 
 nonisolated extension GenericStateModel_EnabledPressedFocusedDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledPressedFocusedDisabled) -> Value {
+    public func value(
+        for state: GenericState_EnabledPressedFocusedDisabled
+    ) -> Value {
         switch state {
         case .enabled: enabled
         case .pressed: pressed

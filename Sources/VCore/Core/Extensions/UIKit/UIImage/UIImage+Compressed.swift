@@ -15,7 +15,9 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let compressedImage: UIImage? = image.jpegCompressed(quality: 0.75)
     ///
-    public func jpegCompressed(quality: CGFloat) -> UIImage? {
+    public func jpegCompressed(
+        quality: CGFloat
+    ) -> UIImage? {
         jpegData(compressionQuality: quality).flatMap { UIImage(data: $0) }
     }
 }

@@ -22,18 +22,24 @@ public actor AtomicContainer<Value> {
 
     // MARK: Initializers
     /// Initializes `AtomicContainer` with an initial value.
-    public init(value: Value) {
+    public init(
+        value: Value
+    ) {
         self.value = value
     }
 
     // MARK: Mutators
     /// Sets wrapped value to specified value.
-    public func setValue(to value: Value) {
+    public func setValue(
+        to value: Value
+    ) {
         self.value = value
     }
 
     /// Modifies wrapped value.
-    public func modify(_ transform: (inout Value) -> Void) {
+    public func modify(
+        _ transform: (inout Value) -> Void
+    ) {
         transform(&value)
     }
 }

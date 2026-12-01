@@ -56,7 +56,9 @@ nonisolated public struct MultipartFormDataFile: Sendable {
     }
 
     // MARK: Helpers
-    func generateFilename(key: String) -> String {
+    func generateFilename(
+        key: String
+    ) -> String {
         if let filename {
             filename
         } else if let fileExtension: String = mimeType.components(separatedBy: "/").last?.nonEmpty {

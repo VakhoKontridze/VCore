@@ -29,7 +29,9 @@ nonisolated extension NSAttributedString {
     ///         )
     ///     ])
     ///
-    public convenience init(attributedStrings: [NSAttributedString]) {
+    public convenience init(
+        attributedStrings: [NSAttributedString]
+    ) {
         self.init(attributedString: {
             let mutableAttributedString: NSMutableAttributedString = .init()
             attributedStrings.forEach { mutableAttributedString.append($0) }

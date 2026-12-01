@@ -93,7 +93,9 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_EnabledFocusedDisabled` with `GenericStateModel_EnabledPressedFocusedDisabled`.
-    public init(_ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>
+    ) {
         self.init(
             enabled: model.enabled,
             focused: model.focused,
@@ -122,7 +124,9 @@ nonisolated extension GenericStateModel_EnabledFocusedDisabled: Sendable where V
 
 nonisolated extension GenericStateModel_EnabledFocusedDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledFocusedDisabled) -> Value {
+    public func value(
+        for state: GenericState_EnabledFocusedDisabled
+    ) -> Value {
         switch state {
         case .enabled: enabled
         case .focused: focused

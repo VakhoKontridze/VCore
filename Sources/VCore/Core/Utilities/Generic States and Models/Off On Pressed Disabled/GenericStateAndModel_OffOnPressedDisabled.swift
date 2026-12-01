@@ -140,7 +140,9 @@ nonisolated extension GenericStateModel_OffOnPressedDisabled: Sendable where Val
 
 nonisolated extension GenericStateModel_OffOnPressedDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_OffOnPressedDisabled) -> Value {
+    public func value(
+        for state: GenericState_OffOnPressedDisabled
+    ) -> Value {
         switch state {
         case .off: off
         case .on: on

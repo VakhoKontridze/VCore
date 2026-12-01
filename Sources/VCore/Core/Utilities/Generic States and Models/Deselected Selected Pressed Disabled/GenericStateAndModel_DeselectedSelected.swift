@@ -44,7 +44,9 @@ nonisolated public enum GenericState_DeselectedSelected: Int, Sendable, CaseIter
 
 nonisolated extension Binding<GenericState_DeselectedSelected> {
     /// Initializes `GenericState_DeselectedSelected` with `Bool`.
-    public init(isSelected: Binding<Bool>) {
+    public init(
+        isSelected: Binding<Bool>
+    ) {
         self.init(
             get: { GenericState_DeselectedSelected(isSelected: isSelected.wrappedValue) },
             set: { isSelected.wrappedValue = $0 == .selected }
@@ -103,7 +105,9 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
 
     // MARK: Initializers - Model-Casting
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedDisabled`.
-    public init(_ model: GenericStateModel_DeselectedSelectedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_DeselectedSelectedDisabled<Value>
+    ) {
         self.init(
             deselected: model.deselected,
             selected: model.selected
@@ -111,7 +115,9 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
     }
 
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedPressed`.
-    public init(_ model: GenericStateModel_DeselectedSelectedPressed<Value>) {
+    public init(
+        _ model: GenericStateModel_DeselectedSelectedPressed<Value>
+    ) {
         self.init(
             deselected: model.deselected,
             selected: model.selected
@@ -119,7 +125,9 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
     }
 
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedPressedDisabled`.
-    public init(_ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>) {
+    public init(
+        _ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>
+    ) {
         self.init(
             deselected: model.deselected,
             selected: model.selected
@@ -146,7 +154,9 @@ nonisolated extension GenericStateModel_DeselectedSelected: Sendable where Value
 
 nonisolated extension GenericStateModel_DeselectedSelected {
     /// Maps state to model.
-    public func value(for state: GenericState_DeselectedSelected) -> Value {
+    public func value(
+        for state: GenericState_DeselectedSelected
+    ) -> Value {
         switch state {
         case .deselected: deselected
         case .selected: selected

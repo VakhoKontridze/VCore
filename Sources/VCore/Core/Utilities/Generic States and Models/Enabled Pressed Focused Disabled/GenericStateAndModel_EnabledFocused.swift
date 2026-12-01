@@ -23,7 +23,9 @@ nonisolated public enum GenericState_EnabledFocused: Int, Sendable, CaseIterable
 
     // MARK: Initializers
     /// Initializes `GenericState_EnabledFocused` with flag.
-    public init(isFocused: Bool) {
+    public init(
+        isFocused: Bool
+    ) {
         switch isFocused {
         case false: self = .enabled
         case true: self = .focused
@@ -100,7 +102,9 @@ nonisolated extension GenericStateModel_EnabledFocused: Sendable where Value: Se
 
 nonisolated extension GenericStateModel_EnabledFocused {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledFocused) -> Value {
+    public func value(
+        for state: GenericState_EnabledFocused
+    ) -> Value {
         switch state {
         case .enabled: enabled
         case .focused: focused

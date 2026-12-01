@@ -71,7 +71,10 @@ private struct ModalDecoratorViewRepresentable: UIViewRepresentable {
         )
     }
 
-    func updateUIView(_ uiView: ModalDecoratorView, context: Context) {}
+    func updateUIView(
+        _ uiView: ModalDecoratorView,
+        context: Context
+    ) {}
 }
 
 private final class ModalDecoratorView: UIView {

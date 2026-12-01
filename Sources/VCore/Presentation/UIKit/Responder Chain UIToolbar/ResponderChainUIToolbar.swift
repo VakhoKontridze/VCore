@@ -141,7 +141,9 @@ open class ResponderChainUIToolbar: UIToolbar {
 
     // MARK: Configuration
     /// Configures `ResponderChainUIToolbar` with `ResponderChainUIToolbarAppearance`.
-    open func configure(appearance: ResponderChainUIToolbarAppearance) {
+    open func configure(
+        appearance: ResponderChainUIToolbarAppearance
+    ) {
         self.appearance = appearance
 
         barStyle = appearance.style
@@ -179,19 +181,25 @@ open class ResponderChainUIToolbar: UIToolbar {
     // MARK: Actions
     /// Selector that runs when arrow up button is tapped.
     @objc
-    open func onUp_Selector(sender: UIBarButtonItem) {
+    open func onUp_Selector(
+        sender: UIBarButtonItem
+    ) {
         onUp?()
     }
 
     /// Selector that runs when arrow down button is tapped.
     @objc
-    open func onDown_Selector(sender: UIBarButtonItem) {
+    open func onDown_Selector(
+        sender: UIBarButtonItem
+    ) {
         onDown?()
     }
 
     /// Selector that runs when done button is tapped.
     @objc
-    open func onDone_Selector(sender: UIBarButtonItem) {
+    open func onDone_Selector(
+        sender: UIBarButtonItem
+    ) {
         onDone?()
     }
 }

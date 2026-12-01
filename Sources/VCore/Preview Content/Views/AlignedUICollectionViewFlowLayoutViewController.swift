@@ -66,7 +66,9 @@ final class AlignedUICollectionViewFlowLayoutViewController:
     private let layout: UICollectionViewFlowLayout
 
     // MARK: Initializers
-    init(layout: UICollectionViewFlowLayout) {
+    init(
+        layout: UICollectionViewFlowLayout
+    ) {
         self.layout = layout
         super.init(nibName: nil, bundle: nil)
     }
@@ -141,11 +143,17 @@ final class AlignedUICollectionViewFlowLayoutViewController:
         }
     }
 
-    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+    func collectionView(
+        _ collectionView: UICollectionView,
+        numberOfItemsInSection section: Int
+    ) -> Int {
         data.count
     }
 
-    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+    func collectionView(
+        _ collectionView: UICollectionView,
+        cellForItemAt indexPath: IndexPath
+    ) -> UICollectionViewCell {
         guard
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: AlignedUICollectionViewCell.dequeueID, for: indexPath)
                 as? AlignedUICollectionViewCell
@@ -182,7 +190,9 @@ private final class AlignedUICollectionViewCell: UICollectionViewCell {
     }
 
     // MARK: Configuration
-    func configure(color: UIColor) {
+    func configure(
+        color: UIColor
+    ) {
         contentView.backgroundColor = color.withAlphaComponent(0.3)
         widthConstraint?.constant = CGFloat.random(in: 20...100)
     }

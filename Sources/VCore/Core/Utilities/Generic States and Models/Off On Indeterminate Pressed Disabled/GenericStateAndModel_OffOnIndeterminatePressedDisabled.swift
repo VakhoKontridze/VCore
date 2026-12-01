@@ -160,7 +160,9 @@ nonisolated extension GenericStateModel_OffOnIndeterminatePressedDisabled: Senda
 
 nonisolated extension GenericStateModel_OffOnIndeterminatePressedDisabled {
     /// Maps state to model.
-    public func value(for state: GenericState_OffOnIndeterminatePressedDisabled) -> Value {
+    public func value(
+        for state: GenericState_OffOnIndeterminatePressedDisabled
+    ) -> Value {
         switch state {
         case .off: off
         case .on: on

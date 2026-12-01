@@ -21,7 +21,9 @@ nonisolated extension UIImage {
     ///         )
     ///     )
     ///
-    public func cropped(to newRect: CGRect) -> UIImage {
+    public func cropped(
+        to newRect: CGRect
+    ) -> UIImage {
 #if os(watchOS)
 
         let normalizedImage: UIImage = {
@@ -95,7 +97,9 @@ nonisolated extension UIImage {
     ///         )
     ///     )
     ///
-    public func cropped(to newSize: CGSize) -> UIImage {
+    public func cropped(
+        to newSize: CGSize
+    ) -> UIImage {
         cropped(
             to: CGRect(
                 origin: .zero,

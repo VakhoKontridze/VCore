@@ -24,12 +24,16 @@ final class ModalPresenterRootWorkManager {
     init() {}
 
     // MARK: API
-    func addWork(_ work: Work) {
+    func addWork(
+        _ work: Work
+    ) {
         queue.append(work)
         executeWork()
     }
 
-    func setEnabledStatus(to isEnabled: Bool) {
+    func setEnabledStatus(
+        to isEnabled: Bool
+    ) {
         self.isEnabled = isEnabled
         executeWork()
     }

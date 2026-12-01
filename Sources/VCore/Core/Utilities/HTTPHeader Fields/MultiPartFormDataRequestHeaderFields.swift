@@ -29,7 +29,9 @@ nonisolated public struct MultipartFormDataRequestHeaderFields: Sendable, Encoda
 
     // MARK: Initializers
     /// Initializes `MultipartFormDataRequestHeaderFields` with boundary.
-    public init(boundary: String) {
+    public init(
+        boundary: String
+    ) {
         self.contentType = "multipart/form-data; boundary=\(boundary)"
     }
 }

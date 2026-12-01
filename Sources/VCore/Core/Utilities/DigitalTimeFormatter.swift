@@ -56,7 +56,9 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
 
     // MARK: Formatting
     /// Returns `String` from seconds with specified format.
-    public func string(from seconds: Int) -> String? {
+    public func string(
+        from seconds: Int
+    ) -> String? {
         guard seconds >= 0 else { return nil }
 
         let (d, h, m, s) = extractTimeComponents(from: seconds)

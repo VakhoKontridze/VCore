@@ -73,7 +73,9 @@ open class InnerShadowUIView: UIView {
 
     // MARK: Configuration - Appearance
     /// Configures `InnerShadowUIView` with `InnerShadowUIViewAppearance`.
-    open func configure(appearance: InnerShadowUIViewAppearance) {
+    open func configure(
+        appearance: InnerShadowUIViewAppearance
+    ) {
         self.appearance = appearance
 
         shapeLayer.shadowColor = appearance.shadowColor.cgColor

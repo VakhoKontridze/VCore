@@ -23,7 +23,9 @@ nonisolated extension Locale {
     ///
     ///     lhs.isEquivalent(to: rhs) // true, if `Locale.current.region?.identifier` is "US"
     ///
-    public func isEquivalent(to other: Locale) -> Bool {
+    public func isEquivalent(
+        to other: Locale
+    ) -> Bool {
         if
             language.languageCode?.identifier != other.language.languageCode?.identifier
         {

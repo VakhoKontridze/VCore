@@ -165,7 +165,9 @@ public final class LocalizationManager {
     }
 
     // MARK: Validation
-    private static func validateLocaleIsAdded(_ locale: Locale) -> Bool {
+    private static func validateLocaleIsAdded(
+        _ locale: Locale
+    ) -> Bool {
         guard Self.locales.contains(locale) else {
             Logger.default.warning("Localization '\(locale.identifier)' is not added to 'Bundle.main'")
             return false
