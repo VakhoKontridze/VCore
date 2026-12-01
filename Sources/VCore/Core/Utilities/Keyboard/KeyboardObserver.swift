@@ -11,6 +11,9 @@ public import SwiftUI
 
 /// Object that observes changes in keyboard frame.
 ///
+/// Keyboard spacer goes right below the input, so the focused field stays visible,
+/// while the primary button stays at the bottom, under the keyboard.
+///
 ///     @State private var keyboardObserver: KeyboardObserver = .init()
 ///
 ///     @State private var text: String = ""
@@ -20,40 +23,49 @@ public import SwiftUI
 ///             Color.white
 ///
 ///             VStack(spacing: 0) {
-///                 Spacer()
-///
 ///                 TextField("", text: $text)
 ///                     .textFieldStyle(.roundedBorder)
-///                     .padding()
+///                     .padding(.horizontal)
+///
+///                 Spacer().frame(height: keyboardObserver.offset)
+///
+///                 Spacer()
+///
+///                 Button("Continue", action: { ... })
+///
+///                 Spacer().frame(height: 20)
 ///             }
-///             .offset(y: -keyboardObserver.offset)
 ///         }
 ///         .animation(keyboardObserver.animation, value: keyboardObserver.offset)
 ///         .ignoresSafeArea(.keyboard)
 ///     }
 ///
-/// Complex example with multiple inputs. `GeometryReader` may be required sometimes to work around the quirks of `SwiftUI`.
+/// Example with multiple inputs, which all sit above the keyboard spacer.
+/// Call `reposition()` when the layout above the input changes height.
 ///
 ///     @State private var keyboardObserver: KeyboardObserver = .init()
 ///
-///     @State private var text: String = ""
+///     @State private var texts: [String] = .init(repeating: "", count: 5)
 ///
 ///     var body: some View {
 ///         ZStack {
 ///             Color.white
 ///
-///             GeometryReader { _ in
-///                 VStack(spacing: 0) {
-///                     ForEach(0..<10, id: \.self) { _ in
-///                         TextField("", text: $text)
-///                             .textFieldStyle(.roundedBorder)
-///                             .padding()
-///                     }
-///
-///                     Spacer()
+///             VStack(spacing: 0) {
+///                 ForEach(texts.indices, id: \.self) { i in
+///                     TextField("", text: $texts[i])
+///                         .textFieldStyle(.roundedBorder)
+///                         .padding()
 ///                 }
+///
+///                 Spacer().frame(height: keyboardObserver.offset)
+///
+///                 Spacer()
+///
+///                 Button("Continue", action: { ... })
+///
+///                 Spacer().frame(height: 20)
 ///             }
-///             .offset(y: -keyboardObserver.offset)
 ///         }
 ///         .animation(keyboardObserver.animation, value: keyboardObserver.offset)
 ///         .ignoresSafeArea(.keyboard)
