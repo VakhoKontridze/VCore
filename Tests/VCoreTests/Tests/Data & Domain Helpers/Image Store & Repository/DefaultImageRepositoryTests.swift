@@ -5,7 +5,6 @@
 //  Created by Vakhtang Kontridze on 21/10/26.
 //
 
-import Foundation
 #if canImport(UIKit)
 import UIKit
 #elseif canImport(AppKit)

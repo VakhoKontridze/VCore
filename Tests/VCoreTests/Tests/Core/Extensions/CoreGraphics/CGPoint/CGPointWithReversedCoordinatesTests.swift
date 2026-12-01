@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 02.04.23.
 //
 
-import Foundation
+import CoreGraphics
 import Testing
 @testable import VCore
 

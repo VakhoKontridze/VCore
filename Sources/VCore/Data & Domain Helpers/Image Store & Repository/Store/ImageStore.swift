@@ -5,13 +5,8 @@
 //  Created by Vakhtang Kontridze on 16/5/26.
 //
 
-public import SwiftUI
-#if canImport(UIKit)
-public import UIKit
-#elseif canImport(AppKit)
-public import AppKit
-#endif
 import Combine
+public import SwiftUI
 
 /// Image store.
 ///

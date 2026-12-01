@@ -5,12 +5,7 @@
 //  Created by Vakhtang Kontridze on 16/5/26.
 //
 
-import SwiftUI
-#if canImport(UIKit)
-public import UIKit
-#elseif canImport(AppKit)
-public import AppKit
-#endif
+public import SwiftUI
 
 #if canImport(UIKit)
 public typealias PlatformImage = UIImage
