@@ -48,9 +48,7 @@ nonisolated extension View {
         self
             .onNestedSizeChange { binding.wrappedValue = $0 }
     }
-}
 
-nonisolated extension View {
     /// Configures `View` as a target layout for reading nested size via `getNestedSize(_:)` method.
     public func nestedSizeTargetLayout() -> some View {
         self

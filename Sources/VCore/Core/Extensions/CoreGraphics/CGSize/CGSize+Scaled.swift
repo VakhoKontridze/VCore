@@ -33,9 +33,7 @@ nonisolated extension CGSize {
         width += value
         height += value
     }
-}
 
-nonisolated extension CGSize {
     /// Returns `CGSize` scaled down with a given constant.
     ///
     ///     let size: CGSize = .init(width: 3, height: 4)
@@ -61,9 +59,7 @@ nonisolated extension CGSize {
         width -= value
         height -= value
     }
-}
 
-nonisolated extension CGSize {
     /// Returns `CGSize` scaled up with a given multiplier.
     ///
     ///     let size: CGSize = .init(width: 3, height: 4)
@@ -89,9 +85,7 @@ nonisolated extension CGSize {
         width *= value
         height *= value
     }
-}
 
-nonisolated extension CGSize {
     /// Returns `CGSize` scaled down with a given multiplier.
     ///
     ///     let size: CGSize = .init(width: 3, height: 4)

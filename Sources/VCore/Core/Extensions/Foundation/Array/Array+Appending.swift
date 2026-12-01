@@ -17,9 +17,7 @@ nonisolated extension Array {
     ) -> Self {
         self + CollectionOfOne(newElement)
     }
-}
 
-nonisolated extension Array {
     /// Returns `Array` with new elements of a `Sequence` appended at the end.
     ///
     ///     [1, 2].appending(contentsOf: [3, 4]) // [1, 2, 3, 4]

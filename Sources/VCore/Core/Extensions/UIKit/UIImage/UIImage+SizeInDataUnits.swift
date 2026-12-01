@@ -25,9 +25,7 @@ nonisolated extension UIImage {
     public var sizeInMegabytes: Double? {
         (pngData()?.count).map { Double($0) }?.decimalBytesConverted(to: .MB)
     }
-}
 
-nonisolated extension UIImage {
     /// Returns `UIImage` size in kibibytes.
     ///
     ///     let sizeInKibibytes: Double? = image.sizeInKibibytes

@@ -26,9 +26,7 @@ nonisolated extension StringProtocol {
     public var isEmptyWhiteSpaceOrNewLines: Bool {
         trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
-}
 
-nonisolated extension StringProtocol {
     /// Returns non-empty `String`, or `nil`.
     ///
     ///     let value1: String? = "".nonEmpty // nil

@@ -33,9 +33,7 @@ nonisolated extension String {
     ) {
         self = keeping(only: characterSet)
     }
-}
 
-nonisolated extension String {
     /// Returns `String` with `CharacterSet`, that don't match the criteria, filtered out.
     ///
     ///     let phoneNumber: String = "+0123456789A"

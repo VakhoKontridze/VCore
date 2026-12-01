@@ -19,9 +19,7 @@ nonisolated extension RectangleCornerRadii {
             topTrailing: value
         )
     }
-}
 
-nonisolated extension RectangleCornerRadii {
     /// Initializes `RectangleCornerRadii` with leading and trailing values.
     public init(
         leadingCorners: CGFloat,
@@ -48,9 +46,7 @@ nonisolated extension RectangleCornerRadii {
     ) {
         self.init(bottomTrailing: trailingCorners, topTrailing: trailingCorners)
     }
-}
 
-nonisolated extension RectangleCornerRadii {
     /// Initializes `RectangleCornerRadii` with top and bottom values.
     public init(
         topCorners: CGFloat,

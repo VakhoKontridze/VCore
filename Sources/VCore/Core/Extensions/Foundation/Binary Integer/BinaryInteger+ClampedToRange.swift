@@ -54,9 +54,7 @@ nonisolated extension BinaryInteger {
     ) {
         self = clamped(to: range, step: step)
     }
-}
 
-nonisolated extension BinaryInteger {
     /// Clamps value to range.
     ///
     ///     let value1: Int = 0.clamped(to: 1...10) // 1

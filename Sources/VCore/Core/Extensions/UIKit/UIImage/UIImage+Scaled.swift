@@ -43,35 +43,6 @@ nonisolated extension UIImage {
         )
     }
 
-    // MARK: Helpers
-    private func scaled(
-        toSize newSize: CGSize
-    ) -> UIImage? {
-#if os(watchOS)
-        UIGraphicsBeginImageContextWithOptions(newSize, false, 1)
-        defer { UIGraphicsEndImageContext() }
-
-        draw(
-            in: CGRect(origin: .zero, size: newSize)
-        )
-
-        return UIGraphicsGetImageFromCurrentImageContext()
-#else
-        let format: UIGraphicsImageRendererFormat = .init()
-        format.scale = 1
-
-        let renderer: UIGraphicsImageRenderer = .init(size: newSize, format: format)
-
-        return renderer.image { _ in
-            draw(
-                in: CGRect(origin: .zero, size: newSize)
-            )
-        }
-#endif
-    }
-}
-
-nonisolated extension UIImage {
     /// Returns `UIImage` scaled down to specified width, if new width is smaller.
     ///
     ///     let image: UIImage = .init(named: "Image")!
@@ -124,6 +95,33 @@ nonisolated extension UIImage {
         } else {
             scaledDown(toWidth: newDimension)
         }
+    }
+
+    // MARK: Helpers
+    private func scaled(
+        toSize newSize: CGSize
+    ) -> UIImage? {
+#if os(watchOS)
+        UIGraphicsBeginImageContextWithOptions(newSize, false, 1)
+        defer { UIGraphicsEndImageContext() }
+
+        draw(
+            in: CGRect(origin: .zero, size: newSize)
+        )
+
+        return UIGraphicsGetImageFromCurrentImageContext()
+#else
+        let format: UIGraphicsImageRendererFormat = .init()
+        format.scale = 1
+
+        let renderer: UIGraphicsImageRenderer = .init(size: newSize, format: format)
+
+        return renderer.image { _ in
+            draw(
+                in: CGRect(origin: .zero, size: newSize)
+            )
+        }
+#endif
     }
 }
 

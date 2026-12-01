@@ -29,9 +29,7 @@ nonisolated extension Array {
     ) {
         insert(newElement, at: 0)
     }
-}
 
-nonisolated extension Array {
     /// Returns `Array` with new elements of a `Sequence` prepended at the beginning.
     ///
     ///     [3, 4].prepending(contentsOf: [1, 2]) // [1, 2, 3, 4]

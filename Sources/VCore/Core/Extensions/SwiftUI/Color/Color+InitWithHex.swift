@@ -34,9 +34,7 @@ nonisolated extension Color {
             opacity: opacity
         )
     }
-}
 
-nonisolated extension Color {
     /// Initializes `Color` with a hex `UInt`
     ///
     /// `hex` parameter must have `6` digits.

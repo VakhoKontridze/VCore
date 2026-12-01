@@ -58,9 +58,7 @@ nonisolated extension UIColor {
             alpha: alpha
         )
     }
-}
 
-nonisolated extension UIColor {
     /// Initializes `UIColor` with a hex `UInt`.
     ///
     /// `hex` parameter must have `6` digits.
