@@ -198,7 +198,7 @@ public final class KeyboardObserver {
                 guard
                     let systemKeyboardHeight: CGFloat = systemKeyboardInfo.frame?.size.height
                 else {
-                    Logger.default.error("Failed to retrieve system keyboard height from 'Notification' in 'KeyboardObserver': \(notification)")
+                    Logger.default.error("Failed to retrieve system keyboard height from 'Notification' in 'KeyboardObserver': '\(notification)'")
                     return nil
                 }
 
@@ -208,7 +208,7 @@ public final class KeyboardObserver {
                 guard
                     let window: UIWindow = keyWindow(notification: notification)
                 else {
-                    Logger.default.error("Failed to retrieve 'UIScreen' from 'Notification' in 'KeyboardObserver': \(notification)")
+                    Logger.default.error("Failed to retrieve key 'UIWindow' from 'Notification' in 'KeyboardObserver': '\(notification)'")
                     return nil
                 }
 
@@ -217,14 +217,14 @@ public final class KeyboardObserver {
                 guard
                     let firstResponderView: UIView = window.childFirstResponderView
                 else {
-                    Logger.default.error("Failed to retrieve child first responder 'UIView' from 'UIWindow' in 'KeyboardObserver': \(window)")
+                    Logger.default.error("Failed to retrieve child first responder 'UIView' from 'UIWindow' in 'KeyboardObserver': '\(window)'")
                     return nil
                 }
 
                 guard
                     let firstResponderViewSuperView: UIView = firstResponderView.superview
                 else {
-                    Logger.default.error("Failed to retrieve superview from 'UIView' in 'KeyboardObserver': \(firstResponderView)")
+                    Logger.default.error("Failed to retrieve superview from 'UIView' in 'KeyboardObserver': '\(firstResponderView)'")
                     return nil
                 }
 
@@ -249,7 +249,7 @@ public final class KeyboardObserver {
                 guard
                     let systemKeyboardHeight: CGFloat = systemKeyboardInfo.frame?.size.height
                 else {
-                    Logger.default.error("Failed to retrieve system keyboard height from 'Notification' in 'KeyboardObserver': \(notification)")
+                    Logger.default.error("Failed to retrieve system keyboard height from 'Notification' in 'KeyboardObserver': '\(notification)'")
                     return nil
                 }
 

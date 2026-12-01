@@ -27,7 +27,7 @@ nonisolated extension NSColor {
                 return calibratedColor
 
             } else {
-                Logger.default.error("Failed to calibrate 'NSColor' '\(self.debugDescription)' with 'NSColorSpace.deviceRGB'") // swiftlint:disable:this redundant_self
+                Logger.default.error("Failed to calibrate 'NSColor' '\(self.debugDescription)' with 'NSColorSpace.deviceRGB' in 'NSColor.rgbaValues'") // swiftlint:disable:this redundant_self - 'self' is required inside the Logger autoclosure
                 return self
             }
         }()

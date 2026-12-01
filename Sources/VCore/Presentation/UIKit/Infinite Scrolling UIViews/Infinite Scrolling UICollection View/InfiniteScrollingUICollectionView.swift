@@ -196,7 +196,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         guard
             (collectionViewLayout as? UICollectionViewFlowLayout)?.scrollDirection == .vertical
         else {
-            Logger.default.critical("'scrollDirection' must be set to 'vertical' when using 'InfiniteScrollingUICollectionView'")
+            Logger.default.error("'scrollDirection' must be set to 'vertical' when using 'InfiniteScrollingUICollectionView'")
             return
         }
 
@@ -229,7 +229,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         at indexPath: IndexPath
     ) -> UICollectionReusableView {
         guard numberOfSections <= 1 else {
-            Logger.default.critical("'numberOfSections' must be set to '1' when using 'InfiniteScrollingUICollectionView'")
+            Logger.default.error("'numberOfSections' must be set to '1' when using 'InfiniteScrollingUICollectionView'")
             return UICollectionReusableView()
         }
 

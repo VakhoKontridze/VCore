@@ -141,7 +141,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
             value = try jsonDecoder.decode(from: data)
 
         } catch {
-            Logger.default.error("Failed to decode '\(Value.self)' from 'Data' in 'DefaultUserDefaultsService.getCodable(key:)': \(String(reflecting: error))")
+            Logger.default.error("Failed to decode output in 'DefaultUserDefaultsService': \(String(reflecting: error))")
             throw UserDefaultsServiceError.failedToGet
         }
 
@@ -160,7 +160,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
             data = try jsonEncoder.encode(value)
 
         } catch {
-            Logger.default.error("Failed to encode '\(Value.self)' to 'Data' in 'DefaultUserDefaultsService.setCodable(key:value:)': \(String(reflecting: error))")
+            Logger.default.error("Failed to encode input in 'DefaultUserDefaultsService': \(String(reflecting: error))")
             throw UserDefaultsServiceError.failedToSet
         }
 

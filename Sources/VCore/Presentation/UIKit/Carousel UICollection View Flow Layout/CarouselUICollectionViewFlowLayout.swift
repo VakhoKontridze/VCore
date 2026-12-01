@@ -88,7 +88,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
     // MARK: Setup
     private func setUp() {
         guard let collectionView else {
-            Logger.default.critical("'CarouselUICollectionViewFlowLayout' isn't attached to a 'UICollectionView'")
+            Logger.default.fault("'CarouselUICollectionViewFlowLayout' isn't attached to a 'UICollectionView'")
             return
         }
 
@@ -180,13 +180,13 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         collectionView: UICollectionView
     ) -> Bool {
         guard scrollDirection == .horizontal else {
-            Logger.default.critical("'scrollDirection' must be set to 'horizontal' when using 'CarouselUICollectionViewFlowLayout'")
+            Logger.default.error("'scrollDirection' must be set to 'horizontal' when using 'CarouselUICollectionViewFlowLayout'")
             return false
         }
 
 #if !os(tvOS)
         guard !collectionView.isPagingEnabled else {
-            Logger.default.critical("'isPagingEnabled' must be set to 'false' when using 'CarouselUICollectionViewFlowLayout'")
+            Logger.default.error("'isPagingEnabled' must be set to 'false' when using 'CarouselUICollectionViewFlowLayout'")
             return false
         }
 #endif
@@ -195,7 +195,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             let flowDelegate = collectionView.delegate as? any UICollectionViewDelegateFlowLayout,
             delegateSupportsSizeForItem(flowDelegate: flowDelegate)
         {
-            Logger.default.critical("'collectionView(_:layout:sizeForItemAt:)' should not be implemented when using 'CarouselUICollectionViewFlowLayout'")
+            Logger.default.error("'collectionView(_:layout:sizeForItemAt:)' should not be implemented when using 'CarouselUICollectionViewFlowLayout'")
             return false
         }
 
