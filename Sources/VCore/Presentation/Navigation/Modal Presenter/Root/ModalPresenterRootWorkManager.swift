@@ -31,8 +31,8 @@ final class ModalPresenterRootWorkManager {
         executeWork()
     }
 
-    func setEnabledStatus(
-        to isEnabled: Bool
+    func setIsEnabled(
+        _ isEnabled: Bool
     ) {
         self.isEnabled = isEnabled
         executeWork()

@@ -56,7 +56,7 @@ nonisolated extension MultipartFormDataBuilder {
                 return
             }
 
-            let filename: String = file.generateFilename(key: key)
+            let filename: String = file.filename(key: key)
 
             try data.appendString("--\(boundary)\(lineBreak)")
 

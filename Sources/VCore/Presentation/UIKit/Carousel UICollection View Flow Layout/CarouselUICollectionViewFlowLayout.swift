@@ -96,7 +96,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             return // Logged internally
         }
 
-        carouselItemSize.map { itemSize = $0.size(in: collectionView.bounds.size) }
+        carouselItemSize.map { itemSize = $0.size(containerSize: collectionView.bounds.size) }
 
         spacing.map { minimumLineSpacing = $0 }
 

@@ -168,7 +168,7 @@ public final class KeyboardObserver {
 
             case .offsetByObscuredViewHeight(let additionalOffset):
                 guard
-                    let window: UIWindow = keyWindow(from: notification)
+                    let window: UIWindow = keyWindow(notification: notification)
                 else {
                     Logger.default.error("Failed to retrieve 'UIScreen' from 'Notification' in 'KeyboardObserver': \(notification)")
                     return nil
@@ -274,7 +274,7 @@ public final class KeyboardObserver {
 
     // MARK: Keyboard
 #if canImport(UIKit) && !os(watchOS)
-    private func keyboardWillShow(
+    private func onKeyboardWillShow(
         notification: Notification
     ) {
         self.notification = notification
@@ -284,7 +284,7 @@ public final class KeyboardObserver {
         offsetVisibleKeyboard(notification: notification)
     }
 
-    private func keyboardWillHide(
+    private func onKeyboardWillHide(
         notification: Notification
     ) {
         self.notification = notification
@@ -303,12 +303,12 @@ public final class KeyboardObserver {
 #if canImport(UIKit) && !os(watchOS)
         NotificationCenter.default
             .publisher(for: UIResponder.keyboardWillShowNotification)
-            .sink { [weak self] in self?.keyboardWillShow(notification: $0) }
+            .sink { [weak self] in self?.onKeyboardWillShow(notification: $0) }
             .store(in: &cancellables)
 
         NotificationCenter.default
             .publisher(for: UIResponder.keyboardWillHideNotification)
-            .sink { [weak self] in self?.keyboardWillHide(notification: $0) }
+            .sink { [weak self] in self?.onKeyboardWillHide(notification: $0) }
             .store(in: &cancellables)
 #endif
     }
@@ -316,7 +316,7 @@ public final class KeyboardObserver {
     // MARK: Helpers
 #if canImport(UIKit) && !os(watchOS)
     private func keyWindow(
-        from notification: Notification
+        notification: Notification
     ) -> UIWindow? {
         guard
             let screen: UIScreen = notification.object as? UIScreen

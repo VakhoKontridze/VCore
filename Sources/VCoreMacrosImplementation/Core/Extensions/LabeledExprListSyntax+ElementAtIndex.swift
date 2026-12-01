@@ -12,7 +12,7 @@ import SwiftSyntax
 
 nonisolated extension LabeledExprListSyntax {
     func element(
-        at index: Int
+        index: Int
     ) -> Element? {
         let index: SyntaxChildrenIndex = self.index(startIndex, offsetBy: index)
 

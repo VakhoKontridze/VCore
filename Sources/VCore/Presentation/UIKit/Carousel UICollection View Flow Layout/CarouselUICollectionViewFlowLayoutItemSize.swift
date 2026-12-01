@@ -34,11 +34,11 @@ nonisolated public struct CarouselUICollectionViewFlowLayoutItemSize: Sendable {
 
     // MARK: Size in Container
     func size(
-        in container: CGSize
+        containerSize: CGSize
     ) -> CGSize {
         .init(
-            width: container.width - 2*inset,
-            height: height ?? container.height
+            width: containerSize.width - 2*inset,
+            height: height ?? containerSize.height
         )
     }
 }

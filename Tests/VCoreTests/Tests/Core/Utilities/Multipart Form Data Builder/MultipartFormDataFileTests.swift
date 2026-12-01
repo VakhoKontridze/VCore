@@ -20,7 +20,7 @@ nonisolated struct MultipartFormDataFileTests {
                 data: Data()
             )
 
-            #expect(file.generateFilename(key: "file") == "file")
+            #expect(file.filename(key: "file") == "file")
         }
 
         do {
@@ -30,7 +30,7 @@ nonisolated struct MultipartFormDataFileTests {
                 data: Data()
             )
 
-            #expect(file.generateFilename(key: "file") == "file.jpeg")
+            #expect(file.filename(key: "file") == "file.jpeg")
         }
 
         do {
@@ -40,7 +40,7 @@ nonisolated struct MultipartFormDataFileTests {
                 data: Data()
             )
 
-            #expect(file.generateFilename(key: "file") == "small-image.jpg")
+            #expect(file.filename(key: "file") == "small-image.jpg")
         }
 
         do {
@@ -50,7 +50,7 @@ nonisolated struct MultipartFormDataFileTests {
                 data: Data()
             )
 
-            #expect(file.generateFilename(key: "file") == "small-image.jpg")
+            #expect(file.filename(key: "file") == "small-image.jpg")
         }
     }
 }

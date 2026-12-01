@@ -125,7 +125,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
             DisclosureGroup(
                 isExpanded: Binding(
                     get: { isExpanded.wrappedValue },
-                    set: { expandCollapseFromInternalAction(newValue: $0) }
+                    set: { onChangeIsExpanded(newValue: $0) }
                 ),
                 content: content,
                 label: { Spacer().frame(height: nativeLabelHeight) }
@@ -145,7 +145,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
             .background {
                 Color.clear
                     .contentShape(.rect)
-                    .onTapGesture(perform: expandCollapseFromLabelTap)
+                    .onTapGesture(perform: onTapLabel)
             }
     }
 
@@ -157,7 +157,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
     }
 
     // MARK: Actions
-    private func expandCollapseFromInternalAction(
+    private func onChangeIsExpanded(
         newValue: Bool
     ) {
         withAnimation(appearance.expandCollapseAnimation) {
@@ -165,7 +165,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
         }
     }
 
-    private func expandCollapseFromLabelTap() {
+    private func onTapLabel() {
         withAnimation(appearance.expandCollapseAnimation) {
             isExpanded.wrappedValue.toggle()
         }

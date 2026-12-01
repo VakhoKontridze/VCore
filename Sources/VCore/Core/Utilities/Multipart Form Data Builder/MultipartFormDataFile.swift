@@ -48,7 +48,7 @@ nonisolated public struct MultipartFormDataFile: Sendable {
     public var data: Data?
 
     // MARK: Helpers
-    func generateFilename(
+    func filename(
         key: String
     ) -> String {
         if let filename {

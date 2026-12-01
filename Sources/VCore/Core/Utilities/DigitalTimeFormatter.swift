@@ -61,7 +61,7 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
     ) -> String? {
         guard seconds >= 0 else { return nil }
 
-        let (d, h, m, s): (Int, Int, Int, Int) = extractTimeComponents(from: seconds)
+        let (d, h, m, s): (Int, Int, Int, Int) = timeComponents(seconds: seconds)
 
         if d > 0 {
             return String(
@@ -157,8 +157,8 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
     }
 
     // MARK: Time Components
-    private func extractTimeComponents(
-        from seconds: Int
+    private func timeComponents(
+        seconds: Int
     ) -> (d: Int, h: Int, m: Int, s: Int) {
         let d: Int = seconds / 86_400
         let h: Int = (seconds % 86_400) / 3_600
