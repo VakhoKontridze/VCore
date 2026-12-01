@@ -15,9 +15,7 @@ import Foundation
 ///         idGenerator.getAndIncrement()
 ///     }
 ///
-nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable
-    where Number: SignedNumeric
-{
+nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable where Number: SignedNumeric {
     // MARK: Properties - Value
     private var value: Number {
         @storageRestrictions(initializes: _value)

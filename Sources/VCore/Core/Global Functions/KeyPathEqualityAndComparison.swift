@@ -15,11 +15,13 @@ import Foundation
 ///         by: \.a, \.b
 ///     )
 ///
-nonisolated public func isEqual<T, each Property: Equatable>(
+nonisolated public func isEqual<T, each Property>(
     _ lhs: T,
     to rhs: T,
     by keyPaths: repeat KeyPath<T, each Property>
-) -> Bool {
+) -> Bool
+    where repeat each Property: Equatable
+{
     for keyPath in repeat each keyPaths {
         guard lhs[keyPath: keyPath] == rhs[keyPath: keyPath] else {
             return false
@@ -37,11 +39,13 @@ nonisolated public func isEqual<T, each Property: Equatable>(
 ///         by: \.a, \.b
 ///     )
 ///
-nonisolated public func isLess<T, each Property: Comparable>(
+nonisolated public func isLess<T, each Property>(
     _ lhs: T,
     than rhs: T,
     by keyPaths: repeat KeyPath<T, each Property>
-) -> Bool {
+) -> Bool
+    where repeat each Property: Comparable
+{
     for keyPath in repeat each keyPaths {
         let lhs = lhs[keyPath: keyPath]
         let rhs = rhs[keyPath: keyPath]
@@ -62,11 +66,13 @@ nonisolated public func isLess<T, each Property: Comparable>(
 ///         by: \.a, \.b
 ///     )
 ///
-nonisolated public func isLessThanOrEqual<T, each Property: Comparable>(
+nonisolated public func isLessThanOrEqual<T, each Property>(
     _ lhs: T,
     to rhs: T,
     by keyPaths: repeat KeyPath<T, each Property>
-) -> Bool {
+) -> Bool
+    where repeat each Property: Comparable
+{
     !isLess(
         rhs,
         than: lhs,
@@ -82,11 +88,13 @@ nonisolated public func isLessThanOrEqual<T, each Property: Comparable>(
 ///         by: \.a, \.b
 ///     )
 ///
-nonisolated public func isGreater<T, each Property: Comparable>(
+nonisolated public func isGreater<T, each Property>(
     _ lhs: T,
     than rhs: T,
     by keyPaths: repeat KeyPath<T, each Property>
-) -> Bool {
+) -> Bool
+    where repeat each Property: Comparable
+{
     isLess(
         rhs,
         than: lhs,
@@ -102,11 +110,13 @@ nonisolated public func isGreater<T, each Property: Comparable>(
 ///         by: \.a, \.b
 ///     )
 ///
-nonisolated public func isGreaterThanOrEqual<T, each Property: Comparable>(
+nonisolated public func isGreaterThanOrEqual<T, each Property>(
     _ lhs: T,
     to rhs: T,
     by keyPaths: repeat KeyPath<T, each Property>
-) -> Bool {
+) -> Bool
+    where repeat each Property: Comparable
+{
     !isLess(
         lhs,
         than: rhs,

@@ -9,9 +9,7 @@ import Foundation
 import os
 
 /// `Task` wrapper that caches and deduplicates concurrent calls, ensuring only one operation runs at a time.
-nonisolated public final class CachedManagedTask<Success>: Sendable
-    where Success: Sendable
-{
+nonisolated public final class CachedManagedTask<Success>: Sendable where Success: Sendable {
     // MARK: Properties
     private let task: ManagedTask<Success> = .init()
 

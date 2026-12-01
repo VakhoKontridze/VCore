@@ -7,9 +7,7 @@
 
 import SwiftUI
 
-struct NonInvasiveGeometryReader<Content>: View
-    where Content: View
-{
+struct NonInvasiveGeometryReader<Content>: View where Content: View {
     // MARK: Properties
     private let alignment: Alignment
     private let content: (GeometryProxy) -> Content
