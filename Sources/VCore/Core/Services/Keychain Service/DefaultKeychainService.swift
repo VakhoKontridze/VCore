@@ -19,47 +19,37 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
     // MARK: Properties - Configuration
     /// Configuration.
     open var configuration: Configuration {
-        @storageRestrictions(initializes: _configuration)
-        init(initialValue) {
-            self._configuration = initialValue
-        }
-        get { queue.sync { _configuration } }
-        set { queue.sync(flags: .barrier) { _configuration = newValue } }
+        get { lock.withLockUnchecked { $0.configuration } }
+        set { lock.withLockUnchecked { $0.configuration = newValue } }
     }
-    private var _configuration: Configuration
 
     // MARK: Properties - JSON Encoder
     /// `JSONEncoder`.
     ///
     /// Used in `Codable` methods.
     open var jsonEncoder: JSONEncoder {
-        get { queue.sync { _jsonEncoder } }
-        set { queue.sync(flags: .barrier) { _jsonEncoder = newValue } }
+        get { lock.withLockUnchecked { $0.jsonEncoder } }
+        set { lock.withLockUnchecked { $0.jsonEncoder = newValue } }
     }
-    private var _jsonEncoder: JSONEncoder = .init()
 
     // MARK: Properties - JSON Decoder
     /// `JSONDecoder`.
     ///
     /// Used in `Codable` methods.
     open var jsonDecoder: JSONDecoder {
-        get { queue.sync { _jsonDecoder } }
-        set { queue.sync(flags: .barrier) { _jsonDecoder = newValue } }
+        get { lock.withLockUnchecked { $0.jsonDecoder } }
+        set { lock.withLockUnchecked { $0.jsonDecoder = newValue } }
     }
-    private var _jsonDecoder: JSONDecoder = .init()
 
-    // MARK: Properties - Queue
-    private let queue: DispatchQueue = .init(
-        label: "com.vakhtang-kontridze.vcore.default-keychain-service",
-        attributes: .concurrent
-    )
+    // MARK: Properties - Lock
+    private let lock: OSAllocatedUnfairLock<State>
 
     // MARK: Initializers
     /// Initializes `DefaultKeychainService`.
     public init(
         configuration: Configuration
     ) {
-        self.configuration = configuration
+        self.lock = .init(uncheckedState: State(configuration: configuration)) // Unchecked, as `Configuration` holds `[String: Any]` queries
     }
 
     // MARK: Operations
@@ -206,5 +196,12 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
                 try? deleteData(key: key)
             }
         }
+    }
+
+    // MARK: Types
+    nonisolated private struct State {
+        var configuration: Configuration
+        var jsonEncoder: JSONEncoder = .init()
+        var jsonDecoder: JSONDecoder = .init()
     }
 }

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 /// Thread-safe, automatically incremented `Number`.
 ///
@@ -16,35 +17,21 @@ import Foundation
 ///     }
 ///
 nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable where Number: SignedNumeric {
-    // MARK: Properties - Value
-    private var value: Number {
-        @storageRestrictions(initializes: _value)
-        init(initialValue) {
-            self._value = initialValue
-        }
-        get { queue.sync { _value } }
-        set { queue.sync(flags: .barrier) { _value = newValue } }
-    }
-    private var _value: Number
-
-    // MARK: Properties - Queue
-    private let queue: DispatchQueue = .init(
-        label: "com.vakhtang-kontridze.vcore.locked-atomic-number",
-        attributes: .concurrent
-    )
+    // MARK: Properties
+    private let lock: OSAllocatedUnfairLock<State>
 
     // MARK: Initializers
     /// Initializes `LockedAtomicNumber` with an initial value.
     public init(
         value: Number = .zero // `zero` used instead of `0` to avoid automatically inferring `Int`
     ) {
-        self.value = value
+        self.lock = .init(uncheckedState: State(value: value)) // Unchecked, as `Number` isn't `Sendable`
     }
 
     // MARK: Reading
     /// Gets current value.
     public func get() -> Number {
-        value
+        lock.withLockUnchecked { $0.value }
     }
 
     // MARK: Mutating
@@ -52,8 +39,8 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable w
     public func modify(
         _ modify: (Number) -> Number
     ) {
-        queue.sync(flags: .barrier) {
-            _value = modify(_value)
+        lock.withLockUnchecked { state in
+            state.value = modify(state.value)
         }
     }
 
@@ -86,9 +73,9 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable w
     public func modifyAndGet(
         _ modify: (Number) -> Number
     ) -> Number {
-        queue.sync(flags: .barrier) {
-            _value = modify(_value)
-            return _value
+        lock.withLockUnchecked { state in
+            state.value = modify(state.value)
+            return state.value
         }
     }
 
@@ -121,9 +108,9 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable w
     public func getAndModify(
         _ modify: (Number) -> Number
     ) -> Number {
-        queue.sync(flags: .barrier) {
-            let currentValue: Number = _value
-            _value = modify(_value)
+        lock.withLockUnchecked { state in
+            let currentValue: Number = state.value
+            state.value = modify(state.value)
             return currentValue
         }
     }
@@ -150,5 +137,10 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable w
     /// Returns current value, and adds `-1` to it.
     public func getAndDecrement() -> Number {
         getAndAdd(-1)
+    }
+
+    // MARK: Types
+    nonisolated private struct State {
+        var value: Number
     }
 }

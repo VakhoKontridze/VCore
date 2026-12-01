@@ -17,47 +17,37 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
     // MARK: Properties - UserDefaults
     /// `UserDefaults` store.
     open var userDefaults: UserDefaults {
-        @storageRestrictions(initializes: _userDefaults)
-        init(initialValue) {
-            self._userDefaults = initialValue
-        }
-        get { queue.sync { _userDefaults } }
-        set { queue.sync(flags: .barrier) { _userDefaults = newValue } }
+        get { lock.withLockUnchecked { $0.userDefaults } }
+        set { lock.withLockUnchecked { $0.userDefaults = newValue } }
     }
-    private var _userDefaults: UserDefaults
 
     // MARK: Properties - JSON Encoder
     /// `JSONEncoder`.
     ///
     /// Used in `Codable` methods.
     open var jsonEncoder: JSONEncoder {
-        get { queue.sync { _jsonEncoder } }
-        set { queue.sync(flags: .barrier) { _jsonEncoder = newValue } }
+        get { lock.withLockUnchecked { $0.jsonEncoder } }
+        set { lock.withLockUnchecked { $0.jsonEncoder = newValue } }
     }
-    private var _jsonEncoder: JSONEncoder = .init()
 
     // MARK: Properties - JSON Decoder
     /// `JSONDecoder`.
     ///
     /// Used in `Codable` methods.
     open var jsonDecoder: JSONDecoder {
-        get { queue.sync { _jsonDecoder } }
-        set { queue.sync(flags: .barrier) { _jsonDecoder = newValue } }
+        get { lock.withLockUnchecked { $0.jsonDecoder } }
+        set { lock.withLockUnchecked { $0.jsonDecoder = newValue } }
     }
-    private var _jsonDecoder: JSONDecoder = .init()
 
-    // MARK: Properties - Queue
-    private let queue: DispatchQueue = .init(
-        label: "com.vakhtang-kontridze.vcore.default-user-defaults-service",
-        attributes: .concurrent
-    )
+    // MARK: Properties - Lock
+    private let lock: OSAllocatedUnfairLock<State>
 
     // MARK: Initializers
     /// Initializes `DefaultUserDefaultsService` with `UserDefaults`.
     public init(
         userDefaults: UserDefaults
     ) {
-        self.userDefaults = userDefaults
+        self.lock = .init(uncheckedState: State(userDefaults: userDefaults)) // Unchecked, as `UserDefaults` isn't `Sendable`
     }
 
     // MARK: Operations
@@ -182,5 +172,12 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
         key: String
     ) {
         delete(key: key)
+    }
+
+    // MARK: Types
+    nonisolated private struct State {
+        var userDefaults: UserDefaults
+        var jsonEncoder: JSONEncoder = .init()
+        var jsonDecoder: JSONDecoder = .init()
     }
 }

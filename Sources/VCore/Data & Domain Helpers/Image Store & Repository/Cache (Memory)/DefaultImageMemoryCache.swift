@@ -10,21 +10,12 @@ public import UIKit
 #elseif canImport(AppKit)
 public import AppKit
 #endif
+import os
 
 /// Default image memory cache.
 nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sendable {
-    // MARK: Properties - Cache and Keys
-    private let originalCache: NSCache<ImageMemoryCacheOriginalKey, PlatformImage>
-    private var originalCacheKeys: Set<ImageMemoryCacheOriginalKey> = []
-
-    private let resizedCache: NSCache<ImageMemoryCacheResizedKey, PlatformImage>
-    private var resizedCacheKeys: Set<ImageMemoryCacheResizedKey> = []
-
-    // MARK: Properties - Queue
-    private let queue: DispatchQueue = .init(
-        label: "com.vakhtang-kontridze.vcore.default-image-memory-cache",
-        attributes: .concurrent
-    )
+    // MARK: Properties
+    private let lock: OSAllocatedUnfairLock<State>
 
     // MARK: Initializers
     /// Initializes `DefaultImageMemoryCache`.
@@ -32,19 +23,22 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         cacheOriginalConfiguration: Configuration = .defaultMemoryOriginal,
         cacheResizedConfiguration: Configuration = .defaultMemoryResized
     ) {
-        self.originalCache = {
-            let cache: NSCache<ImageMemoryCacheOriginalKey, PlatformImage> = .init()
-            cache.countLimit = cacheOriginalConfiguration.countLimit
-            cache.totalCostLimit = cacheOriginalConfiguration.totalCostLimit
-            return cache
-        }()
-
-        self.resizedCache = {
-            let cache: NSCache<ImageMemoryCacheResizedKey, PlatformImage> = .init()
-            cache.countLimit = cacheResizedConfiguration.countLimit
-            cache.totalCostLimit = cacheResizedConfiguration.totalCostLimit
-            return cache
-        }()
+        self.lock = .init(
+            uncheckedState: State( // Unchecked, as `NSCache` isn't `Sendable`
+                originalCache: {
+                    let cache: NSCache<ImageMemoryCacheOriginalKey, PlatformImage> = .init()
+                    cache.countLimit = cacheOriginalConfiguration.countLimit
+                    cache.totalCostLimit = cacheOriginalConfiguration.totalCostLimit
+                    return cache
+                }(),
+                resizedCache: {
+                    let cache: NSCache<ImageMemoryCacheResizedKey, PlatformImage> = .init()
+                    cache.countLimit = cacheResizedConfiguration.countLimit
+                    cache.totalCostLimit = cacheResizedConfiguration.totalCostLimit
+                    return cache
+                }()
+            )
+        )
     }
 
     // MARK: Operations - Get
@@ -52,8 +46,8 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
     open func get(
         key: ImageMemoryCacheOriginalKey
     ) -> PlatformImage? {
-        queue.sync {
-            originalCache.object(forKey: key)
+        lock.withLockUnchecked { state in
+            state.originalCache.object(forKey: key)
         }
     }
 
@@ -61,8 +55,8 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
     open func get(
         key: ImageMemoryCacheResizedKey
     ) -> PlatformImage? {
-        queue.sync {
-            resizedCache.object(forKey: key)
+        lock.withLockUnchecked { state in
+            state.resizedCache.object(forKey: key)
         }
     }
 
@@ -72,9 +66,9 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         key: ImageMemoryCacheOriginalKey,
         image: PlatformImage
     ) {
-        queue.sync(flags: .barrier) {
-            originalCache.setObject(image, forKey: key, cost: image.cacheCost)
-            originalCacheKeys.insert(key)
+        lock.withLockUnchecked { state in
+            state.originalCache.setObject(image, forKey: key, cost: image.cacheCost)
+            state.originalCacheKeys.insert(key)
         }
     }
 
@@ -83,9 +77,9 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         key: ImageMemoryCacheResizedKey,
         image: PlatformImage
     ) {
-        queue.sync(flags: .barrier) {
-            resizedCache.setObject(image, forKey: key, cost: image.cacheCost)
-            resizedCacheKeys.insert(key)
+        lock.withLockUnchecked { state in
+            state.resizedCache.setObject(image, forKey: key, cost: image.cacheCost)
+            state.resizedCacheKeys.insert(key)
         }
     }
 
@@ -94,9 +88,9 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
     open func delete(
         key: ImageMemoryCacheOriginalKey
     ) {
-        queue.sync(flags: .barrier) {
-            originalCache.removeObject(forKey: key)
-            originalCacheKeys.remove(key)
+        lock.withLockUnchecked { state in
+            state.originalCache.removeObject(forKey: key)
+            state.originalCacheKeys.remove(key)
         }
     }
 
@@ -105,18 +99,18 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         key: ImageMemoryCacheResizedKey,
         deleteAllSizes: Bool
     ) {
-        queue.sync(flags: .barrier) {
+        lock.withLockUnchecked { state in
             if deleteAllSizes {
-                let keys: [ImageMemoryCacheResizedKey] = resizedCacheKeys.filter { $0.parameter == key.parameter }
+                let keys: [ImageMemoryCacheResizedKey] = state.resizedCacheKeys.filter { $0.parameter == key.parameter }
 
                 for key in keys {
-                    resizedCache.removeObject(forKey: key)
-                    resizedCacheKeys.remove(key)
+                    state.resizedCache.removeObject(forKey: key)
+                    state.resizedCacheKeys.remove(key)
                 }
 
             } else {
-                resizedCache.removeObject(forKey: key)
-                resizedCacheKeys.remove(key)
+                state.resizedCache.removeObject(forKey: key)
+                state.resizedCacheKeys.remove(key)
             }
         }
     }
@@ -126,15 +120,15 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
     open func deleteAll(
         type: ImageMemoryCacheCacheType
     ) {
-        queue.sync(flags: .barrier) {
+        lock.withLockUnchecked { state in
             if type.contains(.original) {
-                originalCache.removeAllObjects()
-                originalCacheKeys.removeAll()
+                state.originalCache.removeAllObjects()
+                state.originalCacheKeys.removeAll()
             }
 
             if type.contains(.resized) {
-                resizedCache.removeAllObjects()
-                resizedCacheKeys.removeAll()
+                state.resizedCache.removeAllObjects()
+                state.resizedCacheKeys.removeAll()
             }
         }
     }
@@ -145,9 +139,9 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         sourceParameter: ImageRepositoryParameter,
         destinationParameter: ImageRepositoryParameter
     ) {
-        queue.sync(flags: .barrier) {
+        lock.withLockUnchecked { state in
             if
-                let image: PlatformImage = originalCache.object(
+                let image: PlatformImage = state.originalCache.object(
                     forKey: ImageMemoryCacheOriginalKey(parameter: sourceParameter)
                 )
             {
@@ -155,15 +149,15 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
                     parameter: destinationParameter
                 )
 
-                originalCache.setObject(image, forKey: destinationKey, cost: image.cacheCost)
-                originalCacheKeys.insert(destinationKey)
+                state.originalCache.setObject(image, forKey: destinationKey, cost: image.cacheCost)
+                state.originalCacheKeys.insert(destinationKey)
             }
 
-            let sourceKeys: [ImageMemoryCacheResizedKey] = resizedCacheKeys.filter { $0.parameter == sourceParameter }
+            let sourceKeys: [ImageMemoryCacheResizedKey] = state.resizedCacheKeys.filter { $0.parameter == sourceParameter }
 
             for sourceKey in sourceKeys {
                 guard
-                    let image: PlatformImage = resizedCache.object(forKey: sourceKey)
+                    let image: PlatformImage = state.resizedCache.object(forKey: sourceKey)
                 else {
                     continue
                 }
@@ -174,9 +168,18 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
                     height: sourceKey.height
                 )
 
-                resizedCache.setObject(image, forKey: destinationKey, cost: image.cacheCost)
-                resizedCacheKeys.insert(destinationKey)
+                state.resizedCache.setObject(image, forKey: destinationKey, cost: image.cacheCost)
+                state.resizedCacheKeys.insert(destinationKey)
             }
         }
+    }
+
+    // MARK: Types
+    nonisolated private struct State {
+        let originalCache: NSCache<ImageMemoryCacheOriginalKey, PlatformImage>
+        var originalCacheKeys: Set<ImageMemoryCacheOriginalKey> = []
+
+        let resizedCache: NSCache<ImageMemoryCacheResizedKey, PlatformImage>
+        var resizedCacheKeys: Set<ImageMemoryCacheResizedKey> = []
     }
 }
