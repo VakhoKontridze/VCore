@@ -163,25 +163,3 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
         lhs.vertical -= rhs.vertical
     }
 }
-
-nonisolated extension View {
-    /// Adds a specific padding amount to each edge of `View` from `EdgeInsetsAxis`.
-    ///
-    ///     let insets: EdgeInsetsAxis = .init(
-    ///         horizontal: 10,
-    ///         vertical: 10
-    ///     )
-    ///
-    ///     var body: some View {
-    ///         Text("Lorem Ipsum")
-    ///             .padding(insets)
-    ///     }
-    ///
-    public func padding(_ insets: EdgeInsetsAxis) -> some View {
-        self
-            .padding(.leading, insets.horizontal)
-            .padding(.trailing, insets.horizontal)
-            .padding(.top, insets.vertical)
-            .padding(.bottom, insets.vertical)
-    }
-}

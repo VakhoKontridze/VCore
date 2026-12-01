@@ -47,13 +47,3 @@ nonisolated public enum BinaryDataUnit: Int, DataUnit, Equatable, Hashable, Iden
     // MARK: Identifiable
     public var id: Int { rawValue }
 }
-
-nonisolated extension Double {
-    /// Converts bytes to binary data unit.
-    ///
-    ///     let kibibytes: Double = 1024.binaryBytesConverted(to: .KiB) // 1
-    ///
-    public func binaryBytesConverted(to dataUnit: BinaryDataUnit) -> Double {
-        BinaryDataUnit.convert(self, .B, to: dataUnit)
-    }
-}
