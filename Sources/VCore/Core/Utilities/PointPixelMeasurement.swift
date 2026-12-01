@@ -22,7 +22,7 @@ nonisolated public enum PointPixelMeasurement: Equatable, Hashable, Sendable {
         switch self {
         case .points(let value):
             value
-        
+
         case .pixels(let value):
             if scale == 0 {
                 0

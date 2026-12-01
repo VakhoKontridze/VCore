@@ -19,7 +19,7 @@ nonisolated struct CaseIterableInitithKeyAndValueTests {
         #expect(Gender(key: \.value, value: 2) == Gender.female)
         #expect(Gender(key: \.value, value: 3) == nil)
     }
-    
+
     // MARK: Types
     nonisolated private enum Gender: CaseIterable {
         // MARK: Cases

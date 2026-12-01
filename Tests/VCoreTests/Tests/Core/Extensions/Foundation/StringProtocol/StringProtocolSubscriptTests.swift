@@ -15,7 +15,7 @@ nonisolated struct StringProtocolSubscriptTests {
     func testGet() {
         #expect("Lorem Ipsum"[0] == "L")
     }
-    
+
     @Test
     func testSet() {
         var string: String = "Lorem ipsum"

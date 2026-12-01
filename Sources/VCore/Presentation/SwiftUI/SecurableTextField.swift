@@ -20,17 +20,17 @@ public import SwiftUI
 ///         )
 ///         .textFieldStyle(.roundedBorder)
 ///     }
-///     
+///
 public struct SecurableTextField: View {
     // MARK: Properties
     private let isSecure: Bool
-    
+
     private let placeholder: Text?
     @Binding private var text: String
-    
+
     @FocusState private var isTextFieldFocused: Bool
     @FocusState private var isSecureFieldFocused: Bool
-    
+
     // MARK: Initializers
     /// Initializes `SecurableTextField` with text.
     public init(
@@ -42,7 +42,7 @@ public struct SecurableTextField: View {
         self.placeholder = placeholder
         self._text = text
     }
-    
+
     // MARK: Body
     public var body: some View {
         ZStack {
@@ -53,7 +53,7 @@ public struct SecurableTextField: View {
             )
             .focused($isTextFieldFocused)
             .opacity(isSecure ? 0 : 1)
-            
+
             SecureField(
                 text: $text,
                 prompt: placeholder,

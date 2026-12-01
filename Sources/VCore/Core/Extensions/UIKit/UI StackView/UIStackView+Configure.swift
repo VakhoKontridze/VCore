@@ -32,7 +32,7 @@ extension UIStackView {
         self.alignment = alignment
         self.spacing = spacing
     }
-    
+
     /// Initializes `UIStackView` with arranged subviews, axis, distribution, alignment, and spacing.
     ///
     ///     let stackView: UIStackView = .init(
@@ -55,7 +55,7 @@ extension UIStackView {
         spacing: CGFloat = 0
     ) {
         self.init(arrangedSubviews: arrangedSubviews)
-        
+
         configure(
             axis: axis,
             distribution: distribution,

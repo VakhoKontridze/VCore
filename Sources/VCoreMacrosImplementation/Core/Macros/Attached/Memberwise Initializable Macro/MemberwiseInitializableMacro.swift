@@ -33,7 +33,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         } catch {
             return []
         }
-        
+
         let externalParameterNamesStrings: [String: String]
         do {
             externalParameterNamesStrings = try externalParameterNamesParameter(
@@ -43,7 +43,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         } catch {
             return []
         }
-        
+
         let parameterDefaultValuesStrings: [String: MemberwiseInitializableParameterDefaultValue]
         do {
             parameterDefaultValuesStrings = try parameterDefaultValuesParameter(
@@ -53,7 +53,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         } catch {
             return []
         }
-        
+
         let excludedParametersStrings: [String]
         do {
             excludedParametersStrings = try excludedParametersParameter(
@@ -63,7 +63,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         } catch {
             return []
         }
-        
+
         let comment: String?
         do {
             comment = try commentParameter(
@@ -166,7 +166,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             context.addDiagnostics(from: error, node: parameter)
             throw error
         }
-        
+
         guard
             let value: [String: String] = try dictionaryExpression
                 .content.as(DictionaryElementListSyntax.self)?
@@ -183,7 +183,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                         context.addDiagnostics(from: error, node: element)
                         throw error
                     }
-                    
+
                     guard
                         let value: String = element
                             .value.as(StringLiteralExprSyntax.self)?
@@ -218,7 +218,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         else {
             return [:] // Default value
         }
-        
+
         guard
             let dictionaryExpression: DictionaryExprSyntax = parameter
                 .expression.as(DictionaryExprSyntax.self)
@@ -387,7 +387,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                     context: context
                 )
             }
-        
+
         // Ensures that incorrect properties aren't being used as parameters
         if
             let name: String = externalParameterNamesStrings
@@ -400,7 +400,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             context.addDiagnostics(from: error, node: attribute)
             throw error
         }
-        
+
         if
             let name: String = parameterDefaultValuesStrings
                 .keys
@@ -413,7 +413,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             context.addDiagnostics(from: error, node: attribute)
             throw error
         }
-        
+
         if
             let name: String = excludedParametersStrings
                 .first(where: { name in
@@ -424,10 +424,10 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             context.addDiagnostics(from: error, node: attribute)
             throw error
         }
-        
+
         // Removes excluded parameters
         parameters.removeAll { excludedParametersStrings.contains($0.name) }
-        
+
         // Removes default values, if wildcard is used
         if
             let wildCardValue: MemberwiseInitializableParameterDefaultValue = parameterDefaultValuesStrings["*"]
@@ -437,14 +437,14 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 let error: RawStringError = .init("'\(string)' can not be used as a wildcard value")
                 context.addDiagnostics(from: error, node: attribute)
                 throw error
-                
+
             case .omit:
                 for i in parameters.indices {
                     parameters[i].defaultValue = nil
                 }
             }
         }
-        
+
         // Result
         return parameters
     }
@@ -634,7 +634,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         return result
     }
-    
+
     // MARK: Types
     nonisolated private struct ParameterData {
         let attributes: String?

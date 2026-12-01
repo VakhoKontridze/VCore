@@ -24,7 +24,7 @@ nonisolated struct SequenceMinAndMaxByKeyPathTests {
         #expect(array.min(by: \.value)?.value == 1)
         #expect(array.max(by: \.value)?.value == 3)
     }
-    
+
     // MARK: Types
     nonisolated private struct Object: Equatable {
         let value: Int

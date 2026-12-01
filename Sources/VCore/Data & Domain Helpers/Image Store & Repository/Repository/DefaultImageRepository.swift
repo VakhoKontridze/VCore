@@ -17,16 +17,16 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     // MARK: Properties - Dependencies
     /// Image fetch worker.
     public let imageFetchWorker: any ImageRepositoryFetchWorker
-    
+
     /// Image memory cache.
     public let imageMemoryCache: any ImageMemoryCache
-    
+
     /// Image disk cache.
     public let imageDiskCache: any ImageDiskCache
-    
+
     /// Image progress memory cache.
     public let imageProgressMemoryCache: any ImageProgressMemoryCache
-    
+
     // MARK: Initializers
     /// Initializes `DefaultImageRepository`.
     public init(
@@ -40,7 +40,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         self.imageDiskCache = imageDiskCache
         self.imageProgressMemoryCache = imageProgressMemoryCache
     }
-    
+
     // MARK: Operations
     /// Fetches original image.
     open func fetchOriginalImage(
@@ -51,7 +51,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     ) async throws -> PlatformImage {
         try await _fetchImage(
             parameter: parameter,
-            
+
             memoryCacheKey: .original(
                 ImageMemoryCacheOriginalKey(
                     parameter: parameter
@@ -67,19 +67,19 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                     parameter: parameter
                 )
             ),
-            
+
             cachePolicy: cachePolicy,
             cacheStorage: cacheStorage,
             progressCacheStorage: progressCacheStorage,
-            
+
             fetchImage: { [weak self] parameter in
                 guard let self else { throw CancellationError() }
-             
+
                 return try await fetchImage(parameter: parameter)
             }
         )
     }
-    
+
     /// Fetches resized image.
     open func fetchResizedImage(
         parameter: ImageRepositoryParameter,
@@ -91,7 +91,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     ) async throws -> PlatformImage {
         try await _fetchImage(
             parameter: parameter,
-            
+
             memoryCacheKey: .resized(
                 ImageMemoryCacheResizedKey(
                     parameter: parameter,
@@ -110,18 +110,18 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                     size: size
                 )
             ),
-            
+
             cachePolicy: cachePolicy,
             cachePolicy_WritesToCache: imageVariantCachingPolicy.contains(.resized),
             cacheStorage: cacheStorage,
             progressCacheStorage: progressCacheStorage,
-            
+
             fetchImage: { [weak self] parameter in
                 guard let self else { throw CancellationError() }
-                
+
                 let originalImage: PlatformImage = try await _fetchImage(
                     parameter: parameter,
-                    
+
                     memoryCacheKey: .original(
                         ImageMemoryCacheOriginalKey(
                             parameter: parameter
@@ -137,40 +137,40 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                             parameter: parameter
                         )
                     ),
-                    
+
                     cachePolicy: .useCache,
                     cachePolicy_WritesToCache: imageVariantCachingPolicy.contains(.original),
                     cacheStorage: cacheStorage,
                     progressCacheStorage: progressCacheStorage,
-                    
+
                     fetchImage: fetchImage
                 )
                 try Task.checkCancellation()
-                
+
                 let resizedImage: PlatformImage = try await makeThumbnail(
                     image: originalImage,
                     size: size
                 )
                 try Task.checkCancellation()
-                
+
                 return resizedImage
             }
         )
     }
-    
+
     @concurrent
     private func _fetchImage(
         parameter: ImageRepositoryParameter,
-        
+
         memoryCacheKey: Key<ImageMemoryCacheOriginalKey, ImageMemoryCacheResizedKey>,
         diskCacheKey: Key<ImageDiskCacheOriginalKey, ImageDiskCacheResizedKey>,
         progressMemoryCacheKey: Key<ImageProgressMemoryCacheOriginalKey, ImageProgressMemoryCacheResizedKey>,
-        
+
         cachePolicy: ImageRepositoryCachePolicy,
         cachePolicy_WritesToCache: Bool = true,
         cacheStorage: ImageRepositoryCacheStorage,
         progressCacheStorage: ImageRepositoryProgressCacheStorage?,
-        
+
         fetchImage: @escaping @Sendable (ImageRepositoryParameter) async throws -> PlatformImage
     ) async throws -> PlatformImage {
         // 1. Reads from cache
@@ -187,7 +187,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                     return image
                 }
             }
-            
+
             if cacheStorage.contains(.disk) {
                 let image: PlatformImage? = {
                     switch diskCacheKey {
@@ -195,7 +195,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                     case .resized(let key): imageDiskCache.get(key: key)
                     }
                 }()
-                
+
                 if let image {
                     // Disk images decode lazily, so bitmap is prepared here, rather than on the first draw
                     let preparedImage: PlatformImage = await prepareForDisplay(image: image)
@@ -207,17 +207,17 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                         case .resized(let key): imageMemoryCache.set(key: key, image: preparedImage)
                         }
                     }
-                    
+
                     return preparedImage
                 }
             }
         }
-        
+
         // 2. Fetches - initial checks
         if !cachePolicy.fetches {
             throw ImageRepositoryError.imageNotInCache
         }
-        
+
         // 3. Fetches - runs, or joins in-flight work with the same key.
         // Progress clears itself, and is cancelled only when the last waiter is cancelled.
         let image: PlatformImage = try await {
@@ -229,20 +229,20 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                         key: key,
                         operation: { try await fetchImage(parameter) }
                     )
-                    
+
                 case .resized(let key):
                     try await imageProgressMemoryCache.run(
                         key: key,
                         operation: { try await fetchImage(parameter) }
                     )
                 }
-                
+
             case nil:
                 try await fetchImage(parameter)
             }
         }()
         try Task.checkCancellation()
-        
+
         // 4. Fetches - saves image
         if cachePolicy_WritesToCache {
             if cacheStorage.contains(.memory) {
@@ -251,7 +251,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                 case .resized(let key): imageMemoryCache.set(key: key, image: image)
                 }
             }
-            
+
             if cacheStorage.contains(.disk) {
                 if parameter.diskIdentifier == nil {
 #if canImport(UIKit)
@@ -260,7 +260,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                     Logger.default.warning("Misuse of 'DefaultImageRepository'. Raw 'NSImage' has no stable disk identity. Writing to disk is a no-op, as the key won't survive relaunch.")
 #endif
                 }
-                
+
                 // Encoding and writing run in the background, so the image is returned without waiting for them.
                 // Task is detached, so a cancelled caller doesn't abandon a fetch that has already completed.
                 Task.detached(priority: .utility) { [imageDiskCache] in
@@ -271,11 +271,11 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
                 }
             }
         }
-        
+
         // 5. Result
         return image
     }
-    
+
     // MARK: Helpers
     @concurrent
     private func fetchImage(
@@ -285,29 +285,29 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
             switch parameter.storage {
             case .image(let image):
                 try await imageFetchWorker.fetchImage(image: image)
-                
+
             case .data(let data):
                 try await imageFetchWorker.fetchImage(data: data)
-                
+
             case .asset(let name, let bundle):
                 try await imageFetchWorker.fetchAssetImage(name: name, bundle: bundle)
-                
+
             case .local(let url):
                 try await imageFetchWorker.fetchLocalImage(url: url)
-                
+
             case .remote(let url):
                 try await imageFetchWorker.fetchRemoteImage(url: url)
-                
+
 #if !os(watchOS)
             case .photo_Asset(let asset):
                 try await imageFetchWorker.fetchPhotoImage(asset: asset)
 #endif
-                
+
 #if !os(tvOS) && !os(watchOS)
             case .photo_Item(let item):
                 try await imageFetchWorker.fetchPhotoImage(item: item)
 #endif
-                
+
 #if !os(watchOS)
             case .photo_AssetIdentifier(let assetIdentifier):
                 try await imageFetchWorker.fetchPhotoImage(assetIdentifier: assetIdentifier)
@@ -315,16 +315,16 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
             }
         }()
         try Task.checkCancellation()
-        
+
         guard
             preparesForDisplay(parameter: parameter)
         else {
             return image
         }
-        
+
         let preparedImage: PlatformImage = await prepareForDisplay(image: image)
         try Task.checkCancellation()
-        
+
         return preparedImage
     }
 
@@ -350,7 +350,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
 #endif
         }
     }
-    
+
     // Decodes bitmap ahead of the first draw. Falls back to the image itself, if it can't be prepared.
     @concurrent
     private func prepareForDisplay(
@@ -383,38 +383,38 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         size: CGSize
     ) async throws -> PlatformImage {
 #if canImport(UIKit)
-        
+
 #if os(watchOS)
-        
+
         guard
             let thumbnail: PlatformImage = image.byPreparingThumbnailWatchOS(ofSize: size)
         else {
             throw ImageRepositoryError.failedToResizeImage
         }
-        
+
 #else
-        
+
         guard
             let thumbnail: PlatformImage = await image.byPreparingThumbnail(ofSize: size)
         else {
             throw ImageRepositoryError.failedToResizeImage
         }
         try Task.checkCancellation()
-        
+
 #endif
-        
+
 #elseif canImport(AppKit)
-        
+
         guard
             let thumbnail: PlatformImage = image.byPreparingThumbnail(ofSize: size)
         else {
             throw ImageRepositoryError.failedToResizeImage
         }
 #endif
-        
+
         return thumbnail
     }
-    
+
     // MARK: Types
     nonisolated private enum Key<Original, Resized>: Sendable
         where

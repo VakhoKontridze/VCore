@@ -16,7 +16,7 @@ nonisolated final class PublisherAssignWeakTests: XCTestCase {
         let model: Model = .init()
         assertInstanceIsDeallocated(model)
     }
-    
+
     // MARK: Types
     nonisolated private final class Model: @unchecked Sendable {
         // MARK: Properties
@@ -25,14 +25,14 @@ nonisolated final class PublisherAssignWeakTests: XCTestCase {
             set { queue.sync(flags: .barrier) { _value = newValue } }
         }
         private var _value: Int = 0
-        
+
         private let publisher: PassthroughSubject<Int, Never> = .init()
-        
+
         private let queue: DispatchQueue = .init(
             label: "com.vakhtang-kontridze.vcore.publisher-assign-weak-tests-model",
             attributes: .concurrent
         )
-        
+
         private var cancellables: Set<AnyCancellable> = []
 
         // MARK: Initializers

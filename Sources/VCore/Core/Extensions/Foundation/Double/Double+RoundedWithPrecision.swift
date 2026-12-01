@@ -20,11 +20,11 @@ nonisolated extension Double {
             Logger.default.critical("'fractions' must be greater than or equal to '0' in 'Double.rounded(fractions:)'")
             fatalError()
         }
-        
+
         let power: Double = pow(10, Double(fractions))
         return (self * power).rounded() / power
     }
-    
+
     /// Returns `Double` rounded with precision.
     ///
     ///     var num1: Double = 3.1415

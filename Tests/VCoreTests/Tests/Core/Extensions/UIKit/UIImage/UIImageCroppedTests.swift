@@ -21,7 +21,7 @@ struct UIImageCroppedTests {
                 color: UIColor.red
             )
         )
-        
+
         let croppedImage: UIImage = image.cropped(
             to: CGRect(
                 origin: CGPoint(x: 25, y: 25),
@@ -35,7 +35,7 @@ struct UIImageCroppedTests {
 
         #expect(croppedImageAverageColor == UIColor.red)
     }
-    
+
     @Test
     func testSingleColorCroppedToSize() throws {
         let image: UIImage = try #require(
@@ -53,7 +53,7 @@ struct UIImageCroppedTests {
 
         #expect(croppedImageAverageColor == UIColor.red)
     }
-    
+
     @Test
     func testMultiColorCroppedToRect() throws {
         let image1: UIImage = try #require(
@@ -69,7 +69,7 @@ struct UIImageCroppedTests {
             )
         )
         let mergedImage: UIImage = .mergeHorizontally(image1, with: image2)
-        
+
         let croppedImage: UIImage = mergedImage.cropped(
             to: CGRect(
                 origin: .zero,

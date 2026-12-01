@@ -56,7 +56,7 @@ nonisolated extension Optional where Wrapped: Comparable {
         case (let lhs?, let rhs?, _): lhs < rhs
         }
     }
-    
+
     /// Returns a `Bool` indicating whether current value is greater than that of the second argument with given the `OptionalComparisonNilOrder`.
     ///
     ///     let a: Int? = 10
@@ -70,7 +70,7 @@ nonisolated extension Optional where Wrapped: Comparable {
     ) -> Bool {
         other.isOptionalLess(than: self, order: order)
     }
-    
+
     /// Returns a `Bool` indicating whether current value is less than or equal to the second value, given the `OptionalComparisonNilOrder`.
     ///
     ///
@@ -85,7 +85,7 @@ nonisolated extension Optional where Wrapped: Comparable {
     ) -> Bool {
         !(other.isOptionalLess(than: self, order: order))
     }
-    
+
     /// Returns a `Bool` indicating whether current value is greater than or equal to the second value, given the `OptionalComparisonNilOrder`.
     ///
     ///     let a: Int? = 10
@@ -105,7 +105,7 @@ nonisolated extension Optional where Wrapped: Comparable {
 nonisolated public enum OptionalComparisonNilOrder: Int, Sendable, CaseIterable {
     /// Indicates that `nil` is less than wrapped value.
     case nilIsLess
-    
+
     /// Indicates that `nil` is greater than wrapped value.
     case nilIsGreater
 }

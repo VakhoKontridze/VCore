@@ -44,7 +44,7 @@ nonisolated final class CodingKeysGenerationMacroTests: XCTestCase {
             macros: macros
         )
     }
-    
+
     func testPropertyKeysDeclaration() {
         assertMacroExpansion(
             """

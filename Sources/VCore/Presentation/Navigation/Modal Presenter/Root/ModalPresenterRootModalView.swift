@@ -14,14 +14,14 @@ struct ModalPresenterRootModalView: View {
     private let interfaceOrientation: PlatformInterfaceOrientation
     private let safeAreaInsets: EdgeInsets
     private let keyboardInset: CGFloat
-    
+
     // MARK: Properties - Keyboard Responsiveness
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS))
-    
+
     private let keyboardObserver: KeyboardObserver
-    
+
     @FocusState private var isFocused: Bool
-    
+
     private var keyboardOffset: CGFloat {
         if onlyFocusedModalIsKeyboardResponsive {
             if isFocused {
@@ -34,12 +34,12 @@ struct ModalPresenterRootModalView: View {
             keyboardObserver.offset
         }
     }
-    
+
 #endif
-    
+
     // MARK: Properties - Modal
     private let modal: ModalPresenterRootModalData
-    
+
     // MARK: Initializers
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS))
     init(
@@ -72,13 +72,13 @@ struct ModalPresenterRootModalView: View {
         self.modal = modal
     }
 #endif
-    
+
     // MARK: Body
     var body: some View {
         NonInvasiveGeometryReader(alignment: modal.appearance.alignment) { geometryProxy in
             modal.view()
                 .environment(modal.context)
-            
+
                 .onChange(of: interfaceOrientation, initial: true) { modal.context.interfaceOrientation = $1 }
                 .onChange(of: geometryProxy.size, initial: true) { modal.context.containerSize = $1 }
                 .onChange(of: safeAreaInsets, initial: true) { modal.context.safeAreaInsets = $1 }
@@ -88,7 +88,7 @@ struct ModalPresenterRootModalView: View {
 #endif
                     modal.context.keyboardInset = newValue
                 }
-            
+
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS))
                 .focused($isFocused)
 #endif
@@ -98,7 +98,7 @@ struct ModalPresenterRootModalView: View {
                 modal.context.presentSubject.send()
             }
         }
-        
+
         // Must be written last
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS))
         .animation(keyboardObserver.animation, value: keyboardOffset)

@@ -16,7 +16,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
 {
     // MARK: Properties
     private let task: KeyedManagedTask<Key, Success> = .init()
-    
+
     private let lock: OSAllocatedUnfairLock<State> = .init(initialState: State())
 
     // MARK: Initializers
@@ -89,14 +89,14 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
             key: key,
             cancelForAllWaiters: cancelForAllWaiters
         )
-        
+
         if clearCache {
             lock.withLock { state in
                 state.entries[key] = nil
             }
         }
     }
-    
+
     /// Resets all operations across all keys.
     ///
     /// If `cancelForAllWaiters` is `true`, all operations will be cancelled regardless of how many callers are waiting.
@@ -108,14 +108,14 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
         task.resetAll(
             cancelForAllWaiters: cancelForAllWaiters
         )
-        
+
         if clearCache {
             lock.withLock { state in
                 state.entries.removeAll()
             }
         }
     }
-    
+
     // MARK: Types
     nonisolated private struct State {
         var entries: [Key: Success] = [:]

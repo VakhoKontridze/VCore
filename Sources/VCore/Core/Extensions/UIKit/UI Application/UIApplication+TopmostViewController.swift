@@ -22,14 +22,14 @@ extension UIApplication {
         else {
             return nil
         }
-        
+
         while
             let presentedViewController: UIViewController = topmostViewController.presentedViewController,
             !presentedViewController.isBeingDismissed
         {
             topmostViewController = presentedViewController
         }
-        
+
         return topmostViewController
     }
 }

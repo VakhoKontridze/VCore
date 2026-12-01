@@ -24,7 +24,7 @@ public struct PublishedKeychainStorage<Value>: DynamicProperty where Value: Coda
     private let set: (Value) -> Void
 
     @PublishedPropertyWrapperBox private var storage: PublishedPropertyWrapperStorage<Value>
-    
+
     @available(*, unavailable, message: "'PublishedKeychainStorage' is only available on properties of 'class'es. Use 'KeychainStorage' instead.")
     public var wrappedValue: Value {
         get {
@@ -36,11 +36,11 @@ public struct PublishedKeychainStorage<Value>: DynamicProperty where Value: Coda
             fatalError()
         }
     }
-    
+
     public var projectedValue: PublishedPropertyWrapperPublisher<Value> {
         mutating get { storage.publisher }
     }
-    
+
     // MARK: Initializers
     /// Initializes `PublishedKeychainStorage` with value.
     public init(
@@ -49,7 +49,7 @@ public struct PublishedKeychainStorage<Value>: DynamicProperty where Value: Coda
         keychainService: any KeychainService = DefaultKeychainService.shared
     ) {
         self.set = { try? keychainService.setCodable(key: key, value: $0) }
-        
+
         let initialValue: Value = (try? keychainService.getCodable(key: key)) ?? defaultValue
         self._storage = PublishedPropertyWrapperBox(wrappedValue: .value(initialValue))
     }
@@ -67,7 +67,7 @@ public struct PublishedKeychainStorage<Value>: DynamicProperty where Value: Coda
             keychainService: keychainService
         )
     }
-    
+
     // MARK: Observable Object Support
     public static subscript<EnclosingSelf>(
         _enclosingInstance instance: EnclosingSelf,
@@ -81,9 +81,9 @@ public struct PublishedKeychainStorage<Value>: DynamicProperty where Value: Coda
         }
         set {
             instance[keyPath: storageKeyPath].set(newValue)
-            
+
             instance[keyPath: storageKeyPath].storage.update(newValue)
-            
+
             if
                 let instance = instance as? any ObservableObject,
                 let observableObjectPublisher = (instance.objectWillChange as any Publisher) as? ObservableObjectPublisher

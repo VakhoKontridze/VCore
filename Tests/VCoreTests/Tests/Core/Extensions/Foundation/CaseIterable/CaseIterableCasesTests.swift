@@ -33,7 +33,7 @@ nonisolated struct CaseIterableCasesTests {
         #expect(CardinalDirection.south.nextCase == .west)
         #expect(CardinalDirection.west.nextCase == nil)
     }
-    
+
     // MARK: Types
     nonisolated private enum CardinalDirection: CaseIterable {
         case north

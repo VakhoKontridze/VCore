@@ -20,7 +20,7 @@ extension UIApplication {
             .flatMap { $0.windows }
             .first
     }
-    
+
     /// Returns first key `UIWindow` in a single-scene application.
     ///
     ///     let window: UIWindow? = UIApplication.shared.firstKeyWindowInSingleSceneApp
@@ -31,7 +31,7 @@ extension UIApplication {
             .flatMap { $0.windows }
             .first { $0.isKeyWindow }
     }
-    
+
     /// Returns key active `UIWindow` in a single-scene application.
     ///
     ///     let window: UIWindow? = UIApplication.shared.firstKeyActiveWindowInSingleSceneApp

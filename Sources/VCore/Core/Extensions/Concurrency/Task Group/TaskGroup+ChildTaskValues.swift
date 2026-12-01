@@ -24,11 +24,11 @@ nonisolated extension TaskGroup {
         isolation: isolated (any Actor)? = #isolation
     ) async -> [ChildTaskResult] {
         var result: [ChildTaskResult] = []
-        
+
         while let element: ChildTaskResult = await next(isolation: isolation) {
             result.append(element)
         }
-        
+
         return result
     }
 }
@@ -50,11 +50,11 @@ nonisolated extension ThrowingTaskGroup {
         isolation: isolated (any Actor)? = #isolation
     ) async throws -> [ChildTaskResult] {
         var result: [ChildTaskResult] = []
-        
+
         while let element: ChildTaskResult = try await next(isolation: isolation) {
             result.append(element)
         }
-        
+
         return result
     }
 }

@@ -17,7 +17,7 @@ nonisolated struct ArrayRemovingDuplicatesTests {
             [1, 1, 3, 5, 5].removingDuplicates() ==
             [1, 3, 5]
         )
-        
+
         do {
             var array: [Int] = [1, 1, 3, 5, 5]
             array.removeDuplicates()

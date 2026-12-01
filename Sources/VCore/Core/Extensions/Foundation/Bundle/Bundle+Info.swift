@@ -31,7 +31,7 @@ nonisolated extension Bundle {
     public var version: String? {
         object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
     }
-    
+
     /// Build number.
     ///
     ///     let buildNumber: String? = Bundle.main.buildNumber

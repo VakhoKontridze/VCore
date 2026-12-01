@@ -17,13 +17,13 @@ nonisolated public enum GenericState_EnabledPressedDisabled: Int, Sendable, Case
     // MARK: Cases
     /// Enabled.
     case enabled
-    
+
     /// Pressed.
     case pressed
-    
+
     /// Disabled.
     case disabled
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_EnabledPressedDisabled` with flags.
     public init(
@@ -46,13 +46,13 @@ nonisolated public struct GenericStateModel_EnabledPressedDisabled<Value> {
     // MARK: Properties
     /// Enabled value.
     public var enabled: Value
-    
+
     /// Pressed value.
     public var pressed: Value
-    
+
     /// Disabled value.
     public var disabled: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledPressedDisabled` with value.
     public init(
@@ -68,7 +68,7 @@ nonisolated public struct GenericStateModel_EnabledPressedDisabled<Value> {
     public static var zero: GenericStateModel_EnabledPressedDisabled<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_EnabledPressedDisabled` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_EnabledPressedDisabled<Color> {

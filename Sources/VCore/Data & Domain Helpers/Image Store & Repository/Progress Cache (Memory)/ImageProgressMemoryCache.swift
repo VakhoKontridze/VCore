@@ -22,25 +22,25 @@ nonisolated public protocol ImageProgressMemoryCache: AnyObject, Sendable {
         key: ImageProgressMemoryCacheOriginalKey,
         operation: @Sendable @escaping () async throws -> PlatformImage
     ) async throws -> PlatformImage
-    
+
     /// Runs operation for resized image, or joins an in-flight one with the same key.
     func run(
         key: ImageProgressMemoryCacheResizedKey,
         operation: @Sendable @escaping () async throws -> PlatformImage
     ) async throws -> PlatformImage
-    
+
     // MARK: Operation - Cancel
     /// Cancels in-flight original image for all waiters.
     func cancel(
         key: ImageProgressMemoryCacheOriginalKey
     )
-    
+
     /// Cancels in-flight resized image for all waiters.
     func cancel(
         key: ImageProgressMemoryCacheResizedKey,
         cancelAllSizes: Bool
     )
-    
+
     // MARK: Operation - Cancel All
     /// Cancels all in-flight images for all waiters.
     func cancelAll(
@@ -78,7 +78,7 @@ nonisolated public final class ImageProgressMemoryCacheOriginalKey: NSObject, Se
 
     override public func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? Self else { return false }
-        
+
         return VCore::isEqual(
             self,
             to: other,
@@ -92,10 +92,10 @@ nonisolated public final class ImageProgressMemoryCacheResizedKey: NSObject, Sen
     // MARK: Properties
     /// Image parameter.
     public let parameter: ImageRepositoryParameter
-    
+
     /// Image width.
     public let width: CGFloat
-    
+
     /// Image height.
     public let height: CGFloat
 
@@ -106,12 +106,12 @@ nonisolated public final class ImageProgressMemoryCacheResizedKey: NSObject, Sen
         size: CGSize
     ) {
         let quantizedSize: CGSize = size.quantized()
-        
+
         self.parameter = parameter
         self.width = quantizedSize.width
         self.height = quantizedSize.height
     }
-    
+
     /// Initializes `ImageProgressMemoryCacheResizedKey`.
     public convenience init(
         parameter: ImageRepositoryParameter,
@@ -130,13 +130,13 @@ nonisolated public final class ImageProgressMemoryCacheResizedKey: NSObject, Sen
         hasher.combine(parameter)
         hasher.combine(width)
         hasher.combine(height)
-        
+
         return hasher.finalize()
     }
 
     override public func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? Self else { return false }
-        
+
         return VCore::isEqual(
             self,
             to: other,

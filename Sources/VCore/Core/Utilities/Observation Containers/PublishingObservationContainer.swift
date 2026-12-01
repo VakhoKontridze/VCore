@@ -45,7 +45,7 @@ public import Foundation
 public final class PublishingObservationContainer<Value> {
     // MARK: Properties - Value
     @ObservationIgnored private var _value: Value
-    
+
     // `init` accessor cannot be used
     /// Value.
     @ObservationIgnored public var value: Value {

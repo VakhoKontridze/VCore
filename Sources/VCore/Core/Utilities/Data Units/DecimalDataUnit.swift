@@ -16,34 +16,34 @@ nonisolated public enum DecimalDataUnit: Int, DataUnit, Equatable, Hashable, Ide
     // MARK: Cases
     /// Byte (1000^0).
     case B = 0
-    
+
     /// Kilobyte (1000^1).
     case kB = 1 // Lowercase "k"
-    
+
     /// Megabyte (1000^2).
     case MB = 2
-    
+
     /// Gigabyte (1000^3).
     case GB = 3
-    
+
     /// Terabyte (1000^4).
     case TB = 4
-    
+
     /// Petabyte (1000^5).
     case PB = 5
-    
+
     /// Exabyte (1000^6).
     case EB = 6
-    
+
     /// Zettabyte (1000^7).
     case ZB = 7
-    
+
     /// Yottabyte (1000^8).
     case YB = 8
-    
+
     // MARK: Data Unit
     public static let base: Int = 1_000
-    
+
     // MARK: Identifiable
     public var id: Int { rawValue }
 }

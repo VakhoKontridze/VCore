@@ -36,7 +36,7 @@ nonisolated extension Array {
 
         return start
     }
-    
+
     /// Insert element in appropriate place using a binary append algorithm.
     ///
     ///     var items: [Item] = [...]

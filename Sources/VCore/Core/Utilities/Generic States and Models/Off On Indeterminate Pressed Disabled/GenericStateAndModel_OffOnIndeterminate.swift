@@ -17,13 +17,13 @@ nonisolated public enum GenericState_OffOnIndeterminate: Int, Sendable, CaseIter
     // MARK: Cases
     /// Off.
     case off
-    
+
     /// On.
     case on
-    
+
     /// Indeterminate.
     case indeterminate
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_OOI` with flags.
     public init(
@@ -34,7 +34,7 @@ nonisolated public enum GenericState_OffOnIndeterminate: Int, Sendable, CaseIter
         case true: self = .on
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -64,13 +64,13 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
     // MARK: Properties
     /// Off value.
     public var off: Value
-    
+
     /// On value.
     public var on: Value
-    
+
     /// Indeterminate value.
     public var indeterminate: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnIndeterminate` with value.
     public init(
@@ -80,13 +80,13 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
         self.on = value
         self.indeterminate = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_OffOnIndeterminate<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_OffOnIndeterminate<Color> {
@@ -106,7 +106,7 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
     public static var clearNSColors: GenericStateModel_OffOnIndeterminate<NSColor> {
         .init(.clear)
     }
-    
+
 #endif
 
     // MARK: Initializers - Model Casting

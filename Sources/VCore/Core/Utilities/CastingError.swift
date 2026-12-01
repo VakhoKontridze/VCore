@@ -14,7 +14,7 @@ nonisolated public struct CastingError: BaseErrorProtocol {
     public static let domain: String = "com.vakhtang-kontridze.vcore.casting"
     public let code: Int
     public let description: String
-    
+
     // MARK: Initializers
     /// Indicates that casting has failed.
     public init(
@@ -26,7 +26,7 @@ nonisolated public struct CastingError: BaseErrorProtocol {
             description: "Failed to cast '\(fromType)' to '\(toType)'"
         )
     }
-    
+
     // MARK: Equatable
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.description == rhs.description

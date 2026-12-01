@@ -17,7 +17,7 @@ nonisolated struct StringProtocolNonEmptyTests {
         #expect(" ".isEmptyOrWhiteSpace)
         #expect(!"Lorem Ipsum".isEmptyOrWhiteSpace)
     }
-    
+
     @Test
     func testIsEmptyWhiteSpaceOrNewLines() {
         #expect("".isEmptyWhiteSpaceOrNewLines)
@@ -25,20 +25,20 @@ nonisolated struct StringProtocolNonEmptyTests {
         #expect("\n".isEmptyWhiteSpaceOrNewLines)
         #expect(!"Lorem Ipsum".isEmptyWhiteSpaceOrNewLines)
     }
-    
+
     @Test
     func testNonEmpty() {
         #expect("".nonEmpty == nil)
         #expect("Lorem Ipsum".nonEmpty == "Lorem Ipsum")
     }
-    
+
     @Test
     func testNonEmptyOrWhitespace() {
         #expect("".nonEmptyOrWhiteSpace == nil)
         #expect(" ".nonEmptyOrWhiteSpace == nil)
         #expect("Lorem Ipsum".nonEmptyOrWhiteSpace == "Lorem Ipsum")
     }
-    
+
     @Test
     func testNonEmptyWhitespaceOrNewLines() {
         #expect("".nonEmptyWhiteSpaceOrNewLines == nil)

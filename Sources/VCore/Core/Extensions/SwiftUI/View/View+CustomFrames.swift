@@ -26,7 +26,7 @@ nonisolated extension View {
                 alignment: alignment
             )
     }
-    
+
     /// Positions `View` within an invisible frame with the specified size.
     ///
     ///     var body: some View {

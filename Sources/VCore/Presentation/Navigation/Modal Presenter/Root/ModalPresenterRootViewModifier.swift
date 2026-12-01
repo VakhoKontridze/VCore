@@ -11,10 +11,10 @@ import SwiftUI
 struct ModalPresenterRootViewModifier: ViewModifier {
     // MARK: Properties - Root
     private let root: ModalPresenterRoot
-    
+
     // MARK: Properties - Appearance
     private let appearance: ModalPresenterRootAppearance
-    
+
     @State private var interfaceOrientation: PlatformInterfaceOrientation = .initFromDeviceOrientation()
     @State private var safeAreaInsets: EdgeInsets = .init()
     @State private var keyboardInclusiveSafeAreaInsetBottom: CGFloat = 0
@@ -22,13 +22,13 @@ struct ModalPresenterRootViewModifier: ViewModifier {
     private var keyboardInset: CGFloat {
         max(0, keyboardInclusiveSafeAreaInsetBottom - safeAreaInsets.bottom)
     }
-    
+
     // MARK: Properties - Context
     @State private var internalContext: ModalPresenterInternalContext
-    
+
     // MARK: Properties - Work Manager
     @State private var workManager: ModalPresenterRootWorkManager = .init()
-    
+
     // Delays presentation until values are read
     @State private var didReadSafeAreaInsets: Bool = false
     private var didReadEnvironment: Bool {
@@ -49,9 +49,9 @@ struct ModalPresenterRootViewModifier: ViewModifier {
         appearance: ModalPresenterRootAppearance
     ) {
         self.root = root
-        
+
         self.appearance = appearance
-        
+
         self._internalContext = State(
             wrappedValue: ModalPresenterInternalContextRegistrar.shared.resolve(
                 key: ModalPresenterInternalContextKey(
@@ -89,7 +89,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
 
             // --- UI ---
             .overlay { layerView }
-        
+
             // --- Handling Work ---
             .onReceive(internalContext.presentSubject) { workManager.addWork(.present($0)) }
             .onReceive(internalContext.updateSubject) { workManager.addWork(.update($0)) }
@@ -109,13 +109,13 @@ struct ModalPresenterRootViewModifier: ViewModifier {
         if !modals.isEmpty {
             ZStack {
                 visualDimmingView
-                
+
                 ForEach(modals.enumeratedArray(), id: \.element.id) { (i, modal) in
                     let isTopmostModal: Bool = i == modals.count - 1
                     if isTopmostModal {
                         interactiveDimmingView(modal: modal)
                     }
-                    
+
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS))
                     ModalPresenterRootModalView(
                         onlyFocusedModalIsKeyboardResponsive: appearance.onlyFocusedModalIsKeyboardResponsive,
@@ -151,7 +151,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
-            
+
             // Keyboard is handled individually per modal, but this must be written at the top level.
             .ignoresSafeArea()
         }
@@ -165,12 +165,12 @@ struct ModalPresenterRootViewModifier: ViewModifier {
                 let color: Color = topmostModal.appearance.preferredDimmingViewColor
             {
                 color
-                
+
             } else {
                 appearance.dimmingViewColor
             }
         }()
-        
+
         return color
             .allowsHitTesting(false)
     }
@@ -191,11 +191,11 @@ struct ModalPresenterRootViewModifier: ViewModifier {
                 }
             }
     }
-    
+
     // MARK: Actions - Internal
     private func onSafeAreaInsetsChange(_ safeAreaInsets: EdgeInsets) {
         self.safeAreaInsets = safeAreaInsets
-        
+
         didReadSafeAreaInsets = true
     }
 

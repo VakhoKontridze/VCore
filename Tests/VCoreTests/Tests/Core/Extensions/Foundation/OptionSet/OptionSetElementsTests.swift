@@ -18,7 +18,7 @@ nonisolated struct OptionSetElementsTests {
         #expect(Gender.female.elements == [.female])
         #expect(Gender.all.elements == [.male, .female])
     }
-    
+
     // MARK: Types
     nonisolated private struct Gender: OptionSet {
         static let male: Self = .init(rawValue: 1 << 0)

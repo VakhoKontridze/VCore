@@ -14,39 +14,39 @@ import Foundation
 final class ModalPresenterRootWorkManager {
     // MARK: Properties
     private var queue: [Work] = []
-    
+
     private var isEnabled: Bool = false
     private var isRunning: Bool = false
-    
+
     let subject: PassthroughSubject<Work, Never> = .init()
-    
+
     // MARK: Initializers
     init() {}
-    
+
     // MARK: API
     func addWork(_ work: Work) {
         queue.append(work)
         executeWork()
     }
-    
+
     func setEnabledStatus(to isEnabled: Bool) {
         self.isEnabled = isEnabled
         executeWork()
     }
-    
+
     private func executeWork() {
         guard isEnabled else { return }
         guard !isRunning else { return }
         guard !queue.isEmpty else { return }
-        
+
         isRunning = true
         let work: Work = queue.removeFirst()
         subject.send(work)
         isRunning = false
-        
+
         executeWork()
     }
-    
+
     // MARK: Types
     enum Work {
         case present(ModalPresenterInternalContext.PresentationData)

@@ -23,10 +23,10 @@ nonisolated public enum ResultNoFailure<Success> {
     // MARK: Cases
     /// Success, storing a `Success` value.
     case success(Success)
-    
+
     /// Failure.
     case failure
-    
+
     // MARK: Initializers
     /// Initializes `ResultNoFailure` from a closure.
     public init(
@@ -34,12 +34,12 @@ nonisolated public enum ResultNoFailure<Success> {
     ) {
         do {
             self = .success(try body())
-            
+
         } catch {
             self = .failure
         }
     }
-    
+
     // MARK: Methods
     /// Returns a new result, mapping any success value using the given transformation.
     public func map<NewSuccess>(
@@ -50,7 +50,7 @@ nonisolated public enum ResultNoFailure<Success> {
         case .failure: .failure
         }
     }
-    
+
     /// Returns a new result, mapping any success value using the given
     /// transformation and unwrapping the produced result.
     public func flatMap<NewSuccess>(
@@ -61,7 +61,7 @@ nonisolated public enum ResultNoFailure<Success> {
         case .failure: .failure
         }
     }
-    
+
     /// Returns the success value as a throwing expression.
     public func get() throws -> Success {
         switch self {

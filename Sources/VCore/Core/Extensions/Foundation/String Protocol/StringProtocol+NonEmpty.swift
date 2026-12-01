@@ -17,7 +17,7 @@ nonisolated extension StringProtocol {
     public var isEmptyOrWhiteSpace: Bool {
         trimmingCharacters(in: .whitespaces).isEmpty
     }
-    
+
     /// Indicates whether a `String` has no `Character`s, whitespaces, or newlines.
     ///
     ///     let value1: Bool = "".isEmptyWhiteSpaceOrNewLines // true
@@ -35,12 +35,12 @@ nonisolated extension StringProtocol {
     ///
     ///     let value1: String? = "".nonEmpty // nil
     ///     let value2: String? = "Lorem Ipsum".nonEmpty // "Lorem Ipsum"
-    ///     
+    ///
     public var nonEmpty: Self? {
         guard !isEmpty else { return nil }
         return self
     }
-    
+
     /// Returns non-empty and non-whitespace `String`, or `nil`.
     ///
     ///     let value1: String? = "".nonEmptyOrWhiteSpace // nil
@@ -51,7 +51,7 @@ nonisolated extension StringProtocol {
         guard !isEmptyOrWhiteSpace else { return nil }
         return self
     }
-    
+
     /// Returns non-empty, non-whitespace, and non-newline `String`, or `nil`.
     ///
     ///     let value1: String? = "".nonEmptyWhiteSpaceOrNewLines // nil

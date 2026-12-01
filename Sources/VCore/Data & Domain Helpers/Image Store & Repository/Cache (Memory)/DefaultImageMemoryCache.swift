@@ -16,16 +16,16 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
     // MARK: Properties - Cache and Keys
     private let originalCache: NSCache<ImageMemoryCacheOriginalKey, PlatformImage>
     private var originalCacheKeys: Set<ImageMemoryCacheOriginalKey> = []
-    
+
     private let resizedCache: NSCache<ImageMemoryCacheResizedKey, PlatformImage>
     private var resizedCacheKeys: Set<ImageMemoryCacheResizedKey> = []
-    
+
     // MARK: Properties - Queue
     private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.default-image-memory-cache",
         attributes: .concurrent
     )
-    
+
     // MARK: Initializers
     /// Initializes `DefaultImageMemoryCache`.
     public init(
@@ -38,7 +38,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
             cache.totalCostLimit = cacheOriginalConfiguration.totalCostLimit
             return cache
         }()
-        
+
         self.resizedCache = {
             let cache: NSCache<ImageMemoryCacheResizedKey, PlatformImage> = .init()
             cache.countLimit = cacheResizedConfiguration.countLimit
@@ -46,7 +46,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
             return cache
         }()
     }
-    
+
     // MARK: Operation - Get
     /// Gets original image.
     open func get(
@@ -56,7 +56,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
             originalCache.object(forKey: key)
         }
     }
-    
+
     /// Gets resized image.
     open func get(
         key: ImageMemoryCacheResizedKey
@@ -65,7 +65,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
             resizedCache.object(forKey: key)
         }
     }
-    
+
     // MARK: Operation - Set
     /// Sets original image.
     open func set(
@@ -81,7 +81,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
             originalCacheKeys.insert(key)
         }
     }
-    
+
     /// Sets resized image.
     open func set(
         key: ImageMemoryCacheResizedKey,
@@ -107,7 +107,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
             originalCacheKeys.remove(key)
         }
     }
-    
+
     /// Deletes resized image.
     open func delete(
         key: ImageMemoryCacheResizedKey,
@@ -116,19 +116,19 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         queue.sync(flags: .barrier) {
             if deleteAllSizes {
                 let keys: [ImageMemoryCacheResizedKey] = resizedCacheKeys.filter { $0.parameter == key.parameter }
-                
+
                 for key in keys {
                     resizedCache.removeObject(forKey: key)
                     resizedCacheKeys.remove(key)
                 }
-                
+
             } else {
                 resizedCache.removeObject(forKey: key)
                 resizedCacheKeys.remove(key)
             }
         }
     }
-    
+
     // MARK: Operation - Delete All
     /// Deletes all images.
     open func deleteAll(
@@ -139,7 +139,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
                 originalCache.removeAllObjects()
                 originalCacheKeys.removeAll()
             }
-            
+
             if type.contains(.resized) {
                 resizedCache.removeAllObjects()
                 resizedCacheKeys.removeAll()

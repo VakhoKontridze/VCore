@@ -14,7 +14,7 @@ nonisolated public struct UserDefaultsServiceError: BaseErrorProtocol {
     public static let domain: String = "com.vakhtang-kontridze.vcore.user-defaults-service"
     public let code: Int
     public let description: String
-    
+
     // MARK: Initializers
     /// Indicates that get operation has failed.
     public static var failedToGet: Self {

@@ -17,22 +17,22 @@ nonisolated public enum GenericState_OffOnIndeterminatePressed: Int, Sendable, C
     // MARK: Cases
     /// Off.
     case off
-    
+
     /// On.
     case on
-    
+
     /// Indeterminate.
     case indeterminate
-    
+
     /// Pressed (off).
     case pressedOff
-    
+
     /// Pressed (on).
     case pressedOn
-    
+
     /// Pressed (indeterminate).
     case pressedIndeterminate
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_OffOnPressedDisabled` with flags.
     public init(
@@ -48,7 +48,7 @@ nonisolated public enum GenericState_OffOnIndeterminatePressed: Int, Sendable, C
         case (.indeterminate, true): self = .pressedIndeterminate
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -68,22 +68,22 @@ nonisolated public struct GenericStateModel_OffOnIndeterminatePressed<Value> {
     // MARK: Properties
     /// Off value.
     public var off: Value
-    
+
     /// On value.
     public var on: Value
-    
+
     /// Indeterminate value.
     public var indeterminate: Value
-    
+
     /// Pressed (off) value.
     public var pressedOff: Value
-    
+
     /// Pressed (on) value.
     public var pressedOn: Value
-    
+
     /// Pressed (indeterminate) value.
     public var pressedIndeterminate: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnIndeterminatePressed` with value.
     public init(
@@ -96,13 +96,13 @@ nonisolated public struct GenericStateModel_OffOnIndeterminatePressed<Value> {
         self.pressedOn = value
         self.pressedIndeterminate = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_OffOnIndeterminatePressed` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_OffOnIndeterminatePressed<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_OffOnIndeterminatePressed` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_OffOnIndeterminatePressed<Color> {

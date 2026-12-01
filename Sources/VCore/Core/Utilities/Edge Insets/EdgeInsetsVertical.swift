@@ -15,17 +15,17 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
     // MARK: Properties - Base
     /// Top value.
     public var top: CGFloat
-    
+
     /// Bottom inset  value.
     public var bottom: CGFloat
-    
+
     // MARK: Properties - Derived
     /// Sum of `top` and `bottom` values.
     public var verticalSum: CGFloat { top + bottom }
-    
+
     /// Average of `top` and `bottom` values.
     public var verticalAverage: CGFloat { (top + bottom)/2 }
-    
+
     // MARK: Initializers
     /// Initializes `EdgeInsetsVertical` with value.
     public init(
@@ -34,7 +34,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
         self.top = value
         self.bottom = value
     }
-    
+
     /// Initializes `EdgeInsetsVertical` with zero values.
     public init() {
         self.top = 0
@@ -62,7 +62,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
             bottom: bottom + inset
         )
     }
-    
+
     /// Insets `EdgeInsetsVertical` by a given top and bottom values.
     public func insetBy(
         top topInset: CGFloat,
@@ -73,7 +73,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
             bottom: bottom + bottomInset
         )
     }
-    
+
     /// Insets `EdgeInsetsVertical` by a given top value.
     public func insetBy(
         top topInset: CGFloat
@@ -83,7 +83,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
             bottom: bottom
         )
     }
-    
+
     /// Insets `EdgeInsetsVertical` by a given bottom value.
     public func insetBy(
         bottom bottomInset: CGFloat
@@ -93,7 +93,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
             bottom: bottom + bottomInset
         )
     }
-    
+
     // MARK: Operators
     /// Adds two `EdgeInsetsVertical` by adding up individual edge insets.
     public static func + (lhs: Self, rhs: Self) -> Self {
@@ -102,13 +102,13 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
             bottom: lhs.bottom + rhs.bottom
         )
     }
-    
+
     /// Adds right `EdgeInsetsVertical` to the left one by adding individual edge insets.
     public static func += (lhs: inout Self, rhs: Self) {
         lhs.top += rhs.top
         lhs.bottom += rhs.bottom
     }
-    
+
     /// Subtracts two `EdgeInsetsVertical` by subtracting up individual edge insets.
     public static func - (lhs: Self, rhs: Self) -> Self {
         .init(
@@ -116,7 +116,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
             bottom: lhs.bottom - rhs.bottom
         )
     }
-    
+
     /// Subtracts right `EdgeInsetsVertical` to the left one by subtracting individual edge insets.
     public static func -= (lhs: inout Self, rhs: Self) {
         lhs.top -= rhs.top

@@ -15,13 +15,13 @@ nonisolated public struct SystemKeyboardInfo: Sendable {
     // MARK: Properties
     /// Keyboard’s frame at the end of its animation.
     public var frame: CGRect?
-    
+
     /// Duration of the keyboard animation in seconds.
     public var animationDuration: TimeInterval
-    
+
     /// Animation options that the system uses to animate the keyboard onto or off the screen.
     public var animationOptions: UIView.AnimationOptions
-    
+
     // MARK: Initializers
     /// Initializes `SystemKeyboardInfo` with parameters.
     public init(
@@ -70,7 +70,7 @@ nonisolated public struct SystemKeyboardInfo: Sendable {
             return animationOptions
         }()
     }
-    
+
     // MARK: Default Values
     /// Default animation duration.
     ///
@@ -78,7 +78,7 @@ nonisolated public struct SystemKeyboardInfo: Sendable {
     /// In that case, this value can be used to perform additional animation.
     /// Alternately, consider checking out `nonZeroAnimationDuration`.
     public static let defaultAnimationDuration: TimeInterval = 0.25
-    
+
     /// Default animation options.
     public static let defaultAnimationOptions: UIView.AnimationOptions = .init(rawValue: 7 << 16)
 

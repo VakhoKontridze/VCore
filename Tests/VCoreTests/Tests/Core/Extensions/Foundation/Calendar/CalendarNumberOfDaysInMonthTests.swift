@@ -37,11 +37,11 @@ nonisolated struct CalendarNumberOfDaysInMonthTests {
                     )
                 )
                 .flatMap { Calendar.current.numberOfDaysInMonth(date: $0) }
-            
+
             let numberOfDaysInMonth2: Int? = Calendar
                 .current
                 .numberOfDaysInMonth(year: year, month: i)
-            
+
             #expect(numberOfDaysInMonth1 == numberOfDaysInMonths[i-1])
             #expect(numberOfDaysInMonth2 == numberOfDaysInMonths[i-1])
         }

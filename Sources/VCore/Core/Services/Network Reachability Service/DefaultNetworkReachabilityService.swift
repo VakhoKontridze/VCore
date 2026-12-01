@@ -23,31 +23,31 @@ nonisolated open class DefaultNetworkReachabilityService: NetworkReachabilitySer
     // MARK: Properties - Singleton
     /// Shared instance of `DefaultNetworkReachabilityService`.
     public static let shared: DefaultNetworkReachabilityService = .init()
-    
+
     // MARK: Properties - Status
     /// Network connection status.
     open private(set) var status: NWPath.Status? {
         get { queue.sync { _status } }
         set { queue.sync(flags: .barrier) { _status = newValue } }
     }
-    
+
     private var _status: NWPath.Status?
-    
+
     // MARK: Properties - Publishers
     @ObservationIgnored private let statusSubject: CurrentValueSubject<NWPath.Status?, Never> = .init(nil)
 
     /// `Publisher` that emits when `status` changes.
     @ObservationIgnored public var statusPublisher: AnyPublisher<NWPath.Status?, Never> { statusSubject.eraseToAnyPublisher() }
-    
+
     // MARK: Properties - Status Monitor
     @ObservationIgnored private let statusMonitor: NWPathMonitor = .init()
-    
+
     // MARK: Properties - Queue
     @ObservationIgnored private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.default-network-reachability-service",
         attributes: .concurrent
     )
-    
+
     @ObservationIgnored private let statusQueue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.default-network-reachability-service.status-queue"
     )
@@ -65,7 +65,7 @@ nonisolated open class DefaultNetworkReachabilityService: NetworkReachabilitySer
             status = newStatus
             statusSubject.send(newStatus)
         }
-        
+
         statusMonitor.start(queue: statusQueue)
     }
 }

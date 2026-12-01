@@ -18,7 +18,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
 {
     // MARK: Properties - Model
     private var data: [UIColor] = [[UIColor]](repeating: [.red, .green, .blue], count: 10).flatMap { $0 }.shuffled()
-    
+
     // MARK: Properties - Subviews
     private lazy var collectionView: UICollectionView = {
         do {

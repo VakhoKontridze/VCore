@@ -14,17 +14,17 @@ nonisolated struct SessionManagerTests {
     @Test
     func testValidID() async {
         let sessionsManger: SessionManager = .init()
-        
+
         let id: Int = await sessionsManger.generateNewID()
         let isValid: Bool = await sessionsManger.isValidID(id)
 
         #expect(isValid)
     }
-    
+
     @Test
     func testInvalidID() async {
         let sessionsManger: SessionManager = .init()
-        
+
         let id: Int = await sessionsManger.generateNewID()
         _ = await sessionsManger.generateNewID()
         let isValid: Bool = await sessionsManger.isValidID(id)

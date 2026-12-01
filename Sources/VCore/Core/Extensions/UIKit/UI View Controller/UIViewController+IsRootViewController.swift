@@ -22,10 +22,10 @@ extension UIViewController {
     ///
     public var isRootViewController: Bool? {
         guard let navigationController else { return nil }
-        
+
         return navigationController.viewControllers.first == self
     }
-    
+
     /// Indicates if `UIViewController` is non-`rootViewController` inside `UINavigationController`.
     ///
     /// If `UIViewController` is not embedded in `UINavigationController`, `nil` is returned.
@@ -38,7 +38,7 @@ extension UIViewController {
     ///
     public var isNonRootViewController: Bool? {
         guard let navigationController else { return nil }
-        
+
         return navigationController.viewControllers.first != self
     }
 }

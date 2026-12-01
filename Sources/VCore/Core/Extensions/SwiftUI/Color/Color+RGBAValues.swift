@@ -25,7 +25,7 @@ nonisolated extension Color {
         NSColor(self).rgbaValues
 #endif
     }
-    
+
     /// Returns RGBA components of `Color`.
     ///
     /// `red`, `green`, and `blue` values range from `0` to `255`.
@@ -43,7 +43,7 @@ nonisolated extension Color {
         NSColor(self).rgbaComponents
 #endif
     }
-    
+
     /// Indicates if two `Color`s are RGBA equivalent.
     ///
     /// Comparison is made to each color component.

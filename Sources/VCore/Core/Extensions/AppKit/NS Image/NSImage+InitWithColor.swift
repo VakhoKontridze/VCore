@@ -22,7 +22,7 @@ nonisolated extension NSImage {
         color: NSColor
     ) {
         self.init(size: size)
-        
+
         lockFocus()
         defer { unlockFocus() }
 

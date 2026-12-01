@@ -44,7 +44,7 @@ private struct OnAppearFirstModifier: ViewModifier {
             .onAppear {
                 let isFirst: Bool = !hasAppeared
                 hasAppeared = true
-                
+
                 action?(isFirst)
             }
     }

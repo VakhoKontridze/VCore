@@ -16,7 +16,7 @@ final class ModalPresenterInternalContext {
 
     // MARK: Initializers
     init() {}
-    
+
     // MARK: Types
     struct PresentationData {
         let link: ModalPresenterLink
@@ -30,7 +30,7 @@ final class ModalPresenterInternalContext {
         let appearance: ModalPresenterLinkAppearance
         let view: () -> AnyView
     }
-    
+
     struct DismissData {
         let link: ModalPresenterLink
         let completion: () -> Void

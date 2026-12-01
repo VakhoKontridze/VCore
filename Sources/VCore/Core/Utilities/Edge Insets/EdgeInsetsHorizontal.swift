@@ -15,17 +15,17 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
     // MARK: Properties - Base
     /// Leading value.
     public var leading: CGFloat
-    
+
     /// Trailing value.
     public var trailing: CGFloat
-    
+
     // MARK: Properties - Derived
     /// Sum of `leading` and `trailing` values.
     public var horizontalSum: CGFloat { leading + trailing }
-    
+
     /// Average of `leading` and `trailing` values.
     public var horizontalAverage: CGFloat { (leading + trailing)/2 }
-    
+
     // MARK: Initializers
     /// Initializes `EdgeInsetsHorizontal` with value.
     public init(
@@ -34,7 +34,7 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
         self.leading = value
         self.trailing = value
     }
-    
+
     /// Initializes `EdgeInsetsHorizontal` with zero values.
     public init() {
         self.leading = 0
@@ -62,7 +62,7 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
             trailing: trailing + inset
         )
     }
-    
+
     /// Insets `EdgeInsetsHorizontal` by a given leading and trailing values.
     public func insetBy(
         leading leadingInset: CGFloat,
@@ -73,7 +73,7 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
             trailing: trailing + trailingInset
         )
     }
-    
+
     /// Insets `EdgeInsetsHorizontal` by a given leading value.
     public func insetBy(
         leading leadingInset: CGFloat
@@ -83,7 +83,7 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
             trailing: trailing
         )
     }
-    
+
     /// Insets `EdgeInsetsHorizontal` by a given trailing value.
     public func insetBy(
         trailing trailingInset: CGFloat
@@ -93,7 +93,7 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
             trailing: trailing + trailingInset
         )
     }
-    
+
     // MARK: Operators
     /// Adds two `EdgeInsetsHorizontal` by adding up individual edge insets.
     public static func + (lhs: Self, rhs: Self) -> Self {
@@ -102,13 +102,13 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
             trailing: lhs.trailing + rhs.trailing
         )
     }
-    
+
     /// Adds right `EdgeInsetsHorizontal` to the left one by adding individual edge insets.
     public static func += (lhs: inout Self, rhs: Self) {
         lhs.leading += rhs.leading
         lhs.trailing += rhs.trailing
     }
-    
+
     /// Subtracts two `EdgeInsetsHorizontal` by subtracting up individual edge insets.
     public static func - (lhs: Self, rhs: Self) -> Self {
         .init(
@@ -116,7 +116,7 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
             trailing: lhs.trailing - rhs.trailing
         )
     }
-    
+
     /// Subtracts right `EdgeInsetsHorizontal` to the left one by subtracting individual edge insets.
     public static func -= (lhs: inout Self, rhs: Self) {
         lhs.leading -= rhs.leading

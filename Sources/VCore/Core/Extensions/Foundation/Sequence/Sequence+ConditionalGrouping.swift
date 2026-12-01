@@ -22,7 +22,7 @@ nonisolated extension Sequence {
         by areEqual: @escaping (Element, Element) throws -> Bool
     ) rethrows -> [[Element]] {
         var result: [[Element]] = []
-        
+
         for element in self {
             if
                 !result.isEmpty,
@@ -37,10 +37,10 @@ nonisolated extension Sequence {
                 result.append([element])
             }
         }
-        
+
         return result
     }
-    
+
     /// Groups elements of a `Sequence` by a given `KeyPath` value.
     ///
     /// Works similar to `Dictionary(grouping:by:)`, but without generating keys.

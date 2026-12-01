@@ -17,11 +17,11 @@ nonisolated extension UIImage {
     ///
     public func rotated(by angle: Measurement<UnitAngle>) -> UIImage? {
         let radians: CGFloat = .init(angle.converted(to: .radians).value)
-        
+
         let newRect: CGRect = {
             let rotatedRect: CGRect = .init(origin: .zero, size: size)
                 .applying(CGAffineTransform(rotationAngle: radians))
-            
+
             return CGRect(
                 origin: .zero,
                 size: CGSize(
@@ -30,17 +30,17 @@ nonisolated extension UIImage {
                 )
             )
         }()
-        
+
 #if os(watchOS)
-        
+
         UIGraphicsBeginImageContextWithOptions(newRect.size, false, scale)
         defer { UIGraphicsEndImageContext() }
-        
+
         guard let cgContext: CGContext = UIGraphicsGetCurrentContext() else { return nil }
-        
+
         cgContext.translateBy(x: newRect.width/2, y: newRect.height/2)
         cgContext.rotate(by: radians)
-        
+
         draw(
             in: CGRect(
                 origin: CGPoint(
@@ -50,25 +50,25 @@ nonisolated extension UIImage {
                 size: size
             )
         )
-        
+
         return UIGraphicsGetImageFromCurrentImageContext()
-        
+
 #else
-        
+
         let format: UIGraphicsImageRendererFormat = .init()
         format.scale = scale
-        
+
         let renderer: UIGraphicsImageRenderer = .init(
             size: newRect.size,
             format: format
         )
-        
+
         return renderer.image { context in
             let cgContext: CGContext = context.cgContext
-            
+
             cgContext.translateBy(x: newRect.width / 2, y: newRect.height / 2)
             cgContext.rotate(by: radians)
-            
+
             draw(
                 in: CGRect(
                     origin: CGPoint(
@@ -79,10 +79,10 @@ nonisolated extension UIImage {
                 )
             )
         }
-        
+
 #endif
     }
-    
+
     /// Rotates `UIImage` by radian.
     ///
     ///     let image: UIImage = .init(named: "Image")!
@@ -96,7 +96,7 @@ nonisolated extension UIImage {
             )
         )
     }
-    
+
     /// Rotates `UIImage` by degrees.
     ///
     ///     let image: UIImage = .init(named: "Image")!

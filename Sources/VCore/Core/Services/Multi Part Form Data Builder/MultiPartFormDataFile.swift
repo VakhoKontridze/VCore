@@ -36,13 +36,13 @@ nonisolated public struct MultipartFormDataFile: Sendable {
     /// If `nil`, `String` passed to `[String: (any AnyMultipartFormDataFile)?]` `Dictionary` will be used.
     /// With an explicit `filename`, a mime type is not automatically appended.
     public var filename: String?
-    
+
     /// File mime type.
     public var mimeType: String
-    
+
     /// Data associated with the file.
     public var data: Data?
-    
+
     // MARK: Initializers
     /// Initializes `MultipartFormDataFile`.
     public init(

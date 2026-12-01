@@ -18,7 +18,7 @@ nonisolated extension NavigationPath {
     ) {
         newElements.forEach { append($0) }
     }
-    
+
     /// Removes all elements from the path.
     ///
     /// Can be used to pop too root.

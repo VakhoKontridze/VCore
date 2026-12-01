@@ -25,7 +25,7 @@ nonisolated public func isEqual<T, each Property: Equatable>(
             return false
         }
     }
-    
+
     return true
 }
 
@@ -45,12 +45,12 @@ nonisolated public func isLess<T, each Property: Comparable>(
     for keyPath in repeat each keyPaths {
         let lhs = lhs[keyPath: keyPath]
         let rhs = rhs[keyPath: keyPath]
-        
+
         if lhs != rhs {
             return lhs < rhs
         }
     }
-    
+
     return false
 }
 

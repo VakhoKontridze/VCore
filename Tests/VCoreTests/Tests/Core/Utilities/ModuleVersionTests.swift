@@ -22,7 +22,7 @@ nonisolated struct ModuleVersionTests {
         #expect(ModuleVersion(string: "1.0") == ModuleVersion(1, 0, nil))
         #expect(ModuleVersion(string: "1.0.0") == ModuleVersion(1, 0, 0))
     }
-    
+
     @Test
     func testEquatable() {
         let versions: [ModuleVersion] = [
@@ -32,7 +32,7 @@ nonisolated struct ModuleVersionTests {
             .init(1, 1),
             .init(2, 0)
         ]
-        
+
         for i in 0..<versions.count {
             for j in 0..<versions.count - i - 1 {
                 if i < j {
@@ -41,7 +41,7 @@ nonisolated struct ModuleVersionTests {
             }
         }
     }
-    
+
     @Test
     func testDescription() {
         #expect(ModuleVersion(string: "1")?.description == "1.0")

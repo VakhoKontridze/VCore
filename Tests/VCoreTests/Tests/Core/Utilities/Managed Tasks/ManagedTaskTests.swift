@@ -20,9 +20,9 @@ struct ManagedTaskTests {
     @Test
     func testSimpleCall() async {
         let store: Store = .init()
-        
+
         let task: Task<Void, any Error> = .init { try await store.fetch(tag: 1) }
-        
+
         try? await task.value
 
         #expect(store.number == 1)
@@ -32,61 +32,61 @@ struct ManagedTaskTests {
     @Test
     func testSequentialCallsRunningIndependently() async {
         let store: Store = .init()
-        
+
         let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1) }
-        
+
         try? await task1.value
-        
+
         #expect(store.number == 1)
         #expect(store.error == nil)
-        
+
         let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2) }
-        
+
         try? await task2.value
-        
+
         #expect(store.number == 2)
         #expect(store.error == nil)
     }
-    
+
     @Test
     func testConcurrentCallsDeduplicating() async throws {
         let store: Store = .init()
-        
+
         let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
         let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2, delay: .milliseconds(200)) }
-        
+
         _ = try await (task1.value, task2.value)
-        
+
         #expect(store.number == 1)
         #expect(store.error == nil)
     }
-    
+
     @Test
     func testCancel_PrimaryCancels_SecondaryReceivesResult() async {
         let store: Store = .init()
-        
+
         let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
         let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2, delay: .milliseconds(200)) }
-        
+
         try? await Task.sleep(for: .milliseconds(50))
         task1.cancel()
         _ = try? await (task1.value, task2.value)
-        
+
         #expect(store.number == 1)
         #expect(store.error == nil)
     }
-    
+
     @Test
     func testCancel_SecondaryCancels_PrimaryReceivesResult() async {
         let store: Store = .init()
-        
+
         let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1, delay: .milliseconds(200)) }
         let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2, delay: .milliseconds(200)) }
-        
+
         try? await Task.sleep(for: .milliseconds(50))
         task2.cancel()
         _ = try? await (task1.value, task2.value)
-        
+
         #expect(store.number == 1)
         #expect(store.error == nil)
     }
@@ -100,7 +100,7 @@ struct ManagedTaskTests {
         try? await Task.sleep(for: .milliseconds(50))
         store.reset()
         try? await task.value
-        
+
         #expect(store.number == nil)
         #expect(store.error == nil)
     }
@@ -119,7 +119,7 @@ struct ManagedTaskTests {
         #expect(store.number == 1)
         #expect(store.error == nil)
     }
-    
+
     @Test
     func testStoreCancel_MultipleWaiters_Multiple() async {
         let store: Store = .init()
@@ -134,7 +134,7 @@ struct ManagedTaskTests {
         #expect(store.number == nil)
         #expect(store.error == nil)
     }
-    
+
     @Test
     func testFetchAfterForceCancel() async {
         let store: Store = .init()
@@ -149,22 +149,22 @@ struct ManagedTaskTests {
         #expect(store.error == nil)
 
         let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2) }
-        
+
         try? await task2.value
 
         #expect(store.number == 2)
         #expect(store.error == nil)
     }
-    
+
     // MARK: Types
     @Observable
     private final class Store: Observable, Sendable { // `Observable` needs to be declared because of nesting issues
         // MARK: Properties
         @ObservationIgnored private let repository: Repository = .init()
-        
+
         private(set) var number: Int?
         private(set) var error: (any Error)?
-        
+
         // MARK: Fetch
         func fetch(
             tag: Int,
@@ -172,10 +172,10 @@ struct ManagedTaskTests {
         ) async throws {
             let number: Int = try await repository.fetch(tag: tag, delay: delay)
             try Task.checkCancellation()
-            
+
             self.number = number
         }
-        
+
         func reset(
             forAllWaiters: Bool = true,
             resetState: Bool = true
@@ -183,17 +183,17 @@ struct ManagedTaskTests {
             repository.reset(
                 forAllWaiters: forAllWaiters
             )
-            
+
             if resetState {
                 number = nil
             }
         }
     }
-    
+
     nonisolated final class Repository: @unchecked Sendable {
         // MARK: Properties
         private var task: ManagedTask<Int> = .init()
-        
+
         // MARK: Fetch
         func fetch(
             tag: Int,
@@ -203,11 +203,11 @@ struct ManagedTaskTests {
                 if let delay {
                     try await Task.sleep(for: delay)
                 }
-                
+
                 return tag
             }
         }
-        
+
         func reset(
             forAllWaiters: Bool
         ) {

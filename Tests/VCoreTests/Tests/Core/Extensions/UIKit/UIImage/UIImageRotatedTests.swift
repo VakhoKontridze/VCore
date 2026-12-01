@@ -44,7 +44,7 @@ struct UIImageRotatedTests {
                 size: CGSize(dimension: 100)
             )
         )
-        
+
         let croppedImageAverageColor: UIColor = try #require(
             croppedImage.averageColor
         )

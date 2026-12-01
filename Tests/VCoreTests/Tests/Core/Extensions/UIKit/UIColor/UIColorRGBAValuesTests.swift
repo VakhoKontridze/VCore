@@ -20,7 +20,7 @@ nonisolated struct UIColorRGBAValuesTests {
             (0.1, 0.2, 0.3, 0.4)
         )
     }
-    
+
     @Test
     func testComponents() {
         #expect(
@@ -28,7 +28,7 @@ nonisolated struct UIColorRGBAValuesTests {
             (10, 20, 30, 0.5)
         )
     }
-    
+
     @Test
     func testISRGBAEqual() {
         #expect(UIColor.red.isRGBAEqual(to: .red))

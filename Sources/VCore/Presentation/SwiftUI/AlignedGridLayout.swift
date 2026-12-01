@@ -77,7 +77,7 @@ public struct AlignedGridLayout: Layout {
 
     private let spacingHorizontal: CGFloat
     private let spacingVertical: CGFloat
-    
+
     // MARK: Initializers
     /// Initializes `AlignedGridLayout` with alignment and spacings.
     public init(
@@ -91,7 +91,7 @@ public struct AlignedGridLayout: Layout {
         self.spacingHorizontal = spacingHorizontal
         self.spacingVertical = spacingVertical
     }
-    
+
     /// Initializes `AlignedGridLayout` with alignment and spacing.
     public init(
         horizontalAlignment: HorizontalAlignment,
@@ -105,7 +105,7 @@ public struct AlignedGridLayout: Layout {
             spacingVertical: spacing
         )
     }
-    
+
     // MARK: Layout
     public func sizeThatFits(
         proposal: ProposedViewSize,
@@ -113,18 +113,18 @@ public struct AlignedGridLayout: Layout {
         cache: inout ()
     ) -> CGSize {
         let width: CGFloat = proposal.width ?? 0
-        
+
         let rects: [CGRect] = calculateRects(
             boundOrigin: .zero,
             boundWidth: width,
             subviews: subviews
         )
-        
+
         let height: CGFloat = rects.last?.maxY ?? 0
-        
+
         return CGSize(width: width, height: height)
     }
-    
+
     public func placeSubviews(
         in bounds: CGRect,
         proposal: ProposedViewSize,
@@ -136,7 +136,7 @@ public struct AlignedGridLayout: Layout {
             boundWidth: bounds.size.width,
             subviews: subviews
         )
-        
+
         for (i, rect) in rects.enumerated() {
             subviews[i].place(
                 at: rect.origin,
@@ -144,7 +144,7 @@ public struct AlignedGridLayout: Layout {
             )
         }
     }
-    
+
     // MARK: Helpers
     private func calculateRects(
         boundOrigin: CGPoint,
@@ -171,10 +171,10 @@ public struct AlignedGridLayout: Layout {
 
                     let biggestHeightInGridRow: CGFloat = {
                         let heights: [CGFloat] = rects[gridRowIndex].map { $0.size.height }
-                    
+
                         if let maxHeight: CGFloat = heights.max() {
                             return max(maxHeight, size.height)
-                            
+
                         } else {
                             return size.height
                         }
@@ -354,9 +354,9 @@ private struct GridSection: View {
                 Text(string)
                     .padding(3)
                     .padding(.vertical, hasDifferentHeights ? CGFloat(i % 3)*3 : 0)
-                
+
                     .background(Color.accentColor.opacity(0.5))
-                
+
                     .clipShape(.rect(cornerRadius: 5))
             }
         }

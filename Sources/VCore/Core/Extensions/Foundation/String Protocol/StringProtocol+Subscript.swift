@@ -20,7 +20,7 @@ nonisolated extension StringProtocol {
                 Logger.default.critical("Index \(i) out of bounds in 'StringProtocol.subscript(:_)'")
                 fatalError()
             }
-            
+
             return self[index(startIndex, offsetBy: i)]
         }
         set {
@@ -28,7 +28,7 @@ nonisolated extension StringProtocol {
                 Logger.default.critical("Index \(i) out of bounds in 'StringProtocol.subscript(:_)'")
                 fatalError()
             }
-            
+
             replace(at: i, with: newValue)
         }
     }

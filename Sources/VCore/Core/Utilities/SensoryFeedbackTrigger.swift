@@ -13,17 +13,17 @@ public import SwiftUI
 public final class SensoryFeedbackTrigger {
     // MARK: Properties
     var value: Int = 0
-    
+
     // MARK: Initializers
     /// Initializes `SensoryFeedbackTrigger`.
     public init() {}
-    
+
     // MARK: Trigger
     /// Triggers a feedback.
     public func trigger() {
         value &+= 1
     }
-    
+
     // MARK: Callable Object
     /// Triggers a feedback.
     public func callAsFunction() {

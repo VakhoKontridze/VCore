@@ -17,10 +17,10 @@ nonisolated public enum GenericState_DeselectedSelected: Int, Sendable, CaseIter
     // MARK: Cases
     /// Deselected.
     case deselected
-    
+
     /// Selected.
     case selected
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_DeselectedSelected` with flags.
     public init(
@@ -31,7 +31,7 @@ nonisolated public enum GenericState_DeselectedSelected: Int, Sendable, CaseIter
         case true: self = .selected
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -60,10 +60,10 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
     // MARK: Properties
     /// Deselected value.
     public var deselected: Value
-    
+
     /// Selected value.
     public var selected: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_DeselectedSelected` with value.
     public init(
@@ -72,13 +72,13 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
         self.deselected = value
         self.selected = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_DeselectedSelected` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_DeselectedSelected<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_DeselectedSelected` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_DeselectedSelected<Color> {

@@ -16,7 +16,7 @@ public import SwiftUI
 public struct KeychainStorage<Value>: DynamicProperty where Value: Codable {
     // MARK: Properties
     private let set: (Value) -> Void
-    
+
     @State private var storage: Value
 
     public var wrappedValue: Value {
@@ -28,14 +28,14 @@ public struct KeychainStorage<Value>: DynamicProperty where Value: Codable {
             storage = newValue
         }
     }
-    
+
     public var projectedValue: Binding<Value> {
         .init(
             get: { wrappedValue },
             set: { wrappedValue = $0 }
         )
     }
-    
+
     // MARK: Initializers
     /// Initializes `KeychainStorage` with value.
     public init(
@@ -44,7 +44,7 @@ public struct KeychainStorage<Value>: DynamicProperty where Value: Codable {
         keychainService: any KeychainService = DefaultKeychainService.shared
     ) {
         self.set = { try? keychainService.setCodable(key: key, value: $0) }
-        
+
         let initialValue: Value = (try? keychainService.getCodable(key: key)) ?? defaultValue
         self._storage = State(wrappedValue: initialValue)
     }
@@ -62,7 +62,7 @@ public struct KeychainStorage<Value>: DynamicProperty where Value: Codable {
             keychainService: keychainService
         )
     }
-    
+
     // MARK: Observable Object Support
     @available(*, unavailable, message: "'KeychainStorage' is only available on properties of 'struct's. Use 'PublishedKeychainStorage' instead.")
     public static subscript<EnclosingSelf>(

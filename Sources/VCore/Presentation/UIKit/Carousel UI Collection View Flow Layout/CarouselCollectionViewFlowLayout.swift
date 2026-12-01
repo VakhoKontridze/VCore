@@ -56,7 +56,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
     // MARK: Properties
     private let carouselItemSize: CarouselUICollectionViewFlowLayoutItemSize?
     private let spacing: CGFloat?
-    
+
     // MARK: Initializers
     /// Initializes `CarouselUICollectionViewFlowLayout`.
     public init(
@@ -65,38 +65,38 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
     ) {
         self.carouselItemSize = carouselItemSize
         self.spacing = spacing
-        
+
         super.init()
-        
+
         scrollDirection = .horizontal
     }
-    
+
     @available(*, unavailable)
     public required init?(coder: NSCoder) {
         fatalError()
     }
-    
+
     // MARK: Lifecycle
     override open func prepare() {
         super.prepare()
         setUp()
     }
-    
+
     // MARK: Setup
     private func setUp() {
         guard let collectionView else {
             Logger.default.critical("'CarouselUICollectionViewFlowLayout' isn't attached to a 'UICollectionView'")
             return
         }
-        
+
         guard isValid(collectionView: collectionView) else {
             return // Logged internally
         }
-        
+
         carouselItemSize.map { itemSize = $0.size(in: collectionView.bounds.size) }
-        
+
         spacing.map { minimumLineSpacing = $0 }
-        
+
         let inset: CGFloat = {
             if let carouselItemSize {
                 carouselItemSize.inset
@@ -105,19 +105,19 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             }
         }()
         sectionInset = UIEdgeInsets(top: 0, left: inset, bottom: 0, right: inset)
-        
+
         collectionView.decelerationRate = .fast
     }
-    
+
     // MARK: Collection View Layout
     override open var flipsHorizontallyInOppositeLayoutDirection: Bool {
         true
     }
-    
+
     override open func shouldInvalidateLayout(forBoundsChange newBounds: CGRect) -> Bool {
         newBounds.size != collectionView?.bounds.size
     }
-    
+
     override open func targetContentOffset(
         forProposedContentOffset proposedContentOffset: CGPoint,
         withScrollingVelocity velocity: CGPoint
@@ -130,11 +130,11 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
                 forProposedContentOffset: proposedContentOffset
             )
         }
-        
+
         let midSide: CGFloat = collectionView.bounds.size.width / 2
-        
+
         let proposedContentOffsetCenterOrigin: CGFloat = (proposedContentOffset.x + (proposedContentOffset.x * velocity.x)) + midSide
-        
+
         let closest: UICollectionViewLayoutAttributes = layoutAttributes
             .sorted {
                 abs($0.center.x - proposedContentOffsetCenterOrigin) <
@@ -142,15 +142,15 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             }
             .first ??
             UICollectionViewLayoutAttributes()
-        
+
         let targetContentOffset: CGPoint = .init(
             x: floor(closest.center.x - midSide),
             y: proposedContentOffset.y
         )
-        
+
         return targetContentOffset
     }
-    
+
     // MARK: Index
     /// Calculates index of center item when `UICollectionView` finishes deceleration.
     ///
@@ -192,7 +192,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             Logger.default.critical("'collectionView(_:layout:sizeForItemAt:)' should not be implemented when using 'CarouselUICollectionViewFlowLayout'")
             return false
         }
-        
+
         return true
     }
 
@@ -214,79 +214,79 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         // MARK: Properties - Appearance
         private let spacing: CGFloat = 20
         private let inset: CGFloat = 40
-        
+
         // MARK: Properties - Model
         private var data: [UIColor] = Array(repeating: [.red, .green, .blue], count: 3).flatMap { $0 }
-        
+
         // MARK: Properties - Subviews
         private lazy var collectionView: UICollectionView = {
             let layout: CarouselUICollectionViewFlowLayout = .init(
                 itemSize: CarouselUICollectionViewFlowLayoutItemSize(inset: inset, height: nil),
                 spacing: spacing
             )
-            
+
             let collectionView: UICollectionView = .init(
                 frame: .zero,
                 collectionViewLayout: layout
             )
-            
+
             collectionView.translatesAutoresizingMaskIntoConstraints = false
-            
+
             collectionView.showsHorizontalScrollIndicator = false
 #if !os(tvOS)
             collectionView.isPagingEnabled = false
 #endif
-            
+
             collectionView.delegate = self
             collectionView.dataSource = self
-            
+
             collectionView.register(
                 UICollectionViewCell.self,
                 forCellWithReuseIdentifier: String(describing: UICollectionViewCell.self)
             )
-            
+
             return collectionView
         }()
-        
+
         // MARK: Lifecycle
         override func viewDidLoad() {
             super.viewDidLoad()
-            
+
 #if !(os(tvOS) || os(watchOS))
             view.backgroundColor = UIColor.systemBackground
 #endif
-            
+
             view.addSubview(collectionView)
-            
+
             NSLayoutConstraint.activate([
                 collectionView.heightAnchor.constraint(equalToConstant: 100),
                 collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
                 collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
                 collectionView.centerYAnchor.constraint(equalTo: view.centerYAnchor)
             ])
-            
+
             collectionView.reloadData()
         }
-        
+
         // MARK: Scroll View Delegate
         func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
             if let carouselFlowLayout = collectionView.collectionViewLayout as? CarouselUICollectionViewFlowLayout {
                 print(carouselFlowLayout.indexOfCenterItem(inDeceleratedEndedScrollView: scrollView))
             }
         }
-        
+
         // MARK: Collection View Data Source
         func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
             data.count
         }
-        
+
         func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: String(describing: UICollectionViewCell.self), for: indexPath)
             cell.contentView.backgroundColor = data[indexPath.row]
             return cell
         }
     }
-    
+
     return ViewController()
 }
 

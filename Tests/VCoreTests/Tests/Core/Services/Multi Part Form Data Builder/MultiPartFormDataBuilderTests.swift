@@ -98,7 +98,7 @@ nonisolated struct MultipartFormDataBuilderTests {
         )
 #endif
     }
-    
+
     // MARK: Types
     @CodingKeysGeneration
     nonisolated private struct JSONPart: Encodable {

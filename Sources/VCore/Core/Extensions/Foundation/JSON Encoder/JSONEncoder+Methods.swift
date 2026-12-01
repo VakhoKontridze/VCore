@@ -30,7 +30,7 @@ nonisolated extension JSONEncoder {
         optionsDataToJSONObject options: JSONSerialization.ReadingOptions = []
     ) throws -> [String: Any] {
         let data: Data = try encode(object)
-        
+
         let json: [String: Any] = try JSONDecoder.decodeJSONFromData(
             data,
             optionsDataToJSONObject: options

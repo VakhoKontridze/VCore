@@ -17,12 +17,12 @@ nonisolated extension UIImage {
         guard let cgImage else {
             return nil
         }
-        
+
         let pixelSize: CGSize = .init(
             width: size.width * scale,
             height: size.height * scale
         )
-        
+
         guard
             let context: CGContext = .init(
                 data: nil,
@@ -36,18 +36,18 @@ nonisolated extension UIImage {
         else {
             return nil
         }
-        
+
         context.interpolationQuality = .high
-        
+
         context.draw(
             cgImage,
             in: CGRect(origin: .zero, size: pixelSize)
         )
-        
+
         guard let scaledCGImage: CGImage = context.makeImage() else {
             return nil
         }
-        
+
         return UIImage(
             cgImage: scaledCGImage,
             scale: scale,

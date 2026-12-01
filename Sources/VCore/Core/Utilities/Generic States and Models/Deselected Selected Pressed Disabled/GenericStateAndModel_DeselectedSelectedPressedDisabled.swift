@@ -17,19 +17,19 @@ nonisolated public enum GenericState_DeselectedSelectedPressedDisabled: Int, Sen
     // MARK: Cases
     /// Deselected.
     case deselected
-    
+
     /// Selected.
     case selected
-    
+
     /// Pressed (deselected).
     case pressedDeselected
-    
+
     /// Pressed (selected).
     case pressedSelected
-    
+
     /// Disabled
     case disabled
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_DeselectedSelectedPressedDisabled` with flags.
     public init(
@@ -45,7 +45,7 @@ nonisolated public enum GenericState_DeselectedSelectedPressedDisabled: Int, Sen
         case (true, true, true): self = .pressedSelected
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -65,19 +65,19 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressedDisabled<Va
     // MARK: Properties
     /// Deselected value.
     public var deselected: Value
-    
+
     /// Selected value.
     public var selected: Value
-    
+
     /// Pressed (deselected) value.
     public var pressedDeselected: Value
-    
+
     /// Pressed (selected) value.
     public var pressedSelected: Value
-    
+
     /// Disabled value.
     public var disabled: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_DeselectedSelectedPressedDisabled` with value.
     public init(
@@ -89,13 +89,13 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressedDisabled<Va
         self.pressedSelected = value
         self.disabled = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_DeselectedSelectedPressedDisabled` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_DeselectedSelectedPressedDisabled<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_DeselectedSelectedPressedDisabled` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_DeselectedSelectedPressedDisabled<Color> {

@@ -21,7 +21,7 @@ nonisolated struct JSONEncoderMethodsTests {
 
         #expect(json2["key"] as? String == "value")
     }
-    
+
     @Test
     func testObjectToJSON() throws {
         let object: Object = .init(key: "value")
@@ -31,7 +31,7 @@ nonisolated struct JSONEncoderMethodsTests {
 
         #expect(object2.key == object.key)
     }
-    
+
     @Test
     func testObjectsToJSONArray() throws {
         let objects: [Object] = [.init(key: "value1"), .init(key: "value2")]
@@ -43,7 +43,7 @@ nonisolated struct JSONEncoderMethodsTests {
             #expect(objects2[i].key == objects[i].key)
         }
     }
-    
+
     // MARK: Types
     nonisolated private struct Object: Codable {
         let key: String?

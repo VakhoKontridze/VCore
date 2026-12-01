@@ -17,7 +17,7 @@ nonisolated struct StringProtocolReplacedTests {
             "Lorem ipsum".replaced(at: 0, with: "l") ==
             "lorem ipsum"
         )
-        
+
         do {
             var string: String = "Lorem ipsum"
             string.replace(at: 0, with: "l")

@@ -20,7 +20,7 @@ nonisolated extension String {
             }
         }
     }
-    
+
     /// Filters out `CharacterSet` that don't match the criteria.
     ///
     ///     var phoneNumber: String = "+0123456789"
@@ -40,7 +40,7 @@ nonisolated extension String {
     public func keeping(only characterSets: [CharacterSet]) -> String {
         self.keeping(only: characterSets.unified)
     }
-    
+
     /// Filters out `CharacterSet` that don't match the criteria.
     ///
     ///     var phoneNumber: String = "+0123456789A"

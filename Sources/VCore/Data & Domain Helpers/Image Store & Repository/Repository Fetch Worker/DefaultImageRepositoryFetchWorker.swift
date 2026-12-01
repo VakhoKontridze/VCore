@@ -23,14 +23,14 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
     // MARK: Initializers
     /// Initializes `DefaultImageRepositoryFetchWorker`.
     public init() {}
-    
+
     // MARK: Operations
     open func fetchImage(
         image: PlatformImage
     ) async throws -> PlatformImage {
         image
     }
-    
+
     open func fetchImage(
         data: Data
     ) async throws -> PlatformImage {
@@ -38,7 +38,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
             data: data
         )
     }
-    
+
     open func fetchAssetImage(
         name: String,
         bundle: Bundle?
@@ -50,7 +50,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         else {
             throw ImageRepositoryError.failedToCreateImage
         }
-        
+
 #elseif canImport(AppKit)
 
         guard
@@ -60,12 +60,12 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         else {
             throw ImageRepositoryError.failedToCreateImage
         }
-        
+
 #endif
-        
+
         return image
     }
-    
+
     open func fetchLocalImage(
         url: URL
     ) async throws -> PlatformImage {
@@ -74,10 +74,10 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         else {
             throw URLError(.cannotDecodeContentData)
         }
-        
+
         return image
     }
-    
+
     open func fetchRemoteImage(
         url: URL
     ) async throws -> PlatformImage {
@@ -88,7 +88,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
 
         return image
     }
-    
+
 #if !os(watchOS)
     open func fetchPhotoImage(
         asset: PHAsset
@@ -99,7 +99,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
             options.deliveryMode = .highQualityFormat
             options.resizeMode = .none
             options.isSynchronous = false
-            
+
             PHImageManager.default().requestImageDataAndOrientation(
                 for: asset,
                 options: options
@@ -110,14 +110,14 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
                 {
                     return
                 }
-                
+
                 if
                     let error = info?[PHImageErrorKey] as? any Error
                 {
                     continuation.resume(throwing: error)
                     return
                 }
-                
+
                 guard
                     let data,
                     let image: PlatformImage = .init(data: data)
@@ -125,13 +125,13 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
                     continuation.resume(throwing: URLError(.cannotDecodeContentData))
                     return
                 }
-                
+
                 continuation.resume(returning: image)
             }
         }
     }
 #endif
-    
+
 #if !os(tvOS)
     open func fetchPhotoImage(
         item: PhotosPickerItem
@@ -142,13 +142,13 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
             throw ImageRepositoryError.failedToCreateImage
         }
         try Task.checkCancellation()
-        
+
         let image: PlatformImage = try makeImage(data: data)
-        
+
         return image
     }
 #endif
-    
+
 #if !os(watchOS)
     open func fetchPhotoImage(
         assetIdentifier: String
@@ -157,17 +157,17 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
             withLocalIdentifiers: [assetIdentifier],
             options: nil
         )
-        
+
         guard
             let asset: PHAsset = result.firstObject
         else {
             throw URLError(.fileDoesNotExist)
         }
-        
+
         return try await fetchPhotoImage(asset: asset)
     }
 #endif
-    
+
     // MARK: Helpers
     private func makeImage(
         data: Data
@@ -177,7 +177,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         else {
             throw ImageRepositoryError.failedToCreateImage
         }
-        
+
         return image
     }
 }

@@ -31,17 +31,17 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
         set { queue.sync(flags: .barrier) { _jsonDecoder = newValue } }
     }
     private var _jsonDecoder: JSONDecoder = .init()
-    
+
     // MARK: Properties - Queue
     private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.mock-keychain-service",
         attributes: .concurrent
     )
-    
+
     // MARK: Initializers
     /// Initializes `MockKeychainService`.
     public init() {}
-    
+
     // MARK: Operations
     /// Returns `Data` associated with the key.
     open func getData(
@@ -63,7 +63,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
             return data
         }
     }
-    
+
     /// Sets `Data` with the key.
     open func setData(
         key: String,
@@ -73,7 +73,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
             storage[key] = value
         }
     }
-    
+
     /// Deletes `Data` associated with the key.
     open func deleteData(
         key: String
@@ -82,7 +82,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
             storage.removeValue(forKey: key)
         }
     }
-    
+
     // MARK: Operations
     /// Returns `Codable` associated with the key.
     open func getCodable<Value>(
@@ -104,7 +104,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
             return value
         }
     }
-    
+
     /// Sets `Codable` with the key.
     open func setCodable<Value>(
         key: String,
@@ -116,7 +116,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
             let data: Data
             do {
                 data = try _jsonEncoder.encode(value)
-                
+
             } catch {
                 throw KeychainServiceError.failedToSet
             }
@@ -127,7 +127,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
             )
         }
     }
-    
+
     /// Deletes `Codable` associated with the key.
     open func deleteCodable(
         key: String
@@ -136,7 +136,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
             key: key
         )
     }
-    
+
     // MARK: Subscript
     open subscript(
         key: String

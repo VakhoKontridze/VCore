@@ -17,7 +17,7 @@ nonisolated struct UIRectCornerAdditionalOptionsTests {
     func test() {
         // `rawValue` of `allCorners` is `18446744073709551615`
         let allCornersRawValue: UInt = UIRectCorner([.topLeft, .topRight, .bottomRight, .bottomLeft]).rawValue
-        
+
         #expect(UIRectCorner.leftCorners.union(.rightCorners).rawValue == allCornersRawValue)
         #expect(UIRectCorner.topCorners.union(.bottomCorners).rawValue == allCornersRawValue)
     }

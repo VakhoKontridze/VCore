@@ -17,13 +17,13 @@ nonisolated public enum GenericState_EnabledPressedLoading: Int, Sendable, CaseI
     // MARK: Cases
     /// Enabled.
     case enabled
-    
+
     /// Pressed.
     case pressed
-    
+
     /// Loading.
     case loading
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_EnabledPressedLoading` with flags.
     public init(isPressed: Bool, isLoading: Bool) {
@@ -43,13 +43,13 @@ nonisolated public struct GenericStateModel_EnabledPressedLoading<Value> {
     // MARK: Properties
     /// Enabled value.
     public var enabled: Value
-    
+
     /// Pressed value.
     public var pressed: Value
-    
+
     /// Loading value.
     public var loading: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledPressedLoading` with value.
     public init(
@@ -59,13 +59,13 @@ nonisolated public struct GenericStateModel_EnabledPressedLoading<Value> {
         self.pressed = value
         self.loading = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_EnabledPressedLoading` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_EnabledPressedLoading<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_EnabledPressedLoading` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_EnabledPressedLoading<Color> {

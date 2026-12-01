@@ -12,14 +12,14 @@ import UIKit
 extension UIScrollView {
     func didScrollToBottom(offset: CGFloat) -> Bool {
         guard contentOffset.y > 0 else { return false }
-        
+
         let didScrollToBottom: Bool =
             contentOffset.y + frame.size.height >=
             contentSize.height - offset
-        
+
         return didScrollToBottom
     }
-    
+
     var contentHeightExceedsHeight: Bool {
         contentSize.height > frame.size.height
     }

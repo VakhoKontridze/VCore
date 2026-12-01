@@ -14,14 +14,14 @@ public final class ModalPresenterContext {
     // MARK: Properties - Identification
     /// Link.
     @ObservationIgnored public let link: ModalPresenterLink
-    
+
     // MARK: Properties - Appearance
     /// Interface orientation.
     public internal(set) var interfaceOrientation: PlatformInterfaceOrientation = .portrait
-    
+
     /// Container size.
     public internal(set) var containerSize: CGSize = .zero
-    
+
     /// Safe area insets.
     ///
     /// Insets don't include the keyboard, which a modal follows through `keyboardInset`,

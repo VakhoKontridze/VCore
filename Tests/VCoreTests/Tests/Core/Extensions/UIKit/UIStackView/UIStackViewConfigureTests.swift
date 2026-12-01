@@ -16,20 +16,20 @@ struct UIStackViewConfigureTests {
     @Test
     func testConfigure() {
         let stackView: UIStackView = .init()
-        
+
         stackView.configure(
             axis: .vertical,
             distribution: .equalSpacing,
             alignment: .leading,
             spacing: 10
         )
-        
+
         #expect(stackView.axis == .vertical)
         #expect(stackView.distribution == .equalSpacing)
         #expect(stackView.alignment == .leading)
         #expect(stackView.spacing == 10)
     }
-    
+
     @Test
     func testInit() {
         let stackView: UIStackView = .init(
@@ -38,7 +38,7 @@ struct UIStackViewConfigureTests {
             alignment: .leading,
             spacing: 10
         )
-        
+
         #expect(stackView.axis == .vertical)
         #expect(stackView.distribution == .equalSpacing)
         #expect(stackView.alignment == .leading)

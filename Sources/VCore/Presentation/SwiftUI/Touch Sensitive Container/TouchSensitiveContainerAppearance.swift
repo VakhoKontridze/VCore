@@ -13,7 +13,7 @@ public struct TouchSensitiveContainerAppearance {
     // MARK: Properties - Body
     /// Indicates if tap is enabled.
     public var isTapEnabled: Bool = true
-    
+
     /// Number of taps required to trigger the action.
     public var tapCount: Int = 1
 
@@ -62,7 +62,7 @@ public struct TouchSensitiveContainerAppearance {
     // MARK: Properties - Transition
     /// Animation.
     public var animation: Animation? = .easeOut(duration: 0.25)
-    
+
     /// Animation delay.
     ///
     /// Can be useful when using `List`s.
@@ -71,7 +71,7 @@ public struct TouchSensitiveContainerAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

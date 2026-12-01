@@ -93,9 +93,9 @@ public import UIKit
 open class InfiniteScrollingUITableView: UITableView {
     // MARK: Properties - Appearance
     private let appearance: InfiniteScrollingUITableViewAppearance
-    
+
     private var isFirstLayoutSubviews: Bool = true
-    
+
     // MARK: Properties - State
     /// Controls pagination state.
     /// When insufficient data is loaded in`UITableView`, or when pagination occurs, property is set to `loading` and delegate method is called.
@@ -103,17 +103,17 @@ open class InfiniteScrollingUITableView: UITableView {
     /// Once finished, property must be set to either `canPaginate`, or `cannotPaginate`, depending on the existence of further data.
     open var paginationState: PaginationState = .canPaginate
         { didSet { setActivityIndicatorState() } }
-    
+
     // MARK: Properties - Delegate
     /// Delegate.
     open weak var infiniteScrollingDelegate: (any InfiniteScrollingUITableViewDelegate)?
-    
+
     // MARK: Properties - Subviews
     private lazy var activityIndicatorView: InfiniteScrollingUITableViewActivityIndicatorView = .init(
         appearance: appearance,
         tableView: self
     )
-    
+
     // MARK: Initializers
     /// Initializes `InfiniteScrollingUITableView`.
     public init(
@@ -124,53 +124,53 @@ open class InfiniteScrollingUITableView: UITableView {
         self.appearance = appearance
         super.init(frame: frame, style: style)
     }
-    
+
     @available(*, unavailable)
     public required init?(coder: NSCoder) {
         fatalError()
     }
-    
+
     // MARK: Lifecycle
     override open func layoutSubviews() {
         super.layoutSubviews()
-        
+
         if isFirstLayoutSubviews {
             isFirstLayoutSubviews = false
-            
+
             if paginationState == .loading {
                 setActivityIndicatorState()
             }
         }
     }
-    
+
     // MARK: Detection
     /// Detects pagination on scroll.
     open func detectPaginationFromScrollViewDidScroll(_ scrollView: UIScrollView) {
         guard scrollView.didScrollToBottom(offset: appearance.paginationOffset) else { return }
-        
+
         paginate()
     }
-    
+
     /// Detects instance in which loaded cells do not fill up UITableViews's content. So, pagination is called.
     open func detectPaginationFromTableViewCellForRow() {
         guard !contentHeightExceedsHeight else { return }
-        
+
         paginate()
     }
-    
+
     // MARK: Pagination
     private func paginate() {
         guard paginationState == .canPaginate else { return }
-        
+
         paginationState = .loading
         infiniteScrollingDelegate?.tableViewDidScrollToBottom(sender: self)
     }
-    
+
     private func setActivityIndicatorState() {
         switch paginationState {
         case .loading:
             guard frame.size.width != 0 else { return }
-            
+
             tableFooterView = activityIndicatorView
             activityIndicatorView.startAnimating()
 
@@ -179,7 +179,7 @@ open class InfiniteScrollingUITableView: UITableView {
             activityIndicatorView.stopAnimating()
         }
     }
-    
+
     // MARK: Types
     /// Enumeration that represents state.
     public typealias PaginationState = InfiniteScrollingPaginationState

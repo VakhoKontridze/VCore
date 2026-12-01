@@ -18,9 +18,9 @@ nonisolated extension UIColor {
         by fraction: CGFloat
     ) -> UIColor {
         let fraction: Double = fraction.clamped(to: 0...1)
-        
+
         let values: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = rgbaValues
-        
+
         return UIColor(
             red: (values.red + fraction).clamped(to: 0...1),
             green: (values.green + fraction).clamped(to: 0...1),
@@ -28,7 +28,7 @@ nonisolated extension UIColor {
             alpha: values.alpha
         )
     }
-    
+
     /// Returns `UIColor` darkened by a fraction.
     ///
     ///     let darkBlue: UIColor = .systemBlue.darkened(by: 0.1)
@@ -37,9 +37,9 @@ nonisolated extension UIColor {
         by fraction: CGFloat
     ) -> UIColor {
         let fraction: Double = fraction.clamped(to: 0...1)
-        
+
         let values: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = rgbaValues
-        
+
         return UIColor(
             red: (values.red - fraction).clamped(to: 0...1),
             green: (values.green - fraction).clamped(to: 0...1),
@@ -61,7 +61,7 @@ import SwiftUI
         UIColor.systemBlue
 #endif
     }()
-    
+
     VStack {
         Color(color.lightened(by: 0.1))
         Color(color.darkened(by: 0.1))

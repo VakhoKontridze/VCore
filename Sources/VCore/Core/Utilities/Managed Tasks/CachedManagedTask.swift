@@ -14,7 +14,7 @@ nonisolated public final class CachedManagedTask<Success>: Sendable
 {
     // MARK: Properties
     private let task: ManagedTask<Success> = .init()
-    
+
     private let lock: OSAllocatedUnfairLock<Success?> = .init(initialState: nil)
 
     // MARK: Initializers
@@ -26,7 +26,7 @@ nonisolated public final class CachedManagedTask<Success>: Sendable
     public var value: Success? {
         lock.withLock { $0 }
     }
-    
+
     /// Reads from cache, runs the operation, or joins an existing in-flight operation if one exists.
     /// If the caller is cancelled, it detaches without affecting other waiters.
     public func run(
@@ -73,7 +73,7 @@ nonisolated public final class CachedManagedTask<Success>: Sendable
         task.reset(
             cancelForAllWaiters: cancelForAllWaiters
         )
-        
+
         if clearCache {
             lock.withLock { state in
                 state = nil

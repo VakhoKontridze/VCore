@@ -11,38 +11,38 @@ nonisolated extension MultipartFormDataBuilder {
     nonisolated struct JSONBuilder {
         // MARK: Properties
         private let boundary: String
-        
+
         private var lineBreak: String { MultipartFormDataBuilder.lineBreak }
-        
+
         // MARK: Initializers
         init(
             boundary: String
         ) {
             self.boundary = boundary
         }
-        
+
         // MARK: Build
         func build(
             json: [String: Any]
         ) throws -> Data {
             var data: Data = .init()
-            
+
             for (key, value) in json {
                 switch value {
                 case let array as [Any]:
                     try appendArray(key: key, array: array, to: &data)
-                    
+
                 case let json as [String: Any]:
                     try appendJSON(key: key, json: json, to: &data)
-                    
+
                 default:
                     try appendElement(key: key, element: value, to: &data)
                 }
             }
-            
+
             return data
         }
-        
+
         private func appendElement(
             key: String,
             element: Any,
@@ -63,7 +63,7 @@ nonisolated extension MultipartFormDataBuilder {
             try data.appendString("Content-Disposition: form-data; name=\"\(key)\"\(lineBreak)\(lineBreak)")
             try data.appendString("\(value)\(lineBreak)")
         }
-        
+
         private func appendJSON(
             key: String,
             json: [String: Any],
@@ -71,20 +71,20 @@ nonisolated extension MultipartFormDataBuilder {
         ) throws {
             for element in json {
                 let elementKey: String = "\(key)[\(element.key)]"
-                
+
                 switch element.value {
                 case let array as [Any]:
                     try appendArray(key: elementKey, array: array, to: &data)
-                    
+
                 case let json as [String: Any]:
                     try appendJSON(key: elementKey, json: json, to: &data)
-                    
+
                 default:
                     try appendElement(key: elementKey, element: element.value, to: &data)
                 }
             }
         }
-        
+
         private func appendArray(
             key: String,
             array: [Any],
@@ -92,14 +92,14 @@ nonisolated extension MultipartFormDataBuilder {
         ) throws {
             for (i, element) in array.enumerated() {
                 let elementKey: String = "\(key)[\(i)]"
-                
+
                 switch element {
                 case let array as [[String: Any]]:
                     try appendArray(key: elementKey, array: array, to: &data)
-                    
+
                 case let json as [String: Any]:
                     try appendJSON(key: elementKey, json: json, to: &data)
-                    
+
                 default:
                     try appendElement(key: elementKey, element: element, to: &data)
                 }

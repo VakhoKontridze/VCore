@@ -21,7 +21,7 @@ nonisolated struct SetTogglingElementTests {
         let set3: Set<Int> = set2.toggling(1)
         #expect(set3 == [1, 3, 5])
     }
-    
+
     @Test
     func testToggle() {
         var set: Set<Int> = [1, 3, 5]

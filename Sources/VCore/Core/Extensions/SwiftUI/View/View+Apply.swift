@@ -30,7 +30,7 @@ nonisolated extension View {
     {
         transform(self)
     }
-    
+
     /// Applies a transformation to a `View` if condition is met.
     ///
     /// This method should be used with caution, since any changes to the condition will cause view state to be reset.
@@ -53,7 +53,7 @@ nonisolated extension View {
             self
         }
     }
-    
+
     /// Applies a transformation to a `View` if condition is met.
     ///
     /// This method should be used with caution, since any changes to the condition will cause view state to be reset.
@@ -81,7 +81,7 @@ nonisolated extension View {
             elseTransform(self)
         }
     }
-    
+
     /// Applies a transformation to a `View` if condition is met.
     ///
     /// This method should be used with caution, since any changes to the condition will cause view state to be reset.
@@ -104,7 +104,7 @@ nonisolated extension View {
             self
         }
     }
-    
+
     /// Applies a transformation to a `View` if condition is met.
     ///
     /// This method should be used with caution, since any changes to the condition will cause view state to be reset.

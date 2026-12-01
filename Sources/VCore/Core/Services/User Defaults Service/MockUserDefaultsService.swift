@@ -31,17 +31,17 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
         set { queue.sync(flags: .barrier) { _jsonDecoder = newValue } }
     }
     private var _jsonDecoder: JSONDecoder = .init()
-    
+
     // MARK: Properties - Queue
     private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.mock-user-defaults-service",
         attributes: .concurrent
     )
-    
+
     // MARK: Initializers
     /// Initializes `MockUserDefaultsService`.
     public init() {}
-    
+
     // MARK: Operations
     /// Returns object associated with the key.
     open func get<Value>(
@@ -53,7 +53,7 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
             )
         }
     }
-    
+
     private func _get<Value>(
         key: String
     ) throws -> Value {
@@ -102,13 +102,13 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
             let rawValue: Value.RawValue = try _get(
                 key: key
             )
-            
+
             guard
                 let value: Value = .init(rawValue: rawValue)
             else {
                 throw UserDefaultsServiceError.failedToGet
             }
-            
+
             return value
         }
     }
@@ -146,14 +146,14 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
             let data: Data = try _get(
                 key: key
             )
-            
+
             let value: Value
             do {
                 value = try _jsonDecoder.decode(from: data)
             } catch {
                 throw UserDefaultsServiceError.failedToGet
             }
-            
+
             return value
         }
     }

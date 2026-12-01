@@ -32,10 +32,10 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
     // MARK: Properties - Digits
     /// Indicates if hour component has two digits, if it's the most significant component.
     public var hourComponentHasTwoDigits: Bool = false
-    
+
     /// Indicates if minute component has two digits, if it's the most significant component.
     public var minuteComponentHasTwoDigits: Bool = false
-    
+
     /// Indicates if second component has two digits, if it's the most significant component.
     ///
     /// `minuteComponentIsIncludedIfOnlySecondComponentIsIncluded` must be set to false.
@@ -46,14 +46,14 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
     ///
     /// For instance, if hour, minute, and second components are present, and hour is `0`, `"MM:SS"` will be used instead of `"00:MM:SS"` if set to `false`.
     public var emptySignificantComponentsAreIncluded: Bool = false
-    
+
     /// Indicates if minute component is visible if only second component exists.
     public var minuteComponentIsIncludedIfOnlySecondComponentIsIncluded: Bool = true
 
     // MARK: Initializers
     /// Initializes `DigitalTimeFormatter`.
     public init() {}
-    
+
     // MARK: Formatting
     /// Returns `String` from seconds with specified format.
     public func string(from seconds: Int) -> String? {
@@ -118,7 +118,7 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
 
         return string(from: seconds)
     }
-    
+
     // MARK: Time Components
     private func extractTimeComponents(
         from seconds: Int
@@ -127,7 +127,7 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
         let h: Int = (seconds % 86_400) / 3_600
         let m: Int = (seconds % 3_600) / 60
         let s: Int = seconds % 60
-        
+
         return (d, h, m, s)
     }
 }

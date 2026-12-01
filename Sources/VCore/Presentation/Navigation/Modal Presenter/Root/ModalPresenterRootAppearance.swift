@@ -34,14 +34,14 @@ public struct ModalPresenterRootAppearance {
     /// Changes made to this property conditionally will not be reflected.
     public var keyboardResponsivenessStrategy: KeyboardObserver.KeyboardResponsivenessStrategy = .default
 #endif
-    
+
     /// Indicates if only the modal with focused modal is keyboard responsive.
     public var onlyFocusedModalIsKeyboardResponsive: Bool = true
 
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

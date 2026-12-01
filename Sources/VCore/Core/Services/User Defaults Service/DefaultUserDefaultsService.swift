@@ -15,7 +15,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
     public static let shared: DefaultUserDefaultsService = .init(
         userDefaults: .standard
     )
-    
+
     // MARK: Properties - UserDefaults
     /// `UserDefaults` store.
     open var userDefaults: UserDefaults {
@@ -47,7 +47,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
         set { queue.sync(flags: .barrier) { _jsonDecoder = newValue } }
     }
     private var _jsonDecoder: JSONDecoder = .init()
-    
+
     // MARK: Properties - Queue
     private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.default-user-defaults-service",

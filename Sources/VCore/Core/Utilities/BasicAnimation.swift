@@ -21,13 +21,13 @@ nonisolated public struct BasicAnimation: Sendable {
     // MARK: Properties
     /// Animation curve.
     public var curve: AnimationCurve
-    
+
     /// Animation duration.
     public var duration: TimeInterval
 
     /// Animation delay.
     public var delay: TimeInterval
-    
+
     // MARK: Initializers
     /// Initializes `BasicAnimation` with curve and duration.
     public init(
@@ -39,7 +39,7 @@ nonisolated public struct BasicAnimation: Sendable {
         self.duration = duration
         self.delay = delay
     }
-    
+
     // MARK: Mapping
     /// Converts `BasicAnimation` to `SwiftUI.Animation`.
     public var toSwiftUIAnimation: Animation {
@@ -50,19 +50,19 @@ nonisolated public struct BasicAnimation: Sendable {
         case .easeInOut: Animation.easeInOut(duration: duration).delay(delay)
         }
     }
-    
+
     // MARK: Types
     /// Animation curve.
     nonisolated public enum AnimationCurve: Int, Equatable, Hashable, Sendable, CaseIterable {
         /// Linear.
         case linear
-        
+
         /// Ease in.
         case easeIn
-        
+
         /// Ease out.
         case easeOut
-        
+
         /// Ease in and out.
         case easeInOut
     }

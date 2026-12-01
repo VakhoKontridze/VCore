@@ -17,26 +17,26 @@ nonisolated struct SequenceSortedByKeyPathTests {
         City(name: "Paris"),
         City(name: "New York")
     ]
-    
+
     private let sortedArray: [City] = [
         City(name: "London"),
         City(name: "New York"),
         City(name: "Paris")
     ]
-    
+
     // MARK: Tests
     @Test
     func test() {
         #expect(array.sorted(by: \.name) == sortedArray)
-        
+
         do {
             var array = array
             array.sort(by: \.name)
-            
+
             #expect(array == sortedArray)
         }
     }
-    
+
     // MARK: Types
     nonisolated private struct City: Equatable {
         let name: String

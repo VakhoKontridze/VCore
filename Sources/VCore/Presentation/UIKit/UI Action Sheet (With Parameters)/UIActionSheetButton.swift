@@ -14,16 +14,16 @@ public struct UIActionSheetButton: UIActionSheetButtonProtocol {
     // MARK: Properties
     /// Indicates if button is enabled.
     public var isEnabled: Bool
-    
+
     /// Action.
     public var action: (() -> Void)?
-    
+
     /// Title.
     public var title: String
-    
+
     /// Style.
     public var style: UIAlertAction.Style
-    
+
     // MARK: Initializers
     /// Initializes `UIActionSheetButton`.
     public init(
@@ -37,7 +37,7 @@ public struct UIActionSheetButton: UIActionSheetButtonProtocol {
         self.title = title
         self.style = style
     }
-    
+
     // MARK: Button Protocol
     public func makeBody() -> UIAlertAction {
         let alertAction: UIAlertAction = .init(

@@ -20,11 +20,11 @@ public struct InnerShadowUIViewAppearance {
 
     /// Shadow offset.
     public var shadowOffset: CGSize = .init(width: 5, height: 5)
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

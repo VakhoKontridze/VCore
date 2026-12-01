@@ -17,13 +17,13 @@ nonisolated public enum GenericState_EnabledFocusedDisabled: Int, Sendable, Case
     // MARK: Cases
     /// Enabled.
     case enabled
-    
+
     /// Focused.
     case focused
-    
+
     /// Disabled.
     case disabled
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_EnabledFocusedDisabled` with flags.
     public init(
@@ -46,13 +46,13 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled<Value> {
     // MARK: Properties
     /// Enabled value.
     public var enabled: Value
-    
+
     /// Focused value.
     public var focused: Value
-    
+
     /// Disabled value.
     public var disabled: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledFocusedDisabled` with value.
     public init(
@@ -62,13 +62,13 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled<Value> {
         self.focused = value
         self.disabled = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_EnabledFocusedDisabled` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_EnabledFocusedDisabled<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_EnabledFocusedDisabled` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_EnabledFocusedDisabled<Color> {

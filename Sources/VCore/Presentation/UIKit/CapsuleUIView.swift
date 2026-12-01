@@ -18,22 +18,22 @@ open class CapsuleUIView: UIView {
         super.init(frame: frame)
         setUp()
     }
-    
+
     @available(*, unavailable)
     public required init?(coder: NSCoder) {
         fatalError()
     }
-    
+
     // MARK: Setup
     private func setUp() {
         clipsToBounds = true
         layer.maskedCorners = .layerAllCorners
     }
-    
+
     // MARK: Lifecycle
     override open func layoutSubviews() {
         super.layoutSubviews()
-        
+
         layer.cornerRadius = min(frame.size.width, frame.size.height) / 2
     }
 }

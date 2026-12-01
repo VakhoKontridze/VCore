@@ -19,7 +19,7 @@ nonisolated struct EdgeInsetsVerticalTests {
             EdgeInsetsVertical(top: 11, bottom: 12)
         )
     }
-    
+
     @Test
     func testInsetTop() {
         #expect(
@@ -27,7 +27,7 @@ nonisolated struct EdgeInsetsVerticalTests {
             EdgeInsetsVertical(top: 11, bottom: 2)
         )
     }
-    
+
     @Test
     func testInsetBottom() {
         #expect(
@@ -35,7 +35,7 @@ nonisolated struct EdgeInsetsVerticalTests {
             EdgeInsetsVertical(top: 1, bottom: 12)
         )
     }
-    
+
     // MARK: Tests - Operators
     @Test
     func testAddition() {
@@ -44,15 +44,15 @@ nonisolated struct EdgeInsetsVerticalTests {
             EdgeInsetsVertical(top: 3, bottom: 4) ==
             EdgeInsetsVertical(top: 4, bottom: 6)
         )
-        
+
         do {
             var insets: EdgeInsetsVertical = .init(top: 1, bottom: 2)
             insets += EdgeInsetsVertical(top: 3, bottom: 4)
-            
+
             #expect(insets == EdgeInsetsVertical(top: 4, bottom: 6))
         }
     }
-    
+
     @Test
     func testSubtraction() {
         #expect(
@@ -60,11 +60,11 @@ nonisolated struct EdgeInsetsVerticalTests {
             EdgeInsetsVertical(top: 3, bottom: 4) ==
             EdgeInsetsVertical(top: -2, bottom: -2)
         )
-        
+
         do {
             var insets: EdgeInsetsVertical = .init(top: 1, bottom: 2)
             insets -= EdgeInsetsVertical(top: 3, bottom: 4)
-            
+
             #expect(insets == EdgeInsetsVertical(top: -2, bottom: -2))
         }
     }

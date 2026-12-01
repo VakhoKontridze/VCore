@@ -283,7 +283,7 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
             macros: macros
         )
     }
-    
+
     func testSameLineProperties() {
         assertMacroExpansion(
             """
@@ -400,7 +400,7 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 """,
             macros: macros
         )
-        
+
         assertMacroExpansion(
             """
             @MemberwiseInitializable(
@@ -514,7 +514,7 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 """,
             macros: macros
         )
-        
+
         assertMacroExpansion(
             """
             @MemberwiseInitializable(
@@ -538,7 +538,7 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
             macros: macros
         )
     }
-    
+
     func testParameterDefaultValuesParameter_WildCard() {
         assertMacroExpansion(
             """
@@ -569,7 +569,7 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 """,
             macros: macros
         )
-        
+
         assertMacroExpansion(
             """
             @MemberwiseInitializable(
@@ -622,7 +622,7 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
                 """,
             macros: macros
         )
-        
+
         assertMacroExpansion(
             """
             @MemberwiseInitializable(

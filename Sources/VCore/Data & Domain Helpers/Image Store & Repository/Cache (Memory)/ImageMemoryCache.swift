@@ -18,19 +18,19 @@ nonisolated public protocol ImageMemoryCache: AnyObject, Sendable {
     func get(
         key: ImageMemoryCacheOriginalKey
     ) -> PlatformImage?
-    
+
     /// Gets resized image.
     func get(
         key: ImageMemoryCacheResizedKey
     ) -> PlatformImage?
-    
+
     // MARK: Operation - Set
     /// Sets original image.
     func set(
         key: ImageMemoryCacheOriginalKey,
         image: PlatformImage
     )
-    
+
     /// Sets resized image.
     func set(
         key: ImageMemoryCacheResizedKey,
@@ -42,13 +42,13 @@ nonisolated public protocol ImageMemoryCache: AnyObject, Sendable {
     func delete(
         key: ImageMemoryCacheOriginalKey
     )
-    
+
     /// Deletes resized image.
     func delete(
         key: ImageMemoryCacheResizedKey,
         deleteAllSizes: Bool
     )
-    
+
     // MARK: Operation - Delete All
     /// Deletes all images.
     func deleteAll(
@@ -93,7 +93,7 @@ nonisolated public final class ImageMemoryCacheOriginalKey: NSObject, Sendable {
 
     override public func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? Self else { return false }
-        
+
         return VCore::isEqual(
             self,
             to: other,
@@ -107,10 +107,10 @@ nonisolated public final class ImageMemoryCacheResizedKey: NSObject, Sendable {
     // MARK: Properties
     /// Image parameter.
     public let parameter: ImageRepositoryParameter
-    
+
     /// Image width.
     public let width: CGFloat
-    
+
     /// Image height.
     public let height: CGFloat
 
@@ -121,12 +121,12 @@ nonisolated public final class ImageMemoryCacheResizedKey: NSObject, Sendable {
         size: CGSize
     ) {
         let quantizedSize: CGSize = size.quantized()
-        
+
         self.parameter = parameter
         self.width = quantizedSize.width
         self.height = quantizedSize.height
     }
-    
+
     /// Initializes `ImageMemoryCacheResizedKey`.
     public convenience init(
         parameter: ImageRepositoryParameter,
@@ -145,13 +145,13 @@ nonisolated public final class ImageMemoryCacheResizedKey: NSObject, Sendable {
         hasher.combine(parameter)
         hasher.combine(width)
         hasher.combine(height)
-        
+
         return hasher.finalize()
     }
 
     override public func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? Self else { return false }
-        
+
         return VCore::isEqual(
             self,
             to: other,

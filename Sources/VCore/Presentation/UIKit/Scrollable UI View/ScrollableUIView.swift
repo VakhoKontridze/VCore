@@ -40,7 +40,7 @@ public import UIKit
 open class ScrollableUIView: UIView {
     // MARK: Properties - Appearance
     private var scrollDirection: ScrollDirection
-    
+
     // MARK: Properties - Subviews
     /// `UIScrollView`.
     open private(set) var scrollView: UIScrollView = {
@@ -49,14 +49,14 @@ open class ScrollableUIView: UIView {
         scrollView.contentInsetAdjustmentBehavior = .never
         return scrollView
     }()
-    
+
     /// Container in which subviews should be added.
     open private(set) var contentView: UIView = {
         let view: UIView = .init()
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
-    
+
     // MARK: Initializers
     /// Initializes `ScrollableUIView`.
     public init(
@@ -66,38 +66,38 @@ open class ScrollableUIView: UIView {
         super.init(frame: .zero)
         setUp()
     }
-    
+
     @available(*, unavailable)
     public required init?(coder: NSCoder) {
         fatalError()
     }
-    
+
     // MARK: Setup
     private func setUp() {
         setUpView()
         addSubviews()
         setUpLayout()
     }
-    
+
     private func setUpView() {
         backgroundColor = .clear
     }
-    
+
     private func addSubviews() {
         addSubview(scrollView)
         scrollView.addSubview(contentView)
     }
-    
+
     private func setUpLayout() {
         let widthConstraintPriority: UILayoutPriority? = scrollDirection.contains(.horizontal) ? .defaultLow : nil
         let heightConstraintPriority: UILayoutPriority? = scrollDirection.contains(.vertical) ? .defaultLow : nil
-        
+
         NSLayoutConstraint.activate([
             scrollView.leadingAnchor.constraint(equalTo: leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: trailingAnchor),
             scrollView.topAnchor.constraint(equalTo: topAnchor),
             scrollView.bottomAnchor.constraint(equalTo: bottomAnchor),
-            
+
             contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor).withPriority(widthConstraintPriority),
             contentView.heightAnchor.constraint(equalTo: scrollView.heightAnchor).withPriority(heightConstraintPriority),
             contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),

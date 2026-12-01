@@ -125,9 +125,9 @@ public import UIKit
 open class InfiniteScrollingUICollectionView: UICollectionView {
     // MARK: Properties - Appearance
     private let appearance: InfiniteScrollingUICollectionViewAppearance
-    
+
     private var isFirstLayoutSubviews: Bool = true
-    
+
     // MARK: Properties - State
     /// Controls pagination state.
     /// When insufficient data is loaded in`UICollectionView`, or when pagination occurs, property is set to `loading` and delegate method is called.
@@ -135,11 +135,11 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
     /// Once finished, property must be set to either `canPaginate`, or `cannotPaginate`, depending on the existence of further data.
     open var paginationState: PaginationState = .canPaginate
         { didSet { setActivityIndicatorState() } }
-    
+
     // MARK: Properties - Delegate
     /// Delegate.
     open weak var infiniteScrollingDelegate: (any InfiniteScrollingUICollectionViewDelegate)?
-    
+
     // MARK: Properties - Subviews
     private lazy var activityIndicator: UIActivityIndicatorView = {
         let activityIndicator: UIActivityIndicatorView = .init()
@@ -147,7 +147,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         activityIndicator.hidesWhenStopped = true
         return activityIndicator
     }()
-    
+
     // MARK: Initializers
     /// Initializes `InfiniteScrollingUICollectionView`.
     public init(
@@ -159,74 +159,74 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         super.init(frame: frame, collectionViewLayout: collectionViewLayout)
         setUp()
     }
-    
+
     @available(*, unavailable)
     public required init?(coder: NSCoder) {
         fatalError()
     }
-    
+
     // MARK: Lifecycle
     override open func layoutSubviews() {
         super.layoutSubviews()
-        
+
         if isFirstLayoutSubviews {
             isFirstLayoutSubviews = false
-            
+
             if paginationState == .loading {
                 setActivityIndicatorState()
             }
         }
     }
-    
+
     // MARK: Setup
     private func setUp() {
         registerActivityIndicatorView()
     }
-    
+
     private func registerActivityIndicatorView() {
         register(
             UICollectionReusableView.self,
             forSupplementaryViewOfKind: UICollectionView.elementKindSectionFooter,
             withReuseIdentifier: String(describing: UICollectionReusableView.self)
         )
-        
+
         guard
             (collectionViewLayout as? UICollectionViewFlowLayout)?.scrollDirection == .vertical
         else {
             Logger.default.critical("'scrollDirection' must be set to 'vertical' when using 'InfiniteScrollingUICollectionView'")
             return
         }
-        
+
         (collectionViewLayout as? UICollectionViewFlowLayout)?.footerReferenceSize = CGSize(
             width: bounds.size.width,
             height: appearance.activityIndicatorContainerHeight
         )
     }
-    
+
     // MARK: Detection
     /// Detects pagination on scroll.
     open func detectPaginationFromScrollViewDidScroll(_ scrollView: UIScrollView) {
         guard scrollView.didScrollToBottom(offset: appearance.paginationOffset) else { return }
-        
+
         paginate()
     }
-    
+
     /// Detects instance in which loaded cells do not fill up UICollectionViews's content. So, pagination is called.
     open func detectPaginationFromCollectionViewCellForItem() {
         guard !contentHeightExceedsHeight else { return }
-        
+
         paginate()
     }
-    
+
     /// Returns `UIActivityIndicator`.
     open func viewForSupplementaryElement(kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
         guard numberOfSections <= 1 else {
             Logger.default.critical("'numberOfSections' must be set to '1' when using 'InfiniteScrollingUICollectionView'")
             return UICollectionReusableView()
         }
-        
+
         guard kind == UICollectionView.elementKindSectionFooter else { return UICollectionReusableView() }
-        
+
         let footer: UICollectionReusableView = dequeueReusableSupplementaryView(
             ofKind: kind,
             withReuseIdentifier: String(describing: UICollectionReusableView.self),
@@ -244,27 +244,27 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
 
         return footer
     }
-    
+
     // MARK: Pagination
     private func paginate() {
         guard paginationState == .canPaginate else { return }
-        
+
         paginationState = .loading
         infiniteScrollingDelegate?.collectionViewDidScrollToBottom(sender: self)
     }
-    
+
     // MARK: Activity Indicator
     private func setActivityIndicatorState() {
         switch paginationState {
         case .loading:
             guard frame.size.width != 0 else { return }
             activityIndicator.startAnimating()
-            
+
         case .canPaginate, .cannotPaginate:
             activityIndicator.stopAnimating()
         }
     }
-    
+
     // MARK: Types
     /// Enumeration that represents state.
     public typealias PaginationState = InfiniteScrollingPaginationState
@@ -284,7 +284,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         // MARK: Properties - Model
         private lazy var data: [UIColor] = page
         private var page: [UIColor] { [.red, .green, .blue, .systemPink, .yellow] }
-        
+
         // MARK: Properties - Subviews
         private lazy var collectionView: InfiniteScrollingUICollectionView = {
             let layout: UICollectionViewFlowLayout = .init()
@@ -357,7 +357,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
 
             return cell
         }
-        
+
         func collectionView(
             _ collectionView: UICollectionView,
             viewForSupplementaryElementOfKind kind: String,
@@ -365,7 +365,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         ) -> UICollectionReusableView {
             self.collectionView.viewForSupplementaryElement(kind: kind, at: indexPath)
         }
-        
+
         // MARK: Infinite Scrolling Table View Delegate
         func collectionViewDidScrollToBottom(sender infiniteScrollingCollectionView: InfiniteScrollingUICollectionView) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in

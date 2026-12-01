@@ -12,7 +12,7 @@ nonisolated public enum PlatformInterfaceOrientation {
     // MARK: Cases
     /// Portrait.
     case portrait
-    
+
     /// Landscape.
     case landscape
 

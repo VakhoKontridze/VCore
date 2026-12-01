@@ -11,19 +11,19 @@ import SwiftUI
 nonisolated public struct TextLineLimitType: Equatable, Sendable {
     // MARK: Properties
     let storage: Storage
-    
+
     // MARK: Initializers
     private init(
         _ storage: Storage
     ) {
         self.storage = storage
     }
-    
+
     /// No line limit.
     public static var none: Self {
         .init(.none)
     }
-    
+
     /// Fixed line limit.
     public static func fixed(
         _ lineLimit: Int?
@@ -34,7 +34,7 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
             )
         )
     }
-    
+
     /// Fixed line limit with reserved space.
     public static func fixed(
         _ lineLimit: Int,
@@ -47,7 +47,7 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
             )
         )
     }
-    
+
     /// Partial range (through) line limit.
     public static func partialRangeThrough(
         _ range: PartialRangeThrough<Int>
@@ -92,29 +92,29 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
         case partialRangeFrom(range: PartialRangeFrom<Int>)
         //case range(range: Range<Int>) // Not supported natively
         case closedRange(range: ClosedRange<Int>)
-        
+
         // MARK: Equatable
         static func == (lhs: Self, rhs: Self) -> Bool {
             switch (lhs, rhs) {
             case (.none, .none):
                 true
-                
+
             case (.fixed(let lhs), .fixed(let rhs)):
                 lhs == rhs
-            
+
             case (.fixedSpaceReserved(let lhsLimit, let lhsReserves), .fixedSpaceReserved(let rhsLimit, let rhsReserves)):
                 lhsLimit == rhsLimit &&
                 lhsReserves == rhsReserves
-            
+
             case (.partialRangeThrough(let lhs), .partialRangeThrough(let rhs)):
                 lhs.upperBound == rhs.upperBound
-            
+
             case (.partialRangeFrom(let lhs), .partialRangeFrom(let rhs)):
                 lhs.lowerBound == rhs.lowerBound
-            
+
             case (.closedRange(let lhs), .closedRange(let rhs)):
                 lhs == rhs
-            
+
             default:
                 false
             }

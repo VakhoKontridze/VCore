@@ -21,7 +21,7 @@ nonisolated extension Set {
         set.toggle(element)
         return set
     }
-    
+
     /// Removes element from a set if it's present, and inserts if not.
     ///
     ///     var numbers: Set<Int> = [1, 3, 5]

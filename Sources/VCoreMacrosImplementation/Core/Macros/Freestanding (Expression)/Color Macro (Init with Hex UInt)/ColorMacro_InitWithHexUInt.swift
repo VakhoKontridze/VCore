@@ -24,15 +24,15 @@ nonisolated struct ColorMacro_InitWithHexUInt: ExpressionMacro {
         let colorSpaceString: String = try colorSpaceParameter(
             node: node
         )
-        
+
         let hex: UInt = try hexParameter(
             node: node
         )
-        
+
         let opacity: CGFloat = try opacityParameter(
             node: node
         )
-        
+
         // RGB values
         let rgbValues = hex._hexColorRGBValues()
 

@@ -66,7 +66,7 @@ open class ResponderChainUIToolbar: UIToolbar {
 
     /// Action that runs when done button is tapped.
     open var onDone: (() -> Void)?
-    
+
     // MARK: Properties - Subviews
     /// Button that focuses responder that's up in responder chain.
     open lazy var arrowUpButton: UIBarButtonItem = .init(
@@ -172,7 +172,7 @@ open class ResponderChainUIToolbar: UIToolbar {
 
             return items
         }()
-        
+
         sizeToFit()
     }
 

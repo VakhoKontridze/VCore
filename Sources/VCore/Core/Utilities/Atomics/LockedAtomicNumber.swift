@@ -28,7 +28,7 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable
         set { queue.sync(flags: .barrier) { _value = newValue } }
     }
     private var _value: Number
-    
+
     // MARK: Properties - Queue
     private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.locked-atomic-number",
@@ -54,7 +54,7 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable
             _value = modify(_value)
         }
     }
-    
+
     /// Sets current value to a given value.
     public func set(_ newValue: Number) {
         modify { _ in newValue }
@@ -83,7 +83,7 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable
             return _value
         }
     }
-    
+
     /// Sets current value to a given value, and returns it.
     public func setAndGet(_ newValue: Number) -> Number {
         modifyAndGet { _ in newValue }
@@ -113,7 +113,7 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable
             return currentValue
         }
     }
-    
+
     /// Returns current value, and sets it to a given value.
     public func getAndSet(_ newValue: Number) -> Number {
         getAndModify { _ in newValue }

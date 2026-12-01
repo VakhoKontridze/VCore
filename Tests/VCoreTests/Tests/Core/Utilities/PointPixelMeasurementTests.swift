@@ -15,7 +15,7 @@ nonisolated struct PointPixelMeasurementTests {
     func testConvertPixelsToPoints() {
         #expect(PointPixelMeasurement.pixels(3).toPoints(scale: 3) == 1)
     }
-    
+
     @Test
     func testConvertPointsToPixels() {
         #expect(PointPixelMeasurement.points(1).toPixels(scale: 3) == 3)

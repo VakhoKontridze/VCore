@@ -17,13 +17,13 @@ nonisolated public enum GenericState_EnabledPressedLoadingDisabled: Int, Sendabl
     // MARK: Cases
     /// Enabled.
     case enabled
-    
+
     /// Pressed.
     case pressed
-    
+
     /// Loading.
     case loading
-    
+
     /// Disabled.
     case disabled
 
@@ -51,16 +51,16 @@ nonisolated public struct GenericStateModel_EnabledPressedLoadingDisabled<Value>
     // MARK: Properties
     /// Enabled value.
     public var enabled: Value
-    
+
     /// Pressed value.
     public var pressed: Value
-    
+
     /// Loading value.
     public var loading: Value
-    
+
     /// Disabled value.
     public var disabled: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledPressedLoadingDisabled` with value.
     public init(
@@ -83,21 +83,21 @@ nonisolated public struct GenericStateModel_EnabledPressedLoadingDisabled<Value>
     public static var clearColors: GenericStateModel_EnabledPressedLoadingDisabled<Color> {
         .init(.clear)
     }
-    
+
 #if canImport(UIKit)
-    
+
     /// Initializes `GenericStateModel_EnabledPressedLoadingDisabled` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledPressedLoadingDisabled<UIColor> {
         .init(.clear)
     }
-    
+
 #elseif canImport(AppKit)
-    
+
     /// Initializes `GenericStateModel_EnabledPressedLoadingDisabled` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledPressedLoadingDisabled<NSColor> {
         .init(.clear)
     }
-    
+
 #endif
 
     // MARK: Map

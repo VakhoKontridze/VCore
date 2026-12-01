@@ -14,10 +14,10 @@ nonisolated public enum LayoutDirectionVertical: Int, Sendable, CaseIterable {
     // MARK: Cases
     /// Top-to-bottom direction.
     case topToBottom
-    
+
     /// Bottom-to-top direction.
     case bottomToTop
-    
+
     // MARK: Properties
     /// Indicates if layout direction is reversed.
     public var isReversed: Bool {
@@ -44,7 +44,7 @@ nonisolated public enum LayoutDirectionVertical: Int, Sendable, CaseIterable {
         case .bottomToTop: .bottom
         }
     }
-    
+
     /// Converts `LayoutDirectionVertical` to `Edge`.
     public var toEdge: Edge {
         switch self {
@@ -52,7 +52,7 @@ nonisolated public enum LayoutDirectionVertical: Int, Sendable, CaseIterable {
         case .bottomToTop: .bottom
         }
     }
-    
+
     /// Converts `LayoutDirectionVertical` to `Edge`.
     public var toEdgeSet: Edge {
         switch self {

@@ -20,7 +20,7 @@ nonisolated extension Image {
 
         if let uiImage: UIImage = .init(data: data) {
             self.init(uiImage: uiImage)
-            
+
         } else {
             Logger.default.error("Failed to initialize 'UIImage' from 'Data' in 'Image.init(data:)'")
             self.init(uiImage: UIImage())
@@ -30,7 +30,7 @@ nonisolated extension Image {
 
         if let nsImage: NSImage = .init(data: data) {
             self.init(nsImage: nsImage)
-            
+
         } else {
             Logger.default.error("Failed to initialize 'NSImage' from 'Data' in 'Image.init(data:)'")
             self.init(nsImage: NSImage())

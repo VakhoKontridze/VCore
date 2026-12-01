@@ -17,10 +17,10 @@ nonisolated public enum GenericState_EnabledLoading: Int, Sendable, CaseIterable
     // MARK: Cases
     /// Enabled.
     case enabled
-    
+
     /// Loading.
     case loading
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_EnabledLoading` with flag.
     public init(isLoading: Bool) {
@@ -39,10 +39,10 @@ nonisolated public struct GenericStateModel_EnabledLoading<Value> {
     // MARK: Properties
     /// Enabled value.
     public var enabled: Value
-    
+
     /// Loading value.
     public var loading: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledLoading` with value.
     public init(
@@ -51,13 +51,13 @@ nonisolated public struct GenericStateModel_EnabledLoading<Value> {
         self.enabled = value
         self.loading = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_EnabledPressedLoading` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_EnabledLoading<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_EnabledPressedLoading` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_EnabledLoading<Color> {

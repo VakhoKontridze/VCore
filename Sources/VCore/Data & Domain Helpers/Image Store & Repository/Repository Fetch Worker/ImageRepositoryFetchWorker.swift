@@ -24,42 +24,42 @@ nonisolated public protocol ImageRepositoryFetchWorker: AnyObject, Sendable {
     func fetchImage(
         image: PlatformImage
     ) async throws -> PlatformImage
-    
+
     /// Fetches image from data.
     func fetchImage(
         data: Data
     ) async throws -> PlatformImage
-    
+
     /// Fetches image from the `Bundle`.
     func fetchAssetImage(
         name: String,
         bundle: Bundle?
     ) async throws -> PlatformImage
-    
+
     /// Fetches image from local storage.
     func fetchLocalImage(
         url: URL
     ) async throws -> PlatformImage
-    
+
     /// Fetches image from network.
     func fetchRemoteImage(
         url: URL
     ) async throws -> PlatformImage
-    
+
 #if !os(watchOS)
     /// Fetches image from `Photos` asset.
     func fetchPhotoImage(
         asset: PHAsset
     ) async throws -> PlatformImage
 #endif
-    
+
 #if !os(tvOS)
     /// Fetches image from `Photos` item.
     func fetchPhotoImage(
         item: PhotosPickerItem
     ) async throws -> PlatformImage
 #endif
-    
+
 #if !os(watchOS)
     /// Fetches image from `Photos` asset identifier.
     func fetchPhotoImage(

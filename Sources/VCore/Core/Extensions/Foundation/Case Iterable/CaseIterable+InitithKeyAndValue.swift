@@ -35,7 +35,7 @@ nonisolated extension CaseIterable {
         else {
             return nil
         }
-        
+
         self = match
     }
 }

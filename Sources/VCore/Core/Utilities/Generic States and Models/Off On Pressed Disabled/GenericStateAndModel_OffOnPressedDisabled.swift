@@ -17,19 +17,19 @@ nonisolated public enum GenericState_OffOnPressedDisabled: Int, Sendable, CaseIt
     // MARK: Cases
     /// Off.
     case off
-    
+
     /// On.
     case on
-    
+
     /// Pressed (off).
     case pressedOff
-    
+
     /// Pressed (on).
     case pressedOn
-    
+
     /// Disabled
     case disabled
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_OffOnPressedDisabled` with flags.
     public init(
@@ -45,7 +45,7 @@ nonisolated public enum GenericState_OffOnPressedDisabled: Int, Sendable, CaseIt
         case (true, true, true): self = .pressedOn
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -65,19 +65,19 @@ nonisolated public struct GenericStateModel_OffOnPressedDisabled<Value> {
     // MARK: Properties
     /// Off value.
     public var off: Value
-    
+
     /// On value.
     public var on: Value
-    
+
     /// Pressed (off) value.
     public var pressedOff: Value
-    
+
     /// Pressed (on) value.
     public var pressedOn: Value
-    
+
     /// Disabled value.
     public var disabled: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnPressedDisabled` with value.
     public init(
@@ -89,13 +89,13 @@ nonisolated public struct GenericStateModel_OffOnPressedDisabled<Value> {
         self.pressedOn = value
         self.disabled = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_OffOnPressedDisabled` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_OffOnPressedDisabled<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_OffOnPressedDisabled` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_OffOnPressedDisabled<Color> {

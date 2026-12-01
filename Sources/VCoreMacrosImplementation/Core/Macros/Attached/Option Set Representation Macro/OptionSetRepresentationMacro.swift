@@ -54,7 +54,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
         optionEnumCases: [EnumCaseElementSyntax]
     ) -> [DeclSyntax] {
         var result: [DeclSyntax] = []
-        
+
         let prefix: String = "\(expansionData.accessLevelModifier) "
 
         result.append("\(raw: prefix)typealias RawValue = \(raw: expansionData.rawType)")
@@ -157,7 +157,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
 
         } else {
             let prefix: String = "\(expansionData.isNonIsolated ? " nonisolated " : "")"
-            
+
             var result: [DeclSyntax] = []
 
             result.append("\(raw: prefix)extension \(raw: type): OptionSet {}") // Works, even if type is nested
@@ -169,7 +169,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
                         if diagnose { context.addDiagnostics(from: error, node: type) }
                         throw error
                     }
-                    
+
                     return result
                 }
         }
@@ -189,7 +189,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
             context: context,
             diagnose: diagnose
         )
-        
+
         let isNonIsolated: Bool = isNonIsolated(
             declaration: declaration
         )
@@ -213,7 +213,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
                     else {
                         return false
                     }
-                    
+
                     return true
                 })?
                 .decl.as(EnumDeclSyntax.self)
@@ -286,13 +286,13 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
 
         return value
     }
-    
+
     private static func isNonIsolated(
         declaration: some DeclGroupSyntax
     ) -> Bool {
         declaration.modifiers.contains { $0.name.tokenKind == .keyword(.nonisolated) }
     }
-    
+
     // MARK: Types
     nonisolated private struct ExpansionData {
         let accessLevelModifier: AccessLevelModifierKeyword

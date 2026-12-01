@@ -17,16 +17,16 @@ nonisolated public enum GenericState_OffOnPressed: Int, Sendable, CaseIterable {
     // MARK: Cases
     /// Off.
     case off
-    
+
     /// On.
     case on
-    
+
     /// Pressed (off).
     case pressedOff
-    
+
     /// Pressed (on).
     case pressedOn
-        
+
     // MARK: Initializers
     /// Initializes `GenericState_OffOnPressed` with flags.
     public init(isOn: Bool, isPressed: Bool) {
@@ -37,7 +37,7 @@ nonisolated public enum GenericState_OffOnPressed: Int, Sendable, CaseIterable {
         case (true, true): self = .pressedOn
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -56,16 +56,16 @@ nonisolated public struct GenericStateModel_OffOnPressed<Value> {
     // MARK: Properties
     /// Off value.
     public var off: Value
-    
+
     /// On value.
     public var on: Value
-    
+
     /// Pressed (off) value.
     public var pressedOff: Value
-    
+
     /// Pressed (on) value.
     public var pressedOn: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnPressed` with value.
     public init(
@@ -76,13 +76,13 @@ nonisolated public struct GenericStateModel_OffOnPressed<Value> {
         self.pressedOff = value
         self.pressedOn = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_OffOnPressed` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_OffOnPressed<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_OffOnPressed` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_OffOnPressed<Color> {

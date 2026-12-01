@@ -23,9 +23,9 @@ struct UIViewControllerWithTabBarItemTests {
             ),
             tag: 0
         )
-        
+
         let viewController: UIViewController = .init().withTabBarItem(tabBarItem)
-        
+
         #expect(viewController.tabBarItem == tabBarItem)
     }
 }

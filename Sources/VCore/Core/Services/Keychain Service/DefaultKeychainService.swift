@@ -17,7 +17,7 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
     public static let shared: DefaultKeychainService = .init(
         configuration: .default
     )
-    
+
     // MARK: Properties - Configuration
     /// Configuration.
     open var configuration: Configuration {
@@ -49,7 +49,7 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
         set { queue.sync(flags: .barrier) { _jsonDecoder = newValue } }
     }
     private var _jsonDecoder: JSONDecoder = .init()
-    
+
     // MARK: Properties - Queue
     private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.default-keychain-service",
@@ -112,7 +112,7 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
                 Logger.default.error("Failed to set 'Data' with key '\(key)' in 'DefaultKeychainService.setData(key:value:)': 'OSStatus' '\(setStatus)'")
                 throw KeychainServiceError.failedToSet
             }
-            
+
             return
 
         // Failed to update item
@@ -177,7 +177,7 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
         let data: Data
         do {
             data = try jsonEncoder.encode(value)
-            
+
         } catch {
             Logger.default.error("Failed to encode '\(Value.self)' to 'Data' in 'DefaultKeychainService.setCodable(key:value:)': \(String(reflecting: error))")
             throw KeychainServiceError.failedToSet

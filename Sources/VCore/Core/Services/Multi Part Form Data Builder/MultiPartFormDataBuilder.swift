@@ -55,9 +55,9 @@ nonisolated public struct MultipartFormDataBuilder: Sendable {
     ///
     /// By default, an `UUID` will be used.
     public var boundary: String
-    
+
     static let lineBreak: String = "\r\n"
-    
+
     // MARK: Initializers
     /// Initializes `MultipartFormDataBuilder` with boundary.
     ///
@@ -67,7 +67,7 @@ nonisolated public struct MultipartFormDataBuilder: Sendable {
     ) {
         self.boundary = boundary
     }
-    
+
     // MARK: Building
     /// Builds and returns boundary `String` and `Data` that can be sent over network.
     public func build(
@@ -78,10 +78,10 @@ nonisolated public struct MultipartFormDataBuilder: Sendable {
         data.append(try JSONBuilder(boundary: boundary).build(json: json))
         data.append(try FileBuilder(boundary: boundary).build(files: files))
         try data.appendString("--\(boundary)--\(Self.lineBreak)")
-        
+
         return (boundary, data)
     }
-    
+
     /// Builds and returns boundary `String` and `Data` that can be sent over network.
     public func build(
         data: Data,
@@ -92,10 +92,10 @@ nonisolated public struct MultipartFormDataBuilder: Sendable {
             data,
             optionsDataToJSONObject: optionsDataToJSONObject
         )
-        
+
         return try build(json: json, files: files)
     }
-    
+
     /// Builds and returns boundary `String` and `Data` that can be sent over network.
     public func build(
         object: some Encodable,
@@ -106,7 +106,7 @@ nonisolated public struct MultipartFormDataBuilder: Sendable {
             object,
             optionsDataToJSONObject: optionsDataToJSONObject
         )
-        
+
         return try build(json: json, files: files)
     }
 }
@@ -116,7 +116,7 @@ nonisolated extension Data {
         guard let data: Data = string.data(using: .utf8) else {
             throw CastingError(from: "String", to: "Data")
         }
-        
+
         append(data)
     }
 }

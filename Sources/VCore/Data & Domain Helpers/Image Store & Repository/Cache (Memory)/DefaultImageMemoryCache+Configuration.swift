@@ -14,10 +14,10 @@ nonisolated extension DefaultImageMemoryCache {
         // MARK: Properties
         /// Maximum number of objects the cache should hold.
         public var countLimit: Int
-        
+
         /// Maximum total cost that the cache can hold before it starts evicting objects.
         public var totalCostLimit: Int
-        
+
         // MARK: Initializers
         /// Default value for "original" images.
         public static var defaultMemoryOriginal: Self {
@@ -26,7 +26,7 @@ nonisolated extension DefaultImageMemoryCache {
                 totalCostLimit: 100 * 1_024 * 1_024
             )
         }
-        
+
         /// Default value for "resized" images.
         public static var defaultMemoryResized: Self {
             .init(

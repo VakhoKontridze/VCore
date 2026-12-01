@@ -30,7 +30,7 @@ nonisolated struct CollectionFirstAndLastIndexAndElementOfTypeTests {
             #expect(result?.index == 0)
             #expect(result?.element.value == 1)
         }
-        
+
         do {
             let result: (index: Int, element: S1)? = array.firstIndexAndElement(ofType: S1.self) { $0.value > 1 }
 
@@ -47,7 +47,7 @@ nonisolated struct CollectionFirstAndLastIndexAndElementOfTypeTests {
             #expect(result?.index == 5)
             #expect(result?.element.value == 6)
         }
-        
+
         do {
             let result: (index: Int, element: S1)? = array.lastIndexAndElement(ofType: S1.self) { $0.value < 6 }
 
@@ -55,7 +55,7 @@ nonisolated struct CollectionFirstAndLastIndexAndElementOfTypeTests {
             #expect(result?.element.value == 5)
         }
     }
-    
+
     // MARK: Types
     nonisolated private protocol P {
         var value: Int { get }
@@ -64,7 +64,7 @@ nonisolated struct CollectionFirstAndLastIndexAndElementOfTypeTests {
     nonisolated private struct S1: P {
         let value: Int
     }
-    
+
     nonisolated private struct S2: P {
         let value: Int
     }

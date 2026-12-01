@@ -14,14 +14,14 @@ public struct InfiniteScrollingUICollectionViewAppearance {
     // MARK: Properties
     /// Offset that needs to be dragged vertically up for pagination to occur.
     public var paginationOffset: CGFloat = 20
-    
+
     /// Activity indicator container height.
     public var activityIndicatorContainerHeight: CGFloat = 100
 
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

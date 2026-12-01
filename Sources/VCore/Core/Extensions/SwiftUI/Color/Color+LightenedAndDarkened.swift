@@ -21,7 +21,7 @@ nonisolated extension Color {
         Color(nsColor: NSColor(self).lightened(by: fraction))
 #endif
     }
-    
+
     /// Returns `Color` darkened by a fraction.
     ///
     ///     let darkBlue: Color = .systemBlue.darkened(by: 0.1)

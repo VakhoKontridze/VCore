@@ -34,7 +34,7 @@ nonisolated extension DispatchSemaphore {
     ) rethrows -> R {
         wait()
         defer { signal() }
-        
+
         return try body()
     }
 }

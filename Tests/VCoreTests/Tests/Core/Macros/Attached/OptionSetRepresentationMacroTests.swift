@@ -276,7 +276,7 @@ nonisolated final class OptionSetRepresentationMacroTests: XCTestCase {
                 macros: macros
             )
         }
-        
+
         do {
             assertMacroExpansion(
                 """

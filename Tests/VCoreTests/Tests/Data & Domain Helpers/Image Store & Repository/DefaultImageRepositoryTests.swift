@@ -23,7 +23,7 @@ struct DefaultImageRepositoryTests {
     @Test
     func testFetchRunsOffMainThread() async throws {
         let imageFetchWorker: ThreadRecordingImageRepositoryFetchWorker = .init()
-        
+
         let imageDiskCache: ThreadRecordingImageDiskCache = .init()
 
         let repository: DefaultImageRepository = .init(

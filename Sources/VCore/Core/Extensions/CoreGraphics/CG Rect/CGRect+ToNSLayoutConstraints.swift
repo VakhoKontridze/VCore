@@ -15,7 +15,7 @@ nonisolated extension CGRect {
     public var leftConstraintConstant: CGFloat {
         origin.x
     }
-    
+
     /// Converts rect to constant usable for creating right constraint.
     ///
     ///     let constant: CGFloat = rect.rightConstraintConstant(in: view.frame.size.width)
@@ -23,7 +23,7 @@ nonisolated extension CGRect {
     public func rightConstraintConstant(in width: CGFloat) -> CGFloat {
         width - size.width - origin.x
     }
-    
+
     /// Converts rect to constant usable for creating top constraint.
     ///
     ///     let constant: CGFloat = rect.topConstraintConstant
@@ -31,7 +31,7 @@ nonisolated extension CGRect {
     public var topConstraintConstant: CGFloat {
         origin.y
     }
-    
+
     /// Converts rect to constant usable for creating bottom constraint.
     ///
     ///     let constant: CGFloat = rect.bottomConstraintConstant(in: view.frame.size.height)
@@ -39,7 +39,7 @@ nonisolated extension CGRect {
     public func bottomConstraintConstant(in height: CGFloat) -> CGFloat {
         height - size.height - origin.y
     }
-    
+
     /// Converts rect to constant usable for creating center constraint.
     ///
     ///     let constant: CGFloat = rect.center
@@ -47,7 +47,7 @@ nonisolated extension CGRect {
     public var center: CGPoint {
         .init(x: centerX, y: centerY)
     }
-    
+
     /// Converts rect to constant usable for creating center `x` constraint.
     ///
     ///     let constant: CGFloat = rect.centerX
@@ -55,7 +55,7 @@ nonisolated extension CGRect {
     public var centerX: CGFloat {
         origin.x + width / 2
     }
-    
+
     /// Converts rect to constant usable for creating center `y` constraint.
     ///
     ///     let constant: CGFloat = rect.centerY

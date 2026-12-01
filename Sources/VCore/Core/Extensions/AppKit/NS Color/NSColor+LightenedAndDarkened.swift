@@ -18,9 +18,9 @@ nonisolated extension NSColor {
         by fraction: CGFloat
     ) -> NSColor {
         let fraction: Double = fraction.clamped(to: 0...1)
-        
+
         let values: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = rgbaValues
-        
+
         return NSColor(
             red: (values.red + fraction).clamped(to: 0...1),
             green: (values.green + fraction).clamped(to: 0...1),
@@ -28,7 +28,7 @@ nonisolated extension NSColor {
             alpha: values.alpha
         )
     }
-    
+
     /// Returns `NSColor` darkened by a fraction.
     ///
     ///     let darkBlue: NSColor = .systemBlue.darkened(by: 0.1)
@@ -37,9 +37,9 @@ nonisolated extension NSColor {
         by fraction: CGFloat
     ) -> NSColor {
         let fraction: Double = fraction.clamped(to: 0...1)
-        
+
         let values: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = rgbaValues
-        
+
         return NSColor(
             red: (values.red - fraction).clamped(to: 0...1),
             green: (values.green - fraction).clamped(to: 0...1),

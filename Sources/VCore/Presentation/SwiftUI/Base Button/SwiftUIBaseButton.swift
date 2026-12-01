@@ -77,7 +77,7 @@ public struct SwiftUIBaseButton<Label>: View where Label: View {
     private let appearance: SwiftUIBaseButtonAppearance
     private let action: () -> Void
     private let label: (SwiftUIBaseButtonState) -> Label
-    
+
     // MARK: Initializers
     /// Initializes `SwiftUIBaseButtonAppearance` with action and label.
     public init(
@@ -89,7 +89,7 @@ public struct SwiftUIBaseButton<Label>: View where Label: View {
         self.action = action
         self.label = label
     }
-    
+
     // MARK: Body
     public var body: some View {
         Button(

@@ -10,10 +10,10 @@ import SwiftUI
 struct SwiftUIBaseButtonStyle<Label>: ButtonStyle where Label: View {
     // MARK: Properties - Appearance
     private let appearance: SwiftUIBaseButtonAppearance
-    
+
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private func internalState(
         _ isPressed: Bool
     ) -> SwiftUIBaseButtonState {
@@ -22,10 +22,10 @@ struct SwiftUIBaseButtonStyle<Label>: ButtonStyle where Label: View {
             isPressed: isPressed
         )
     }
-    
+
     // MARK: Properties - Label
     private let label: (GenericState_EnabledPressedDisabled) -> Label
-    
+
     // MARK: Initializers
     init(
         appearance: SwiftUIBaseButtonAppearance,
@@ -34,7 +34,7 @@ struct SwiftUIBaseButtonStyle<Label>: ButtonStyle where Label: View {
         self.appearance = appearance
         self.label = label
     }
-    
+
     // MARK: Body
     func makeBody(configuration: Configuration) -> some View {
         let state: SwiftUIBaseButtonState = internalState(configuration.isPressed)

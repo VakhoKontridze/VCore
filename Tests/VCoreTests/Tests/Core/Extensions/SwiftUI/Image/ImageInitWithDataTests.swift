@@ -14,7 +14,7 @@ nonisolated struct ImageInitWithDataTests {
     @Test
     func test() throws {
 #if canImport(UIKit)
-        
+
         let uiImage: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),
@@ -27,7 +27,7 @@ nonisolated struct ImageInitWithDataTests {
                 }()
             )
         )
-        
+
         let data: Data = try #require(
             uiImage.jpegData(compressionQuality: 1)
         )
@@ -35,7 +35,7 @@ nonisolated struct ImageInitWithDataTests {
         let _: Image = .init(data: data) // Checks that no crashes occur
 
 #elseif canImport(AppKit)
-        
+
         let nsImage: NSImage = try #require(
             NSImage(
                 size: CGSize(dimension: 100),

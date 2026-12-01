@@ -36,24 +36,24 @@ nonisolated extension Locale {
         {
             return false
         }
-        
+
         if
             languageScriptIdentifierOrCurrent != nil || other.languageScriptIdentifierOrCurrent != nil,
             languageScriptIdentifierOrCurrent != other.languageScriptIdentifierOrCurrent
         {
             return false
         }
-        
+
 //        if
 //            (variantIdentifierOrCurrent != nil || other.variantIdentifierOrCurrent != nil) &&
 //            variantIdentifierOrCurrent != other.variantIdentifierOrCurrent
 //        {
 //            return false
 //        }
-        
+
         return true
     }
-    
+
     private var regionIdentifierOrCurrent: String? { region?.identifier ?? Locale.current.region?.identifier }
 
     private var languageScriptIdentifierOrCurrent: String? { language.script?.identifier ?? Locale.current.language.script?.identifier }

@@ -10,7 +10,7 @@ import Foundation
 nonisolated struct RawStringError: Error, CustomStringConvertible {
     // MARK: Properties
     let description: String
-    
+
     // MARK: Initializers
     init(
         _ description: String

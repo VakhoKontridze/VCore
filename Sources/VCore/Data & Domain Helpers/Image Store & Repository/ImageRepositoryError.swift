@@ -14,7 +14,7 @@ nonisolated public struct ImageRepositoryError: BaseErrorProtocol {
     public static let domain: String = "com.vakhtang-kontridze.vcore.image-repository"
     public let code: Int
     public let description: String
-    
+
     // MARK: Initializers
     /// Indicates that image was expected to be found in cache, but wasn't.
     public static var imageNotInCache: Self {
@@ -23,7 +23,7 @@ nonisolated public struct ImageRepositoryError: BaseErrorProtocol {
             description: "Image not found in cache"
         )
     }
-    
+
     /// Indicates that operation failed to create an image.
     public static var failedToCreateImage: Self {
         .init(
@@ -31,7 +31,7 @@ nonisolated public struct ImageRepositoryError: BaseErrorProtocol {
             description: "Failed to create image"
         )
     }
-    
+
     /// Indicates that operation failed to resize an image.
     public static var failedToResizeImage: Self {
         .init(

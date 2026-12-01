@@ -19,7 +19,7 @@ nonisolated extension Int {
 
         for _ in 0..<self { try block() }
     }
-    
+
     /// Runs block by specified times, and passes index as parameters.
     ///
     ///     5.times { i in print("Hello, World \(i)!") }
@@ -28,7 +28,7 @@ nonisolated extension Int {
         _ block: (Int) throws -> Void
     ) rethrows {
         guard self > 0 else { return }
-        
+
         for i in 0..<self { try block(i) }
     }
 }

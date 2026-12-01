@@ -16,38 +16,38 @@ public struct UIAlertButtonBuilder {
     public static func buildBlock() -> Result {
         []
     }
-    
+
     public static func buildBlock(_ components: Component...) -> Result {
         components.flatMap { $0.toButtons() }
     }
-    
+
     public static func buildOptional(_ component: Component?) -> Result {
         component?.toButtons() ?? []
     }
-    
+
     public static func buildEither(first component: Component) -> Result {
         component.toButtons()
     }
-    
+
     public static func buildEither(second component: Component) -> Result {
         component.toButtons()
     }
-    
+
     public static func buildArray(_ components: [Component]) -> Result {
         components.flatMap { $0.toButtons() }
     }
-    
+
     public static func buildLimitedAvailability(_ component: Component) -> Result {
         component.toButtons()
     }
-    
+
     public static func buildFinalResult(_ component: Component) -> Result {
         component.toButtons()
     }
-    
+
     // MARK: Types
     public typealias Component = any UIAlertButtonConvertible
-    
+
     public typealias Result = [any UIAlertButtonProtocol]
 }
 

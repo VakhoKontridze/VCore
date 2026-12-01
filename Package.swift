@@ -92,6 +92,6 @@ let package: Package = .init(
             ]
         )
     ],
-    
+
     swiftLanguageModes: [.v6]
 )

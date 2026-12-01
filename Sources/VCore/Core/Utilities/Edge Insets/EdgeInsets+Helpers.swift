@@ -11,16 +11,16 @@ nonisolated extension EdgeInsets {
     // MARK: Properties - Derived
     /// Sum of `leading` and `trailing` values.
     public var horizontalSum: CGFloat { leading + trailing }
-    
+
     /// Average of `leading` and `trailing` values.
     public var horizontalAverage: CGFloat { (leading + trailing)/2 }
-    
+
     /// Sum of `top` and `bottom` values.
     public var verticalSum: CGFloat { top + bottom }
-    
+
     /// Average of `top` and `bottom` values.
     public var verticalAverage: CGFloat { (top + bottom)/2 }
-    
+
     // MARK: Initializers
     /// Initializes `EdgeInsets` with values.
     public init( // Duplicate `init` that orders properties by horizontal first, vertical second
@@ -36,7 +36,7 @@ nonisolated extension EdgeInsets {
             trailing: trailing
         )
     }
-    
+
     /// Initializes `EdgeInsets` with horizontal and vertical values.
     public init(
         horizontal: CGFloat,
@@ -49,7 +49,7 @@ nonisolated extension EdgeInsets {
             bottom: vertical
         )
     }
-    
+
     /// Initializes `EdgeInsets` with value.
     public init(
         _ value: CGFloat
@@ -160,7 +160,7 @@ nonisolated extension EdgeInsets {
             bottom: bottom + inset
         )
     }
-    
+
     /// Insets `EdgeInsets` by a given horizontal and vertical values.
     public func insetBy(
         horizontal horizontalInset: CGFloat,
@@ -173,7 +173,7 @@ nonisolated extension EdgeInsets {
             bottom: bottom + verticalInset
         )
     }
-    
+
     /// Insets `EdgeInsets` by a given leading value.
     public func insetBy(
         leading leadingInset: CGFloat
@@ -185,7 +185,7 @@ nonisolated extension EdgeInsets {
             bottom: bottom
         )
     }
-    
+
     /// Insets `EdgeInsets` by a given trailing value.
     public func insetBy(
         trailing trailingInset: CGFloat
@@ -197,7 +197,7 @@ nonisolated extension EdgeInsets {
             bottom: bottom
         )
     }
-    
+
     /// Insets `EdgeInsets` by a given top value.
     public func insetBy(
         top topInset: CGFloat
@@ -209,7 +209,7 @@ nonisolated extension EdgeInsets {
             bottom: bottom
         )
     }
-    
+
     /// Insets `EdgeInsets` by a given bottom value.
     public func insetBy(
         bottom bottomInset: CGFloat
@@ -221,7 +221,7 @@ nonisolated extension EdgeInsets {
             bottom: bottom + bottomInset
         )
     }
-    
+
     // MARK: Operators
     /// Adds two `EdgeInsets` by adding up individual edge insets.
     public static func + (lhs: Self, rhs: Self) -> Self {
@@ -232,7 +232,7 @@ nonisolated extension EdgeInsets {
             bottom: lhs.bottom + rhs.bottom
         )
     }
-    
+
     /// Adds right `EdgeInsets` to the left one by adding individual edge insets.
     public static func += (lhs: inout Self, rhs: Self) {
         lhs.leading += rhs.leading
@@ -240,7 +240,7 @@ nonisolated extension EdgeInsets {
         lhs.top += rhs.top
         lhs.bottom += rhs.bottom
     }
-    
+
     /// Subtracts two `EdgeInsets` by subtracting up individual edge insets.
     public static func - (lhs: Self, rhs: Self) -> Self {
         .init(
@@ -250,7 +250,7 @@ nonisolated extension EdgeInsets {
             bottom: lhs.bottom - rhs.bottom
         )
     }
-    
+
     /// Subtracts right `EdgeInsets` to the left one by subtracting individual edge insets.
     public static func -= (lhs: inout Self, rhs: Self) {
         lhs.leading -= rhs.leading

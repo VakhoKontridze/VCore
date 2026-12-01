@@ -1,6 +1,6 @@
 //
 //  View+DecorateModal.swift
-//  
+//
 //
 //  Created by Vakhtang Kontridze on 14.04.23.
 //
@@ -56,28 +56,28 @@ extension View {
 private struct ModalDecoratorViewRepresentable: UIViewRepresentable {
     // MARK: Properties
     private let decorate: (UIView?, UIView?) -> Void
-    
+
     // MARK: Initializers
     init(
         decorate: @escaping (UIView?, UIView?) -> Void
     ) {
         self.decorate = decorate
     }
-    
+
     // MARK: Representable
     func makeUIView(context: Context) -> ModalDecoratorView {
         .init(
             decorate: decorate
         )
     }
-    
+
     func updateUIView(_ uiView: ModalDecoratorView, context: Context) {}
 }
 
 private final class ModalDecoratorView: UIView {
     // MARK: Properties
     private let decorate: (UIView?, UIView?) -> Void
-    
+
     // MARK: Initializers
     init(
         decorate: @escaping (UIView?, UIView?) -> Void
@@ -85,33 +85,33 @@ private final class ModalDecoratorView: UIView {
         self.decorate = decorate
         super.init(frame: .zero)
     }
-    
+
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError()
     }
-    
+
     // MARK: Lifecycle
     override func didMoveToWindow() {
         super.didMoveToWindow()
-        
+
         if window != nil {
             setUp()
         }
     }
-    
+
     // MARK: Setup
     private func setUp() {
         let transitionViewChild: UIView? = Self.findSuperview(ofView: self) {
             $0.superview?.isUITransitionView == true
         }
-        
+
         decorate(
             transitionViewChild,
             transitionViewChild?.superview
         )
     }
-    
+
     // MARK: Finding Superview
     private static func findSuperview(
         ofView view: UIView,
@@ -139,7 +139,7 @@ nonisolated extension UIView {
 
 #Preview {
     @Previewable @State var isPresented: Bool = false
-    
+
     Button("Present") {
         isPresented = true
     }
@@ -154,7 +154,7 @@ nonisolated extension UIView {
                 {
                     modalSuperView.roundCorners(.layerMinYCorners, by: displayCornerRadius)
                 }
-                
+
                 if let transitionView {
                     transitionView.backgroundColor = UIColor.gray.withAlphaComponent(0.16)
                 }

@@ -21,7 +21,7 @@ extension NSImage {
         else {
             return nil
         }
-        
+
         return bitmap.representation(
             using: .jpeg,
             properties: [

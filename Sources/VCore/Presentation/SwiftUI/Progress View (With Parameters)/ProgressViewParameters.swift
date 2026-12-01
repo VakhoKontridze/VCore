@@ -20,13 +20,13 @@ public struct ProgressViewParameters {
     // MARK: Properties
     /// Scaling factor.
     public var scalingFactor: CGFloat?
-    
+
     /// Color.
     public var color: Color?
-    
+
     /// Appearance delay.
     public var appearanceDelay: Duration?
-    
+
     /// Indicates if interaction is enabled.
     public var isInteractionEnabled: Bool
 

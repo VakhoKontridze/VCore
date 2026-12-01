@@ -14,20 +14,20 @@ nonisolated struct IntRunBlockNTimesTests {
     @Test
     func testBlock() {
         let number: Int = 5
-        
+
         var sum: Int = 0
         number.times { sum += 1 }
-        
+
         #expect(sum == 5)
     }
-    
+
     @Test
     func testBlockNumbered() {
         let number: Int = 5
-        
+
         var sum: Int = 0
         number.times { sum += $0 }
-        
+
         #expect(sum == 10)
     }
 }

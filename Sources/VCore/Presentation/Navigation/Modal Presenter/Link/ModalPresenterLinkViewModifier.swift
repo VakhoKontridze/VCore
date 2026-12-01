@@ -11,7 +11,7 @@ import SwiftUI
 struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalContent: View {
     // MARK: Properties - Link
     private let link: ModalPresenterLink
-    
+
     // MARK: Properties - Appearance
     private let appearance: ModalPresenterLinkAppearance
 
@@ -66,7 +66,7 @@ struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalCon
             }
             .onDisappear(perform: onDisappear)
     }
-    
+
     // MARK: Lifecycle
     private func onDisappear() {
         if appearance.dismissesModalWhenLinkDisappears {
@@ -226,7 +226,7 @@ private struct Modal<Content>: View where Content: View {
         }
         .frame(dimension: dimension)
         .clipped()
-        
+
         .compositingGroup() // For shadow
         .shadow(
             color: Color.black.opacity(0.15),

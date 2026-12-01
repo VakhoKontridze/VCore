@@ -88,7 +88,7 @@ nonisolated public struct WithTimeoutError: BaseErrorProtocol {
             description: "Asynchronous operation timed out"
         )
     }
-    
+
     /// Indicates that operation failed to obtain the result.
     public static var failedToGetResult: Self {
         .init(

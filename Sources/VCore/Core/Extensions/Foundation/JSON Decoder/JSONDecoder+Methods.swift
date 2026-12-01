@@ -61,7 +61,7 @@ nonisolated extension JSONDecoder {
 
         return object
     }
-    
+
     /// Decodes `Decodable` from `JSON` `Array`.
     ///
     ///     let jsonArray: [[String: Any]] = ...

@@ -58,7 +58,7 @@ public final class ImageStore {
 #if canImport(UIKit) && !os(watchOS)
     private var evictionBackgroundTaskID: UIBackgroundTaskIdentifier = .invalid
 #endif
-    
+
     // MARK: Properties - Subscriptions
     private var cancellables: Set<AnyCancellable> = []
 
@@ -68,10 +68,10 @@ public final class ImageStore {
         imageRepository: any ImageRepository
     ) {
         self.imageRepository = imageRepository
-        
+
         addSubscriptions()
     }
-    
+
     // MARK: Fetch - Platform Image
     /// Fetches original image.
     public func fetchOriginalImage(
@@ -87,7 +87,7 @@ public final class ImageStore {
             progressCacheStorage: progressCacheStorage
         )
     }
-    
+
     /// Fetches resized image.
     public func fetchResizedImage(
         parameter: ImageRepositoryParameter,
@@ -106,7 +106,7 @@ public final class ImageStore {
             imageVariantCachingPolicy: imageVariantCachingPolicy
         )
     }
-    
+
     // MARK: Fetch - Image
     /// Fetches original image.
     public func fetchOriginalImage(
@@ -122,16 +122,16 @@ public final class ImageStore {
             progressCacheStorage: progressCacheStorage
         )
         try Task.checkCancellation()
-        
+
 #if canImport(UIKit)
         let image2: Image = .init(uiImage: image)
 #elseif canImport(AppKit)
         let image2: Image = .init(nsImage: image)
 #endif
-        
+
         return image2
     }
-    
+
     /// Fetches resized image.
     public func fetchResizedImage(
         parameter: ImageRepositoryParameter,
@@ -150,13 +150,13 @@ public final class ImageStore {
             imageVariantCachingPolicy: imageVariantCachingPolicy
         )
         try Task.checkCancellation()
-        
+
 #if canImport(UIKit)
         let image2: Image = .init(uiImage: image)
 #elseif canImport(AppKit)
         let image2: Image = .init(nsImage: image)
 #endif
-        
+
         return image2
     }
 
@@ -268,20 +268,20 @@ public final class ImageStore {
                 parameter: parameter
             )
         )
-        
+
         imageRepository.imageDiskCache.delete(
             key: ImageDiskCacheOriginalKey(
                 parameter: parameter
             )
         )
-        
+
         imageRepository.imageProgressMemoryCache.cancel(
             key: ImageProgressMemoryCacheOriginalKey(
                 parameter: parameter
             )
         )
     }
-    
+
     /// Deletes resized image from cache.
     public func deleteResizedImageFromCache(
         parameter: ImageRepositoryParameter,
@@ -295,7 +295,7 @@ public final class ImageStore {
             ),
             deleteAllSizes: deleteAllSizes
         )
-        
+
         imageRepository.imageDiskCache.delete(
             key: ImageDiskCacheResizedKey(
                 parameter: parameter,
@@ -303,7 +303,7 @@ public final class ImageStore {
             ),
             deleteAllSizes: deleteAllSizes
         )
-        
+
         imageRepository.imageProgressMemoryCache.cancel(
             key: ImageProgressMemoryCacheResizedKey(
                 parameter: parameter,
@@ -312,7 +312,7 @@ public final class ImageStore {
             cancelAllSizes: deleteAllSizes
         )
     }
-    
+
     // MARK: Delete All
     /// Deletes all images from cache.
     public func deleteAllImagesFromCache(
@@ -325,20 +325,20 @@ public final class ImageStore {
                 type: imageMemoryCacheType
             )
         }
-        
+
         if let imageDiskCacheType {
             imageRepository.imageDiskCache.deleteAll(
                 type: imageDiskCacheType
             )
         }
-        
+
         if let imageProgressMemoryCacheType {
             imageRepository.imageProgressMemoryCache.cancelAll(
                 type: imageProgressMemoryCacheType
             )
         }
     }
-    
+
     // MARK: Eviction
     // Eviction enumerates and deletes files, so it runs in the background instead of on the main actor
     private func evictDiskCache() {
@@ -373,37 +373,37 @@ public final class ImageStore {
         evictionBackgroundTaskID = .invalid
     }
 #endif
-    
+
     // MARK: Subscriptions
     private func addSubscriptions() {
 #if canImport(UIKit)
-        
+
 #if os(watchOS)
-        
+
         NotificationCenter.default
             .publisher(for: WKApplication.didEnterBackgroundNotification)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.evictDiskCache() }
             .store(in: &cancellables)
-        
+
 #else
-        
+
         NotificationCenter.default
             .publisher(for: UIApplication.didEnterBackgroundNotification)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.evictDiskCache() }
             .store(in: &cancellables)
-        
+
 #endif
-        
+
 #elseif canImport(AppKit)
-        
+
         NotificationCenter.default
             .publisher(for: NSApplication.didResignActiveNotification)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.evictDiskCache() }
             .store(in: &cancellables)
-        
+
 #endif
     }
 }

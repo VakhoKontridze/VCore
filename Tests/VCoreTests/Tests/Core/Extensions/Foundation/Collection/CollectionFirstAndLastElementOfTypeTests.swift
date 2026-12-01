@@ -20,7 +20,7 @@ nonisolated struct CollectionFirstAndLastElementOfTypeTests {
         S1(value: 5),
         S1(value: 6)
     ]
-    
+
     // MARK: Tests
     @Test
     func testFirstElement() {
@@ -33,16 +33,16 @@ nonisolated struct CollectionFirstAndLastElementOfTypeTests {
         #expect(array.lastElement(ofType: S1.self)?.value == 6)
         #expect(array.lastElement(ofType: S1.self) { $0.value < 6 }?.value == 5)
     }
-    
+
     // MARK: Types
     nonisolated private protocol P {
         var value: Int { get }
     }
-    
+
     nonisolated private struct S1: P {
         let value: Int
     }
-    
+
     nonisolated private struct S2: P {
         let value: Int
     }

@@ -23,7 +23,7 @@ nonisolated extension NSColor {
         let color: NSColor = {
             if let calibratedColor: NSColor = usingColorSpace(.deviceRGB) {
                 return calibratedColor
-                
+
             } else {
                 Logger.default.error("Failed to calibrate 'NSColor' '\(self.debugDescription)' with 'NSColorSpace.deviceRGB'") // swiftlint:disable:this redundant_self
                 return self
@@ -34,7 +34,7 @@ nonisolated extension NSColor {
         var green: CGFloat = 0
         var blue: CGFloat = 0
         var alpha: CGFloat = 0
-        
+
         color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
 
         return (
@@ -44,7 +44,7 @@ nonisolated extension NSColor {
             alpha: alpha
         )
     }
-    
+
     /// Returns RGBA components of `NSColor`.
     ///
     /// `red`, `green`, and `blue` values range from `0` to `255`.
@@ -60,10 +60,10 @@ nonisolated extension NSColor {
         let green: Int = .init(values.green * 255)
         let blue: Int = .init(values.blue * 255)
         let alpha: CGFloat = values.alpha
-        
+
         return (red, green, blue, alpha)
     }
-    
+
     /// Indicates if two `NSColor`s are RGBA equivalent.
     ///
     /// Comparison is made to each color component.

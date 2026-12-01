@@ -18,19 +18,19 @@ nonisolated public protocol ImageDiskCache: AnyObject, Sendable {
     func get(
         key: ImageDiskCacheOriginalKey
     ) -> PlatformImage?
-    
+
     /// Gets resized image.
     func get(
         key: ImageDiskCacheResizedKey
     ) -> PlatformImage?
-    
+
     // MARK: Operation - Set
     /// Sets original image.
     func set(
         key: ImageDiskCacheOriginalKey,
         image: PlatformImage
     )
-    
+
     /// Sets resized image.
     func set(
         key: ImageDiskCacheResizedKey,
@@ -42,13 +42,13 @@ nonisolated public protocol ImageDiskCache: AnyObject, Sendable {
     func delete(
         key: ImageDiskCacheOriginalKey
     )
-    
+
     /// Deletes resized image.
     func delete(
         key: ImageDiskCacheResizedKey,
         deleteAllSizes: Bool
     )
-    
+
     // MARK: Operation - Delete All
     /// Deletes all images.
     func deleteAll(
@@ -100,10 +100,10 @@ nonisolated public struct ImageDiskCacheResizedKey: Sendable {
     // MARK: Properties
     /// Image parameter.
     public let parameter: ImageRepositoryParameter
-    
+
     /// Image width.
     public let width: Int
-    
+
     /// Image height.
     public let height: Int
 
@@ -114,12 +114,12 @@ nonisolated public struct ImageDiskCacheResizedKey: Sendable {
         size: CGSize
     ) {
         let quantizedSize: CGSize = size.quantized()
-        
+
         self.parameter = parameter
         self.width = Int(quantizedSize.width)
         self.height = Int(quantizedSize.height)
     }
-    
+
     /// Initializes `ImageDiskCacheResizedKey`.
     public init(
         parameter: ImageRepositoryParameter,

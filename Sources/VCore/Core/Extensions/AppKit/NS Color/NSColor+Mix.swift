@@ -20,10 +20,10 @@ nonisolated extension NSColor {
     ) -> NSColor {
         let fraction: Double = fraction.clamped(to: 0...1)
         let otherFraction: Double = 1 - fraction
-        
+
         let values1: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = rgbaValues
         let values2: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = otherColor.rgbaValues
-        
+
         return NSColor(
             red: fraction * values1.red + otherFraction * values2.red,
             green: fraction * values1.green + otherFraction * values2.green,

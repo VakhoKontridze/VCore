@@ -18,7 +18,7 @@ nonisolated struct SequenceConditionalGroupingTests {
             [["Kofi", "Kweku"], ["Abena", "Akosua"], ["Efua"]]
         )
     }
-    
+
     @Test
     func testKeyPath() {
         #expect(

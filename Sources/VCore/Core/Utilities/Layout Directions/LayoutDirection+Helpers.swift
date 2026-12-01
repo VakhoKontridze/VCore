@@ -37,7 +37,7 @@ nonisolated extension LayoutDirection {
         @unknown default: .leading
         }
     }
-    
+
     /// Converts `LayoutDirection` to `Edge`.
     public var toEdge: Edge {
         switch self {
@@ -46,7 +46,7 @@ nonisolated extension LayoutDirection {
         @unknown default: .leading
         }
     }
-    
+
     /// Converts `LayoutDirection` to `Edge.Set`.
     public var toEdgeSet: Edge.Set {
         switch self {

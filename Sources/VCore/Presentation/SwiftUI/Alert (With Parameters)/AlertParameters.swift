@@ -35,7 +35,7 @@ public struct AlertParameters {
         self.buttons = buttons
         self.attributes = attributes
     }
-    
+
     /// Initializes `AlertParameters` with action.
     public init(
         title: String?,
@@ -56,7 +56,7 @@ public struct AlertParameters {
             attributes: attributes
         )
     }
-    
+
     /// Initializes `AlertParameters` with error and action.
     public init(
         error: any Error,

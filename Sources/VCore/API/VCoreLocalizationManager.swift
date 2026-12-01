@@ -19,7 +19,7 @@ nonisolated public final class VCoreLocalizationManager: @unchecked Sendable {
     // MARK: Properties - Singleton
     /// Shared instance of `VCoreLocalizationManager`.
     public static let shared: VCoreLocalizationManager = .init()
-    
+
     // MARK: Properties - Localization
     /// Localization provider.
     public var localizationProvider: any VCoreLocalizationProvider {
@@ -27,13 +27,13 @@ nonisolated public final class VCoreLocalizationManager: @unchecked Sendable {
         set { queue.sync(flags: .barrier) { _localizationProvider = newValue } }
     }
     private var _localizationProvider: any VCoreLocalizationProvider = DefaultVCoreLocalizationProvider()
-    
+
     // MARK: Properties - Queue
     private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.vcore-localization-manager",
         attributes: .concurrent
     )
-    
+
     // MARK: Initializers
     private init() {}
 }
@@ -45,7 +45,7 @@ nonisolated public final class VCoreLocalizationManager: @unchecked Sendable {
 nonisolated public protocol VCoreLocalizationProvider {
     /// Localized value for error title in alerts.
     var alertErrorTitle: String { get }
-    
+
     /// Localized value for `ok` button in alerts.
     var alertOKButtonTitle: String { get }
 
@@ -58,11 +58,11 @@ nonisolated public struct DefaultVCoreLocalizationProvider: VCoreLocalizationPro
     // MARK: Initializers
     /// Initializes `DefaultVCoreLocalizationProvider`.
     public init() {}
-    
+
     // MARK: VCore Localization Provider
     /// Localized value for error title in alerts.
     public var alertErrorTitle: String { "Something Went Wrong" }
-    
+
     /// Localized value for `ok` button in alerts.
     public var alertOKButtonTitle: String { "OK" }
 

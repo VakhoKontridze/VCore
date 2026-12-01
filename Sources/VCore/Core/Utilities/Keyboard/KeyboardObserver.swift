@@ -68,17 +68,17 @@ public final class KeyboardObserver {
     // MARK: Properties
     /// Keyboard responsiveness strategy.
     public var keyboardResponsivenessStrategy: KeyboardResponsivenessStrategy
-    
+
     @ObservationIgnored private var notification: Notification?
-    
+
     /// Indicates if keyboard is visible.
     public private(set) var isVisible: Bool = false
-    
+
 #if canImport(UIKit) && !os(watchOS)
     /// Keyboard info.
     public private(set) var systemKeyboardInfo: SystemKeyboardInfo?
 #endif
-    
+
     /// Offset.
     public private(set) var offset: CGFloat = 0
 
@@ -108,23 +108,23 @@ public final class KeyboardObserver {
         keyboardResponsivenessStrategy: KeyboardResponsivenessStrategy = .default
     ) {
         self.keyboardResponsivenessStrategy = keyboardResponsivenessStrategy
-        
+
         addSubscriptions()
     }
-    
+
     // MARK: API
     /// Recalculates offset.
     public func reposition(
         animated: Bool = true
     ) {
         guard let notification else { return }
-        
+
         if isVisible {
             offsetVisibleKeyboard(
                 notification: notification,
                 animated: animated
             )
-            
+
         } else {
             offsetHiddenKeyboard(
                 notification: notification,
@@ -132,17 +132,17 @@ public final class KeyboardObserver {
             )
         }
     }
-    
+
     // MARK: Offset
     private func offsetVisibleKeyboard(
         notification: Notification,
         animated: Bool = true
     ) {
 #if canImport(UIKit) && !os(watchOS)
-        
+
         let systemKeyboardInfo: SystemKeyboardInfo = .init(notification: notification)
         self.systemKeyboardInfo = systemKeyboardInfo
-        
+
         let offset: CGFloat? = {
             switch keyboardResponsivenessStrategy {
             case .none:
@@ -164,19 +164,19 @@ public final class KeyboardObserver {
                     Logger.default.error("Failed to retrieve 'UIScreen' from 'Notification' in 'KeyboardObserver': \(notification)")
                     return nil
                 }
-                
+
                 let windowHeight: CGFloat = window.frame.size.height
 
                 guard let firstResponderView: UIView = window.childFirstResponderView else {
                     Logger.default.error("Failed to retrieve child first responder 'UIView' from 'UIWindow' in 'KeyboardObserver': \(window)")
                     return nil
                 }
-                
+
                 guard let firstResponderViewSuperView: UIView = firstResponderView.superview else {
                     Logger.default.error("Failed to retrieve superview from 'UIView' in 'KeyboardObserver': \(firstResponderView)")
                     return nil
                 }
-                
+
                 let baselineMaxY: CGFloat
                 if
                     firstResponderView === baselineFirstResponderView,
@@ -201,7 +201,7 @@ public final class KeyboardObserver {
                 }
 
                 let viewDistanceToBottom: CGFloat = windowHeight - baselineMaxY
-                
+
                 let obscuredHeight: CGFloat = max(0, systemKeyboardHeight + additionalOffset - viewDistanceToBottom)
 
                 return obscuredHeight
@@ -213,7 +213,7 @@ public final class KeyboardObserver {
             offset != self.offset
         {
             self.offset = offset
-            
+
             self.animation = {
                 if animated {
                     systemKeyboardInfo.toSwiftUIAnimation
@@ -222,16 +222,16 @@ public final class KeyboardObserver {
                 }
             }()
         }
-        
+
 #endif
     }
-    
+
     private func offsetHiddenKeyboard(
         notification: Notification,
         animated: Bool = true
     ) {
 #if canImport(UIKit) && !os(watchOS)
-        
+
         let systemKeyboardInfo: SystemKeyboardInfo = .init(notification: notification)
         self.systemKeyboardInfo = systemKeyboardInfo
 
@@ -256,7 +256,7 @@ public final class KeyboardObserver {
             offset != self.offset
         {
             self.offset = offset
-            
+
             self.animation = {
                 if animated {
                     systemKeyboardInfo.toSwiftUIAnimation
@@ -271,14 +271,14 @@ public final class KeyboardObserver {
 
     // MARK: Keyboard
 #if canImport(UIKit) && !os(watchOS)
-    
+
     private func keyboardWillShow(
         notification: Notification
     ) {
         self.notification = notification
-        
+
         isVisible = true
-        
+
         offsetVisibleKeyboard(
             notification: notification
         )
@@ -288,23 +288,23 @@ public final class KeyboardObserver {
         notification: Notification
     ) {
         self.notification = notification
-        
+
         isVisible = false
-        
+
         baselineFirstResponderView = nil
         baselineViewGlobalFrameMaxY = nil
-        
+
         offsetHiddenKeyboard(
             notification: notification
         )
     }
-    
+
 #endif
-    
+
     // MARK: Subscriptions
     private func addSubscriptions() {
 #if canImport(UIKit) && !os(watchOS)
-        
+
         NotificationCenter.default
             .publisher(for: UIResponder.keyboardWillShowNotification)
             .sink { [weak self] in self?.keyboardWillShow(notification: $0) }
@@ -314,13 +314,13 @@ public final class KeyboardObserver {
             .publisher(for: UIResponder.keyboardWillHideNotification)
             .sink { [weak self] in self?.keyboardWillHide(notification: $0) }
             .store(in: &cancellables)
-        
+
 #endif
     }
-    
+
     // MARK: Helpers
 #if canImport(UIKit) && !os(watchOS)
-    
+
     private func keyWindow(
         from notification: Notification
     ) -> UIWindow? {
@@ -329,7 +329,7 @@ public final class KeyboardObserver {
         else {
             return nil
         }
-        
+
         return UIApplication.shared
             .connectedScenes
             .compactMap { $0 as? UIWindowScene }
@@ -341,7 +341,7 @@ public final class KeyboardObserver {
     }
 
 #endif
-    
+
     // MARK: Types
     /// Keyboard responsiveness strategy.
     nonisolated public enum KeyboardResponsivenessStrategy: Equatable, Sendable {
@@ -378,7 +378,7 @@ nonisolated extension SystemKeyboardInfo {
             animationOptions: Self.defaultAnimationOptions
         )
     }
-    
+
     fileprivate var toSwiftUIAnimation: Animation {
         Animation.timingCurve(
             0.25, 0.10, // p1

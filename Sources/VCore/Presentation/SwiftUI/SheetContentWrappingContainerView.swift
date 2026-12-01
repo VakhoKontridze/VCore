@@ -47,10 +47,10 @@ public struct SheetContentWrappingContainerView<Content>: View where Content: Vi
             [.large]
         }
     }
-    
+
     // MARK: Properties - Content
     private let content: () -> Content
-    
+
     // MARK: Properties
     /// Initializes `SheetContentWrappingContainerView` with content.
     public init(
@@ -58,7 +58,7 @@ public struct SheetContentWrappingContainerView<Content>: View where Content: Vi
     ) {
         self.content = content
     }
-    
+
     // MARK: Body
     public var body: some View {
         ZStack {
@@ -75,7 +75,7 @@ public struct SheetContentWrappingContainerView<Content>: View where Content: Vi
 #Preview {
     @Previewable @State var isPresented: Bool = true
     @Previewable @State var isDataExpanded: Bool = false
-    
+
     Button("Present") {
         isPresented = true
     }
@@ -85,7 +85,7 @@ public struct SheetContentWrappingContainerView<Content>: View where Content: Vi
                 Button("Toggle Data") {
                     isDataExpanded.toggle()
                 }
-                
+
                 VStack(spacing: 5) {
                     ForEach(
                         Range(lower: 0, upper: isDataExpanded ? 20 : 10),

@@ -18,7 +18,7 @@ nonisolated extension Date {
     ) -> Int {
         calendar.component(component, from: self)
     }
-    
+
     /// Returns all the date components of a date, using the calendar time zone.
     ///
     ///     let components: DateComponents = Date().components([.year, .month, .day])

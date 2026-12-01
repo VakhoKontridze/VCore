@@ -33,7 +33,7 @@ nonisolated struct CollectionFirstAndLastIndexOfTypeTests {
         #expect(array.lastIndex(ofType: S1.self) == 5)
         #expect(array.lastIndex(ofType: S1.self) { $0.value < 6 } == 4)
     }
-    
+
     // MARK: Types
     nonisolated private protocol P {
         var value: Int { get }
@@ -42,7 +42,7 @@ nonisolated struct CollectionFirstAndLastIndexOfTypeTests {
     nonisolated private struct S1: P {
         let value: Int
     }
-    
+
     nonisolated private struct S2: P {
         let value: Int
     }

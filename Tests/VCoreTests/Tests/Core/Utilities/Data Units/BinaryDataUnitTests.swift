@@ -17,13 +17,13 @@ nonisolated struct BinaryDataUnitTests {
             BinaryDataUnit.convert(5, .GiB, to: .MiB) ==
             5_120
         )
-        
+
         #expect(
             BinaryDataUnit.convert(5_120, .MiB, to: .GiB) ==
             5
         )
     }
-    
+
     @Test
     func testConversionToAnotherType() {
         #expect(
@@ -33,7 +33,7 @@ nonisolated struct BinaryDataUnitTests {
                 tolerance: pow(10, -5)
             )
         )
-        
+
         #expect(
             areEqual(
                 BinaryDataUnit.convert(5_000, .MiB, to: DecimalDataUnit.GB),
@@ -42,7 +42,7 @@ nonisolated struct BinaryDataUnitTests {
             )
         )
     }
-    
+
     @Test
     func testDoubleExtension() {
         #expect(

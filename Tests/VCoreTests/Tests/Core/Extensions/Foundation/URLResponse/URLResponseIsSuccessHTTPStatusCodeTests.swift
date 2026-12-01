@@ -21,7 +21,7 @@ nonisolated struct URLResponseIsSuccessHTTPStatusCodeTests {
                 headerFields: nil
             )
         )
-        
+
         #expect(urlResponse.isSuccessHTTPStatusCode)
     }
 

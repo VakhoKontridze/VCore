@@ -14,13 +14,13 @@ public struct UIActionSheetParameters {
     // MARK: Properties
     /// Title.
     public var title: String?
-    
+
     /// Message.
     public var message: String?
-    
+
     /// Buttons.
     public var buttons: () -> [any UIActionSheetButtonProtocol]
-    
+
     // MARK: Initializers
     /// Initializes `UIActionSheetParameters`.
     public init(
@@ -42,7 +42,7 @@ extension UIAlertController {
             message: parameters.message,
             preferredStyle: .actionSheet
         )
-        
+
         parameters.buttons().forEach { addAction($0.makeBody()) }
     }
 }

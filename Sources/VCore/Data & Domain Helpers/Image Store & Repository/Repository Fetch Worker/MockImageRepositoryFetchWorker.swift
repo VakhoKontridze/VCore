@@ -31,18 +31,18 @@ nonisolated open class MockImageRepositoryFetchWorker: DefaultImageRepositoryFet
 #endif
         }()
     )
-    
+
     // MARK: Initializers
     /// Initializes `MockImageRepositoryFetchWorker`.
     override public init() {}
-    
+
     // MARK: Operations
     override open func fetchRemoteImage(
         url: URL
     ) async throws -> PlatformImage {
         try fetchImage()
     }
-    
+
 #if !os(watchOS)
     override open func fetchPhotoImage(
         asset: PHAsset
@@ -50,7 +50,7 @@ nonisolated open class MockImageRepositoryFetchWorker: DefaultImageRepositoryFet
         try fetchImage()
     }
 #endif
-    
+
 #if !os(tvOS)
     override open func fetchPhotoImage(
         item: PhotosPickerItem
@@ -58,7 +58,7 @@ nonisolated open class MockImageRepositoryFetchWorker: DefaultImageRepositoryFet
         try fetchImage()
     }
 #endif
-    
+
 #if !os(watchOS)
     override open func fetchPhotoImage(
         assetIdentifier: String
@@ -66,7 +66,7 @@ nonisolated open class MockImageRepositoryFetchWorker: DefaultImageRepositoryFet
         try fetchImage()
     }
 #endif
-    
+
     // MARK: Helpers
     private func fetchImage() throws -> PlatformImage {
         guard
@@ -74,7 +74,7 @@ nonisolated open class MockImageRepositoryFetchWorker: DefaultImageRepositoryFet
         else {
             throw ImageRepositoryError.failedToCreateImage
         }
-        
+
         return image
     }
 }

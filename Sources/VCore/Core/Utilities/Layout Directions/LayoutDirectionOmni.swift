@@ -14,16 +14,16 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
     // MARK: Cases
     /// Left-to-right direction.
     case leftToRight
-    
+
     /// Right-to-left direction.
     case rightToLeft
-    
+
     /// Top-to-bottom direction.
     case topToBottom
 
     /// Bottom-to-top direction.
     case bottomToTop
-    
+
     // MARK: Properties
     /// Indicates if layout direction is horizontal.
     public var isHorizontal: Bool {
@@ -34,12 +34,12 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
         case .bottomToTop: false
         }
     }
-    
+
     /// Indicates if layout direction is vertical.
     public var isVertical: Bool {
         !isHorizontal
     }
-    
+
     /// Indicates if layout direction is reversed.
     public var isReversed: Bool {
         switch self {
@@ -71,7 +71,7 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
         case .bottomToTop: .vertical
         }
     }
-    
+
     /// Converts `LayoutDirectionOmni` to `Alignment`.
     public var toAlignment: Alignment {
         switch self {
@@ -81,7 +81,7 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
         case .bottomToTop: .bottom
         }
     }
-    
+
     /// Converts `LayoutDirectionOmni` to `Edge`.
     public var toEdge: Edge {
         switch self {
@@ -91,7 +91,7 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
         case .bottomToTop: .bottom
         }
     }
-    
+
     /// Converts `LayoutDirectionOmni` to `Edge.Set`.
     public var toEdgeSet: Edge.Set {
         switch self {
@@ -101,7 +101,7 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
         case .bottomToTop: .bottom
         }
     }
-    
+
     // MARK: Stack Layout
     /// Creates stack `Layout` based on axis of direction.
     ///

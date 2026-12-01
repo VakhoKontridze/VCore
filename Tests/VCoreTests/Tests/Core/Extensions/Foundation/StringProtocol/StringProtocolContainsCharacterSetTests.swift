@@ -16,7 +16,7 @@ nonisolated struct StringProtocolContainsCharacterSetTests {
         #expect("0123456789".contains(.decimalDigits))
         #expect(!"0123456789".contains(.symbols))
     }
-    
+
     @Test
     func testContainsCharacterSetsAny() {
         #expect("+0123456789".contains(any: [.decimalDigits, .letters]))
@@ -24,7 +24,7 @@ nonisolated struct StringProtocolContainsCharacterSetTests {
         #expect("+0123456789A".contains(any: [.decimalDigits, .letters]))
         #expect(!"0123456789".contains(any: [.symbols, .letters]))
     }
-    
+
     @Test
     func testContainsCharacterSetsAll() {
         #expect(!"+0123456789".contains(all: [.decimalDigits, .letters]))

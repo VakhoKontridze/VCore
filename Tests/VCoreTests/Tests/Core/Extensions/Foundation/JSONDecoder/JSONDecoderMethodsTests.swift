@@ -21,7 +21,7 @@ nonisolated struct JSONDecoderMethodsTests {
 
         #expect(json2["key"] as? String == json["key"] as? String)
     }
-    
+
     @Test
     func testDataToJSONArray() throws {
         let json: [String: Any] = ["key": "value"]
@@ -29,10 +29,10 @@ nonisolated struct JSONDecoderMethodsTests {
         let jsonArrayData = try JSONEncoder.encodeAnyToData(jsonArray)
 
         let jsonArray2: [[String: Any]] = try JSONDecoder.decodeJSONArrayFromData(jsonArrayData)
-        
+
         #expect(jsonArray2[0]["key"] as? String == jsonArray[0]["key"] as? String)
     }
-    
+
     @Test
     func testJSONToObject() throws {
         let object: Object = .init(key: "value")
@@ -42,7 +42,7 @@ nonisolated struct JSONDecoderMethodsTests {
 
         #expect(objects2.key == object.key)
     }
-    
+
     @Test
     func testJSONArrayToObjects() throws {
         let objects: [Object] = [.init(key: "value1"), .init(key: "value2")]
@@ -54,7 +54,7 @@ nonisolated struct JSONDecoderMethodsTests {
             #expect(objects2[i].key == objects[i].key)
         }
     }
-    
+
     // MARK: Types
     nonisolated private struct Object: Codable {
         let key: String?

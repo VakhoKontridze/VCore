@@ -12,10 +12,10 @@ public struct ConfirmationDialogParameters {
     // MARK: Properties
     /// Title.
     public var title: String?
-    
+
     /// Message.
     public var message: String?
-    
+
     /// Buttons.
     public var buttons: () -> [any ConfirmationDialogButtonProtocol]
 

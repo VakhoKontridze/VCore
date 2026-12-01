@@ -16,10 +16,10 @@ open class InteractivePoppingUINavigationController: UINavigationController, UIG
     // MARK: Lifecycle
     override open func viewDidLoad() {
         super.viewDidLoad()
-        
+
         interactivePopGestureRecognizer?.delegate = self
     }
-    
+
     // MARK: Gesture Recognizer Delegate
     open func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         viewControllers.count > 1

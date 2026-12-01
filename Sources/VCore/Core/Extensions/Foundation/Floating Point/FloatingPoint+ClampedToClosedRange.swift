@@ -31,13 +31,13 @@ nonisolated extension FloatingPoint {
             } else {
                 return self
             }
-            
+
         case let step?:
             let stepRoundedValue: Self = range.lowerBound + ((self - range.lowerBound) / step).rounded() * step
             return stepRoundedValue.clamped(to: range)
         }
     }
-    
+
     /// Clamps value to range.
     ///
     ///     var value1: Double = 0; value1.clamp(to: 1...10) // 1.0
@@ -54,7 +54,7 @@ nonisolated extension FloatingPoint {
     ) {
         self = clamped(to: range, step: step)
     }
-    
+
     /// Returns value clamped between `min` and `max` values.
     ///
     ///     let value1: Double = 0.0.clamped(min: 1, max: 10) // 1.0
@@ -72,7 +72,7 @@ nonisolated extension FloatingPoint {
     ) -> Self {
         clamped(to: min...max, step: step)
     }
-    
+
     /// Clamps value between `min` and `max` values.
     ///
     ///     var value1: Double = 0; value1.clamp(min: 1, max: 10) // 1.0

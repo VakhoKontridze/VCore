@@ -21,12 +21,12 @@ nonisolated struct TaskGroupChildTaskValuesTests {
             #url("2"),
             #url("3")
         ]
-        
+
         let items: [Item] = await withTaskGroup { group in
             for url in urls {
                 group.addTask {
                     try? await Task.sleep(for: .milliseconds(100))
-                    
+
                     return Item(
                         value: url.absoluteString
                     )
@@ -37,13 +37,13 @@ nonisolated struct TaskGroupChildTaskValuesTests {
                 .childTaskValues()
                 .sorted(by: \.value)
         }
-        
+
         #expect(
             items.map { $0.value } ==
             ["1", "2", "3"]
         )
     }
-    
+
     @Test
     func testThrowingTaskGroup() async throws {
         let urls: [URL] = [
@@ -51,12 +51,12 @@ nonisolated struct TaskGroupChildTaskValuesTests {
             #url("2"),
             #url("3")
         ]
-        
+
         let items: [Item] = try await withThrowingTaskGroup { group in
             for url in urls {
                 group.addTask {
                     try? await Task.sleep(for: .milliseconds(100))
-                    
+
                     return Item(
                         value: url.absoluteString
                     )
@@ -67,13 +67,13 @@ nonisolated struct TaskGroupChildTaskValuesTests {
                 .childTaskValues()
                 .sorted(by: \.value)
         }
-        
+
         #expect(
             items.map { $0.value } ==
             ["1", "2", "3"]
         )
     }
-    
+
     // MARK: Types
     nonisolated private struct Item {
         let value: String

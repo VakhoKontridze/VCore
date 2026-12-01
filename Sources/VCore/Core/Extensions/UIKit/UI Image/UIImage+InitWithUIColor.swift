@@ -22,10 +22,10 @@ nonisolated extension UIImage {
         color: UIColor
     ) {
 #if os(watchOS)
-        
+
         UIGraphicsBeginImageContextWithOptions(size, false, 1)
         defer { UIGraphicsEndImageContext() }
-        
+
         color.setFill()
 
         UIRectFill(
@@ -34,16 +34,16 @@ nonisolated extension UIImage {
                 size: size
             )
         )
-        
+
         guard let cgImage: CGImage = UIGraphicsGetImageFromCurrentImageContext()?.cgImage else { return nil }
         self.init(cgImage: cgImage)
-        
+
 #else
-        
+
         let renderer: UIGraphicsImageRenderer = .init(
             size: size
         )
-        
+
         let renderedImage: UIImage = renderer.image { _ in
             color.setFill()
 
@@ -54,15 +54,15 @@ nonisolated extension UIImage {
                 )
             )
         }
-        
+
         guard
             let cgImage: CGImage = renderedImage.cgImage
         else {
             return nil
         }
-        
+
         self.init(cgImage: cgImage)
-        
+
 #endif
     }
 }

@@ -40,19 +40,19 @@ public actor SessionManager {
     ) {
         self.id = id
     }
-    
+
     // MARK: Management
     /// Current ID.
     public var currentID: Int {
         id
     }
-    
+
     /// Increments and returns new ID.
     public func generateNewID() -> Int {
         id &+= 1
         return id
     }
-    
+
     /// Validates ID against latest generated ID.
     public func isValidID(_ id: Int) -> Bool {
         self.id == id
@@ -81,7 +81,7 @@ nonisolated public final class GlobalSessionManager { // No `@globalActor` neede
     // MARK: Properties
     /// Shared instance of `SessionManager`.
     public static let shared: SessionManager = .init()
-    
+
     // MARK: Initializers
     private init() {}
 }

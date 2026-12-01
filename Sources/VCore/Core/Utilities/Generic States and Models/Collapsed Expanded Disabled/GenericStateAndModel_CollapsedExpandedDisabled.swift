@@ -17,13 +17,13 @@ nonisolated public enum GenericState_CollapsedExpandedDisabled: Int, Sendable, C
     // MARK: Cases
     /// Collapsed.
     case collapsed
-    
+
     /// Expanded.
     case expanded
-    
+
     /// Disabled.
     case disabled
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_CollapsedExpandedDisabled` with flags.
     public init(
@@ -36,7 +36,7 @@ nonisolated public enum GenericState_CollapsedExpandedDisabled: Int, Sendable, C
         case (true, true): self = .expanded
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -56,13 +56,13 @@ nonisolated public struct GenericStateModel_CollapsedExpandedDisabled<Value> {
     // MARK: Properties
     /// Collapsed value.
     public var collapsed: Value
-    
+
     /// Expanded value.
     public var expanded: Value
-    
+
     /// Disabled value.
     public var disabled: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_CollapsedExpandedDisabled` with value.
     public init(
@@ -72,13 +72,13 @@ nonisolated public struct GenericStateModel_CollapsedExpandedDisabled<Value> {
         self.expanded = value
         self.disabled = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_CollapsedExpandedDisabled` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_CollapsedExpandedDisabled<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_CollapsedExpandedDisabled` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_CollapsedExpandedDisabled<Color> {

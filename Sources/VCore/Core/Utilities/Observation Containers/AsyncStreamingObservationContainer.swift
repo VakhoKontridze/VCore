@@ -43,7 +43,7 @@ public import Foundation
 public final class AsyncStreamingObservationContainer<Value> where Value: Sendable {
     // MARK: Properties - Value
     @ObservationIgnored private var _value: Value
-    
+
     // `init` accessor cannot be used
     /// Value.
     @ObservationIgnored public var value: Value {
@@ -70,10 +70,10 @@ public final class AsyncStreamingObservationContainer<Value> where Value: Sendab
         .init { continuation in
             let continuationHolder: ContinuationHolder = .init(continuation)
             continuations.append(continuationHolder)
-            
+
             continuation.onTermination = { [weak self, continuationHolder] _ in
                 guard let self else { return }
-                
+
                 Task { @MainActor in
                     continuations.removeAll { $0 === continuationHolder }
                 }
@@ -86,7 +86,7 @@ public final class AsyncStreamingObservationContainer<Value> where Value: Sendab
     public init(_ value: Value) {
         self._value = value
     }
-    
+
     deinit {
         for continuation in continuations {
             continuation.continuation.finish()

@@ -17,13 +17,13 @@ nonisolated public enum GenericState_OffOnDisabled: Int, Sendable, CaseIterable 
     // MARK: Cases
     /// Off.
     case off
-    
+
     /// On.
     case on
-    
+
     /// Disabled
     case disabled
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_OffOnDisabled` with flags.
     public init(isEnabled: Bool, isOn: Bool) {
@@ -33,7 +33,7 @@ nonisolated public enum GenericState_OffOnDisabled: Int, Sendable, CaseIterable 
         case (true, true): self = .on
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -53,13 +53,13 @@ nonisolated public struct GenericStateModel_OffOnDisabled<Value> {
     // MARK: Properties
     /// Off value.
     public var off: Value
-    
+
     /// On value.
     public var on: Value
-    
+
     /// Disabled value.
     public var disabled: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnDisabled` with value.
     public init(
@@ -69,13 +69,13 @@ nonisolated public struct GenericStateModel_OffOnDisabled<Value> {
         self.on = value
         self.disabled = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_OffOnDisabled` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_OffOnDisabled<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_OffOnDisabled` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_OffOnDisabled<Color> {

@@ -17,16 +17,16 @@ nonisolated public enum GenericState_DeselectedSelectedPressed: Int, Sendable, C
     // MARK: Cases
     /// Deselected.
     case deselected
-    
+
     /// Selected.
     case selected
-    
+
     /// Pressed (deselected).
     case pressedDeselected
-    
+
     /// Pressed (selected).
     case pressedSelected
-        
+
     // MARK: Initializers
     /// Initializes `GenericState_DeselectedSelectedPressed` with flags.
     public init(
@@ -40,7 +40,7 @@ nonisolated public enum GenericState_DeselectedSelectedPressed: Int, Sendable, C
         case (true, true): self = .pressedSelected
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -59,16 +59,16 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressed<Value> {
     // MARK: Properties
     /// Deselected value.
     public var deselected: Value
-    
+
     /// Selected value.
     public var selected: Value
-    
+
     /// Pressed (deselected) value.
     public var pressedDeselected: Value
-    
+
     /// Pressed (selected) value.
     public var pressedSelected: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_DeselectedSelectedPressed` with value.
     public init(
@@ -79,13 +79,13 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressed<Value> {
         self.pressedDeselected = value
         self.pressedSelected = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_DeselectedSelectedPressed` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_DeselectedSelectedPressed<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_DeselectedSelectedPressed` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_DeselectedSelectedPressed<Color> {

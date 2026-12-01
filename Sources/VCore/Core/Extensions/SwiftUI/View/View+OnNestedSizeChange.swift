@@ -35,7 +35,7 @@ nonisolated extension View {
         self
             .onPreferenceChange(NestedSizePreferenceKey.self, perform: action)
     }
-    
+
     /// Retrieves nested nested size from child `View` and assigns it on a `Binding`.
     ///
     /// For additional info, refer to `View.getNestedSize(_:)` method.

@@ -28,7 +28,7 @@ nonisolated public final class GlobalAtomicInteger { // No `@globalActor` needed
     // MARK: Properties
     /// Shared instance of `AtomicInteger`.
     public static let shared: AtomicInteger = .init()
-    
+
     // MARK: Initializers
     private init() {}
 }

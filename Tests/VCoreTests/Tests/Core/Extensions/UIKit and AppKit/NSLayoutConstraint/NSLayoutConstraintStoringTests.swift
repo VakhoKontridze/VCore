@@ -16,13 +16,13 @@ struct NSLayoutConstraintStoringTests {
     @Test
     func test() {
         let view: UIView = .init()
-        
+
         var constraint: NSLayoutConstraint?
         NSLayoutConstraint.activate([
             view.widthAnchor.constraint(equalToConstant: 100)
                 .storing(in: &constraint)
         ])
-        
+
         #expect(constraint?.constant == 100)
     }
 }

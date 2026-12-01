@@ -16,11 +16,11 @@ nonisolated struct CollectionSafeSubscriptTests {
         let numbers: [Int] = [1, 3, 5]
 
         #expect(numbers[safe: -1] == nil)
-        
+
         for i in numbers.indices {
             #expect(numbers[safe: i] == numbers[i])
         }
-        
+
         #expect(numbers[safe: 3] == nil)
     }
 }

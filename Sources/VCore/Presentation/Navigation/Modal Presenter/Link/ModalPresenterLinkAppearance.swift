@@ -12,7 +12,7 @@ public struct ModalPresenterLinkAppearance {
     // MARK: Properties - Frame
     /// Alignment of modal in the root.
     public var alignment: Alignment = .center
-    
+
     // MARK: Properties - Dimming View
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
@@ -24,7 +24,7 @@ public struct ModalPresenterLinkAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

@@ -33,7 +33,7 @@ public struct ParameterizedProgressView: View {
         parameters: ProgressViewParameters = .init()
     ) {
         self.parameters = parameters
-        
+
         self._isVisible = State(wrappedValue: parameters.appearanceDelay == nil) // Avoids a transparent first frame when there's no delay
     }
 
@@ -71,13 +71,13 @@ public struct ParameterizedProgressView: View {
                 color: .red
             )
         )
-        
+
         ParameterizedProgressView(
             parameters: ProgressViewParameters(
                 scalingFactor: 2
             )
         )
-        
+
         ParameterizedProgressView(
             parameters: ProgressViewParameters(
                 appearanceDelay: .seconds(1)

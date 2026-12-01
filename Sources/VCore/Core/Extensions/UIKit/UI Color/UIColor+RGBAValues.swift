@@ -27,16 +27,16 @@ nonisolated extension UIColor {
             self
 #endif
         }()
-        
+
         var red: CGFloat = 0
         var green: CGFloat = 0
         var blue: CGFloat = 0
         var alpha: CGFloat = 0
-        
+
         if !color.getRed(&red, green: &green, blue: &blue, alpha: &alpha) {
             Logger.default.error("Failed to get RGBA values from 'UIColor' '\(self.debugDescription)' in 'UIColor.rgbaValues'")
         }
-        
+
         return (
             red: red,
             green: green,
@@ -44,7 +44,7 @@ nonisolated extension UIColor {
             alpha: alpha
         )
     }
-    
+
     /// Returns RGBA components of `UIColor`.
     ///
     /// `red`, `green`, and `blue` values range from `0` to `255`.
@@ -55,7 +55,7 @@ nonisolated extension UIColor {
     ///
     public var rgbaComponents: (red: Int, green: Int, blue: Int, alpha: CGFloat) {
         let values: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) = rgbaValues
-        
+
         let red: Int = .init(values.red * 255)
         let green: Int = .init(values.green * 255)
         let blue: Int = .init(values.blue * 255)
@@ -63,7 +63,7 @@ nonisolated extension UIColor {
 
         return (red, green, blue, alpha)
     }
-    
+
     /// Indicates if two `UIColor`s are RGBA equivalent.
     ///
     /// Comparison is made to each color component.

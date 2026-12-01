@@ -103,7 +103,7 @@ import SwiftUI
         if let uiColor: UIColor = .init(hex: "#007AFF") {
             Color(uiColor: uiColor)
         }
-        
+
         Color(uiColor: UIColor(hex: 0x007AFF))
     }
 }

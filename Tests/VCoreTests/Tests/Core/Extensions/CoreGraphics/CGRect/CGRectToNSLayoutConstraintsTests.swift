@@ -25,7 +25,7 @@ struct CGRectToNSLayoutConstraintsTests {
         origin: CGPoint(x: 100, y: 100),
         size: CGSize(width: 150, height: 200)
     )
-    
+
     // MARK: Tests
     @Test
     func testLeftConstraint() {
@@ -34,7 +34,7 @@ struct CGRectToNSLayoutConstraintsTests {
             100
         )
     }
-    
+
     @Test
     func testRightConstraint() {
         #expect(
@@ -42,7 +42,7 @@ struct CGRectToNSLayoutConstraintsTests {
             50
         )
     }
-    
+
     @Test
     func testTopConstraint() {
         #expect(
@@ -50,7 +50,7 @@ struct CGRectToNSLayoutConstraintsTests {
             100
         )
     }
-    
+
     @Test
     func testBottomConstraint() {
         #expect(
@@ -58,7 +58,7 @@ struct CGRectToNSLayoutConstraintsTests {
             100
         )
     }
-    
+
     @Test
     func testCenter() {
         #expect(
@@ -66,7 +66,7 @@ struct CGRectToNSLayoutConstraintsTests {
             CGPoint(x: 175, y: 200)
         )
     }
-    
+
     @Test
     func testCenterX() {
         #expect(
@@ -74,7 +74,7 @@ struct CGRectToNSLayoutConstraintsTests {
             175
         )
     }
-    
+
     @Test
     func testCenterY() {
         #expect(

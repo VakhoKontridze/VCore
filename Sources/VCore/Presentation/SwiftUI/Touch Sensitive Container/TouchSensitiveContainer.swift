@@ -58,7 +58,7 @@ public struct TouchSensitiveContainer<Content>: View where Content: View {
 
     // MARK: Properties - Content
     private let content: TouchSensitiveContainerContent<Content>
-    
+
     // MARK: Properties - Subscriptions
     @State private var executeWithDelayTask: Task<Void, Never>?
 
@@ -112,7 +112,7 @@ public struct TouchSensitiveContainer<Content>: View where Content: View {
     // MARK: Actions
     private func onTapGesture() {
         guard appearance.isTapEnabled else { return }
-        
+
         isPressed = true
 
         executeWithDelay(appearance.animationDelay) {
@@ -136,11 +136,11 @@ public struct TouchSensitiveContainer<Content>: View where Content: View {
                 } catch {
                     return
                 }
-                
+
                 block()
                 executeWithDelayTask = nil // Not in a `defer`, as a cancelled task would clear its replacement
             }
-            
+
         } else {
             block()
         }

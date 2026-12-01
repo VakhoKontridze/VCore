@@ -20,18 +20,18 @@ open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         else {
             return nil
         }
-        
+
         for layoutAttribute in layoutAttributes {
             guard layoutAttribute.representedElementCategory == .cell else { continue }
-            
+
             layoutAttributesForItem(at: layoutAttribute.indexPath).map {
                 layoutAttribute.frame = $0.frame
             }
         }
-        
+
         return layoutAttributes
     }
-    
+
     // MARK: Item Attributes
     override open func layoutAttributesForItem(at indexPath: IndexPath) -> UICollectionViewLayoutAttributes? {
         guard
@@ -40,33 +40,33 @@ open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         else {
             return nil
         }
-        
+
         let indexPath: IndexPath = layoutAttributes.indexPath
         let nextIndexPath: IndexPath = .init(item: indexPath.item + 1, section: indexPath.section)
-        
+
         let isLastElementInRow: Bool = isLastElementInRow(
             collectionView: collectionView,
             indexPath: indexPath,
             layoutAttributes: layoutAttributes,
             nextIndexPath: nextIndexPath
         )
-        
+
         if isLastElementInRow {
             layoutAttributes.frame.origin.x =
                 collectionView.frame.size.width -
                 sectionInset.right -
                 layoutAttributes.frame.size.width
-            
+
         } else if let nextItemLayoutAttributes: UICollectionViewLayoutAttributes = layoutAttributesForItem(at: nextIndexPath) {
             layoutAttributes.frame.origin.x =
                 nextItemLayoutAttributes.frame.minX -
                 minimumInteritemSpacing -
                 layoutAttributes.frame.size.width
         }
-        
+
         return layoutAttributes
     }
-    
+
     // MARK: Helpers
     private func isLastElementInRow(
         collectionView: UICollectionView,
@@ -75,7 +75,7 @@ open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         nextIndexPath: IndexPath
     ) -> Bool {
         let numberOfItemsInSection: Int = collectionView.numberOfItems(inSection: indexPath.section)
-        
+
         if indexPath.item >= numberOfItemsInSection - 1 {
             return true
         } else if let nextItemLayoutAttributes: UICollectionViewLayoutAttributes = super.layoutAttributesForItem(at: nextIndexPath) {
@@ -84,7 +84,7 @@ open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             return true
         }
     }
-    
+
     private func areOnTheSameRow(
         collectionView: UICollectionView,
         lhs: UICollectionViewLayoutAttributes,
@@ -100,7 +100,7 @@ open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
                 height: lhs.frame.size.height
             )
         )
-        
+
         return rowRect.intersects(rhs.frame)
     }
 }

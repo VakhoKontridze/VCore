@@ -19,22 +19,22 @@ nonisolated extension CGSize {
         else {
             return self
         }
-        
+
         if width >= height {
             let snappedWidth: CGFloat = width.quantized()
-            
+
             let scale: CGFloat = snappedWidth / width
-            
+
             return CGSize(
                 width: snappedWidth,
                 height: (height * scale).rounded()
             )
-            
+
         } else {
             let snappedHeight: CGFloat = height.quantized()
-            
+
             let scale: CGFloat = snappedHeight / height
-            
+
             return CGSize(
                 width: (width * scale).rounded(),
                 height: snappedHeight
@@ -54,7 +54,7 @@ nonisolated extension CGFloat {
                 32
             }
         }()
-        
+
         return (self / step).rounded() * step
     }
 }
@@ -78,15 +78,15 @@ nonisolated extension NSImage {
         else {
             return 1
         }
-        
+
         let pixelWidth: CGFloat = .init(representation.pixelsWide)
-        
+
         let pointWidth: CGFloat = size.width
-        
+
         guard pointWidth > 0 else {
             return 1
         }
-        
+
         return pixelWidth / pointWidth
     }
 }

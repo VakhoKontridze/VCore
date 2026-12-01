@@ -17,13 +17,13 @@ nonisolated public enum GenericState_EnabledPressedFocused: Int, Sendable, CaseI
     // MARK: Cases
     /// Enabled.
     case enabled
-    
+
     /// Pressed.
     case pressed
-    
+
     /// Focused.
     case focused
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_EnabledPressedFocused` with flags.
     public init(isPressed: Bool, isFocused: Bool) {
@@ -43,13 +43,13 @@ nonisolated public struct GenericStateModel_EnabledPressedFocused<Value> {
     // MARK: Properties
     /// Enabled value.
     public var enabled: Value
-    
+
     /// Pressed value.
     public var pressed: Value
-    
+
     /// Focused value.
     public var focused: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledPressedFocused` with value.
     public init(
@@ -59,13 +59,13 @@ nonisolated public struct GenericStateModel_EnabledPressedFocused<Value> {
         self.pressed = value
         self.focused = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_EnabledPressedFocused` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_EnabledPressedFocused<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_EnabledPressedFocused` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_EnabledPressedFocused<Color> {

@@ -23,32 +23,32 @@ nonisolated extension UIImage {
     ///
     public func cropped(to newRect: CGRect) -> UIImage {
 #if os(watchOS)
-        
+
         let normalizedImage: UIImage = {
             guard imageOrientation != .up else { return self }
-            
+
             UIGraphicsBeginImageContextWithOptions(size, false, scale)
             defer { UIGraphicsEndImageContext() }
-            
+
             draw(
                 in: CGRect(
                     origin: .zero,
                     size: size
                 )
             )
-            
+
             let normalizedImage: UIImage = UIGraphicsGetImageFromCurrentImageContext() ?? self
-            
+
             return normalizedImage
         }()
-        
+
 #else
-        
+
         let normalizedImage: UIImage = {
             guard imageOrientation != .up else { return self }
-            
+
             let renderer: UIGraphicsImageRenderer = .init(size: size)
-            
+
             return renderer.image { _ in
                 draw(
                     in: CGRect(
@@ -58,13 +58,13 @@ nonisolated extension UIImage {
                 )
             }
         }()
-        
+
 #endif
-        
+
         guard
             newRect.size.width <= normalizedImage.size.width,
             newRect.size.height <= normalizedImage.size.height,
-            
+
             let croppedImage: CGImage = normalizedImage.cgImage?.cropping(
                 to: newRect.applying(
                     CGAffineTransform(
@@ -76,14 +76,14 @@ nonisolated extension UIImage {
         else {
             return self
         }
-        
+
         return UIImage(
             cgImage: croppedImage,
             scale: scale,
             orientation: .up
         )
     }
-    
+
     /// Returns `UIImage`cropped with size starting at the origin.
     ///
     ///     let image: UIImage = .init(named: "Image")!

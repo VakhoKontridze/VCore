@@ -15,10 +15,10 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
     // MARK: Properties
     /// Horizontal value.
     public var horizontal: CGFloat
-    
+
     /// Vertical value.
     public var vertical: CGFloat
-    
+
     // MARK: Initializers
     /// Initializes `EdgeInsetsAxis` with value.
     public init(
@@ -27,7 +27,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
         self.horizontal = value
         self.vertical = value
     }
-    
+
     /// Initializes `EdgeInsetsAxis` with zero values.
     public init() {
         self.horizontal = 0
@@ -102,7 +102,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
             vertical: vertical + inset
         )
     }
-    
+
     /// Insets `EdgeInsetsAxis` by a given horizontal and vertical values.
     public func insetBy(
         horizontal horizontalInset: CGFloat,
@@ -113,7 +113,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
             vertical: vertical + verticalInset
         )
     }
-    
+
     /// Insets `EdgeInsetsAxis` by a given horizontal value.
     public func insetBy(
         horizontal horizontalInset: CGFloat
@@ -123,7 +123,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
             vertical: vertical
         )
     }
-    
+
     /// Insets `EdgeInsetsAxis` by a given vertical value.
     public func insetBy(
         vertical verticalInset: CGFloat
@@ -133,7 +133,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
             vertical: vertical + verticalInset
         )
     }
-    
+
     // MARK: Operators
     /// Adds two `EdgeInsetsAxis` by adding up individual edge insets.
     public static func + (lhs: Self, rhs: Self) -> Self {
@@ -142,13 +142,13 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
             vertical: lhs.vertical + rhs.vertical
         )
     }
-    
+
     /// Adds right `EdgeInsetsAxis` to the left one by adding individual edge insets.
     public static func += (lhs: inout Self, rhs: Self) {
         lhs.horizontal += rhs.horizontal
         lhs.vertical += rhs.vertical
     }
-    
+
     /// Subtracts two `EdgeInsetsAxis` by subtracting up individual edge insets.
     public static func - (lhs: Self, rhs: Self) -> Self {
         .init(
@@ -156,7 +156,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
             vertical: lhs.vertical - rhs.vertical
         )
     }
-    
+
     /// Subtracts right `EdgeInsetsAxis` to the left one by subtracting individual edge insets.
     public static func -= (lhs: inout Self, rhs: Self) {
         lhs.horizontal -= rhs.horizontal

@@ -12,7 +12,7 @@ nonisolated public struct ModalPresenterRoot: Sendable {
     // MARK: Properties
     /// Root ID.
     public let rootID: String?
-    
+
     // MARK: Initializers
     /// Initializes `ModalPresenterRoot`.
     public init(

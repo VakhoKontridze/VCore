@@ -24,10 +24,10 @@ nonisolated extension BinaryInteger {
     ) -> Self {
         let lowerBound: Self = range.lowerBound
         let upperBound: Self = max(range.upperBound-1, range.lowerBound)
-        
+
         return self.clamped(min: lowerBound, max: upperBound, step: step)
     }
-    
+
     /// Clamps value to range.
     ///
     ///     var value1: Int = 0; value1.clamp(to: 1..<11) // 1
@@ -70,13 +70,13 @@ nonisolated extension BinaryInteger {
             } else {
                 return self
             }
-            
+
         case let step?:
             let stepRoundedValue: Self = range.lowerBound + ((self - range.lowerBound) / step) * step
             return stepRoundedValue.clamped(to: range)
         }
     }
-    
+
     /// Clamps value to range.
     ///
     ///     var value1: Int = 0; value1.clamp(to: 1...10) // 1
@@ -93,7 +93,7 @@ nonisolated extension BinaryInteger {
     ) {
         self = clamped(to: range, step: step)
     }
-    
+
     /// Returns value clamped between `min` and `max` values.
     ///
     ///     let value1: Int = 0.clamped(min: 1, max: 10) // 1
@@ -111,7 +111,7 @@ nonisolated extension BinaryInteger {
     ) -> Self {
         clamped(to: min...max, step: step)
     }
-    
+
     /// Clamps value between `min` and `max` values.
     ///
     ///     var value1: Int = 0; value1.clamp(min: 1, max: 10) // 1

@@ -19,20 +19,20 @@ open class LeftAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         else {
             return nil
         }
-        
+
         var leftMargin: CGFloat = sectionInset.left
         var maxY: CGFloat = -1
-        
+
         for layoutAttribute in layoutAttributes {
             guard layoutAttribute.representedElementCategory == .cell else { continue }
-            
+
             if layoutAttribute.frame.origin.y >= maxY { leftMargin = sectionInset.left }
             layoutAttribute.frame.origin.x = leftMargin
-            
+
             leftMargin += layoutAttribute.frame.size.width + minimumInteritemSpacing
             maxY = max(layoutAttribute.frame.maxY, maxY)
         }
-        
+
         return layoutAttributes
     }
 }

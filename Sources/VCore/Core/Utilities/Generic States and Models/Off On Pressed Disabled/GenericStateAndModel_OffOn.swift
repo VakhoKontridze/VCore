@@ -17,10 +17,10 @@ nonisolated public enum GenericState_OffOn: Int, Sendable, CaseIterable {
     // MARK: Cases
     /// Off.
     case off
-    
+
     /// On.
     case on
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_OffOn` with flags.
     public init(
@@ -31,7 +31,7 @@ nonisolated public enum GenericState_OffOn: Int, Sendable, CaseIterable {
         case true: self = .on
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -60,10 +60,10 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
     // MARK: Properties
     /// Off value.
     public var off: Value
-    
+
     /// On value.
     public var on: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOn` with value.
     public init(
@@ -72,13 +72,13 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
         self.off = value
         self.on = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_OffOn` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_OffOn<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_OffOn` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_OffOn<Color> {
@@ -86,21 +86,21 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
     }
 
 #if canImport(UIKit)
-    
+
     /// Initializes `GenericStateModel_OffOn` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_OffOn<UIColor> {
         .init(.clear)
     }
-    
+
 #elseif canImport(AppKit)
-    
+
     /// Initializes `GenericStateModel_OffOn` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_OffOn<NSColor> {
         .init(.clear)
     }
-    
+
 #endif
-    
+
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnDisabled`.
     public init(_ model: GenericStateModel_OffOnDisabled<Value>) {
@@ -109,7 +109,7 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
             on: model.on
         )
     }
-    
+
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnPressed`.
     public init(_ model: GenericStateModel_OffOnPressed<Value>) {
         self.init(
@@ -117,7 +117,7 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
             on: model.on
         )
     }
-    
+
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnPressedDisabled`.
     public init(_ model: GenericStateModel_OffOnPressedDisabled<Value>) {
         self.init(

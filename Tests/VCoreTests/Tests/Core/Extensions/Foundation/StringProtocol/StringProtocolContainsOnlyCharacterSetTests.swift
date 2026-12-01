@@ -16,7 +16,7 @@ nonisolated struct StringContainsOnlyCharacterSetTests {
         #expect("0123456789".contains(only: .decimalDigits))
         #expect(!"+0123456789".contains(only: .decimalDigits))
     }
-    
+
     @Test
     func testContainsOnlyCharacterSets() {
         #expect("0123456789A".contains(only: [.decimalDigits, .letters]))

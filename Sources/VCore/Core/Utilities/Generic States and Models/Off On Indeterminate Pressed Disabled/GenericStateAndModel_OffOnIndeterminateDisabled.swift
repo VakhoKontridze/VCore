@@ -17,16 +17,16 @@ nonisolated public enum GenericState_OffOnIndeterminateDisabled: Int, Sendable, 
     // MARK: Cases
     /// Off.
     case off
-    
+
     /// On.
     case on
-    
+
     /// Indeterminate.
     case indeterminate
-    
+
     /// Disabled.
     case disabled
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_OffOnPressedDisabled` with flags.
     public init(isEnabled: Bool, state: GenericState_OffOnIndeterminate) {
@@ -37,7 +37,7 @@ nonisolated public enum GenericState_OffOnIndeterminateDisabled: Int, Sendable, 
         case (true, .indeterminate): self = .indeterminate
         }
     }
-    
+
     // MARK: Next State
     /// Goes to the next state.
     public mutating func setNextState() {
@@ -58,16 +58,16 @@ nonisolated public struct GenericStateModel_OffOnIndeterminateDisabled<Value> {
     // MARK: Properties
     /// Off value.
     public var off: Value
-    
+
     /// On value.
     public var on: Value
-    
+
     /// Indeterminate value.
     public var indeterminate: Value
-    
+
     /// Disabled value.
     public var disabled: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnIndeterminateDisabled` with value.
     public init(
@@ -78,13 +78,13 @@ nonisolated public struct GenericStateModel_OffOnIndeterminateDisabled<Value> {
         self.indeterminate = value
         self.disabled = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_OffOnIndeterminateDisabled` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_OffOnIndeterminateDisabled<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_OffOnIndeterminateDisabled` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_OffOnIndeterminateDisabled<Color> {

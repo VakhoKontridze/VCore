@@ -17,10 +17,10 @@ nonisolated public enum GenericState_EnabledFocused: Int, Sendable, CaseIterable
     // MARK: Cases
     /// Enabled.
     case enabled
-    
+
     /// Focused.
     case focused
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_EnabledFocused` with flag.
     public init(isFocused: Bool) {
@@ -39,10 +39,10 @@ nonisolated public struct GenericStateModel_EnabledFocused<Value> {
     // MARK: Properties
     /// Enabled value.
     public var enabled: Value
-    
+
     /// Focused value.
     public var focused: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledFocused` with value.
     public init(
@@ -51,33 +51,33 @@ nonisolated public struct GenericStateModel_EnabledFocused<Value> {
         self.enabled = value
         self.focused = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_EnabledFocused` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_EnabledFocused<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_EnabledPressedFocused` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_EnabledFocused<Color> {
         .init(.clear)
     }
-    
+
 #if canImport(UIKit)
-    
+
     /// Initializes `GenericStateModel_EnabledFocused` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledFocused<UIColor> {
         .init(.clear)
     }
-    
+
 #elseif canImport(AppKit)
-    
+
     /// Initializes `GenericStateModel_EnabledFocused` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledFocused<NSColor> {
         .init(.clear)
     }
-    
+
 #endif
 
     // MARK: Map

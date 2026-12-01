@@ -33,11 +33,11 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         } catch {
             return []
         }
-        
+
         let isNonIsolated: Bool = isNonIsolated(
             declaration: declaration
         )
-        
+
         // Raw type parameter
         let rawType: String?
         do {
@@ -48,7 +48,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         } catch {
             return []
         }
-        
+
         // Conformances parameters
         let conformances: [String]
         do {
@@ -59,7 +59,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         } catch {
             return []
         }
-        
+
         // Limits declaration to `enum`s
         guard
             declaration.is(EnumDeclSyntax.self)
@@ -68,7 +68,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             context.addDiagnostics(from: error, node: declaration)
             return []
         }
-        
+
         // Cases
         var cases: [CaseData] = []
         for member in declaration.memberBlock.members {
@@ -77,10 +77,10 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             else {
                 continue
             }
-            
+
             cases.append(contentsOf: cases_)
         }
-        
+
         // Result
         return result(
             accessLevelModifier: accessLevelModifier,
@@ -90,7 +90,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             conformances: conformances
         )
     }
-    
+
     // MARK: Macro Parameters
     private static func accessLevelModifierParameter(
         attribute: AttributeSyntax,
@@ -129,7 +129,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
 
         return value
     }
-    
+
     private static func rawTypeParameter(
         attribute: AttributeSyntax,
         context: some MacroExpansionContext
@@ -142,30 +142,30 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         else {
             return nil // Default value
         }
-        
+
         guard
             !parameter.expression.is(NilLiteralExprSyntax.self)
         else {
             return nil
         }
-        
+
         var value: String = parameter
             .expression
             .trimmedDescription
-        
+
         if value.hasSuffix(".self") {
             value.removeLast(5)
         }
-        
+
         guard !value.isEmpty else {
             let error: RawStringError = .init("Invalid 'rawType' parameter")
             context.addDiagnostics(from: error, node: parameter)
             throw error
         }
-        
+
         return value
     }
-    
+
     private static func conformancesParameter(
         attribute: AttributeSyntax,
         context: some MacroExpansionContext
@@ -178,7 +178,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         else {
             return [] // Default value
         }
-        
+
         guard
             let value: [String] = try parameter
                 .expression.as(ArrayExprSyntax.self)?
@@ -188,13 +188,13 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
                     if text.hasSuffix(".self") {
                         text.removeLast(5)
                     }
-                    
+
                     guard !text.isEmpty else {
                         let error: RawStringError = .init("Invalid value")
                         context.addDiagnostics(from: error, node: element)
                         throw error
                     }
-                    
+
                     return text
                 })
         else {
@@ -202,16 +202,16 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             context.addDiagnostics(from: error, node: parameter)
             throw error
         }
-        
+
         return value
     }
-    
+
     private static func isNonIsolated(
         declaration: some DeclGroupSyntax
     ) -> Bool {
         declaration.modifiers.contains { $0.name.tokenKind == .keyword(.nonisolated) }
     }
-    
+
     // MARK: Result
     private static func result(
         accessLevelModifier: AccessLevelModifierKeyword,
@@ -221,61 +221,61 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         conformances: [String]
     ) -> [DeclSyntax] {
         var result: [DeclSyntax] = []
-        
+
         let prefixMethod: String = "\(accessLevelModifier) "
         let prefixType: String = "\(accessLevelModifier)\(isNonIsolated ? " nonisolated" : "") "
-        
+
         if !cases.isEmpty {
             var string: String = ""
-            
+
             string.append("\(prefixMethod)func toName() -> Name {")
             string.append("\n")
-            
+
             string.append("switch self {")
             string.append("\n")
-            
+
             for `case` in cases {
                 string.append("case .\(`case`.name): .\(`case`.name)")
                 string.append("\n")
             }
-            
+
             string.append("}")
             string.append("\n")
-            
+
             string.append("}")
             string.append("\n")
 
             result.append("\(raw: string)")
         }
-        
+
         if !cases.isEmpty {
             var string: String = ""
-            
+
             string.append("\(prefixMethod)func `is`(_ name: Name) -> Bool {")
             string.append("\n")
-            
+
             string.append("toName() == name")
             string.append("\n")
-            
+
             string.append("}")
             string.append("\n")
 
             result.append("\(raw: string)")
         }
-        
+
         do {
             let inheritedTypes: [String] = {
                 var result: [String] = []
-                
+
                 if let rawType { result.append(rawType) }
-                
+
                 result.append(contentsOf: conformances)
-                
+
                 return result
             }()
-            
+
             var string: String = ""
-            
+
             string.append("\(prefixType)enum Name")
             if !inheritedTypes.isEmpty {
                 string.append(": ")
@@ -283,21 +283,21 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             }
             string.append(" {")
             string.append("\n")
-            
+
             for `case` in cases {
                 string.append("case \(`case`.name)")
                 string.append("\n")
             }
-            
+
             string.append("}")
             string.append("\n")
 
             result.append("\(raw: string)")
         }
-        
+
         return result
     }
-    
+
     // MARK: Cases
     private static func cases(
         member: MemberBlockItemSyntax
@@ -308,14 +308,14 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         else {
             return nil
         }
-        
+
         // Collects results
         var result: [CaseData] = []
-        
+
         for element in enumCaseDeclaration.elements {
             // Name
             let caseName: String = element.name.trimmedDescription
-            
+
             // Result
             result.append(
                 CaseData(
@@ -323,11 +323,11 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
                 )
             )
         }
-        
+
         // Result
         return result
     }
-    
+
     // MARK: Types
     nonisolated private struct CaseData {
         let name: String

@@ -10,7 +10,7 @@ import SwiftUI
 final class ModalPresenterInternalContextRegistrar {
     // MARK: Properties - Singleton
     static let shared: ModalPresenterInternalContextRegistrar = .init()
-    
+
     // MARK: Properties - Registrar
     private var registrar: [String: ModalPresenterInternalContext] = [:]
 

@@ -14,7 +14,7 @@ public struct ConfirmationDialogButton: ConfirmationDialogButtonProtocol {
     private let action: (() -> Void)?
     private let title: String
     private let role: ButtonRole?
-    
+
     // MARK: Initializers
     /// Initializes `ConfirmationDialogButton`.
     public init(
@@ -40,7 +40,7 @@ public struct ConfirmationDialogButton: ConfirmationDialogButtonProtocol {
         .disabled(!isEnabled)
         .eraseToAnyView()
     }
-    
+
     // MARK: Modifiers
     /// Adds a condition that controls whether users can interact with the button.
     public func disabled(_ disabled: Bool) -> Self {

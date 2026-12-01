@@ -17,34 +17,34 @@ public final class PaddedUIView: UIView {
     private var constraintTrailing: NSLayoutConstraint?
     private var constraintTop: NSLayoutConstraint?
     private var constraintBottom: NSLayoutConstraint?
-    
+
     /// Leading margin.
     public var marginLeading: CGFloat {
         get { constraintLeading?.constant ?? 0 }
         set { constraintLeading?.constant = newValue }
     }
-    
+
     /// Trailing margin.
     public var marginTrailing: CGFloat {
         get { (constraintTrailing?.constant).map { -$0 } ?? 0 }
         set { constraintTrailing?.constant = -newValue }
     }
-    
+
     /// Top margin.
     public var marginTop: CGFloat {
         get { constraintTop?.constant ?? 0 }
         set { constraintTop?.constant = newValue }
     }
-    
+
     /// Bottom margin.
     public var marginBottom: CGFloat {
         get { (constraintBottom?.constant).map { -$0 } ?? 0 }
         set { constraintBottom?.constant = -newValue }
     }
-    
+
     // MARK: Properties - Subviews
     public let view: UIView
-    
+
     // MARK: Initializers
     /// Initializes `PaddedUIView` with underlying view.
     public init(
@@ -54,7 +54,7 @@ public final class PaddedUIView: UIView {
         super.init(frame: .zero)
         setUp()
     }
-    
+
     /// Initializes `PaddedUIView` with underlying view and margins.
     public convenience init(
         leadingMargin: CGFloat,
@@ -64,7 +64,7 @@ public final class PaddedUIView: UIView {
         view: UIView
     ) {
         self.init(view: view)
-        
+
         setMargins(
             leading: leadingMargin,
             trailing: trailingMargin,
@@ -72,7 +72,7 @@ public final class PaddedUIView: UIView {
             bottom: bottomMargin
         )
     }
-    
+
     /// Initializes `PaddedUIView` with underlying view and margins.
     public convenience init(
         horizontalMargins: CGFloat,
@@ -80,52 +80,52 @@ public final class PaddedUIView: UIView {
         view: UIView
     ) {
         self.init(view: view)
-        
+
         setMargins(
             horizontal: horizontalMargins,
             vertical: verticalMargins
         )
     }
-    
+
     /// Initializes `PaddedUIView` with underlying view and margins.
     public convenience init(
         margin: CGFloat,
         view: UIView
     ) {
         self.init(view: view)
-        
+
         setMargins(
             margin: margin
         )
     }
-    
+
     /// Initializes `PaddedUIView` with underlying view and margins.
     public convenience init(
         edgeInsets: UIEdgeInsets,
         view: UIView
     ) {
         self.init(view: view)
-        
+
         setMargins(
             edgeInsets: edgeInsets
         )
     }
-    
+
     @available(*, unavailable)
     public required init?(coder: NSCoder) {
         fatalError()
     }
-    
+
     // MARK: Setup
     private func setUp() {
         addSubviews()
         setUpConstraints()
     }
-    
+
     private func addSubviews() {
         addSubview(view)
     }
-    
+
     private func setUpConstraints() {
         NSLayoutConstraint.activate([
             view.leadingAnchor.constraint(equalTo: leadingAnchor)
@@ -138,7 +138,7 @@ public final class PaddedUIView: UIView {
                 .storing(in: &constraintBottom)
         ])
     }
-    
+
     // MARK: Configuration
     /// Sets margins.
     public func setMargins(
@@ -152,7 +152,7 @@ public final class PaddedUIView: UIView {
         marginTop = top
         marginBottom = bottom
     }
-    
+
     /// Sets horizontal and vertical margins.
     public func setMargins(
         horizontal: CGFloat,
@@ -163,7 +163,7 @@ public final class PaddedUIView: UIView {
         marginTop = vertical
         marginBottom = vertical
     }
-    
+
     /// Sets margin.
     public func setMargins(
         margin: CGFloat
@@ -173,7 +173,7 @@ public final class PaddedUIView: UIView {
         marginTop = margin
         marginBottom = margin
     }
-    
+
     /// Sets margins from `UIEdgeInsets`.
     public func setMargins(
         edgeInsets: UIEdgeInsets

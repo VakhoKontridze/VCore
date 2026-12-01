@@ -16,11 +16,11 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 {
     // MARK: Properties
     private let lock: OSAllocatedUnfairLock<State> = .init(initialState: State())
-    
+
     // MARK: Initializers
     /// Initializes `KeyedManagedTask`.
     public init() {}
-    
+
     // MARK: API
     /// Keys with an in-flight operation.
     public var keys: [Key] {
@@ -39,7 +39,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
             if let existingTask: TaskType = entry.task {
                 entry.waiterCount += 1
                 state.entries[key] = entry
-                
+
                 return (entry.sessionID, existingTask)
 
             } else {
@@ -47,7 +47,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
                 let sessionID: Int = state.sessionID
 
                 entry.sessionID = sessionID
-                
+
                 entry.waiterCount = 1
 
                 let task: TaskType = .init {
@@ -101,7 +101,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
             }
         )
     }
-    
+
     /// Resets operation for the given key.
     ///
     /// If `cancelForAllWaiters` is `true`, operation will be cancelled regardless of how many callers are waiting.
@@ -152,7 +152,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
             task.cancel()
         }
     }
-    
+
     // MARK: Types
     private typealias TaskType = Task<Success, any Error>
 

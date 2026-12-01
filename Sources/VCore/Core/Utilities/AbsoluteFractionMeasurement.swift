@@ -15,7 +15,7 @@ nonisolated public enum AbsoluteFractionMeasurement: Equatable, Hashable, Sendab
 
     /// Fraction measurement.
     case fraction(CGFloat)
-    
+
     // MARK: Initializers
     /// Initializes `AbsoluteFractionMeasurement` with `0` value.
     public static var zero: Self {
@@ -44,7 +44,7 @@ nonisolated public enum AbsoluteFractionMeasurement: Equatable, Hashable, Sendab
             } else {
                 value / dimension
             }
-        
+
         case .fraction(let value):
             value
         }

@@ -25,14 +25,14 @@ nonisolated struct StringKeepingCharacterSetTests {
             #expect(string == "0123456789")
         }
     }
-    
+
     @Test
     func testKeepingCharacterSets() {
         #expect(
             "+0123456789A".keeping(only: [.decimalDigits, .symbols]) ==
             "+0123456789"
         )
-        
+
         do {
             var string: String = "+0123456789A"
             string.keep(only: [.decimalDigits, .symbols])

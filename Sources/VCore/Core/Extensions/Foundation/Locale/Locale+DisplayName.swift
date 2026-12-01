@@ -18,11 +18,11 @@ nonisolated extension Locale {
         else {
             return nil
         }
-        
+
         return NSLocale(localeIdentifier: currentLocaleID)
             .displayName(forKey: key, value: identifier)
     }
-    
+
     /// Returns the display name for `identifier` in native localization.
     ///
     ///     Locale(identifier: "es").displayNameNative // "Español"

@@ -17,12 +17,12 @@ nonisolated struct CGSizeWithReversedDimensionsTests {
             CGSize(width: 3, height: 4).withReversedDimensions(false) ==
             CGSize(width: 3, height: 4)
         )
-        
+
         #expect(
             CGSize(width: 3, height: 4).withReversedDimensions(true) ==
             CGSize(width: 4, height: 3)
         )
-        
+
         #expect(
             CGSize(width: 3, height: 4).withReversedDimensions() ==
             CGSize(width: 4, height: 3)

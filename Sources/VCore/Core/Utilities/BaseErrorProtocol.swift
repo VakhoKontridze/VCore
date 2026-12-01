@@ -33,10 +33,10 @@ public import Foundation
 nonisolated public protocol BaseErrorProtocol: Error, LocalizedError, CustomNSError, Equatable {
     /// Error domain.
     static var domain: String { get }
-    
+
     /// Error code.
     var code: Int { get }
-    
+
     /// Error description.
     var description: String { get }
 }
@@ -48,11 +48,11 @@ nonisolated extension BaseErrorProtocol {
     public var recoverySuggestion: String? { nil }
     public var helpAnchor: String? { nil }
     public var localizedDescription: String { description }
-    
+
     // NSError & CustomNSError
     public static var errorDomain: String { domain }
     public var errorCode: Int { code }
-    
+
     // Equatable
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.code == rhs.code

@@ -44,16 +44,16 @@ nonisolated public protocol ImageRepository: AnyObject, Sendable {
     // MARK: Properties
     /// Image fetch worker.
     var imageFetchWorker: any ImageRepositoryFetchWorker { get }
-    
+
     /// Image memory cache.
     var imageMemoryCache: any ImageMemoryCache { get }
-    
+
     /// Image disk cache.
     var imageDiskCache: any ImageDiskCache { get }
-    
+
     /// Image progress memory cache.
     var imageProgressMemoryCache: any ImageProgressMemoryCache { get }
-    
+
     // MARK: Operations
     /// Fetches original image.
     func fetchOriginalImage(
@@ -62,7 +62,7 @@ nonisolated public protocol ImageRepository: AnyObject, Sendable {
         cacheStorage: ImageRepositoryCacheStorage,
         progressCacheStorage: ImageRepositoryProgressCacheStorage?
     ) async throws -> PlatformImage
-    
+
     /// Fetches resized image.
     func fetchResizedImage(
         parameter: ImageRepositoryParameter,
@@ -78,14 +78,14 @@ nonisolated public protocol ImageRepository: AnyObject, Sendable {
 nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
     // MARK: Properties
     let storage: Storage
-    
+
     // MARK: Initializers
     private init(
         _ storage: Storage
     ) {
         self.storage = storage
     }
-    
+
     /// Image
     public static func image(
         image: PlatformImage
@@ -96,7 +96,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
             )
         )
     }
-    
+
     /// Data.
     public static func data(
         data: Data
@@ -107,7 +107,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
             )
         )
     }
-    
+
     /// Asset from `Bundle`.
     public static func asset(
         name: String,
@@ -120,7 +120,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
             )
         )
     }
-    
+
     /// Local image.
     public static func local(
         url: URL
@@ -131,7 +131,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
             )
         )
     }
-    
+
     /// Remote image.
     public static func remote(
         url: URL
@@ -142,7 +142,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
             )
         )
     }
-    
+
 #if !os(watchOS)
     /// `Photos` asset.
     public static func photo(
@@ -155,7 +155,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
         )
     }
 #endif
-    
+
 #if !os(tvOS) && !os(watchOS)
     /// `Photos` item.
     public static func photo(
@@ -168,7 +168,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
         )
     }
 #endif
-    
+
 #if !os(watchOS)
     /// `Photos` asset identifier.
     public static func photo(
@@ -181,14 +181,14 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
         )
     }
 #endif
-    
+
     // MARK: Properties
     /// Cost of caching image.
     public var cacheCost: Int {
         switch storage {
         case .image(let image):
             return image.cacheCost
-        
+
         case .data(let data):
             // Attempts a cheap header parse to get dimensions without full decode
             if
@@ -202,25 +202,25 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
                     height *
                     4
             }
-            
+
             return data.count
-            
+
         case .asset:
             // Named assets are bundled resources.
             // They don't have a meaningful byte cost until decoded.
             // And `CGFloat` pixel dimensions aren't available without loading.
             return 0
-        
+
         case .local(let url):
             let resourceValues: URLResourceValues? = try? url.resourceValues(forKeys: [.fileSizeKey])
             let fileSize: Int? = resourceValues?.fileSize
-            
+
             return fileSize ?? 0
-        
+
         case .remote:
             // No way to know
             return 0
-        
+
 #if !os(watchOS)
         case .photo_Asset(let asset):
             return Int(
@@ -229,13 +229,13 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
                 4
             )
 #endif
-            
+
 #if !os(tvOS) && !os(watchOS)
         case .photo_Item:
             // No way to know
             return 0
 #endif
-            
+
 #if !os(watchOS)
         case .photo_AssetIdentifier:
             // No way to know
@@ -243,7 +243,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
 #endif
         }
     }
-    
+
     /// A stable, launch-invariant string that uniquely identifies this parameter for use as a disk cache key component.
     ///
     /// Unlike `Hasher`, this value is consistent across app launches and is
@@ -258,21 +258,21 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
             let hex: String = data.withUnsafeBytes { bytes -> String in
                 var hasher: SHA256 = .init()
                 hasher.update(bufferPointer: bytes)
-                
+
                 return hasher
                     .finalize()
                     .map { String(format: "%02x", $0) }
                     .joined()
             }
-            
+
             return "data_\(hex)"
-            
+
         case .asset(let name, let bundle):
             let bundleID: String =
                 bundle?.bundleIdentifier ??
                 Bundle.main.bundleIdentifier ??
                 "main"
-            
+
             return "asset_\(bundleID)_\(name)"
 
         case .local(let url):
@@ -288,7 +288,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
         case .photo_Asset(let asset):
             return "photo_asset_\(asset.localIdentifier)"
 #endif
-            
+
 #if !os(tvOS) && !os(watchOS)
         case .photo_Item(let item):
             guard
@@ -296,17 +296,17 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
             else {
                 return nil
             }
-            
+
             return "photo_item_\(itemIdentifier)"
 #endif
-            
+
 #if !os(watchOS)
         case .photo_AssetIdentifier(let identifier):
             return "photo_assetid_\(identifier)"
 #endif
         }
     }
-    
+
     // MARK: Types
     nonisolated enum Storage: Hashable {
         case image(image: PlatformImage)
@@ -331,13 +331,13 @@ nonisolated public enum ImageRepositoryCachePolicy: Sendable {
     // MARK: Cases
     /// Reads image from cache, or fetches it.
     case useCache
-    
+
     /// Always fetches image, bypassing the cache.
     case reloadIgnoringCache
-    
+
     /// Always reads image from cache.
     case returnCacheDataDontLoad
-    
+
     // MARK: Properties
     var readsFromCache: Bool {
         switch self {
@@ -346,7 +346,7 @@ nonisolated public enum ImageRepositoryCachePolicy: Sendable {
         case .returnCacheDataDontLoad: true
         }
     }
-    
+
     var fetches: Bool {
         switch self {
         case .useCache: true
@@ -354,7 +354,7 @@ nonisolated public enum ImageRepositoryCachePolicy: Sendable {
         case .returnCacheDataDontLoad: false
         }
     }
-    
+
     // MARK: Initializers
     /// Default value.
     public static var `default`: Self { .useCache }
@@ -368,7 +368,7 @@ nonisolated public struct ImageRepositoryCacheStorage: Sendable {
         case memory
         case disk
     }
-    
+
     // MARK: Initializers
     /// Default value.
     public static var `default`: Self { .all }
@@ -379,7 +379,7 @@ nonisolated public enum ImageRepositoryProgressCacheStorage: Sendable {
     // MARK: Cases
     /// Memory.
     case memory
-    
+
     // MARK: Initializers
     /// Default value.
     public static var `default`: Self { .memory }
@@ -393,7 +393,7 @@ nonisolated public struct ImageRepositoryResizedImageVariantCachingPolicy: Senda
         case original
         case resized
     }
-    
+
     // MARK: Initializers
     /// Default value.
     public static var `default`: Self { .all }

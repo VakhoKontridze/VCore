@@ -12,10 +12,10 @@ nonisolated public struct ModalPresenterLink: Sendable {
     // MARK: Properties
     /// Root ID.
     public let rootID: String?
-    
+
     /// Link ID.
     public let linkID: String
-    
+
     // MARK: Initializers
     /// Initializes `ModalPresenterLink`.
     public init(

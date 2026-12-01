@@ -16,7 +16,7 @@ open class InnerShadowUIView: UIView {
     ///
     /// To change current appearance, use `configure(appearance:)` method.
     private(set) var appearance: InnerShadowUIViewAppearance
-    
+
     // MARK: Properties - Subviews
     /// Shape layer.
     open private(set) var shapeLayer: CAShapeLayer = {
@@ -25,7 +25,7 @@ open class InnerShadowUIView: UIView {
         shapeLayer.fillRule = .evenOdd
         return shapeLayer
     }()
-    
+
     // MARK: Initializers
     /// Initializes `InnerShadowUIView`.
     public init(
@@ -36,21 +36,21 @@ open class InnerShadowUIView: UIView {
         setUp()
         configure(appearance: appearance)
     }
-    
+
     @available(*, unavailable)
     public required init?(coder: NSCoder) {
         fatalError()
     }
-    
+
     // MARK: Lifecycle
     override open func layoutSubviews() {
         super.layoutSubviews()
-        
+
         shapeLayer.path = {
             let inset: CGFloat = -shapeLayer.shadowRadius * 2
-            
+
             let path: CGMutablePath = .init()
-            
+
             path.addRect(
                 bounds.insetBy(
                     dx: inset,
@@ -59,27 +59,27 @@ open class InnerShadowUIView: UIView {
             )
 
             path.addRect(bounds)
-            
+
             return path
         }()
     }
-    
+
     // MARK: Setup
     /// Sets up `InnerShadowUIView`.
     open func setUp() {
         layer.masksToBounds = true
         layer.addSublayer(shapeLayer)
     }
-    
+
     // MARK: Configuration - Appearance
     /// Configures `InnerShadowUIView` with `InnerShadowUIViewAppearance`.
     open func configure(appearance: InnerShadowUIViewAppearance) {
         self.appearance = appearance
-        
+
         shapeLayer.shadowColor = appearance.shadowColor.cgColor
         shapeLayer.shadowRadius = appearance.shadowRadius
         shapeLayer.shadowOffset = appearance.shadowOffset
-        
+
         setNeedsLayout()
     }
 }

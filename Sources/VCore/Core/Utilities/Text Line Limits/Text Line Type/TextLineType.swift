@@ -11,7 +11,7 @@ public import SwiftUI
 nonisolated public struct TextLineType: Equatable, Sendable {
     // MARK: Properties
     let storage: Storage
-    
+
     /// `TextAlignment`.
     public var textAlignment: TextAlignment? {
         switch storage {
@@ -19,7 +19,7 @@ nonisolated public struct TextLineType: Equatable, Sendable {
         case .multiLine(let alignment, _): alignment
         }
     }
-    
+
     /// `TextLineLimitType`.
     public var textLineLimitType: TextLineLimitType {
         switch storage {
@@ -27,19 +27,19 @@ nonisolated public struct TextLineType: Equatable, Sendable {
         case .multiLine(_, let textLineLimitType): textLineLimitType
         }
     }
-    
+
     // MARK: Initializers
     private init(
         _ storage: Storage
     ) {
         self.storage = storage
     }
-    
+
     /// Single-line.
     public static var singleLine: Self {
         .init(.singleLine)
     }
-    
+
     /// Multi-line.
     public static func multiLine(
         alignment: TextAlignment,
@@ -52,7 +52,7 @@ nonisolated public struct TextLineType: Equatable, Sendable {
             )
         )
     }
-    
+
     /// Multi-line.
     public static func multiLine(
         alignment: TextAlignment,

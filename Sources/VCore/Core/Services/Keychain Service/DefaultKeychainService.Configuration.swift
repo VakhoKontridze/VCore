@@ -31,13 +31,13 @@ nonisolated extension DefaultKeychainService {
         // MARK: Properties
         /// Get query.
         public var getQuery: GetQuery
-        
+
         /// Set query.
         public var setQuery: SetQuery
-        
+
         /// Delete query.
         public var deleteQuery: DeleteQuery
-        
+
         // MARK: Initializers
         /// Initializes `Configuration`.
         public init(
@@ -49,7 +49,7 @@ nonisolated extension DefaultKeychainService {
             self.setQuery = setQuery
             self.deleteQuery = deleteQuery
         }
-        
+
         /// Default value.
         public static var `default`: Self {
             .init(
@@ -67,7 +67,7 @@ nonisolated extension DefaultKeychainService {
             // MARK: Properties
             /// Query.
             public var query: [String: Any]
-            
+
             /// Default query.
             public static var defaultQuery: [String: Any] {
                 [
@@ -77,20 +77,20 @@ nonisolated extension DefaultKeychainService {
                     kSecMatchLimit as String: kSecMatchLimitOne
                 ]
             }
-            
+
             // MARK: Initializers
             /// Initializes `GetQuery` with query.
             public init(query: [String: Any]) {
                 self.query = query
             }
-            
+
             /// Default value.
             public static var `default`: Self {
                 .init(
                     query: defaultQuery
                 )
             }
-            
+
             // MARK: Building
             /// Builds query with key.
             public func build(key: String) -> [String: Any] {
@@ -107,7 +107,7 @@ nonisolated extension DefaultKeychainService {
             // MARK: Properties
             /// Query.
             public var query: [String: Any]
-            
+
             /// Default query.
             public static var defaultQuery: [String: Any] {
                 [
@@ -115,20 +115,20 @@ nonisolated extension DefaultKeychainService {
                     kSecAttrSynchronizable as String: kCFBooleanTrue as Any
                 ]
             }
-            
+
             // MARK: Initializers
             /// Initializes `SetQuery` with query.
             public init(query: [String: Any]) {
                 self.query = query
             }
-            
+
             /// Default value.
             public static var `default`: Self {
                 .init(
                     query: defaultQuery
                 )
             }
-            
+
             // MARK: Building
             /// Builds query with key and data.
             public func build(key: String, value: Data) -> [String: Any] {
@@ -146,7 +146,7 @@ nonisolated extension DefaultKeychainService {
             // MARK: Properties
             /// Query.
             public var query: [String: Any]
-            
+
             /// Default query.
             public static var defaultQuery: [String: Any] {
                 [
@@ -154,20 +154,20 @@ nonisolated extension DefaultKeychainService {
                     kSecAttrSynchronizable as String: kCFBooleanTrue as Any
                 ]
             }
-            
+
             // MARK: Initializers
             /// Initializes `DeleteQuery` with query.
             public init(query: [String: Any]) {
                 self.query = query
             }
-            
+
             /// Default value.
             public static var `default`: Self {
                 .init(
                     query: defaultQuery
                 )
             }
-            
+
             // MARK: Building
             /// Builds query with key.
             public func build(key: String) -> [String: Any] {

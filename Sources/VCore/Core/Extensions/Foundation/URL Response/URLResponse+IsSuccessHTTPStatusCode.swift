@@ -22,7 +22,7 @@ nonisolated extension URLResponse {
         else {
             return false
         }
-        
+
         return true
     }
 }

@@ -24,11 +24,11 @@ nonisolated open class MockImageDiskCache: ImageDiskCache, @unchecked Sendable {
 #endif
         }()
     )
-    
+
     // MARK: Initializers
     /// Initializes `MockImageDiskCache`.
     public init() {}
-    
+
     // MARK: Operation - Get
     /// Gets original image.
     open func get(
@@ -36,39 +36,39 @@ nonisolated open class MockImageDiskCache: ImageDiskCache, @unchecked Sendable {
     ) -> PlatformImage? {
         image
     }
-    
+
     /// Gets resized image.
     open func get(
         key: ImageDiskCacheResizedKey
     ) -> PlatformImage? {
         image
     }
-    
+
     // MARK: Operation - Set
     /// Sets original image.
     open func set(
         key: ImageDiskCacheOriginalKey,
         image: PlatformImage
     ) {}
-    
+
     /// Sets resized image.
     open func set(
         key: ImageDiskCacheResizedKey,
         image: PlatformImage
     ) {}
-    
+
     // MARK: Operation - Delete
     /// Deletes original image.
     open func delete(
         key: ImageDiskCacheOriginalKey
     ) {}
-    
+
     /// Deletes resized image.
     open func delete(
         key: ImageDiskCacheResizedKey,
         deleteAllSizes: Bool
     ) {}
-    
+
     // MARK: Operation - Delete All
     /// Deletes all images.
     open func deleteAll(

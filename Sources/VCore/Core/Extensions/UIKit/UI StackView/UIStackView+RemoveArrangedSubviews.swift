@@ -17,7 +17,7 @@ extension UIStackView {
     public func removeArrangedSubviews() {
         arrangedSubviews.forEach { removeArrangedSubview($0) }
     }
-    
+
     /// Removes all `UIView`s from arranged subviews and from superview.
     ///
     ///     stackView.removeArrangedSubviewsFromSuperview()

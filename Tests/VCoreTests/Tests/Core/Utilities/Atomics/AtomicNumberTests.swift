@@ -15,10 +15,10 @@ nonisolated struct AtomicNumberTests {
     @Test
     func testGet() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
-        
+
         let number1: Int = await atomicNumber.get()
         #expect(number1 == 10)
-        
+
         let number2: Int = await atomicNumber.get()
         #expect(number2 == 10)
     }
@@ -26,9 +26,9 @@ nonisolated struct AtomicNumberTests {
     @Test
     func testSet() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
-        
+
         await atomicNumber.set(20)
-        
+
         let number: Int = await atomicNumber.get()
         #expect(number == 20)
     }
@@ -68,7 +68,7 @@ nonisolated struct AtomicNumberTests {
     @Test
     func testSetAndGet() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
-        
+
         let number: Int = await atomicNumber.setAndGet(20)
         #expect(number == 20)
     }
@@ -80,19 +80,19 @@ nonisolated struct AtomicNumberTests {
         let number: Int = await atomicNumber.addAndGet(10)
         #expect(number == 20)
     }
-    
+
     @Test
     func testIncrementAndGet() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
-        
+
         let number: Int = await atomicNumber.incrementAndGet()
         #expect(number == 11)
     }
-    
+
     @Test
     func testDecrementAndGet() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
-        
+
         let number: Int = await atomicNumber.decrementAndGet()
         #expect(number == 9)
     }

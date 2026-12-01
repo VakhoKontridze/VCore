@@ -14,13 +14,13 @@ public struct UIAlertParameters {
     // MARK: Properties
     /// Title.
     public var title: String?
-    
+
     /// Message.
     public var message: String?
-    
+
     /// Buttons.
     public var buttons: () -> [any UIAlertButtonProtocol]
-    
+
     // MARK: Initializers
     /// Initializes `UIAlertParameters`.
     public init(
@@ -32,7 +32,7 @@ public struct UIAlertParameters {
         self.message = message
         self.buttons = buttons
     }
-    
+
     /// Initializes `UIAlertParameters` with action.
     public init(
         title: String?,
@@ -51,7 +51,7 @@ public struct UIAlertParameters {
             }
         )
     }
-    
+
     /// Initializes `UIAlertParameters` with error and action.
     public init(
         error: any Error,
@@ -79,7 +79,7 @@ extension UIAlertController {
             message: parameters.message,
             preferredStyle: .alert
         )
-        
+
         parameters.buttons().forEach { addAction($0.makeBody()) }
     }
 }

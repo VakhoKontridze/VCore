@@ -50,7 +50,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
 {
     // MARK: Properties - Appearance
     private let appearance: PlainDisclosureGroupAppearance
-    
+
     @State private var labelHeight: CGFloat = 0
 
     private var nativeLabelHeight: CGFloat {
@@ -63,7 +63,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
     private var nativeLabelMaskHeight: CGFloat {
         nativeLabelHeight + appearance.systemDisclosureGroupPadding
     }
-    
+
     // MARK: Properties - State
     @State private var _isExpanded_internal: Bool
     @Binding private var _isExpanded_external: Bool
@@ -84,7 +84,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
             }
         )
     }
-    
+
     // MARK: Properties - Label and Content
     private let label: () -> Label
     private let content: () -> Content
@@ -103,7 +103,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
         self.label = label
         self.content = content
     }
-    
+
     /// Initializes `PlainDisclosureGroup` with active state, label, and content.
     public init(
         appearance: PlainDisclosureGroupAppearance = .init(),
@@ -118,7 +118,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
         self.label = label
         self.content = content
     }
-    
+
     // MARK: Body
     public var body: some View {
         ZStack(alignment: .top) {
@@ -132,12 +132,12 @@ public struct PlainDisclosureGroup<Label, Content>: View
             )
             .mask { nativeLabelViewMask }
             .animation(appearance.expandCollapseAnimation, value: isExpanded.wrappedValue)
-            
+
             labelView
         }
         .background(appearance.backgroundColor)
     }
-    
+
     private var labelView: some View {
         label()
             .frame(maxWidth: .infinity)
@@ -162,13 +162,13 @@ public struct PlainDisclosureGroup<Label, Content>: View
             isExpanded.wrappedValue = newValue
         }
     }
-    
+
     private func expandCollapseFromLabelTap() {
         withAnimation(appearance.expandCollapseAnimation) {
             isExpanded.wrappedValue.toggle()
         }
     }
-    
+
     // MARK: Types
     nonisolated private enum StateManagement {
         case `internal`
@@ -182,7 +182,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
 
 #Preview {
     @Previewable @State var isExpanded: Bool = true
-    
+
     let backgroundView: some View = {
 #if os(iOS)
         Color(uiColor: UIColor.secondarySystemBackground)

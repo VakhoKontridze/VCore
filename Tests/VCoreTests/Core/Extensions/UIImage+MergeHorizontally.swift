@@ -19,7 +19,7 @@ extension UIImage {
         )
 
         let renderer: UIGraphicsImageRenderer = .init(size: newSize)
-        
+
         return renderer.image { _ in
             lhs.draw(
                 in: CGRect(

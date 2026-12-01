@@ -24,7 +24,7 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
     public init(value: Number = .zero) { // `zero` used instead of `0` to avoid automatically inferring `Int`
         self.value = value
     }
-    
+
     // MARK: Accessors
     /// Gets current value.
     public func get() -> Number {
@@ -36,7 +36,7 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
     public func modify(_ modify: (Number) -> Number) {
         value = modify(value)
     }
-    
+
     /// Sets current value to a given value.
     public func set(_ newValue: Number) {
         modify { _ in newValue }
@@ -101,12 +101,12 @@ public actor AtomicNumber<Number> where Number: SignedNumeric {
     public func getAndAdd(_ valueToAdd: Number) -> Number {
         getAndModify { $0 + valueToAdd }
     }
-    
+
     /// Returns current value, and adds `1` to it.
     public func getAndIncrement() -> Number {
         getAndAdd(1)
     }
-    
+
     /// Returns current value, and adds `-1` to it.
     public func getAndDecrement() -> Number {
         getAndAdd(-1)

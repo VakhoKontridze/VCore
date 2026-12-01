@@ -59,7 +59,7 @@ extension View {
             content: content
         )
     }
-    
+
     /// Caches and uses last non-`nil` item when composing content.
     ///
     /// Used for `ModalPresenter` API.
@@ -111,7 +111,7 @@ extension View {
             content: content
         )
     }
-    
+
     /// Caches and uses last non-`nil` item when composing content.
     ///
     /// For additional info, refer to `View.withLastNonNil(_:content)` method.
@@ -141,11 +141,11 @@ private struct LastNonNilCachingView<Item, Key, Root, Content>: View
     // MARK: Properties
     private let key: Key
     private let item: Item?
-    
+
     @State private var lastNonNilItem: Item?
-    
+
     private let root: Root
-    
+
     private let content: (Root, Item?) -> Content
 
     // MARK: Initializers
@@ -156,10 +156,10 @@ private struct LastNonNilCachingView<Item, Key, Root, Content>: View
         @ViewBuilder content: @escaping (Root, Item?) -> Content
     ) {
         self.key = key
-        
+
         self.item = item
         self._lastNonNilItem = State(initialValue: item)
-        
+
         self.root = root
         self.content = content
     }

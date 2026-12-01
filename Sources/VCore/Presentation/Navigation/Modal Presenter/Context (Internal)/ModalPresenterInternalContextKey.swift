@@ -10,7 +10,7 @@ import Foundation
 nonisolated struct ModalPresenterInternalContextKey {
     // MARK: Properties
     let value: String
-    
+
     // MARK: Initializers
     private init(
         rootID: String?
@@ -23,13 +23,13 @@ nonisolated struct ModalPresenterInternalContextKey {
             }
         }()
     }
-    
+
     init(root: ModalPresenterRoot) {
         self.init(
             rootID: root.rootID
         )
     }
-    
+
     init(link: ModalPresenterLink) {
         self.init(
             rootID: link.rootID

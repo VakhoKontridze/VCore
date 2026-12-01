@@ -32,7 +32,7 @@ nonisolated private struct StableRefreshableRefreshToken {
     // MARK: Properties
     let id: UUID
     let continuation: CheckedContinuation<Void, Never>
-    
+
     // MARK: Initializers
     init(
         continuation: CheckedContinuation<Void, Never>
@@ -45,9 +45,9 @@ nonisolated private struct StableRefreshableRefreshToken {
 private struct StableRefreshableModifier: ViewModifier {
     // MARK: Properties
     @State private var token: StableRefreshableRefreshToken?
-    
+
     private let action: () async -> Void
-    
+
     // MARK: Initializers
     init(
         action: @escaping () async -> Void
@@ -67,7 +67,7 @@ private struct StableRefreshableModifier: ViewModifier {
             }
             .task(id: token?.id) {
                 guard let token else { return }
-                
+
                 await action()
                 token.continuation.resume()
                 self.token = nil

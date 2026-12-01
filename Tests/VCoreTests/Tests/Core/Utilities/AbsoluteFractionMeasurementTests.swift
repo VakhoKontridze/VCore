@@ -15,7 +15,7 @@ nonisolated struct AbsoluteFractionMeasurementTests {
     func testConvertAbsoluteToFraction() {
         #expect(AbsoluteFractionMeasurement.absolute(300).toFraction(dimension: 600) == 0.5)
     }
-    
+
     @Test
     func testConvertFractionToAbsolute() {
         #expect(AbsoluteFractionMeasurement.fraction(0.5).toAbsolute(dimension: 600) == 300)

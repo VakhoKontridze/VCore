@@ -16,14 +16,14 @@ nonisolated extension Array where Element: Equatable {
     ///
     public func removingDuplicates() -> Self {
         var result: Self = []
-        
+
         for element in self where !result.contains(element) {
             result.append(element)
         }
-        
+
         return result
     }
-    
+
     /// Removes duplicates from sequence and keep unique elements, in the
     /// order of the first occurrence of each unique element.
     ///
@@ -44,7 +44,7 @@ nonisolated extension Array where Element: Hashable {
     ///
     public func removingDuplicates() -> Self {
         var encountered: Set<Element> = []
-        
+
         return filter { encountered.insert($0).inserted }
     }
 

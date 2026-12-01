@@ -30,7 +30,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
             )
         )
     }
-    
+
     @Test
     func testIsLess() {
         #expect(
@@ -40,7 +40,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
                 by: \.a, \.b, \.c
             )
         )
-        
+
         #expect(
             !isLess(
                 Object(),
@@ -49,7 +49,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
             )
         )
     }
-    
+
     @Test
     func testIsLessThanOrEqual() {
         #expect(
@@ -59,7 +59,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
                 by: \.a, \.b, \.c
             )
         )
-        
+
         #expect(
             isLessThanOrEqual(
                 Object(),
@@ -67,7 +67,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
                 by: \.a, \.b, \.c
             )
         )
-        
+
         #expect(
             !isLessThanOrEqual(
                 Object(),
@@ -76,7 +76,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
             )
         )
     }
-    
+
     @Test
     func testIsGreater() {
         #expect(
@@ -95,7 +95,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
             )
         )
     }
-    
+
     @Test
     func testIsGreaterThanOrEqual() {
         #expect(
@@ -105,7 +105,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
                 by: \.a, \.b, \.c
             )
         )
-        
+
         #expect(
             isGreaterThanOrEqual(
                 Object(),
@@ -113,7 +113,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
                 by: \.a, \.b, \.c
             )
         )
-        
+
         #expect(
             !isGreaterThanOrEqual(
                 Object(),
@@ -122,7 +122,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
             )
         )
     }
-    
+
     // MARK: Types
     nonisolated private struct Object {
         var a: Int = 0

@@ -21,7 +21,7 @@ nonisolated struct UIImageCompressedTests {
                 color: UIColor.red
             )
         )
-        
+
         let imageData: Data = try #require(
             image.jpegData(compressionQuality: 1)
         )

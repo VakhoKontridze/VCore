@@ -17,7 +17,7 @@ nonisolated extension String {
     public func removing(_ characterSet: CharacterSet) -> String {
         _removing(characterSet)
     }
-    
+
     /// Filters out `CharacterSet` that don't match the criteria.
     ///
     ///     var phoneNumber: String = "+0123456789"
@@ -37,7 +37,7 @@ nonisolated extension String {
     public func removing(_ characterSets: [CharacterSet]) -> String {
         removing(characterSets.unified)
     }
-    
+
     /// Filters out `CharacterSet` that don't match the criteria.
     ///
     ///     var phoneNumber: String = "+0123456789A"

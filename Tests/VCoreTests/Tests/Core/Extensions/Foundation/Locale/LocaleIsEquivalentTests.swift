@@ -23,10 +23,10 @@ nonisolated struct LocaleIsEquivalentTests {
     func testIsSameLocaleLanguageCode() {
         let lhs: Locale = .init(identifier: "en")
         let rhs: Locale = .init(identifier: "es")
-        
+
         #expect(!lhs.isEquivalent(to: rhs))
     }
-    
+
     @Test
     func testIsSameLocaleRegionIdentifier() {
         do {
@@ -35,7 +35,7 @@ nonisolated struct LocaleIsEquivalentTests {
 
             #expect(!lhs.isEquivalent(to: rhs))
         }
-        
+
         do {
             if let regionIdentifier {
                 let lhs: Locale = .init(identifier: "en")
@@ -45,7 +45,7 @@ nonisolated struct LocaleIsEquivalentTests {
             }
         }
     }
-    
+
     @Test
     func testIsSameLocaleLanguageScriptIdentifier() {
         do {
@@ -54,7 +54,7 @@ nonisolated struct LocaleIsEquivalentTests {
 
             #expect(!lhs.isEquivalent(to: rhs))
         }
-        
+
         do {
             if let languageScriptIdentifier {
                 let lhs: Locale = .init(identifier: "zh_Hans")

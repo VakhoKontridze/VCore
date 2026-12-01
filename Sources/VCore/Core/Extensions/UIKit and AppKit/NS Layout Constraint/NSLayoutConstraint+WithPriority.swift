@@ -25,7 +25,7 @@ extension NSLayoutConstraint {
         return self
     }
 #endif
-    
+
 #if canImport(AppKit) && !targetEnvironment(macCatalyst)
     /// Modifies and returns constraint with a given priority.
     ///
@@ -38,7 +38,7 @@ extension NSLayoutConstraint {
         return self
     }
 #endif
-    
+
     /// Modifies and returns constraint with a given priority value.
     ///
     ///     NSLayoutConstraint.activate([
@@ -51,7 +51,7 @@ extension NSLayoutConstraint {
 #elseif canImport(AppKit)
         self.priority = value.map { Priority(Float($0)) } ?? .required
 #endif
-        
+
         return self
     }
 }

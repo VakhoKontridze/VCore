@@ -18,7 +18,7 @@ import XCTest
 nonisolated final class CaseNameGenerationMacroTests: XCTestCase {
     // MARK: Properties
     private let macros: [String: any Macro.Type] = ["CaseNameGeneration": CaseNameGenerationMacro.self]
-    
+
     // MARK: Tests
     func testSimpleDeclaration() {
         assertMacroExpansion(
@@ -57,7 +57,7 @@ nonisolated final class CaseNameGenerationMacroTests: XCTestCase {
             macros: macros
         )
     }
-    
+
     func testAssociatedValues() {
         assertMacroExpansion(
             """
@@ -95,7 +95,7 @@ nonisolated final class CaseNameGenerationMacroTests: XCTestCase {
             macros: macros
         )
     }
-    
+
     func testEmptyEnum() {
         assertMacroExpansion(
             """
@@ -113,7 +113,7 @@ nonisolated final class CaseNameGenerationMacroTests: XCTestCase {
             macros: macros
         )
     }
-    
+
     func testAccessLevelModifierParameter() {
         assertMacroExpansion(
             """
@@ -151,7 +151,7 @@ nonisolated final class CaseNameGenerationMacroTests: XCTestCase {
             macros: macros
         )
     }
-    
+
     func testRawTypeParameter() {
         assertMacroExpansion(
             """
@@ -314,7 +314,7 @@ nonisolated final class CaseNameGenerationMacroTests: XCTestCase {
             macros: macros
         )
     }
-    
+
     func testSameLineCases() {
         assertMacroExpansion(
             """
@@ -355,7 +355,7 @@ nonisolated final class CaseNameGenerationMacroTests: XCTestCase {
             macros: macros
         )
     }
-    
+
     func testNonEnum() {
         assertMacroExpansion(
             """

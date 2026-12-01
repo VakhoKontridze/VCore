@@ -31,7 +31,7 @@ nonisolated extension StringProtocol {
     public func contains(any characterSets: [CharacterSet]) -> Bool {
         contains(characterSets.unified)
     }
-    
+
     /// Returns `Bool` indicating if `String` contains a `Character` from all given `CharacterSet`s.
     ///
     ///     let phoneNumber: String = "+0123456789"
@@ -43,7 +43,7 @@ nonisolated extension StringProtocol {
                 return false
             }
         }
-        
+
         return true
     }
 }

@@ -23,7 +23,7 @@ nonisolated extension UIImage {
             z: ciImage.extent.size.width,
             w: ciImage.extent.size.height
         )
-        
+
         guard
             let filter: CIFilter = .init(
                 name: "CIAreaAverage",
@@ -36,9 +36,9 @@ nonisolated extension UIImage {
         else {
             return nil
         }
-        
+
         var bitmap: [UInt8] = .init(repeating: 0, count: 4)
-        
+
         let context: CIContext = .init(
             options: [
                 .workingColorSpace: kCFNull as Any

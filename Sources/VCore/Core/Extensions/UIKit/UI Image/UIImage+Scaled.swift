@@ -25,7 +25,7 @@ nonisolated extension UIImage {
             )
         )
     }
-    
+
     /// Scales `UIImage` to specified height.
     ///
     ///     let image: UIImage = .init(named: "Image")!
@@ -41,15 +41,15 @@ nonisolated extension UIImage {
             )
         )
     }
-    
+
     private func scaled(
         toSize newSize: CGSize
     ) -> UIImage? {
 #if os(watchOS)
-        
+
         UIGraphicsBeginImageContextWithOptions(newSize, false, 1)
         defer { UIGraphicsEndImageContext() }
-        
+
         draw(
             in: CGRect(
                 origin: .zero,
@@ -58,17 +58,17 @@ nonisolated extension UIImage {
         )
 
         return UIGraphicsGetImageFromCurrentImageContext()
-        
+
 #else
-        
+
         let format: UIGraphicsImageRendererFormat = .init()
         format.scale = 1
-        
+
         let renderer: UIGraphicsImageRenderer = .init(
             size: newSize,
             format: format
         )
-        
+
         return renderer.image { _ in
             draw(
                 in: CGRect(
@@ -77,7 +77,7 @@ nonisolated extension UIImage {
                 )
             )
         }
-        
+
 #endif
     }
 }
@@ -94,7 +94,7 @@ nonisolated extension UIImage {
         guard size.width > newWidth else { return self }
         return scaled(toWidth: newWidth)
     }
-    
+
     /// Returns `UIImage` scaled down to specified height, if new height is smaller.
     ///
     ///     let image: UIImage = .init(named: "Image")!
@@ -106,7 +106,7 @@ nonisolated extension UIImage {
         guard size.height > newHeight else { return self }
         return scaled(toHeight: newHeight)
     }
-    
+
     /// Returns `UIImage` scaled down, by scaling smaller side to specified dimension.
     ///
     ///     let image: UIImage = .init(named: "Image")!
@@ -121,7 +121,7 @@ nonisolated extension UIImage {
             scaledDown(toWidth: newDimension)
         }
     }
-    
+
     /// Returns `UIImage` scaled down, by scaling larger side to specified dimension.
     ///
     ///     let image: UIImage = .init(named: "Image")!

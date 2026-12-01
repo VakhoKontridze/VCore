@@ -34,7 +34,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         } catch {
             return []
         }
-        
+
         let isNonIsolated: Bool = isNonIsolated(
             declaration: declaration
         )
@@ -51,9 +51,9 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
                 else {
                     continue
                 }
-                    
+
                 properties.append(property)
-                
+
             } catch {
                 return []
             }
@@ -105,7 +105,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
 
         return value
     }
-    
+
     private static func isNonIsolated(
         declaration: some DeclGroupSyntax
     ) -> Bool {
@@ -211,7 +211,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         properties: [PropertyData]
     ) -> [DeclSyntax] {
         var result: [DeclSyntax] = []
-        
+
         let prefix: String = "\(accessLevelModifier)\(isNonIsolated ? " nonisolated" : "") "
 
         do {
@@ -237,7 +237,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
 
         return result
     }
-    
+
     // MARK: Types
     nonisolated private struct PropertyData {
         let name: String

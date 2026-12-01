@@ -17,7 +17,7 @@ nonisolated extension Calendar {
     public func numberOfDaysInMonth(date: Date) -> Int? {
         range(of: .day, in: .month, for: date)?.count
     }
-    
+
     /// Returns number of days in a month for the given date.
     ///
     ///     let year: Int = 1970

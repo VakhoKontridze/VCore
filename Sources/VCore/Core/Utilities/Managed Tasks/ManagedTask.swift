@@ -14,11 +14,11 @@ nonisolated public final class ManagedTask<Success>: Sendable
 {
     // MARK: Properties
     private let lock: OSAllocatedUnfairLock<State> = .init(initialState: State())
-    
+
     // MARK: Initializers
     /// Initializes `ManagedTask`.
     public init() {}
-    
+
     // MARK: API
     /// Runs the operation, or joins an existing in-flight operation if one exists.
     /// If the caller is cancelled, it detaches without affecting other waiters.
@@ -28,13 +28,13 @@ nonisolated public final class ManagedTask<Success>: Sendable
         let (sessionID, task): (Int, TaskType) = lock.withLock { state in
             if let existingTask: TaskType = state.task {
                 state.waiterCount += 1
-                
+
                 return (state.sessionID, existingTask)
 
             } else {
                 state.sessionID += 1
                 let sessionID: Int = state.sessionID
-                
+
                 state.waiterCount = 1
 
                 let task: TaskType = .init {
@@ -49,7 +49,7 @@ nonisolated public final class ManagedTask<Success>: Sendable
                     return try await operation()
                 }
                 state.task = task
-                
+
                 return (sessionID, task)
             }
         }
@@ -71,14 +71,14 @@ nonisolated public final class ManagedTask<Success>: Sendable
             onCancel: {
                 let taskToCancel: TaskType? = lock.withLock { state in
                     guard sessionID == state.sessionID else { return nil }
-                    
+
                     state.waiterCount = max(0, state.waiterCount - 1)
                     guard state.waiterCount == 0 else { return nil }
 
                     let task: TaskType? = state.task
                     state.sessionID += 1
                     state.task = nil
-                    
+
                     return task
                 }
 
@@ -86,7 +86,7 @@ nonisolated public final class ManagedTask<Success>: Sendable
             }
         )
     }
-    
+
     /// Resets operation.
     ///
     /// If `cancelForAllWaiters` is `true`, operation will be cancelled regardless of how many callers are waiting.
@@ -98,21 +98,21 @@ nonisolated public final class ManagedTask<Success>: Sendable
             if !cancelForAllWaiters {
                 guard state.waiterCount <= 1 else { return nil }
             }
-            
+
             let task: TaskType? = state.task
             state.sessionID += 1
             state.task = nil
             state.waiterCount = 0
-            
+
             return task
         }
-        
+
         taskToCancel?.cancel()
     }
-    
+
     // MARK: Types
     private typealias TaskType = Task<Success, any Error>
-    
+
     nonisolated private struct State {
         var sessionID: Int = 0
         var task: TaskType?

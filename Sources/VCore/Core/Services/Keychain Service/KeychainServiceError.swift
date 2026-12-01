@@ -14,7 +14,7 @@ nonisolated public struct KeychainServiceError: BaseErrorProtocol {
     public static let domain: String = "com.vakhtang-kontridze.vcore.keychain-service"
     public let code: Int
     public let description: String
-    
+
     // MARK: Initializers
     /// Indicates that get operation has failed.
     public static var failedToGet: Self {
@@ -23,7 +23,7 @@ nonisolated public struct KeychainServiceError: BaseErrorProtocol {
             description: "Data cannot be retrieved from 'Security' framework"
         )
     }
-    
+
     /// Indicates that set operation has failed.
     public static var failedToSet: Self {
         .init(
@@ -31,7 +31,7 @@ nonisolated public struct KeychainServiceError: BaseErrorProtocol {
             description: "Data cannot be set to 'Security' framework"
         )
     }
-    
+
     /// Indicates that delete operation has failed.
     public static var failedToDelete: Self {
         .init(

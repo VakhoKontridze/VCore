@@ -39,7 +39,7 @@ nonisolated extension NSImage {
             }
             context.interpolationQuality = .high
             context.draw(cgImage, in: frame)
-            
+
             return true
         }
 

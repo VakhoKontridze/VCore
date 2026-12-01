@@ -76,7 +76,7 @@ public final class LocalizationManager {
         }
         set {
             _ = Self.validateLocaleIsAdded(newValue)
-            
+
             _defaultLocale = newValue
         }
     }
@@ -111,7 +111,7 @@ public final class LocalizationManager {
             return Locale(identifier: identifier)
         }()
         self._defaultLocale = _defaultLocale
-        
+
         self._currentLocale = {
             if
                 let currentLocaleUserDefaults: Locale = Self.getCurrentLocaleFromUserDefaults(),
@@ -126,7 +126,7 @@ public final class LocalizationManager {
             }
         }()
     }
-    
+
     // MARK: User Defaults
     private static func getCurrentLocaleFromUserDefaults() -> Locale? {
         guard
@@ -140,7 +140,7 @@ public final class LocalizationManager {
 
         return locale
     }
-    
+
     private static func setCurrentLocaleToUserDefaults(
         _ locale: Locale
     ) {

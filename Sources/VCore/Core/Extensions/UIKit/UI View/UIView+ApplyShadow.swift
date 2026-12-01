@@ -28,7 +28,7 @@ extension UIView {
         layer.shadowRadius = radius
         layer.shadowOffset = offset
     }
-    
+
     /// Rounds corners and applies shadow to `UIView`.
     ///
     ///     view.roundCornersAndApplyShadow(

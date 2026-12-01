@@ -17,12 +17,12 @@ nonisolated struct CGPointWithReversedCoordinatesTests {
             CGPoint(x: 3, y: 4).withReversedCoordinates(false) ==
             CGPoint(x: 3, y: 4)
         )
-        
+
         #expect(
             CGPoint(x: 3, y: 4).withReversedCoordinates(true) ==
             CGPoint(x: 4, y: 3)
         )
-        
+
         #expect(
             CGPoint(x: 3, y: 4).withReversedCoordinates() ==
             CGPoint(x: 4, y: 3)

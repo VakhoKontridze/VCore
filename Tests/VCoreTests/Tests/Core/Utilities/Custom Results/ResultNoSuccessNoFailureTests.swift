@@ -14,7 +14,7 @@ nonisolated struct ResultNoSuccessNoFailureTests {
     // MARK: Properties
     private let resultS: ResultNoSuccessNoFailure = .success
     private let resultF: ResultNoSuccessNoFailure = .failure
-    
+
     // MARK: Tests
     @Test
     func testEquality() {
