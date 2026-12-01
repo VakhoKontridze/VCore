@@ -10,9 +10,9 @@ import SwiftUI
 
 final class ModalPresenterInternalContext {
     // MARK: Properties
-    let presentSubject: PassthroughSubject<PresentationData, Never> = .init()
-    let updateSubject: PassthroughSubject<UpdateData, Never> = .init()
-    let dismissSubject: PassthroughSubject<DismissData, Never> = .init()
+    let onPresentSubject: PassthroughSubject<PresentationData, Never> = .init()
+    let onUpdateSubject: PassthroughSubject<UpdateData, Never> = .init()
+    let onDismissSubject: PassthroughSubject<DismissData, Never> = .init()
 
     // MARK: Initializers
     init() {}

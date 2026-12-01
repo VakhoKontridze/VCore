@@ -77,6 +77,8 @@ Presentation
 Presentation - Modal Presenter
 
 - `Int` raw value is removed from `ModalPresenterRootAppearance.DimmingViewTapAction`
+- `ModalPresenterContext.onPresentPublisher`, `ModalPresenterContext.onDismissPublisher`, and `ModalPresenterContext.onDimmingViewTapActionPublisher` properties are added
+- `ModalPresenterContext.presentPublisher`, `ModalPresenterContext.dismissPublisher`, and `ModalPresenterContext.dimmingViewTapActionPublisher` are deprecated in favor of `ModalPresenterContext.onPresentPublisher`, `ModalPresenterContext.onDismissPublisher`, and `ModalPresenterContext.onDimmingViewTapActionPublisher`
 
 ### [9.2.0(119)](https://github.com/VakhoKontridze/VCore/releases/tag/9.2.0) — 2026 10 23
 

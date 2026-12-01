@@ -93,7 +93,7 @@ struct ModalPresenterRootModalView: View {
         }
         .onAppear { isFirst in
             if isFirst {
-                modal.context.presentSubject.send()
+                modal.context.onPresentSubject.send()
             }
         }
 

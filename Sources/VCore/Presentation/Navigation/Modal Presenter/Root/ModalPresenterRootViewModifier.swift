@@ -90,11 +90,11 @@ struct ModalPresenterRootViewModifier: ViewModifier {
 
             // --- Actions ---
             .onPlatformInterfaceOrientationChange { interfaceOrientation = $0 }
-            .onReceive(internalContext.presentSubject) { workManager.addWork(.present($0)) }
-            .onReceive(internalContext.updateSubject) { workManager.addWork(.update($0)) }
-            .onReceive(internalContext.dismissSubject) { workManager.addWork(.dismiss($0)) }
+            .onReceive(internalContext.onPresentSubject) { workManager.addWork(.present($0)) }
+            .onReceive(internalContext.onUpdateSubject) { workManager.addWork(.update($0)) }
+            .onReceive(internalContext.onDismissSubject) { workManager.addWork(.dismiss($0)) }
             .onChange(of: didReadEnvironment) { workManager.setIsEnabled($1) }
-            .onReceive(workManager.subject) { workType in
+            .onReceive(workManager.workSubject) { workType in
                 switch workType {
                 case .present(let data): onReceiveInternalPresentRequest(data)
                 case .update(let data): onReceiveInternalUpdateRequest(data)
@@ -186,7 +186,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
             .allowsHitTesting(appearance.dimmingViewTapAction.allowsHitTesting)
             .onTapGesture {
                 if appearance.dimmingViewTapAction.isSendActionToTopmostModal {
-                    modal.context.dimmingViewTapActionSubject.send()
+                    modal.context.onDimmingViewTapActionSubject.send()
                 }
             }
     }
@@ -240,7 +240,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
             return
         }
 
-        modal.context.dismissSubject.send /*completion: */{
+        modal.context.onDismissSubject.send /*completion: */{
             modals.removeAll { $0.id == dismissData.link.linkID }
 
             dismissData.completion()

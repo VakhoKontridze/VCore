@@ -18,7 +18,7 @@ final class ModalPresenterRootWorkManager {
     private var isEnabled: Bool = false
     private var isRunning: Bool = false
 
-    let subject: PassthroughSubject<Work, Never> = .init()
+    let workSubject: PassthroughSubject<Work, Never> = .init()
 
     // MARK: Initializers
     init() {}
@@ -46,7 +46,7 @@ final class ModalPresenterRootWorkManager {
 
         isRunning = true
         let work: Work = queue.removeFirst()
-        subject.send(work)
+        workSubject.send(work)
         isRunning = false
 
         executeWork()

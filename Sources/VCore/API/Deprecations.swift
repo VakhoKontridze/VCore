@@ -5,6 +5,7 @@
 //  Created by Vakhtang Kontridze on 10/9/21.
 //
 
+public import Combine
 import Foundation
 
 nonisolated extension CachedKeyedManagedTask {
@@ -43,4 +44,15 @@ nonisolated extension ImageProgressMemoryCache {
             cancelAll(type: type)
         }
     }
+}
+
+extension ModalPresenterContext {
+    @available(*, deprecated, renamed: "onPresentPublisher")
+    public var presentPublisher: AnyPublisher<Void, Never> { onPresentPublisher }
+
+    @available(*, deprecated, renamed: "onDismissPublisher")
+    public var dismissPublisher: AnyPublisher</*completion:*/() -> Void, Never> { onDismissPublisher }
+
+    @available(*, deprecated, renamed: "onDimmingViewTapActionPublisher")
+    public var dimmingViewTapActionPublisher: AnyPublisher<Void, Never> { onDimmingViewTapActionPublisher }
 }

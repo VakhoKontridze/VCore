@@ -38,26 +38,26 @@ public final class ModalPresenterContext {
     public internal(set) var keyboardAnimation: Animation?
 
     // MARK: Properties - Present
-    @ObservationIgnored let presentSubject: PassthroughSubject<Void, Never> = .init()
+    @ObservationIgnored let onPresentSubject: PassthroughSubject<Void, Never> = .init()
 
     /// `Publisher` that emits notification when modal should be internally presented.
-    @ObservationIgnored public var presentPublisher: AnyPublisher<Void, Never> { presentSubject.eraseToAnyPublisher() }
+    @ObservationIgnored public var onPresentPublisher: AnyPublisher<Void, Never> { onPresentSubject.eraseToAnyPublisher() }
 
     // MARK: Properties - Dismiss
-    @ObservationIgnored let dismissSubject: PassthroughSubject</*completion:*/() -> Void, Never> = .init()
+    @ObservationIgnored let onDismissSubject: PassthroughSubject</*completion:*/() -> Void, Never> = .init()
 
     /// `Publisher` that emits notification when modal should be internally dismissed.
     ///
     /// `Publisher` passes a completion block that must be called when animation finishes.
-    @ObservationIgnored public var dismissPublisher: AnyPublisher</*completion:*/() -> Void, Never> { dismissSubject.eraseToAnyPublisher() }
+    @ObservationIgnored public var onDismissPublisher: AnyPublisher</*completion:*/() -> Void, Never> { onDismissSubject.eraseToAnyPublisher() }
 
     // MARK: Properties - Dimming View Tap Action
-    @ObservationIgnored let dimmingViewTapActionSubject: PassthroughSubject<Void, Never> = .init()
+    @ObservationIgnored let onDimmingViewTapActionSubject: PassthroughSubject<Void, Never> = .init()
 
     /// `Publisher` that emits notification when dimming view is tapped.
     ///
     /// Will only be called if `ModalPresenterRootAppearance.dimmingViewTapAction` is set to `sendActionToTopmostModal`.
-    @ObservationIgnored public var dimmingViewTapActionPublisher: AnyPublisher<Void, Never> { dimmingViewTapActionSubject.eraseToAnyPublisher() }
+    @ObservationIgnored public var onDimmingViewTapActionPublisher: AnyPublisher<Void, Never> { onDimmingViewTapActionSubject.eraseToAnyPublisher() }
 
     // MARK: Initializers
     init(

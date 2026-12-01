@@ -76,7 +76,7 @@ struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalCon
 
     // MARK: Actions
     private func presentModal() {
-        internalContext.presentSubject.send(
+        internalContext.onPresentSubject.send(
             ModalPresenterInternalContext.PresentationData(
                 link: link,
                 appearance: appearance,
@@ -87,7 +87,7 @@ struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalCon
     }
 
     private func updateModal() {
-        internalContext.updateSubject.send(
+        internalContext.onUpdateSubject.send(
             ModalPresenterInternalContext.UpdateData(
                 link: link,
                 appearance: appearance,
@@ -97,7 +97,7 @@ struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalCon
     }
 
     private func dismissModal() {
-        internalContext.dismissSubject.send(
+        internalContext.onDismissSubject.send(
             ModalPresenterInternalContext.DismissData(
                 link: link,
                 completion: { onDismiss?() }
@@ -226,9 +226,9 @@ private struct Modal<Content>: View where Content: View {
 
         .offset(y: isPresentedInternally ? 0 : (modalPresenterContext.containerSize.height + dimension)/2)
 
-        .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
-        .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
-        .onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView)
+        .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
+        .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
+        .onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView)
     }
 
     private func onTapDimmingView() {

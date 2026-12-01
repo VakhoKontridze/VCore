@@ -83,9 +83,9 @@ extension View {
     ///
     ///             .offset(y: isPresentedInternally ? 0 : (modalPresenterContext.containerSize.height + 300)/2)
     ///
-    ///             .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
-    ///             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
-    ///             .onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView)
+    ///             .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
+    ///             .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
+    ///             .onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView)
     ///         }
     ///
     ///         private func onTapDimmingView() {
