@@ -27,6 +27,7 @@ nonisolated extension DefaultKeychainService {
     ///
     ///     let data: Data? = keychainService.get(key: "key")
     ///
+    @MemberwiseInitializable(comment: "/// Initializes `Configuration`.")
     nonisolated public struct Configuration {
         // MARK: Properties
         /// Get query.
@@ -39,17 +40,6 @@ nonisolated extension DefaultKeychainService {
         public var deleteQuery: DeleteQuery
 
         // MARK: Initializers
-        /// Initializes `Configuration`.
-        public init(
-            getQuery: GetQuery,
-            setQuery: SetQuery,
-            deleteQuery: DeleteQuery
-        ) {
-            self.getQuery = getQuery
-            self.setQuery = setQuery
-            self.deleteQuery = deleteQuery
-        }
-
         /// Default value.
         public static var `default`: Self {
             .init(getQuery: .default, setQuery: .default, deleteQuery: .default)
@@ -59,6 +49,7 @@ nonisolated extension DefaultKeychainService {
         /// Get query.
         ///
         /// Declared query shouldn't contain `kSecAttrAccount`, since it is passed in `build(key:)` method.
+        @MemberwiseInitializable(comment: "/// Initializes `GetQuery` with query.")
         nonisolated public struct GetQuery/*: Sendable */ {
             // MARK: Properties
             /// Query.
@@ -75,13 +66,6 @@ nonisolated extension DefaultKeychainService {
             }
 
             // MARK: Initializers
-            /// Initializes `GetQuery` with query.
-            public init(
-                query: [String: Any]
-            ) {
-                self.query = query
-            }
-
             /// Default value.
             public static var `default`: Self {
                 .init(query: defaultQuery)
@@ -99,6 +83,7 @@ nonisolated extension DefaultKeychainService {
         /// Set query.
         ///
         /// Declared query shouldn't contain `kSecAttrAccount` and `kSecValueData`, since they are passed in `build(key:data:)` method.
+        @MemberwiseInitializable(comment: "/// Initializes `SetQuery` with query.")
         nonisolated public struct SetQuery/*: Sendable */ {
             // MARK: Properties
             /// Query.
@@ -113,13 +98,6 @@ nonisolated extension DefaultKeychainService {
             }
 
             // MARK: Initializers
-            /// Initializes `SetQuery` with query.
-            public init(
-                query: [String: Any]
-            ) {
-                self.query = query
-            }
-
             /// Default value.
             public static var `default`: Self {
                 .init(query: defaultQuery)
@@ -138,6 +116,7 @@ nonisolated extension DefaultKeychainService {
         /// Delete query.
         ///
         /// Declared query shouldn't contain `kSecAttrAccount`, since it is passed in `build(key:)` method.
+        @MemberwiseInitializable(comment: "/// Initializes `DeleteQuery` with query.")
         nonisolated public struct DeleteQuery/*: Sendable */ {
             // MARK: Properties
             /// Query.
@@ -152,13 +131,6 @@ nonisolated extension DefaultKeychainService {
             }
 
             // MARK: Initializers
-            /// Initializes `DeleteQuery` with query.
-            public init(
-                query: [String: Any]
-            ) {
-                self.query = query
-            }
-
             /// Default value.
             public static var `default`: Self {
                 .init(query: defaultQuery)

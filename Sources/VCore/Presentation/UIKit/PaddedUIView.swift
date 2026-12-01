@@ -13,33 +13,33 @@ public import UIKit
 @available(watchOS, unavailable)
 public final class PaddedUIView: UIView {
     // MARK: Properties - Appearance
-    private var constraintLeading: NSLayoutConstraint?
-    private var constraintTrailing: NSLayoutConstraint?
-    private var constraintTop: NSLayoutConstraint?
-    private var constraintBottom: NSLayoutConstraint?
+    private var viewConstraintLeading: NSLayoutConstraint?
+    private var viewConstraintTrailing: NSLayoutConstraint?
+    private var viewConstraintTop: NSLayoutConstraint?
+    private var viewConstraintBottom: NSLayoutConstraint?
 
     /// Leading margin.
     public var marginLeading: CGFloat {
-        get { constraintLeading?.constant ?? 0 }
-        set { constraintLeading?.constant = newValue }
+        get { viewConstraintLeading?.constant ?? 0 }
+        set { viewConstraintLeading?.constant = newValue }
     }
 
     /// Trailing margin.
     public var marginTrailing: CGFloat {
-        get { (constraintTrailing?.constant).map { -$0 } ?? 0 }
-        set { constraintTrailing?.constant = -newValue }
+        get { (viewConstraintTrailing?.constant).map { -$0 } ?? 0 }
+        set { viewConstraintTrailing?.constant = -newValue }
     }
 
     /// Top margin.
     public var marginTop: CGFloat {
-        get { constraintTop?.constant ?? 0 }
-        set { constraintTop?.constant = newValue }
+        get { viewConstraintTop?.constant ?? 0 }
+        set { viewConstraintTop?.constant = newValue }
     }
 
     /// Bottom margin.
     public var marginBottom: CGFloat {
-        get { (constraintBottom?.constant).map { -$0 } ?? 0 }
-        set { constraintBottom?.constant = -newValue }
+        get { (viewConstraintBottom?.constant).map { -$0 } ?? 0 }
+        set { viewConstraintBottom?.constant = -newValue }
     }
 
     // MARK: Properties - Subviews
@@ -122,13 +122,13 @@ public final class PaddedUIView: UIView {
     private func setUpConstraints() {
         NSLayoutConstraint.activate([
             view.leadingAnchor.constraint(equalTo: leadingAnchor)
-                .storing(in: &constraintLeading),
+                .storing(in: &viewConstraintLeading),
             view.trailingAnchor.constraint(equalTo: trailingAnchor)
-                .storing(in: &constraintTrailing),
+                .storing(in: &viewConstraintTrailing),
             view.topAnchor.constraint(equalTo: topAnchor)
-                .storing(in: &constraintTop),
+                .storing(in: &viewConstraintTop),
             view.bottomAnchor.constraint(equalTo: bottomAnchor)
-                .storing(in: &constraintBottom)
+                .storing(in: &viewConstraintBottom)
         ])
     }
 

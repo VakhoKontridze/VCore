@@ -31,7 +31,7 @@ nonisolated public struct CastingError: BaseErrorProtocol {
         to toType: String
     ) {
         self.init(
-            code: 0,
+            code: 1,
             description: VCoreLocalizationManager.shared.localizationProvider.castingErrorDescription,
             fromType: fromType,
             toType: toType

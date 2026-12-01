@@ -17,6 +17,10 @@ public import SwiftUI
 ///         completion: { ... }
 ///     )
 ///
+@MemberwiseInitializable(
+    parameterDefaultValues: ["delay": .value(0)],
+    comment: "/// Initializes `BasicAnimation` with curve and duration."
+)
 nonisolated public struct BasicAnimation: Sendable {
     // MARK: Properties
     /// Animation curve.
@@ -27,18 +31,6 @@ nonisolated public struct BasicAnimation: Sendable {
 
     /// Animation delay.
     public var delay: TimeInterval
-
-    // MARK: Initializers
-    /// Initializes `BasicAnimation` with curve and duration.
-    public init(
-        curve: AnimationCurve,
-        duration: TimeInterval,
-        delay: TimeInterval = 0
-    ) {
-        self.curve = curve
-        self.duration = duration
-        self.delay = delay
-    }
 
     // MARK: Mapping
     /// Converts `BasicAnimation` to `SwiftUI.Animation`.

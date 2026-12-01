@@ -11,6 +11,10 @@ import Testing
 
 @Suite
 nonisolated struct CalendarNumberOfDaysInMonthTests {
+    // MARK: Properties
+    private let calendar: Calendar = .init(identifier: .gregorian)
+
+    // MARK: Tests
     @Test(
         arguments: [
             (
@@ -28,16 +32,13 @@ nonisolated struct CalendarNumberOfDaysInMonthTests {
         numberOfDaysInMonths: [Int]
     ) {
         for i in 1...12 {
-            let numberOfDaysInMonth1: Int? = Calendar
-                .current
+            let numberOfDaysInMonth1: Int? = calendar
                 .date(
                     from: DateComponents(year: year, month: i)
                 )
-                .flatMap { Calendar.current.numberOfDaysInMonth(date: $0) }
+                .flatMap { calendar.numberOfDaysInMonth(date: $0) }
 
-            let numberOfDaysInMonth2: Int? = Calendar
-                .current
-                .numberOfDaysInMonth(year: year, month: i)
+            let numberOfDaysInMonth2: Int? = calendar.numberOfDaysInMonth(year: year, month: i)
 
             #expect(numberOfDaysInMonth1 == numberOfDaysInMonths[i-1])
             #expect(numberOfDaysInMonth2 == numberOfDaysInMonths[i-1])

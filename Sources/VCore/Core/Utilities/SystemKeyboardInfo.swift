@@ -11,6 +11,10 @@ public import UIKit
 
 /// Contains information about software keyboard, that can be used during animations.
 @available(tvOS, unavailable)
+@MemberwiseInitializable(
+    parameterDefaultValues: ["*": .omit],
+    comment: "/// Initializes `SystemKeyboardInfo` with parameters."
+)
 nonisolated public struct SystemKeyboardInfo: Sendable {
     // MARK: Properties
     /// Keyboard’s frame at the end of its animation.
@@ -23,17 +27,6 @@ nonisolated public struct SystemKeyboardInfo: Sendable {
     public var animationOptions: UIView.AnimationOptions
 
     // MARK: Initializers
-    /// Initializes `SystemKeyboardInfo` with parameters.
-    public init(
-        frame: CGRect?,
-        animationDuration: TimeInterval,
-        animationOptions: UIView.AnimationOptions
-    ) {
-        self.frame = frame
-        self.animationDuration = animationDuration
-        self.animationOptions = animationOptions
-    }
-
     /// Initializes `SystemKeyboardInfo` with `Notification`.
     public init(
         notification: Notification

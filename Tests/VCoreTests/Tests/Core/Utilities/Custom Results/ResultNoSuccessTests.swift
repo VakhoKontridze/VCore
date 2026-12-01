@@ -42,6 +42,7 @@ nonisolated struct ResultNoSuccessTests {
     }
 
     // MARK: Types
+    @MemberwiseInitializable(accessLevelModifier: .private)
     nonisolated private struct TestError: BaseErrorProtocol {
         // MARK: Properties
         static let domain: String = "com.vakhtang-kontridze.vcore.tests.result-no-success"

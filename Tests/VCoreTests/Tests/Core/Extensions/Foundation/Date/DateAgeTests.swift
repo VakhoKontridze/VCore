@@ -11,27 +11,31 @@ import Testing
 
 @Suite
 nonisolated struct DateAgeTests {
+    // MARK: Properties
+    private let calendar: Calendar = .init(identifier: .gregorian)
+
+    // MARK: Tests
     @Test
     func testInvalidDate() throws {
         let birthDate: Date = try #require(
-            Calendar.current.date(
+            calendar.date(
                 byAdding: .second,
                 value: 1,
                 to: Date()
             )
         )
 
-        #expect(birthDate.age(inCalendar: .current) == nil)
+        #expect(birthDate.age(inCalendar: calendar) == nil)
     }
 
     @Test
     func testValidDate() throws {
         let birthDate: Date = try #require(
-            Calendar.current.date(
+            calendar.date(
                 from: DateComponents(year: 1_970, month: 1, day: 1)
             )
         )
 
-        #expect(birthDate.age(inCalendar: .current) != nil)
+        #expect(birthDate.age(inCalendar: calendar) != nil)
     }
 }

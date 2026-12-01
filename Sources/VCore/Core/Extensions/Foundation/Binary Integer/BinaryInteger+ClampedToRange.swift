@@ -30,13 +30,23 @@ nonisolated extension BinaryInteger {
 
     /// Clamps value to range.
     ///
-    ///     var value1: Int = 0; value1.clamp(to: 1..<11) // 1
-    ///     var value2: Int = 5; value2.clamp(to: 1..<11) // 5
-    ///     var value3: Int = 11; value3.clamp(to: 1..<11) // 10
+    ///     var value1: Int = 0
+    ///     value1.clamp(to: 1..<11) // 1
     ///
-    ///     var value4: Int = 0; value4.clamp(to: 1..<11, step: 3) // 1
-    ///     var value5: Int = 5; value5.clamp(to: 1..<11, step: 3) // 4
-    ///     var value6: Int = 11; value6.clamp(to: 1..<11, step: 3) // 10
+    ///     var value2: Int = 5
+    ///     value2.clamp(to: 1..<11) // 5
+    ///
+    ///     var value3: Int = 11
+    ///     value3.clamp(to: 1..<11) // 10
+    ///
+    ///     var value4: Int = 0
+    ///     value4.clamp(to: 1..<11, step: 3) // 1
+    ///
+    ///     var value5: Int = 5
+    ///     value5.clamp(to: 1..<11, step: 3) // 4
+    ///
+    ///     var value6: Int = 11
+    ///     value6.clamp(to: 1..<11, step: 3) // 10
     ///
     public mutating func clamp(
         to range: Range<Self>,
@@ -79,13 +89,23 @@ nonisolated extension BinaryInteger {
 
     /// Clamps value to range.
     ///
-    ///     var value1: Int = 0; value1.clamp(to: 1...10) // 1
-    ///     var value2: Int = 5; value2.clamp(to: 1...10) // 5
-    ///     var value3: Int = 11; value3.clamp(to: 1...10) // 10
+    ///     var value1: Int = 0
+    ///     value1.clamp(to: 1...10) // 1
     ///
-    ///     var value4: Int = 0; value4.clamp(to: 1...10, step: 3) // 1
-    ///     var value5: Int = 5; value5.clamp(to: 1...10, step: 3) // 4
-    ///     var value6: Int = 11; value6.clamp(to: 1...10, step: 3) // 10
+    ///     var value2: Int = 5
+    ///     value2.clamp(to: 1...10) // 5
+    ///
+    ///     var value3: Int = 11
+    ///     value3.clamp(to: 1...10) // 10
+    ///
+    ///     var value4: Int = 0
+    ///     value4.clamp(to: 1...10, step: 3) // 1
+    ///
+    ///     var value5: Int = 5
+    ///     value5.clamp(to: 1...10, step: 3) // 4
+    ///
+    ///     var value6: Int = 11
+    ///     value6.clamp(to: 1...10, step: 3) // 10
     ///
     public mutating func clamp(
         to range: ClosedRange<Self>,
@@ -114,13 +134,23 @@ nonisolated extension BinaryInteger {
 
     /// Clamps value between `min` and `max` values.
     ///
-    ///     var value1: Int = 0; value1.clamp(min: 1, max: 10) // 1
-    ///     var value2: Int = 5; value2.clamp(min: 1, max: 10) // 5
-    ///     var value3: Int = 11; value3.clamp(min: 1, max: 10) // 10
+    ///     var value1: Int = 0
+    ///     value1.clamp(min: 1, max: 10) // 1
     ///
-    ///     var value4: Int = 0; value4.clamp(min: 1, max: 10, step: 3) // 1
-    ///     var value5: Int = 5; value5.clamp(min: 1, max: 10, step: 3) // 4
-    ///     var value6: Int = 11; value6.clamp(min: 1, max: 10, step: 3) // 10
+    ///     var value2: Int = 5
+    ///     value2.clamp(min: 1, max: 10) // 5
+    ///
+    ///     var value3: Int = 11
+    ///     value3.clamp(min: 1, max: 10) // 10
+    ///
+    ///     var value4: Int = 0
+    ///     value4.clamp(min: 1, max: 10, step: 3) // 1
+    ///
+    ///     var value5: Int = 5
+    ///     value5.clamp(min: 1, max: 10, step: 3) // 4
+    ///
+    ///     var value6: Int = 11
+    ///     value6.clamp(min: 1, max: 10, step: 3) // 10
     ///
     public mutating func clamp(
         min: Self,

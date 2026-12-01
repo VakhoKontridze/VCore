@@ -34,6 +34,7 @@ Core - Utilities
 
 - `CachedManagedTask.seed(value:)` and `CachedKeyedManagedTask.seed(key:value:)` methods are added, that cache a value obtained outside `run`, such as one returned by a write
 - `CastingError.domain` is changed to `com.vakhtang-kontridze.vcore.casting`
+- `CastingError.code` is changed to `1`
 - `CastingError.fromType` and `CastingError.toType` properties are added, and `CastingError.description` no longer names the types
 - `UnknownCaseDecodable` is added, that decodes a raw value it doesn't know as `unknown`, instead of throwing
 - `UnknownCaseCodable` is added, that also throws `UnknownCaseEncodingError.unknownCase` when `unknown` is encoded

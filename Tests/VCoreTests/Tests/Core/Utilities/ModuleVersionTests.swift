@@ -33,7 +33,7 @@ nonisolated struct ModuleVersionTests {
             ModuleVersion(2, 0)
         ]
 
-        for i in 0..<versions.count {
+        for i in versions.indices {
             for j in 0..<versions.count - i - 1 {
                 if i < j {
                     #expect(versions[i] < versions[j])

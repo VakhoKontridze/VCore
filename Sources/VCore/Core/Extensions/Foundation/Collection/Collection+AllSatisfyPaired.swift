@@ -22,7 +22,7 @@ nonisolated extension Collection {
     ) rethrows -> Bool {
         let indices: [Index] = indices.map { $0 }
 
-        for i in 0..<indices.count {
+        for i in indices.indices {
             for j in (i+1)..<indices.count {
                 if try !predicate(self[indices[i]], self[indices[j]]) {
                     return false

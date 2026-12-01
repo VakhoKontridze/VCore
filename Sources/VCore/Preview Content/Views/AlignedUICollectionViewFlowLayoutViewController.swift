@@ -176,7 +176,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
 
 private final class AlignedUICollectionViewCell: UICollectionViewCell {
     // MARK: Properties
-    private var widthConstraint: NSLayoutConstraint?
+    private var contentViewConstraintWidth: NSLayoutConstraint?
 
     static let dequeueID: String = .init(describing: AlignedUICollectionViewCell.self)
 
@@ -187,7 +187,7 @@ private final class AlignedUICollectionViewCell: UICollectionViewCell {
         NSLayoutConstraint.activate([
             contentView.widthAnchor.constraint(equalToConstant: 0)
                 .withPriority(.defaultLow)
-                .storing(in: &widthConstraint),
+                .storing(in: &contentViewConstraintWidth),
             contentView.heightAnchor.constraint(equalToConstant: 32)
         ])
     }
@@ -202,7 +202,7 @@ private final class AlignedUICollectionViewCell: UICollectionViewCell {
         color: UIColor
     ) {
         contentView.backgroundColor = color.withAlphaComponent(0.3)
-        widthConstraint?.constant = CGFloat.random(in: 20...100)
+        contentViewConstraintWidth?.constant = CGFloat.random(in: 20...100)
     }
 }
 

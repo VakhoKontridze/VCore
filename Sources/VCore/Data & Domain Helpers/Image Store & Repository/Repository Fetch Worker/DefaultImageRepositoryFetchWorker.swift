@@ -94,32 +94,33 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
 
             PHImageManager.default().requestImageDataAndOrientation(
                 for: asset,
-                options: options
-            ) { (data, _, _, info) in
-                if
-                    let isDegraded = info?[PHImageResultIsDegradedKey] as? Bool,
-                    isDegraded
-                {
-                    return
-                }
+                options: options,
+                resultHandler: { (data, _, _, info) in
+                    if
+                        let isDegraded = info?[PHImageResultIsDegradedKey] as? Bool,
+                        isDegraded
+                    {
+                        return
+                    }
 
-                if
-                    let error = info?[PHImageErrorKey] as? any Error
-                {
-                    continuation.resume(throwing: error)
-                    return
-                }
+                    if
+                        let error = info?[PHImageErrorKey] as? any Error
+                    {
+                        continuation.resume(throwing: error)
+                        return
+                    }
 
-                guard
-                    let data,
-                    let image: PlatformImage = .init(data: data)
-                else {
-                    continuation.resume(throwing: URLError(.cannotDecodeContentData))
-                    return
-                }
+                    guard
+                        let data,
+                        let image: PlatformImage = .init(data: data)
+                    else {
+                        continuation.resume(throwing: URLError(.cannotDecodeContentData))
+                        return
+                    }
 
-                continuation.resume(returning: image)
-            }
+                    continuation.resume(returning: image)
+                }
+            )
         }
     }
 #endif

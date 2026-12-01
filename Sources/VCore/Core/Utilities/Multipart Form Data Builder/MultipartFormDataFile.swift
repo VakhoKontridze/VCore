@@ -29,6 +29,10 @@ public import Foundation
 ///         ]
 ///     ]
 ///
+@MemberwiseInitializable(
+    parameterDefaultValues: ["data": .omit],
+    comment: "/// Initializes `MultipartFormDataFile`."
+)
 nonisolated public struct MultipartFormDataFile: Sendable {
     // MARK: Properties
     /// File name.
@@ -42,18 +46,6 @@ nonisolated public struct MultipartFormDataFile: Sendable {
 
     /// Data associated with the file.
     public var data: Data?
-
-    // MARK: Initializers
-    /// Initializes `MultipartFormDataFile`.
-    public init(
-        filename: String? = nil,
-        mimeType: String,
-        data: Data?
-    ) {
-        self.filename = filename
-        self.mimeType = mimeType
-        self.data = data
-    }
 
     // MARK: Helpers
     func generateFilename(

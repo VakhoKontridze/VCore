@@ -86,6 +86,10 @@ nonisolated public struct SurfaceStyle: Equatable, Hashable, Sendable {
     }
 
     /// Configuration of a Liquid Glass surface.
+    @MemberwiseInitializable(
+        accessLevelModifier: .internal,
+        parameterDefaultValues: ["*": .omit]
+    )
     nonisolated public struct GlassConfiguration: Equatable, Hashable, Sendable {
         // MARK: Properties
         var variant: Variant
@@ -93,27 +97,17 @@ nonisolated public struct SurfaceStyle: Equatable, Hashable, Sendable {
         var isInteractive: Bool
 
         // MARK: Initializers
-        init(
-            variant: Variant,
-            tintColor: Color?,
-            isInteractive: Bool
-        ) {
-            self.variant = variant
-            self.tintColor = tintColor
-            self.isInteractive = isInteractive
-        }
-
         /// Regular glass.
-        public static let regular: Self = .init(
-            variant: .regular,
-            tintColor: nil,
-            isInteractive: false
-        )
+        public static var regular: Self {
+            .init(variant: .regular, tintColor: nil, isInteractive: false)
+        }
 
         /// Clear glass.
         ///
         /// Content should remain legible by adding a dimming layer beneath the glass.
-        public static let clear: Self = .init(variant: .clear, tintColor: nil, isInteractive: false)
+        public static var clear: Self {
+            .init(variant: .clear, tintColor: nil, isInteractive: false)
+        }
 
         // MARK: Configuration
         /// Returns copy tinted with `Color`.
