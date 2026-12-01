@@ -52,8 +52,11 @@ nonisolated extension ThrowingTaskGroup {
         var result: [ChildTaskResult] = []
 
         while let element: ChildTaskResult = try await next(isolation: isolation) {
+            try Task.checkCancellation()
             result.append(element)
         }
+
+        try Task.checkCancellation()
 
         return result
     }

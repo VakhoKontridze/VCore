@@ -132,6 +132,7 @@ public struct TouchSensitiveContainer<Content>: View where Content: View {
             executeWithDelayTask = Task {
                 do {
                     try await Task.sleep(for: .seconds(delay))
+                    try Task.checkCancellation()
                 } catch {
                     return
                 }

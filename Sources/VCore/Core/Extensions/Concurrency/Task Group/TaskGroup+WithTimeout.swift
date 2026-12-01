@@ -65,6 +65,8 @@ public func withTimeout<ResultType>(
             throw WithTimeoutError.failedToGetResult
         }
 
+        try Task.checkCancellation()
+
         return result
     }
 }

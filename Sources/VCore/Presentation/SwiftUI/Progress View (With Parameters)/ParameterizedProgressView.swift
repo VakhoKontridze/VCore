@@ -52,6 +52,7 @@ public struct ParameterizedProgressView: View {
                 {
                     do {
                         try await Task.sleep(for: delay)
+                        try Task.checkCancellation()
                     } catch {
                         return
                     }

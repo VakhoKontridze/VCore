@@ -46,7 +46,10 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
                         }
                     }
 
-                    return try await operation()
+                    let success: Success = try await operation()
+                    try Task.checkCancellation()
+
+                    return success
                 }
 
                 state.task = task
@@ -66,7 +69,10 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
                     }
                 }
 
-                return try await task.value
+                let success: Success = try await task.value
+                try Task.checkCancellation()
+
+                return success
             },
             onCancel: {
                 let taskToCancel: TaskType? = lock.withLock { state in
