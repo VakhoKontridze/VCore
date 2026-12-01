@@ -12,7 +12,7 @@ import Foundation
 /// Allows the adopting delegate to respond to messages from `InfiniteScrollingUICollectionView`.
 public protocol InfiniteScrollingUICollectionViewDelegate: AnyObject {
     /// Indicates that pagination did occur.
-    func collectionViewDidScrollToBottom(sender infiniteScrollingCollectionView: InfiniteScrollingUICollectionView)
+    func infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView: InfiniteScrollingUICollectionView)
 }
 
 #endif

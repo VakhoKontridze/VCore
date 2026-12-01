@@ -22,7 +22,7 @@ public import UIKit
 /// - `detectPaginationFromCollectionViewCellForItem`, which detects instance in which loaded cells do not fill up `UICollectionView`'s content. So, pagination is called.
 /// - `viewForSupplementaryElement`, which returns `UIActivityIndicator`.
 ///
-/// `collectionViewDidScrollToBottom(sender:)` can be implemented as:
+/// `infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView:)` can be implemented as:
 ///
 ///     final class ViewController:
 ///         UIViewController,
@@ -111,9 +111,7 @@ public import UIKit
 ///             self.collectionView.viewForSupplementaryElement(kind: kind, at: indexPath)
 ///         }
 ///
-///         func collectionViewDidScrollToBottom(
-///             sender infiniteScrollingUICollectionView: InfiniteScrollingUICollectionView
-///         ) {
+///         func infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView: InfiniteScrollingUICollectionView) {
 ///             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
 ///                 guard let self else { return }
 ///
@@ -258,7 +256,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         guard paginationState.isCanPaginate else { return }
 
         paginationState = .loading
-        infiniteScrollingDelegate?.collectionViewDidScrollToBottom(sender: self)
+        infiniteScrollingDelegate?.infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView: self)
     }
 
     private func setActivityIndicatorState() {
@@ -370,7 +368,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         }
 
         // MARK: Infinite Scrolling UI Collection View Delegate
-        func collectionViewDidScrollToBottom(sender infiniteScrollingCollectionView: InfiniteScrollingUICollectionView) {
+        func infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView: InfiniteScrollingUICollectionView) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
                 guard let self else { return }
 

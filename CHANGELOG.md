@@ -73,6 +73,8 @@ Presentation
 
 - Issue with `TouchSensitiveContainer` releasing its pressed state early after quick repeated taps is fixed
 - `Int` raw value is removed from `InfiniteScrollingPaginationState`
+- `InfiniteScrollingUITableViewDelegate.tableViewDidScrollToBottom(sender:)` method is renamed to `infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView:)`
+- `InfiniteScrollingUICollectionViewDelegate.collectionViewDidScrollToBottom(sender:)` method is renamed to `infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView:)`
 
 Presentation - Modal Presenter
 

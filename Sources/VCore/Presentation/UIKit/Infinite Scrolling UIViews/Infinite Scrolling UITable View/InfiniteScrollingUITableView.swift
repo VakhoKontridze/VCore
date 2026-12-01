@@ -20,7 +20,7 @@ public import UIKit
 /// - `detectPaginationFromScrollViewDidScroll`, which detects pagination on scroll.
 /// - `detectPaginationFromTableViewCellForRow`, which detects instance in which loaded cells do not fill up UITableViews's content. So, pagination is called.
 ///
-/// `tableViewDidScrollToBottom(sender:)` can be implemented as:
+/// `infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView:)` can be implemented as:
 ///
 ///     final class ViewController:
 ///         UIViewController,
@@ -81,7 +81,7 @@ public import UIKit
 ///             return cell
 ///         }
 ///
-///         func tableViewDidScrollToBottom(sender infiniteScrollingUITableView: InfiniteScrollingUITableView) {
+///         func infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView: InfiniteScrollingUITableView) {
 ///             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
 ///                 guard let self else { return }
 ///
@@ -168,7 +168,7 @@ open class InfiniteScrollingUITableView: UITableView {
         guard paginationState.isCanPaginate else { return }
 
         paginationState = .loading
-        infiniteScrollingDelegate?.tableViewDidScrollToBottom(sender: self)
+        infiniteScrollingDelegate?.infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView: self)
     }
 
     private func setActivityIndicatorState() {
@@ -277,7 +277,7 @@ open class InfiniteScrollingUITableView: UITableView {
         }
 
         // MARK: Infinite Scrolling Table View Delegate
-        func tableViewDidScrollToBottom(sender infiniteScrollingUITableView: InfiniteScrollingUITableView) {
+        func infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView: InfiniteScrollingUITableView) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
                 guard let self else { return }
 

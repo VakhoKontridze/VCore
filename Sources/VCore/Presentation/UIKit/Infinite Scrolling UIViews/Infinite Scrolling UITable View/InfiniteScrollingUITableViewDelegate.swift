@@ -12,7 +12,7 @@ import Foundation
 /// Allows the adopting delegate to respond to messages from `InfiniteScrollingUITableView`.
 public protocol InfiniteScrollingUITableViewDelegate: AnyObject {
     /// Indicates that pagination did occur.
-    func tableViewDidScrollToBottom(sender infiniteScrollingTableView: InfiniteScrollingUITableView)
+    func infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView: InfiniteScrollingUITableView)
 }
 
 #endif
