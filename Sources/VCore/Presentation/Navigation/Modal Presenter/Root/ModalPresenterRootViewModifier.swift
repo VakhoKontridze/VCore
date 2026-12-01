@@ -185,7 +185,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
             .contentShape(.rect)
             .allowsHitTesting(appearance.dimmingViewTapAction.allowsHitTesting)
             .onTapGesture {
-                if appearance.dimmingViewTapAction == .sendActionToTopmostModal {
+                if appearance.dimmingViewTapAction.isSendActionToTopmostModal {
                     modal.context.dimmingViewTapActionSubject.send()
                 }
             }

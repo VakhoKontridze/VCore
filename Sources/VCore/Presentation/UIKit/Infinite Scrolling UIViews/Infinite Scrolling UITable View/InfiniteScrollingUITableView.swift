@@ -140,7 +140,7 @@ open class InfiniteScrollingUITableView: UITableView {
         if isFirstLayoutSubviews {
             isFirstLayoutSubviews = false
 
-            if paginationState == .loading {
+            if paginationState.isLoading {
                 setActivityIndicatorState()
             }
         }
@@ -165,7 +165,7 @@ open class InfiniteScrollingUITableView: UITableView {
 
     // MARK: Pagination
     private func paginate() {
-        guard paginationState == .canPaginate else { return }
+        guard paginationState.isCanPaginate else { return }
 
         paginationState = .loading
         infiniteScrollingDelegate?.tableViewDidScrollToBottom(sender: self)

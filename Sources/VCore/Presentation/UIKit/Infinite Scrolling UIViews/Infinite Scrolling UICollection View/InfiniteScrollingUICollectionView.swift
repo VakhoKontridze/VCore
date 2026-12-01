@@ -175,7 +175,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
         if isFirstLayoutSubviews {
             isFirstLayoutSubviews = false
 
-            if paginationState == .loading {
+            if paginationState.isLoading {
                 setActivityIndicatorState()
             }
         }
@@ -255,7 +255,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
 
     // MARK: Pagination
     private func paginate() {
-        guard paginationState == .canPaginate else { return }
+        guard paginationState.isCanPaginate else { return }
 
         paginationState = .loading
         infiniteScrollingDelegate?.collectionViewDidScrollToBottom(sender: self)

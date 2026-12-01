@@ -21,6 +21,11 @@ nonisolated public enum GenericState_DeselectedSelected: Int, Sendable, CaseIter
     /// Selected.
     case selected
 
+    // MARK: Properties
+    var isSelected: Bool {
+        if case .selected = self { true } else { false }
+    }
+
     // MARK: Initializers
     /// Initializes `GenericState_DeselectedSelected` with flags.
     public init(
@@ -49,7 +54,7 @@ nonisolated extension Binding<GenericState_DeselectedSelected> {
     ) {
         self.init(
             get: { GenericState_DeselectedSelected(isSelected: isSelected.wrappedValue) },
-            set: { isSelected.wrappedValue = $0 == .selected }
+            set: { isSelected.wrappedValue = $0.isSelected }
         )
     }
 }

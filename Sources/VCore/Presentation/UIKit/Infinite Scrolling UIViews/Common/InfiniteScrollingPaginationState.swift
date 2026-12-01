@@ -11,6 +11,7 @@ import Foundation
 
 /// Enumeration that represents state.
 nonisolated public enum InfiniteScrollingPaginationState: Int, Sendable, CaseIterable {
+    // MARK: Cases
     /// Indicates that `UIActivityIndicator` is visible and additional pagination cannot occur.
     case loading
 
@@ -19,6 +20,15 @@ nonisolated public enum InfiniteScrollingPaginationState: Int, Sendable, CaseIte
 
     /// Indicates that pagination cannot occur.
     case cannotPaginate
+
+    // MARK: Properties
+    var isLoading: Bool {
+        if case .loading = self { true } else { false }
+    }
+
+    var isCanPaginate: Bool {
+        if case .canPaginate = self { true } else { false }
+    }
 }
 
 #endif
