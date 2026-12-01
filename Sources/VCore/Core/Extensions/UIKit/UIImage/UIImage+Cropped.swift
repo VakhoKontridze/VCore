@@ -35,9 +35,7 @@ nonisolated extension UIImage {
                 in: CGRect(origin: .zero, size: size)
             )
 
-            let normalizedImage: UIImage = UIGraphicsGetImageFromCurrentImageContext() ?? self
-
-            return normalizedImage
+            return UIGraphicsGetImageFromCurrentImageContext() ?? self
         }()
 #else
         let normalizedImage: UIImage = {

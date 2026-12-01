@@ -41,13 +41,15 @@ nonisolated extension Image {
         systemNameAndDefault: String,
         weight: UIImage.SymbolWeight
     ) {
-        if
-            let image: Image = .init(systemName: systemNameAndDefault, weight: weight)
-        {
-            self = image
-        } else {
-            self = Image(systemName: systemNameAndDefault)
-        }
+        self = {
+            if
+                let image: Image = .init(systemName: systemNameAndDefault, weight: weight)
+            {
+                image
+            } else {
+                Image(systemName: systemNameAndDefault)
+            }
+        }()
     }
 #elseif canImport(AppKit)
     /// Creates a system symbol image with weight.
@@ -87,13 +89,15 @@ nonisolated extension Image {
         systemNameAndDefault: String,
         weight: NSFont.Weight
     ) {
-        if
-            let image: Image = .init(systemName: systemNameAndDefault, weight: weight)
-        {
-            self = image
-        } else {
-            self = Image(systemName: systemNameAndDefault)
-        }
+        self = {
+            if
+                let image: Image = .init(systemName: systemNameAndDefault, weight: weight)
+            {
+                image
+            } else {
+                Image(systemName: systemNameAndDefault)
+            }
+        }()
     }
 #endif
 }

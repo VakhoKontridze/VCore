@@ -208,9 +208,10 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
                     width *
                     height *
                     4
-            }
 
-            return data.count
+            } else {
+                return data.count
+            }
 
         case .asset:
             // Named assets are bundled resources.
@@ -220,9 +221,8 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
 
         case .local(let url):
             let resourceValues: URLResourceValues? = try? url.resourceValues(forKeys: [.fileSizeKey])
-            let fileSize: Int? = resourceValues?.fileSize
 
-            return fileSize ?? 0
+            return resourceValues?.fileSize ?? 0
 
         case .remote:
             // No way to know

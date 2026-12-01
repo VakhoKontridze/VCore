@@ -202,9 +202,8 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         let sumOfInteritemSpacings: CGFloat = interitemSpacing * CGFloat(sameRowItemAttributes.count - 1)
         let sumOfItemWidths: CGFloat = sameRowItemAttributes.reduce(0) { $0 + $1.frame.size.width }
         let alignmentWidth: CGFloat = sumOfItemWidths + sumOfInteritemSpacings
-        let centerAlignmentXOffset: CGFloat = (availableWidthForCells - alignmentWidth) / 2
 
-        return centerAlignmentXOffset
+        return (availableWidthForCells - alignmentWidth) / 2
     }
 
     private func delegateSupportsInteritemSpacing(

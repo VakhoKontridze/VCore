@@ -508,9 +508,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             Logger.default.error("Failed to set attributes to file at '\(url.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
         }
 
-        let image: PlatformImage? = .init(contentsOfFile: url.path())
-
-        return image
+        return PlatformImage(contentsOfFile: url.path())
     }
 
     private func write(

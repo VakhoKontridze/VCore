@@ -169,11 +169,11 @@ public final class LocalizationManager {
     private static func validateLocaleIsAdded(
         _ locale: Locale
     ) -> Bool {
-        guard Self.locales.contains(locale) else {
+        if Self.locales.contains(locale) {
+            return true
+        } else {
             Logger.default.warning("Localization '\(locale.identifier)' is not added to 'Bundle.main'")
             return false
         }
-
-        return true
     }
 }

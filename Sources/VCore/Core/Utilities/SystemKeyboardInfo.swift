@@ -38,36 +38,26 @@ nonisolated public struct SystemKeyboardInfo: Sendable {
     public init(
         notification: Notification
     ) {
-        self.frame = {
-            guard
-                let rect: CGRect = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
-            else {
-                return nil
-            }
-
-            return rect
-        }()
+        self.frame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
 
         self.animationDuration = {
-            guard
+            if
                 let timeInterval: TimeInterval = notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? TimeInterval
-            else {
-                return Self.defaultAnimationDuration
+            {
+                timeInterval
+            } else {
+                Self.defaultAnimationDuration
             }
-
-            return timeInterval
         }()
 
         self.animationOptions = {
-            guard
+            if
                 let animationCurveInt: UInt = notification.userInfo?[UIResponder.keyboardAnimationCurveUserInfoKey] as? UInt
-            else {
-                return Self.defaultAnimationOptions
+            {
+                UIView.AnimationOptions(rawValue: animationCurveInt << 16)
+            } else {
+                Self.defaultAnimationOptions
             }
-
-            let animationOptions: UIView.AnimationOptions = .init(rawValue: animationCurveInt << 16)
-
-            return animationOptions
         }()
     }
 

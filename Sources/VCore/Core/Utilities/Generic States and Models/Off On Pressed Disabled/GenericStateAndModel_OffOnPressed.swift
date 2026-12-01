@@ -45,8 +45,10 @@ nonisolated public enum GenericState_OffOnPressed: Int, Sendable, CaseIterable {
     /// Goes to the next state.
     public mutating func setNextState() {
         switch self {
-        case .off, .pressedOff: self = .on
-        case .on, .pressedOn: self = .off
+        case .off: self = .on
+        case .on: self = .off
+        case .pressedOff: self = .on
+        case .pressedOn: self = .off
         }
     }
 }

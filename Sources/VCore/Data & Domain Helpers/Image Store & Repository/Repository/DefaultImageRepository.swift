@@ -166,7 +166,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         }
 
         // 2. Fetches - initial checks
-        if !cachePolicy.fetches {
+        guard cachePolicy.fetches else {
             throw ImageRepositoryError.imageNotInCache
         }
 
@@ -364,16 +364,15 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         }()
         try Task.checkCancellation()
 
-        guard
-            preparesForDisplay(parameter: parameter)
-        else {
+        if preparesForDisplay(parameter: parameter) {
+            let preparedImage: PlatformImage = await prepareForDisplay(image: image)
+            try Task.checkCancellation()
+
+            return preparedImage
+
+        } else {
             return image
         }
-
-        let preparedImage: PlatformImage = await prepareForDisplay(image: image)
-        try Task.checkCancellation()
-
-        return preparedImage
     }
 
     // Images passed as-is, or managed by the platform, such as assets, are left untouched.

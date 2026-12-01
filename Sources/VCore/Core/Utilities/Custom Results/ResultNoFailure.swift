@@ -79,11 +79,14 @@ nonisolated public enum ResultNoFailure<Success> {
 
 nonisolated extension ResultNoFailure: Equatable where Success: Equatable {
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        switch (lhs, rhs) {
-        case (.failure, .failure): true
-        case (.failure, .success): false
-        case (.success, .failure): false
-        case (.success(let lhs), .success(let rhs)): lhs == rhs
+        switch lhs {
+        case .success(let lhs):
+            guard case .success(let rhs) = rhs else { return false }
+            return lhs == rhs
+
+        case .failure:
+            guard case .failure = rhs else { return false }
+            return true
         }
     }
 }

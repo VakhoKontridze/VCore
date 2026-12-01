@@ -24,7 +24,7 @@ nonisolated extension NSImage {
             return nil
         }
 
-        let thumbnail: NSImage = .init(size: size, flipped: false) { frame in
+        return NSImage(size: size, flipped: false) { frame in
             guard
                 let context: CGContext = NSGraphicsContext.current?.cgContext
             else {
@@ -36,8 +36,6 @@ nonisolated extension NSImage {
 
             return true
         }
-
-        return thumbnail
     }
 }
 

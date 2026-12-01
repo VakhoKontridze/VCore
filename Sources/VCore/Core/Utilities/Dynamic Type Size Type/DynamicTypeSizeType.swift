@@ -73,28 +73,32 @@ nonisolated public struct DynamicTypeSizeType: Equatable, Sendable {
 
         // MARK: Equatable
         static func == (lhs: Self, rhs: Self) -> Bool {
-            switch (lhs, rhs) {
-            case (.fixed(let lhsSize), .fixed(let rhsSize)):
-                lhsSize == rhsSize
+            switch lhs {
+            case .fixed(let lhsSize):
+                guard case .fixed(let rhsSize) = rhs else { return false }
+                return lhsSize == rhsSize
 
-            case (.partialRangeUpTo(let lhs), .partialRangeUpTo(let rhs)):
-                lhs.upperBound == rhs.upperBound
+            case .partialRangeUpTo(let lhs):
+                guard case .partialRangeUpTo(let rhs) = rhs else { return false }
+                return lhs.upperBound == rhs.upperBound
 
-            case (.partialRangeThrough(let lhs), .partialRangeThrough(let rhs)):
-                lhs.upperBound == rhs.upperBound
+            case .partialRangeThrough(let lhs):
+                guard case .partialRangeThrough(let rhs) = rhs else { return false }
+                return lhs.upperBound == rhs.upperBound
 
-            case (.partialRangeFrom(let lhs), .partialRangeFrom(let rhs)):
-                lhs.lowerBound == rhs.lowerBound
+            case .partialRangeFrom(let lhs):
+                guard case .partialRangeFrom(let rhs) = rhs else { return false }
+                return lhs.lowerBound == rhs.lowerBound
 
-            case (.range(let lhs), .range(let rhs)):
-                lhs.lowerBound == rhs.lowerBound &&
-                lhs.upperBound == rhs.upperBound
+            case .range(let lhs):
+                guard case .range(let rhs) = rhs else { return false }
+                return
+                    lhs.lowerBound == rhs.lowerBound &&
+                    lhs.upperBound == rhs.upperBound
 
-            case (.closedRange(let lhs), .closedRange(let rhs)):
-                lhs == rhs
-
-            default:
-                false
+            case .closedRange(let lhs):
+                guard case .closedRange(let rhs) = rhs else { return false }
+                return lhs == rhs
             }
         }
     }

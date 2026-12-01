@@ -68,82 +68,81 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
                 format: "%d\(delimiter)%02d\(delimiter)%02d\(delimiter)%02d",
                 d, h, m, s
             )
-        }
 
-        if h > 0 {
+        } else if h > 0 {
             if emptySignificantComponentsAreIncluded {
                 return String(
                     format: "0\(delimiter)%02d\(delimiter)%02d\(delimiter)%02d",
                     h, m, s
                 )
-            }
 
-            if hourComponentHasTwoDigits {
+            } else if hourComponentHasTwoDigits {
                 return String(
                     format: "%02d\(delimiter)%02d\(delimiter)%02d",
                     h, m, s
                 )
+
             } else {
                 return String(
                     format: "%d\(delimiter)%02d\(delimiter)%02d",
                     h, m, s
                 )
             }
-        }
 
-        if m > 0 {
+        } else if m > 0 {
             if emptySignificantComponentsAreIncluded {
                 return String(
                     format: "0\(delimiter)00\(delimiter)%02d\(delimiter)%02d",
                     m, s
                 )
-            }
 
-            if minuteComponentHasTwoDigits {
+            } else if minuteComponentHasTwoDigits {
                 return String(
                     format: "%02d\(delimiter)%02d",
                     m, s
                 )
+
             } else {
                 return String(
                     format: "%d\(delimiter)%02d",
                     m, s
                 )
             }
-        }
 
-        // if seconds >= 0 { // Checked at the top
-        if emptySignificantComponentsAreIncluded {
-            return String(
-                format: "0\(delimiter)00\(delimiter)00\(delimiter)%02d",
-                s
-            )
-        }
-
-        if minuteComponentIsIncludedIfOnlySecondComponentIsIncluded {
-            if minuteComponentHasTwoDigits {
+        } else {
+            // if seconds >= 0 { // Checked at the top
+            if emptySignificantComponentsAreIncluded {
                 return String(
-                    format: "00\(delimiter)%02d",
+                    format: "0\(delimiter)00\(delimiter)00\(delimiter)%02d",
                     s
                 )
+
+            } else if minuteComponentIsIncludedIfOnlySecondComponentIsIncluded {
+                if minuteComponentHasTwoDigits {
+                    return String(
+                        format: "00\(delimiter)%02d",
+                        s
+                    )
+
+                } else {
+                    return String(
+                        format: "0\(delimiter)%02d",
+                        s
+                    )
+                }
+
+            } else if secondComponentHasTwoDigits {
+                return String(
+                    format: "%02d",
+                    s
+                )
+
             } else {
                 return String(
-                    format: "0\(delimiter)%02d",
+                    format: "%d",
                     s
                 )
             }
-        }
-
-        if secondComponentHasTwoDigits {
-            return String(
-                format: "%02d",
-                s
-            )
-        } else {
-            return String(
-                format: "%d",
-                s
-            )
         }
     }
 

@@ -50,8 +50,10 @@ nonisolated public enum GenericState_DeselectedSelectedPressedDisabled: Int, Sen
     /// Goes to the next state.
     public mutating func setNextState() {
         switch self {
-        case .deselected, .pressedDeselected: self = .selected
-        case .selected, .pressedSelected: self = .deselected
+        case .deselected: self = .selected
+        case .selected: self = .deselected
+        case .pressedDeselected: self = .selected
+        case .pressedSelected: self = .deselected
         case .disabled: break
         }
     }

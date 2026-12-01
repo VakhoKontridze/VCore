@@ -14,7 +14,10 @@ nonisolated extension Data {
     ///     let data2: Data? = .init("data".data(using: .utf8)!).nonEmpty // ...
     ///
     public var nonEmpty: Data? {
-        guard !isEmpty else { return nil }
-        return self
+        if isEmpty {
+            nil
+        } else {
+            self
+        }
     }
 }

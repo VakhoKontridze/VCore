@@ -268,7 +268,10 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
             guard frame.size.width != 0 else { return }
             activityIndicator.startAnimating()
 
-        case .canPaginate, .cannotPaginate:
+        case .canPaginate:
+            activityIndicator.stopAnimating()
+
+        case .cannotPaginate:
             activityIndicator.stopAnimating()
         }
     }

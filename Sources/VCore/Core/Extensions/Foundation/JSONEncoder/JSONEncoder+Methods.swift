@@ -31,12 +31,10 @@ nonisolated extension JSONEncoder {
     ) throws -> [String: Any] {
         let data: Data = try encode(object)
 
-        let json: [String: Any] = try JSONDecoder.decodeJSONFromData(
+        return try JSONDecoder.decodeJSONFromData(
             data,
             optionsDataToJSONObject: options
         )
-
-        return json
     }
 
     /// Encodes `Encodable` to `JSON` `Array`.
@@ -50,11 +48,9 @@ nonisolated extension JSONEncoder {
     ) throws -> [[String: Any]] {
         let data: Data = try encode(objects)
 
-        let jsonArray: [[String: Any]] = try JSONDecoder.decodeJSONArrayFromData(
+        return try JSONDecoder.decodeJSONArrayFromData(
             data,
             optionsDataToJSONObject: options
         )
-
-        return jsonArray
     }
 }

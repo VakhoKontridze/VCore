@@ -78,9 +78,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         let data: Data = try await URLSession.shared.data(from: url).0
         try Task.checkCancellation()
 
-        let image: PlatformImage = try makeImage(data: data)
-
-        return image
+        return try makeImage(data: data)
     }
 
 #if !os(watchOS)
@@ -137,9 +135,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         }
         try Task.checkCancellation()
 
-        let image: PlatformImage = try makeImage(data: data)
-
-        return image
+        return try makeImage(data: data)
     }
 #endif
 

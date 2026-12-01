@@ -76,28 +76,32 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
 
         // MARK: Equatable
         static func == (lhs: Self, rhs: Self) -> Bool {
-            switch (lhs, rhs) {
-            case (.none, .none):
-                true
+            switch lhs {
+            case .none:
+                guard case .none = rhs else { return false }
+                return true
 
-            case (.fixed(let lhs), .fixed(let rhs)):
-                lhs == rhs
+            case .fixed(let lhs):
+                guard case .fixed(let rhs) = rhs else { return false }
+                return lhs == rhs
 
-            case (.fixedSpaceReserved(let lhsLimit, let lhsReserves), .fixedSpaceReserved(let rhsLimit, let rhsReserves)):
-                lhsLimit == rhsLimit &&
-                lhsReserves == rhsReserves
+            case .fixedSpaceReserved(let lhsLimit, let lhsReserves):
+                guard case .fixedSpaceReserved(let rhsLimit, let rhsReserves) = rhs else { return false }
+                return
+                    lhsLimit == rhsLimit &&
+                    lhsReserves == rhsReserves
 
-            case (.partialRangeThrough(let lhs), .partialRangeThrough(let rhs)):
-                lhs.upperBound == rhs.upperBound
+            case .partialRangeThrough(let lhs):
+                guard case .partialRangeThrough(let rhs) = rhs else { return false }
+                return lhs.upperBound == rhs.upperBound
 
-            case (.partialRangeFrom(let lhs), .partialRangeFrom(let rhs)):
-                lhs.lowerBound == rhs.lowerBound
+            case .partialRangeFrom(let lhs):
+                guard case .partialRangeFrom(let rhs) = rhs else { return false }
+                return lhs.lowerBound == rhs.lowerBound
 
-            case (.closedRange(let lhs), .closedRange(let rhs)):
-                lhs == rhs
-
-            default:
-                false
+            case .closedRange(let lhs):
+                guard case .closedRange(let rhs) = rhs else { return false }
+                return lhs == rhs
             }
         }
     }

@@ -53,9 +53,12 @@ nonisolated public enum GenericState_OffOnIndeterminatePressed: Int, Sendable, C
     /// Goes to the next state.
     public mutating func setNextState() {
         switch self {
-        case .off, .pressedOff: self = .on
-        case .on, .pressedOn: self = .off
-        case .indeterminate, .pressedIndeterminate: self = .on
+        case .off: self = .on
+        case .on: self = .off
+        case .indeterminate: self = .on
+        case .pressedOff: self = .on
+        case .pressedOn: self = .off
+        case .pressedIndeterminate: self = .on
         }
     }
 }

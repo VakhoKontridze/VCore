@@ -27,7 +27,12 @@ nonisolated extension Collection {
     ) rethrows -> T? {
         try first { element in
             guard let element = element as? T else { return false }
-            return try predicate?(element) ?? true
+
+            if let predicate {
+                return try predicate(element)
+            } else {
+                return true
+            }
         } as? T
     }
 }
@@ -52,7 +57,12 @@ nonisolated extension BidirectionalCollection {
     ) rethrows -> T? {
         try last { element in
             guard let element = element as? T else { return false }
-            return try predicate?(element) ?? true
+
+            if let predicate {
+                return try predicate(element)
+            } else {
+                return true
+            }
         } as? T
     }
 }

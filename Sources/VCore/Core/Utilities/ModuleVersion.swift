@@ -57,26 +57,25 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
         let components: [Int] = string.components(separatedBy: ".").compactMap { Int($0) }
         guard (1...3).contains(components.count) else { return nil }
 
-        if
+        guard
             let major: Int = components[safe: 0]
+        else {
+            return nil
+        }
+
+        if
+            let minor: Int = components[safe: 1]
         {
             if
-                let minor: Int = components[safe: 1]
+                let patch: Int = components[safe: 2]
             {
-                if
-                    let patch: Int = components[safe: 2]
-                {
-                    self.init(major, minor, patch)
-                } else {
-                    self.init(major, minor, nil)
-                }
-
+                self.init(major, minor, patch)
             } else {
-                self.init(major, 0, nil)
+                self.init(major, minor, nil)
             }
 
         } else {
-            return nil
+            self.init(major, 0, nil)
         }
     }
 

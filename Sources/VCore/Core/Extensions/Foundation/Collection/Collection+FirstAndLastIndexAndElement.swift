@@ -24,9 +24,7 @@ nonisolated extension Collection {
             return nil
         }
 
-        let element: Element = self[index]
-
-        return (index, element)
+        return (index, self[index])
     }
 }
 
@@ -47,8 +45,6 @@ nonisolated extension BidirectionalCollection {
             return nil
         }
 
-        let element: Element = self[index]
-
-        return (index, element)
+        return (index, self[index])
     }
 }

@@ -35,8 +35,11 @@ nonisolated extension StringProtocol {
     ///     let value2: String? = "Lorem Ipsum".nonEmpty // "Lorem Ipsum"
     ///
     public var nonEmpty: Self? {
-        guard !isEmpty else { return nil }
-        return self
+        if isEmpty {
+            nil
+        } else {
+            self
+        }
     }
 
     /// Returns non-empty and non-whitespace `String`, or `nil`.

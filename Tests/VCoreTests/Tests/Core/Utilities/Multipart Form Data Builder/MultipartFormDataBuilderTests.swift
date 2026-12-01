@@ -60,9 +60,7 @@ nonisolated struct MultipartFormDataBuilderTests {
             files: files
         )
 
-        let url: URL = #url("https://httpbin.org/post")
-
-        var request: URLRequest = .init(url: url)
+        var request: URLRequest = .init(url: #url("https://httpbin.org/post"))
         request.httpMethod = "POST"
 
         try request.addHTTPHeaderFields(

@@ -14,7 +14,10 @@ nonisolated extension Collection {
     ///     let array2: [Int]? = [1, 2, 3].nonEmpty // [1, 2, 3]
     ///
     public var nonEmpty: Self? {
-        guard !isEmpty else { return nil }
-        return self
+        if isEmpty {
+            nil
+        } else {
+            self
+        }
     }
 }

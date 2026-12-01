@@ -179,7 +179,11 @@ open class InfiniteScrollingUITableView: UITableView {
             tableFooterView = activityIndicatorView
             activityIndicatorView.startAnimating()
 
-        case .canPaginate, .cannotPaginate:
+        case .canPaginate:
+            tableFooterView = nil
+            activityIndicatorView.stopAnimating()
+
+        case .cannotPaginate:
             tableFooterView = nil
             activityIndicatorView.stopAnimating()
         }

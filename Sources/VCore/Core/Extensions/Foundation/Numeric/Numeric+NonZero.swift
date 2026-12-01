@@ -14,7 +14,10 @@ nonisolated extension Numeric {
     ///     let number2: Int? = 1.nonZero // 1
     ///
     public var nonZero: Self? {
-        guard self != 0 else { return nil }
-        return self
+        if self == 0 {
+            nil
+        } else {
+            self
+        }
     }
 }

@@ -148,12 +148,10 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             .first ??
             UICollectionViewLayoutAttributes()
 
-        let targetContentOffset: CGPoint = .init(
+        return .init(
             x: floor(closest.center.x - midSide),
             y: proposedContentOffset.y
         )
-
-        return targetContentOffset
     }
 
     // MARK: Index
