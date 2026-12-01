@@ -28,9 +28,9 @@ Package files are grouped as:
 
     - ***Macros***. Macros. For instance, `CodingKeysGeneration`.
 
-    - ***Services***. Services, managers, and controllers. For instance, `MultiPartFormDataBuilder`.
+    - ***Services***. Services, managers, and controllers. For instance, `KeychainService` and `UserDefaultsService`.
 
-    - ***Utilities***. Utilities. For instance, `GenericState`s and `GenericStateModel`s.
+    - ***Utilities***. Utilities. For instance, `GenericState`s, `GenericStateModel`s, and `MultipartFormDataBuilder`.
 
 - ***Presentation***. `View`s, `UIView`s, and `UIViewController`s. For instance, `SwiftUIBaseButton`.
 

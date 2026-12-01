@@ -1,5 +1,5 @@
 //
-//  AnyMultiPartFormDataFile.swift
+//  AnyMultipartFormDataFile.swift
 //  VCore
 //
 //  Created by Vakhtang Kontridze on 01.08.25.
