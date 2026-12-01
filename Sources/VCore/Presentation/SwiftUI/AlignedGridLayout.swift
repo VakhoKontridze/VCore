@@ -258,40 +258,40 @@ public struct AlignedGridLayout: Layout {
 
 #Preview("VStack") {
     VStack {
-        GridSection(.leading)
+        GridSection(horizontalAlignment: .leading)
         Divider()
-        GridSection(.center)
+        GridSection(horizontalAlignment: .center)
         Divider()
-        GridSection(.trailing)
+        GridSection(horizontalAlignment: .trailing)
     }
 }
 
 #Preview("HStack") {
     HStack {
-        GridSection(.leading)
+        GridSection(horizontalAlignment: .leading)
         Divider()
-        GridSection(.trailing)
+        GridSection(horizontalAlignment: .trailing)
     }
 }
 
 #Preview("Vertical Alignments") {
     VStack {
-        GridSection(.center, verticalAlignment: .top, hasDifferentHeights: true)
+        GridSection(horizontalAlignment: .center, verticalAlignment: .top, hasDifferentHeights: true)
         Divider()
-        GridSection(.center, verticalAlignment: .center, hasDifferentHeights: true)
+        GridSection(horizontalAlignment: .center, verticalAlignment: .center, hasDifferentHeights: true)
         Divider()
-        GridSection(.center, verticalAlignment: .bottom, hasDifferentHeights: true)
+        GridSection(horizontalAlignment: .center, verticalAlignment: .bottom, hasDifferentHeights: true)
     }
 }
 
 #Preview("Vertical ScrollView & VStack") {
     ScrollView {
         VStack {
-            GridSection(.leading)
+            GridSection(horizontalAlignment: .leading)
             Divider()
-            GridSection(.center)
+            GridSection(horizontalAlignment: .center)
             Divider()
-            GridSection(.trailing)
+            GridSection(horizontalAlignment: .trailing)
         }
     }
 }
@@ -299,9 +299,9 @@ public struct AlignedGridLayout: Layout {
 #Preview("Vertical ScrollView & HStack") {
     ScrollView {
         HStack {
-            GridSection(.leading)
+            GridSection(horizontalAlignment: .leading)
             Divider()
-            GridSection(.trailing)
+            GridSection(horizontalAlignment: .trailing)
         }
     }
 }
@@ -309,38 +309,27 @@ public struct AlignedGridLayout: Layout {
 #Preview("Horizontal ScrollView & HStack") {
     ScrollView(.horizontal) {
         HStack {
-            GridSection(.leading).frame(width: 300)
+            GridSection(horizontalAlignment: .leading).frame(width: 300)
             Divider()
-            GridSection(.center).frame(width: 300)
+            GridSection(horizontalAlignment: .center).frame(width: 300)
             Divider()
-            GridSection(.trailing).frame(width: 300)
+            GridSection(horizontalAlignment: .trailing).frame(width: 300)
         }
     }
 }
 
 private struct GridSection: View {
     // MARK: Properties
-    private let horizontalAlignment: HorizontalAlignment
-    private let verticalAlignment: VerticalAlignment
-    private let hasDifferentHeights: Bool
+    let horizontalAlignment: HorizontalAlignment
+    var verticalAlignment: VerticalAlignment = .center
+    var hasDifferentHeights: Bool = false
 
-    private let data: [String] = [
+    let data: [String] = [
         "January", "February", "March",
         "April", "May", "June",
         "July", "August", "September",
         "October", "November", "December"
     ]
-
-    // MARK: Initializers
-    init(
-        _ horizontalAlignment: HorizontalAlignment,
-        verticalAlignment: VerticalAlignment = .center,
-        hasDifferentHeights: Bool = false
-    ) {
-        self.horizontalAlignment = horizontalAlignment
-        self.verticalAlignment = verticalAlignment
-        self.hasDifferentHeights = hasDifferentHeights
-    }
 
     // MARK: Body
     var body: some View {

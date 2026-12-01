@@ -196,6 +196,8 @@ open class InfiniteScrollingUITableView: UITableView {
 
 #endif
 
+#if DEBUG
+
 #if os(iOS) // iOS-only example
 
 #Preview {
@@ -289,5 +291,7 @@ open class InfiniteScrollingUITableView: UITableView {
 
     return ViewController()
 }
+
+#endif
 
 #endif

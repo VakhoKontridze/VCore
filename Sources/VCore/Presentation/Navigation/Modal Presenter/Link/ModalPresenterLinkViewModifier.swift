@@ -169,20 +169,11 @@ private struct Modal<Content>: View where Content: View {
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
 
     // MARK: Properties - Presentation API
-    @Binding private var isPresented: Bool
+    @Binding var isPresented: Bool
     @State private var isPresentedInternally: Bool = false
 
     // MARK: Properties - Content
-    private let content: () -> Content
-
-    // MARK: Initializers
-    init(
-        isPresented: Binding<Bool>,
-        @ViewBuilder content: @escaping () -> Content
-    ) {
-        self._isPresented = isPresented
-        self.content = content
-    }
+    let content: () -> Content
 
     // MARK: Body
     var body: some View {

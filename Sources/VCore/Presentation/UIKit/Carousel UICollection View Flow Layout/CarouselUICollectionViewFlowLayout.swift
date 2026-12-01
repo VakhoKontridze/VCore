@@ -216,18 +216,14 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         UIViewController,
         UICollectionViewDelegate, UICollectionViewDataSource
     {
-        // MARK: Properties - Appearance
-        private let spacing: CGFloat = 20
-        private let inset: CGFloat = 40
-
         // MARK: Properties - Model
         private var data: [UIColor] = Array(repeating: [.red, .green, .blue], count: 3).flatMap { $0 }
 
         // MARK: Properties - Subviews
         private lazy var collectionView: UICollectionView = {
             let layout: CarouselUICollectionViewFlowLayout = .init(
-                itemSize: CarouselUICollectionViewFlowLayoutItemSize(inset: inset, height: nil),
-                spacing: spacing
+                itemSize: CarouselUICollectionViewFlowLayoutItemSize(inset: 40, height: nil),
+                spacing: 20
             )
 
             let collectionView: UICollectionView = .init(frame: .zero, collectionViewLayout: layout)

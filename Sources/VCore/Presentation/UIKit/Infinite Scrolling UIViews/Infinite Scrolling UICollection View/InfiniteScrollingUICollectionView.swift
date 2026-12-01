@@ -282,6 +282,8 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
 
 #endif
 
+#if DEBUG
+
 #if os(iOS) // iOS-only example
 
 #Preview {
@@ -400,5 +402,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
 
     return ViewController()
 }
+
+#endif
 
 #endif
