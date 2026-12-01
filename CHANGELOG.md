@@ -24,6 +24,7 @@ Core - Extensions
 - `ProcessInfo.isTestsRun` property is added, that indicates if process is running for tests, when `XCTestConfigurationFilePath` is set
 - `withTimeout(of:isolation:timeout:timeoutError:operation:)` now reports a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
 - `View` extension methods are now main-actor isolated, inheriting isolation from `View`, instead of being marked `nonisolated`
+- `Int` raw value is removed from `OptionalComparisonNilOrder`
 
 Core - Global Functions
 
@@ -71,6 +72,11 @@ Data & Domain Helpers
 Presentation
 
 - Issue with `TouchSensitiveContainer` releasing its pressed state early after quick repeated taps is fixed
+- `Int` raw value is removed from `InfiniteScrollingPaginationState`
+
+Presentation - Modal Presenter
+
+- `Int` raw value is removed from `ModalPresenterRootAppearance.DimmingViewTapAction`
 
 ### [9.2.0(119)](https://github.com/VakhoKontridze/VCore/releases/tag/9.2.0) — 2026 10 23
 

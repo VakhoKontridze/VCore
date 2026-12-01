@@ -69,7 +69,7 @@ public struct ModalPresenterRootAppearance {
     }
 
     /// Dimming view tap action.
-    nonisolated public enum DimmingViewTapAction: Int, Equatable, Sendable, CaseIterable {
+    nonisolated public enum DimmingViewTapAction: Equatable, Sendable, CaseIterable {
         // MARK: Cases
         /// None.
         case none

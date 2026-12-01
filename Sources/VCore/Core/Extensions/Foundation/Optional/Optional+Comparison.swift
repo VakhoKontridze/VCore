@@ -102,7 +102,7 @@ nonisolated extension Optional where Wrapped: Comparable {
 }
 
 /// Constants that indicate sort order within optionals.
-nonisolated public enum OptionalComparisonNilOrder: Int, Sendable, CaseIterable {
+nonisolated public enum OptionalComparisonNilOrder: Sendable, CaseIterable {
     /// Indicates that `nil` is less than wrapped value.
     case nilIsLess
 
