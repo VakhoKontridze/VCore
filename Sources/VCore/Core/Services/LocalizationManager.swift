@@ -111,7 +111,7 @@ nonisolated public final class LocalizationManager: @unchecked Sendable {
             guard
                 let identifier: String = Bundle.main.preferredLocalizations.first
             else {
-                Logger.default.critical("Default localization is not selected in 'Bundle.main'")
+                Logger.default.critical("Failed to read the default localization from 'Bundle.main' in 'LocalizationManager'")
                 fatalError()
             }
 

@@ -23,7 +23,7 @@ extension [any UIAlertButtonProtocol]: UIAlertButtonConvertible {
 
 extension Never: UIAlertButtonConvertible {
     public func toButtons() -> [any UIAlertButtonProtocol] {
-        fatalError()
+        switch self {}
     }
 }
 

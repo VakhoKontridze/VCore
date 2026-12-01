@@ -105,7 +105,7 @@ public final class KeyboardObserver {
 #if canImport(UIKit) && !os(watchOS)
         SystemKeyboardInfo().toSwiftUIAnimation
 #else
-        fatalError()
+        nil
 #endif
     }()
 

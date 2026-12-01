@@ -21,7 +21,7 @@ extension [any ConfirmationDialogButtonProtocol]: ConfirmationDialogButtonConver
 
 extension Never: ConfirmationDialogButtonConvertible {
     public func toButtons() -> [any ConfirmationDialogButtonProtocol] {
-        fatalError()
+        switch self {}
     }
 }
 

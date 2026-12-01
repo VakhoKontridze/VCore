@@ -23,7 +23,7 @@ extension [any UIActionSheetButtonProtocol]: UIActionSheetButtonConvertible {
 
 extension Never: UIActionSheetButtonConvertible {
     public func toButtons() -> [any UIActionSheetButtonProtocol] {
-        fatalError()
+        switch self {}
     }
 }
 
