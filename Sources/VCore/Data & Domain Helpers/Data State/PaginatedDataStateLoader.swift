@@ -31,8 +31,16 @@ public import Observation
 ///         }
 ///     )
 ///
-///     private func loadFirstPage() {
-///         listLoader.load(.onLoad, onError: { onError($0) })
+///     var body: some View {
+///         listView
+///             .autoLoad(loader: listLoader, onError: { onError($0) })
+///             .onChange(of: filter) { listLoader.reset(request: filter) }
+///     }
+///
+///     private func onReachBottom() {
+///         guard listLoader.state.isPaginationEnabled else { return }
+///
+///         listLoader.load(.onPaginate, onError: { onError($0) })
 ///     }
 ///
 @Observable

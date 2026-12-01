@@ -22,6 +22,8 @@ Core - Utilities
 - `UnknownCaseDecodable` is added, that decodes a raw value it doesn't know as `unknown`, instead of throwing
 - `UnknownCaseCodable` is added, that also throws `UnknownCaseEncodingError.unknownCase` when `unknown` is encoded
 - `UnknownCaseEncodingError` is added
+- `UnknownCaseRepresentable` is added, that marks a domain `enum` with an `unknown` case, with `isUnknown` and `knownCases` properties
+- `Decoder.containsUnknownKeys(knownKeys:type:)` method is added, that indicates if keyed container holds keys this build doesn't know
 
 Data & Domain Helpers
 
@@ -32,6 +34,7 @@ Data & Domain Helpers
 - `View.onDataAvailable(_:isEnabled:performsOnlyOnce:perform:)` method is added, that performs an action when `DataState` becomes `success`
 - `QueryDataStateLoader` is added, that holds a `DataState` fetched for an external parameter, with latest-wins loads
 - `PaginatedDataState`, `PaginatedDataStateLoader`, and `PaginatedDataStateLoaderPage` are added, that page through a cursor-based list
+- `View.autoLoad(loader:isEnabled:onError:)` method is added, that loads the first page of `PaginatedDataStateLoader` whenever its content is `idle`
 - `ImageRepository.imageFetchWorker`, `ImageRepository.imageMemoryCache`, `ImageRepository.imageDiskCache`, and `ImageRepository.imageProgressMemoryCache` properties are removed, and `DefaultImageRepository` and `MockImageRepository` now hold them privately
 - `originalImageFromMemoryCache(parameter:)`, `resizedImageFromMemoryCache(parameter:size:)`, `copyImagesInCache(sourceParameter:destinationParameter:)`, `deleteOriginalImageFromCache(parameter:)`, `deleteResizedImageFromCache(parameter:size:deleteAllSizes:)`, `deleteAllImagesFromCache(imageMemoryCacheType:imageDiskCacheType:imageProgressMemoryCacheType:)`, and `evictDiskCacheIfNeeded()` methods are added to `ImageRepository`, through which `ImageStore` now reaches the caches
 
