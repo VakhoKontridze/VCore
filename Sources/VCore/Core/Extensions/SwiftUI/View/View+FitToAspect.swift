@@ -58,6 +58,8 @@ extension View {
     }
 
     let image: Image = .init(nsImage: nsImage)
+#else
+#error("Unsupported platform")
 #endif
 
     return image

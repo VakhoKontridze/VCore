@@ -138,6 +138,8 @@ public final class ImageStore {
         let image2: Image = .init(uiImage: image)
 #elseif canImport(AppKit)
         let image2: Image = .init(nsImage: image)
+#else
+#error("Unsupported platform")
 #endif
 
         return image2
@@ -166,6 +168,8 @@ public final class ImageStore {
         let image2: Image = .init(uiImage: image)
 #elseif canImport(AppKit)
         let image2: Image = .init(nsImage: image)
+#else
+#error("Unsupported platform")
 #endif
 
         return image2
@@ -206,6 +210,8 @@ public final class ImageStore {
         let image2: Image = .init(uiImage: image)
 #elseif canImport(AppKit)
         let image2: Image = .init(nsImage: image)
+#else
+#error("Unsupported platform")
 #endif
 
         return image2
@@ -228,6 +234,8 @@ public final class ImageStore {
         let image2: Image = .init(uiImage: image)
 #elseif canImport(AppKit)
         let image2: Image = .init(nsImage: image)
+#else
+#error("Unsupported platform")
 #endif
 
         return image2

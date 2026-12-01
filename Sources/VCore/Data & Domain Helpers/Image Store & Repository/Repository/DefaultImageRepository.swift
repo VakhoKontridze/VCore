@@ -411,6 +411,8 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
 #endif
 #elseif canImport(AppKit)
         let preparedImage: PlatformImage? = image.byPreparingForDisplay()
+#else
+#error("Unsupported platform")
 #endif
 
         return preparedImage ?? image
@@ -442,6 +444,8 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
         else {
             throw ImageRepositoryError.failedToResizeImage
         }
+#else
+#error("Unsupported platform")
 #endif
 
         return thumbnail

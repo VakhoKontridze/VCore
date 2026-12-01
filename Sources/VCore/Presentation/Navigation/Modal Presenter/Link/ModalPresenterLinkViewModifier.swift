@@ -188,6 +188,8 @@ private struct Modal<Content>: View where Content: View {
             Color.black
 #elseif os(visionOS)
             Color(uiColor: UIColor.systemBackground)
+#else
+#error("Unsupported platform")
 #endif
         }()
 
@@ -202,6 +204,8 @@ private struct Modal<Content>: View where Content: View {
             150
 #elseif os(visionOS)
             500
+#else
+#error("Unsupported platform")
 #endif
         }()
 

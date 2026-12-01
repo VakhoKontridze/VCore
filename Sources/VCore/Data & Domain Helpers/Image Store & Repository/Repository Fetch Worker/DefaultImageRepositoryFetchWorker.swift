@@ -50,6 +50,8 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         else {
             throw ImageRepositoryError.failedToCreateImage
         }
+#else
+#error("Unsupported platform")
 #endif
 
         return image
