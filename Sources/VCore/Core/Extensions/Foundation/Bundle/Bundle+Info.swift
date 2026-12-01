@@ -12,9 +12,7 @@ nonisolated extension Bundle {
     ///
     ///     let name: String? = Bundle.main.name
     ///
-    public var name: String? {
-        object(forInfoDictionaryKey: "CFBundleName") as? String
-    }
+    public var name: String? { object(forInfoDictionaryKey: "CFBundleName") as? String }
 
     /// Display name.
     ///

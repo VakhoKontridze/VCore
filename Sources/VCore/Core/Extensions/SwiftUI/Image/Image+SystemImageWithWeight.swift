@@ -42,7 +42,9 @@ nonisolated extension Image {
         systemNameAndDefault: String,
         weight: UIImage.SymbolWeight
     ) {
-        if let image: Image = .init(systemName: systemNameAndDefault, weight: weight) {
+        if
+            let image: Image = .init(systemName: systemNameAndDefault, weight: weight)
+        {
             self = image
         } else {
             self = Image(systemName: systemNameAndDefault)
@@ -88,7 +90,9 @@ nonisolated extension Image {
         systemNameAndDefault: String,
         weight: NSFont.Weight
     ) {
-        if let image: Image = .init(systemName: systemNameAndDefault, weight: weight) {
+        if
+            let image: Image = .init(systemName: systemNameAndDefault, weight: weight)
+        {
             self = image
         } else {
             self = Image(systemName: systemNameAndDefault)

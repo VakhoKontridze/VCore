@@ -24,7 +24,9 @@ nonisolated struct OptionSetElementsTests {
         static let male: Self = .init(rawValue: 1 << 0)
         static let female: Self = .init(rawValue: 1 << 1)
 
-        static var all: Self { [.male, .female] }
+        static var all: Self {
+            [.male, .female]
+        }
 
         let rawValue: Int
     }

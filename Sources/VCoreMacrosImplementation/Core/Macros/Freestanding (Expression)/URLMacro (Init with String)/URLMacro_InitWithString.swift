@@ -48,7 +48,8 @@ nonisolated struct URLMacro_InitWithString: ExpressionMacro {
 
         guard
             let value: String = parameter
-                .expression.as(StringLiteralExprSyntax.self)?
+                .expression
+                .as(StringLiteralExprSyntax.self)?
                 .representedLiteralValue
         else {
             throw RawStringError("Invalid 'urlString' parameter")

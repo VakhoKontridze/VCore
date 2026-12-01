@@ -9,9 +9,7 @@ import Foundation
 
 nonisolated extension CachedKeyedManagedTask {
     @available(*, deprecated, renamed: "values")
-    public var value: [Key: Success]? {
-        values
-    }
+    public var value: [Key: Success]? { values }
 }
 
 nonisolated extension ImageProgressMemoryCache {

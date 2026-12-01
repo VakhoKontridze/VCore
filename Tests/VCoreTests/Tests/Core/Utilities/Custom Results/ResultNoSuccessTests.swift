@@ -49,7 +49,12 @@ nonisolated struct ResultNoSuccessTests {
         let description: String
 
         // MARK: Initializers
-        static var a: Self { .init(code: 1, description: "A") }
-        static var b: Self { .init(code: 2, description: "B") }
+        static var a: Self {
+            .init(code: 1, description: "A")
+        }
+
+        static var b: Self {
+            .init(code: 2, description: "B")
+        }
     }
 }

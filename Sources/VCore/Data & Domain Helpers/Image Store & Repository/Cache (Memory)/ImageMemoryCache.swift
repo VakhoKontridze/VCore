@@ -87,9 +87,7 @@ nonisolated public final class ImageMemoryCacheOriginalKey: NSObject, Sendable {
     }
 
     // MARK: Equality
-    override public var hash: Int {
-        parameter.hashValue
-    }
+    override public var hash: Int { parameter.hashValue }
 
     override public func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? Self else { return false }

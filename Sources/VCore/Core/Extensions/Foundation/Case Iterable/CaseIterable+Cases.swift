@@ -52,9 +52,7 @@ nonisolated extension CaseIterable where Self: Hashable {
     ///     let current: CardinalDirection = .east
     ///     let previous: CardinalDirection? = current.previousCase // north
     ///
-    public var previousCase: Self? {
-        aCase(offsetBy: -1)
-    }
+    public var previousCase: Self? { aCase(offsetBy: -1) }
 
     /// Returns next `case`.
     ///
@@ -68,7 +66,5 @@ nonisolated extension CaseIterable where Self: Hashable {
     ///     let current: CardinalDirection = .east
     ///     let next: CardinalDirection? = current.nextCase // south
     ///
-    public var nextCase: Self? {
-        aCase(offsetBy: 1)
-    }
+    public var nextCase: Self? { aCase(offsetBy: 1) }
 }

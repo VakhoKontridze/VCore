@@ -14,9 +14,7 @@ nonisolated extension StringProtocol {
     ///     let value2: Bool = " ".isEmptyOrWhiteSpace // true
     ///     let value3: Bool = "Lorem Ipsum".isEmptyOrWhiteSpace // false
     ///
-    public var isEmptyOrWhiteSpace: Bool {
-        trimmingCharacters(in: .whitespaces).isEmpty
-    }
+    public var isEmptyOrWhiteSpace: Bool { trimmingCharacters(in: .whitespaces).isEmpty }
 
     /// Indicates whether a `String` has no `Character`s, whitespaces, or newlines.
     ///

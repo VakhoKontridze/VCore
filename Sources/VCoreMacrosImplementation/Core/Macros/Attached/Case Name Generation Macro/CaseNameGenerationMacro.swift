@@ -110,7 +110,8 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
 
         guard
             let valueString: String = parameter
-                .expression.as(MemberAccessExprSyntax.self)?
+                .expression
+                .as(MemberAccessExprSyntax.self)?
                 .declName
                 .baseName
                 .trimmedDescription,
@@ -176,7 +177,8 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
 
         guard
             let value: [String] = try parameter
-                .expression.as(ArrayExprSyntax.self)?
+                .expression
+                .as(ArrayExprSyntax.self)?
                 .elements
                 .map({ element in
                     var text: String = element.expression.trimmedDescription

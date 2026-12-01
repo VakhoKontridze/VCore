@@ -23,9 +23,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 
     // MARK: API
     /// Keys with an in-flight operation.
-    public var keys: [Key] {
-        lock.withLock { Array($0.entries.keys) }
-    }
+    public var keys: [Key] { lock.withLock { Array($0.entries.keys) } }
 
     /// Runs the operation for the given key, or joins an existing in-flight operation for that key if one exists.
     /// If the caller is cancelled, it detaches without affecting other waiters.
@@ -36,7 +34,9 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
         let (sessionID, task): (Int, TaskType) = lock.withLock { state in
             var entry: Entry = state.entries[key] ?? Entry()
 
-            if let existingTask: TaskType = entry.task {
+            if
+                let existingTask: TaskType = entry.task
+            {
                 entry.waiterCount += 1
                 state.entries[key] = entry
 
@@ -139,7 +139,9 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
                     guard (state.entries[key]?.waiterCount ?? 0) <= 1 else { continue }
                 }
 
-                if let task: TaskType = state.entries[key]?.task {
+                if
+                    let task: TaskType = state.entries[key]?.task
+                {
                     tasksToCancel.append(task)
                 }
                 state.entries[key] = nil

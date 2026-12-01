@@ -38,7 +38,11 @@ nonisolated extension UIImage {
         UIGraphicsBeginImageContextWithOptions(newRect.size, false, scale)
         defer { UIGraphicsEndImageContext() }
 
-        guard let cgContext: CGContext = UIGraphicsGetCurrentContext() else { return nil }
+        guard
+            let cgContext: CGContext = UIGraphicsGetCurrentContext()
+        else {
+            return nil
+        }
 
         cgContext.translateBy(x: newRect.width/2, y: newRect.height/2)
         cgContext.rotate(by: radians)

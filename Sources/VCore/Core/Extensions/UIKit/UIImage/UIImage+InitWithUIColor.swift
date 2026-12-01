@@ -32,7 +32,12 @@ nonisolated extension UIImage {
             CGRect(origin: .zero, size: size)
         )
 
-        guard let cgImage: CGImage = UIGraphicsGetImageFromCurrentImageContext()?.cgImage else { return nil }
+        guard
+            let cgImage: CGImage = UIGraphicsGetImageFromCurrentImageContext()?.cgImage
+        else {
+            return nil
+        }
+
         self.init(cgImage: cgImage)
 
 #else

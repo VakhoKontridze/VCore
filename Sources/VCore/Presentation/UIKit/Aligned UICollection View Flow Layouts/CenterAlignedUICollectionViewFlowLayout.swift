@@ -60,7 +60,11 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             return super.layoutAttributesForItem(at: indexPath)
         }
 
-        if let attributes: UICollectionViewLayoutAttributes = itemLayoutAttributes[indexPath] { return attributes }
+        if
+            let attributes: UICollectionViewLayoutAttributes = itemLayoutAttributes[indexPath]
+        {
+            return attributes
+        }
 
         let availableWidthForCells: CGFloat = // Available width left where cells can be centered
             collectionView.bounds.size.width -

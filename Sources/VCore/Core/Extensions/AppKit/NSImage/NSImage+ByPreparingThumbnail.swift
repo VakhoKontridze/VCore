@@ -59,7 +59,9 @@ import SwiftUI
             .scaledToFit()
             .frame(dimension: dimension)
 
-        if let thumbnail: NSImage = image.byPreparingThumbnail(ofSize: CGSize(dimension: dimension/4)) { // To make visible
+        if
+            let thumbnail: NSImage = image.byPreparingThumbnail(ofSize: CGSize(dimension: dimension/4)) // To make visible
+        {
             Image(nsImage: thumbnail)
                 .resizable()
                 .aspectRatio(1.2, contentMode: .fit)

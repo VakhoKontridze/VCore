@@ -12,9 +12,7 @@ nonisolated extension CGRect {
     ///
     ///     let constant: CGFloat = rect.leftConstraintConstant
     ///
-    public var leftConstraintConstant: CGFloat {
-        origin.x
-    }
+    public var leftConstraintConstant: CGFloat { origin.x }
 
     /// Converts rect to constant usable for creating right constraint.
     ///
@@ -30,9 +28,7 @@ nonisolated extension CGRect {
     ///
     ///     let constant: CGFloat = rect.topConstraintConstant
     ///
-    public var topConstraintConstant: CGFloat {
-        origin.y
-    }
+    public var topConstraintConstant: CGFloat { origin.y }
 
     /// Converts rect to constant usable for creating bottom constraint.
     ///
@@ -48,23 +44,17 @@ nonisolated extension CGRect {
     ///
     ///     let constant: CGFloat = rect.center
     ///
-    public var center: CGPoint {
-        .init(x: centerX, y: centerY)
-    }
+    public var center: CGPoint { .init(x: centerX, y: centerY) }
 
     /// Converts rect to constant usable for creating center `x` constraint.
     ///
     ///     let constant: CGFloat = rect.centerX
     ///
-    public var centerX: CGFloat {
-        origin.x + width / 2
-    }
+    public var centerX: CGFloat { origin.x + width / 2 }
 
     /// Converts rect to constant usable for creating center `y` constraint.
     ///
     ///     let constant: CGFloat = rect.centerY
     ///
-    public var centerY: CGFloat {
-        origin.y + height / 2
-    }
+    public var centerY: CGFloat { origin.y + height / 2 }
 }

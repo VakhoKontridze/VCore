@@ -25,9 +25,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
 
     // MARK: API
     /// Cached values.
-    public var values: [Key: Success] {
-        lock.withLock { $0.entries }
-    }
+    public var values: [Key: Success] { lock.withLock { $0.entries } }
 
     /// Cached value for the given key.
     public func value(
@@ -42,7 +40,9 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
         key: Key,
         @_implicitSelfCapture operation: @Sendable @escaping () async throws -> Success
     ) async throws -> Success {
-        if let success: Success = lock.withLock({ $0.entries[key] }) {
+        if
+            let success: Success = lock.withLock({ $0.entries[key] })
+        {
             return success
         }
 

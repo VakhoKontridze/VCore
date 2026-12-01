@@ -63,7 +63,8 @@ public final class LocalizationManager {
 
     // MARK: Properties - Locales
     /// `Locale`s.
-    @ObservationIgnored public static let locales: [Locale] = Bundle.main.localizations
+    @ObservationIgnored public static let locales: [Locale] = Bundle.main
+        .localizations
         .map { Locale(identifier: $0) }
 
     // MARK: Properties - Default Locale

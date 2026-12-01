@@ -63,7 +63,9 @@ public struct ModalPresenterRootAppearance {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .infinite }
+        public static var `default`: Self {
+            .infinite
+        }
     }
 
     /// Dimming view tap action.
@@ -89,6 +91,8 @@ public struct ModalPresenterRootAppearance {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .sendActionToTopmostModal }
+        public static var `default`: Self {
+            .sendActionToTopmostModal
+        }
     }
 }

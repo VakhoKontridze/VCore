@@ -56,7 +56,8 @@ nonisolated struct ColorMacro_InitWithHexUInt: ExpressionMacro {
 
         guard
             let value: String = parameter
-                .expression.as(MemberAccessExprSyntax.self)?
+                .expression
+                .as(MemberAccessExprSyntax.self)?
                 .declName
                 .baseName
                 .trimmedDescription
@@ -80,7 +81,8 @@ nonisolated struct ColorMacro_InitWithHexUInt: ExpressionMacro {
 
         guard
             let valueString: String = parameter
-                .expression.as(IntegerLiteralExprSyntax.self)?
+                .expression
+                .as(IntegerLiteralExprSyntax.self)?
                 .literal
                 .trimmedDescription
                 .replacingOccurrences(of: "0x", with: ""),
@@ -106,7 +108,8 @@ nonisolated struct ColorMacro_InitWithHexUInt: ExpressionMacro {
 
         guard
             let valueString: String = parameter
-                .expression.as(FloatLiteralExprSyntax.self)?
+                .expression
+                .as(FloatLiteralExprSyntax.self)?
                 .literal
                 .trimmedDescription,
 

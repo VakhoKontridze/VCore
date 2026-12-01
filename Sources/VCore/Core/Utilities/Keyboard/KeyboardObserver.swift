@@ -158,7 +158,9 @@ public final class KeyboardObserver {
                 return offset
 
             case .offsetByKeyboardHeight(let additionalOffset):
-                guard let systemKeyboardHeight: CGFloat = systemKeyboardInfo.frame?.size.height else {
+                guard
+                    let systemKeyboardHeight: CGFloat = systemKeyboardInfo.frame?.size.height
+                else {
                     Logger.default.error("Failed to retrieve system keyboard height from 'Notification' in 'KeyboardObserver': \(notification)")
                     return nil
                 }
@@ -166,19 +168,25 @@ public final class KeyboardObserver {
                 return systemKeyboardHeight + additionalOffset
 
             case .offsetByObscuredViewHeight(let additionalOffset):
-                guard let window: UIWindow = keyWindow(from: notification) else {
+                guard
+                    let window: UIWindow = keyWindow(from: notification)
+                else {
                     Logger.default.error("Failed to retrieve 'UIScreen' from 'Notification' in 'KeyboardObserver': \(notification)")
                     return nil
                 }
 
                 let windowHeight: CGFloat = window.frame.size.height
 
-                guard let firstResponderView: UIView = window.childFirstResponderView else {
+                guard
+                    let firstResponderView: UIView = window.childFirstResponderView
+                else {
                     Logger.default.error("Failed to retrieve child first responder 'UIView' from 'UIWindow' in 'KeyboardObserver': \(window)")
                     return nil
                 }
 
-                guard let firstResponderViewSuperView: UIView = firstResponderView.superview else {
+                guard
+                    let firstResponderViewSuperView: UIView = firstResponderView.superview
+                else {
                     Logger.default.error("Failed to retrieve superview from 'UIView' in 'KeyboardObserver': \(firstResponderView)")
                     return nil
                 }
@@ -201,7 +209,9 @@ public final class KeyboardObserver {
                     baselineViewGlobalFrameMaxY = baselineMaxY
                 }
 
-                guard let systemKeyboardHeight: CGFloat = systemKeyboardInfo.frame?.size.height else {
+                guard
+                    let systemKeyboardHeight: CGFloat = systemKeyboardInfo.frame?.size.height
+                else {
                     Logger.default.error("Failed to retrieve system keyboard height from 'Notification' in 'KeyboardObserver': \(notification)")
                     return nil
                 }
@@ -365,7 +375,9 @@ public final class KeyboardObserver {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .offsetByObscuredViewHeight(additionalOffset: 20) }
+        public static var `default`: Self {
+            .offsetByObscuredViewHeight(additionalOffset: 20)
+        }
     }
 }
 

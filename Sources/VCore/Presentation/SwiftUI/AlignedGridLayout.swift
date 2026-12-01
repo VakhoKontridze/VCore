@@ -172,7 +172,9 @@ public struct AlignedGridLayout: Layout {
                     let biggestHeightInGridRow: CGFloat = {
                         let heights: [CGFloat] = rects[gridRowIndex].map { $0.size.height }
 
-                        if let maxHeight: CGFloat = heights.max() {
+                        if
+                            let maxHeight: CGFloat = heights.max()
+                        {
                             return max(maxHeight, size.height)
 
                         } else {

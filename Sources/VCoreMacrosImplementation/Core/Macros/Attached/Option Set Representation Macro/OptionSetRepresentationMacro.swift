@@ -161,7 +161,9 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
 
             return try result
                 .map { member in
-                    guard let result: ExtensionDeclSyntax = member.as(ExtensionDeclSyntax.self) else {
+                    guard
+                        let result: ExtensionDeclSyntax = member.as(ExtensionDeclSyntax.self)
+                    else {
                         let error: RawStringError = .init("Failed to generate macro expansion")
                         if diagnose { context.addDiagnostics(from: error, node: type) }
                         throw error
@@ -203,7 +205,9 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
 
         // `Option` `enum` within the `struct`
         guard
-            let optionsEnumDeclaration: EnumDeclSyntax = declaration.memberBlock.members
+            let optionsEnumDeclaration: EnumDeclSyntax = declaration
+                .memberBlock
+                .members
                 .first(where: { member in
                     guard
                         let enumDeclaration: EnumDeclSyntax = member.decl.as(EnumDeclSyntax.self),
@@ -214,7 +218,8 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
 
                     return true
                 })?
-                .decl.as(EnumDeclSyntax.self)
+                .decl
+                .as(EnumDeclSyntax.self)
         else {
             let error: RawStringError = .init("Options 'enum' listing all the options not found")
             if diagnose { context.addDiagnostics(from: error, node: declaration) }
@@ -270,7 +275,8 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
 
         guard
             let valueString: String = parameter
-                .expression.as(MemberAccessExprSyntax.self)?
+                .expression
+                .as(MemberAccessExprSyntax.self)?
                 .declName
                 .baseName
                 .trimmedDescription,

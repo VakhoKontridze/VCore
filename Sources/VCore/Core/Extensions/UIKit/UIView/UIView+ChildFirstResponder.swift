@@ -18,7 +18,9 @@ extension UIView {
         if isFirstResponder { return self }
 
         for view in subviews {
-            if let firstResponder: UIResponder = view.childFirstResponder {
+            if
+                let firstResponder: UIResponder = view.childFirstResponder
+            {
                 return firstResponder
             }
         }
@@ -30,9 +32,7 @@ extension UIView {
     ///
     ///     let childFirstResponderView: UIResponder? = view.childFirstResponderView
     ///
-    public var childFirstResponderView: UIView? {
-        childFirstResponder?.toView()
-    }
+    public var childFirstResponderView: UIView? { childFirstResponder?.toView() }
 }
 
 extension UIResponder {

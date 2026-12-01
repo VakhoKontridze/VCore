@@ -21,7 +21,9 @@ nonisolated extension NSColor {
     ///
     public var rgbaValues: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
         let color: NSColor = {
-            if let calibratedColor: NSColor = usingColorSpace(.deviceRGB) {
+            if
+                let calibratedColor: NSColor = usingColorSpace(.deviceRGB)
+            {
                 return calibratedColor
 
             } else {

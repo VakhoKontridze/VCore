@@ -44,7 +44,9 @@ nonisolated extension UIImage {
             in: CGRect(origin: .zero, size: pixelSize)
         )
 
-        guard let scaledCGImage: CGImage = context.makeImage() else {
+        guard
+            let scaledCGImage: CGImage = context.makeImage()
+        else {
             return nil
         }
 

@@ -369,7 +369,9 @@ nonisolated public enum ImageRepositoryCachePolicy: Sendable {
 
     // MARK: Initializers
     /// Default value.
-    public static var `default`: Self { .useCache }
+    public static var `default`: Self {
+        .useCache
+    }
 }
 
 /// Cache storage.
@@ -383,7 +385,9 @@ nonisolated public struct ImageRepositoryCacheStorage: Sendable {
 
     // MARK: Initializers
     /// Default value.
-    public static var `default`: Self { .all }
+    public static var `default`: Self {
+        .all
+    }
 }
 
 /// Progress cache storage.
@@ -394,7 +398,9 @@ nonisolated public enum ImageRepositoryProgressCacheStorage: Sendable {
 
     // MARK: Initializers
     /// Default value.
-    public static var `default`: Self { .memory }
+    public static var `default`: Self {
+        .memory
+    }
 }
 
 /// Resized image variant caching policy.
@@ -408,5 +414,7 @@ nonisolated public struct ImageRepositoryResizedImageVariantCachingPolicy: Senda
 
     // MARK: Initializers
     /// Default value.
-    public static var `default`: Self { .all }
+    public static var `default`: Self {
+        .all
+    }
 }

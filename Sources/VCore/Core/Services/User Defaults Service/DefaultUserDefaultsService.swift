@@ -148,7 +148,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
 
         let value: Value
         do {
-           value = try jsonDecoder.decode(from: data)
+            value = try jsonDecoder.decode(from: data)
         } catch {
             Logger.default.error("Failed to decode '\(Value.self)' from 'Data' in 'DefaultUserDefaultsService.getCodable(key:)': \(String(reflecting: error))")
             throw UserDefaultsServiceError.failedToGet

@@ -12,7 +12,5 @@ nonisolated extension [CharacterSet] {
     ///
     ///     let unifiedCharacterSet: CharacterSet = [.decimalDigits, .letters, .symbols].unified
     ///
-    public var unified: CharacterSet {
-        reduce(CharacterSet()) { $0.union($1) }
-    }
+    public var unified: CharacterSet { reduce(CharacterSet()) { $0.union($1) } }
 }

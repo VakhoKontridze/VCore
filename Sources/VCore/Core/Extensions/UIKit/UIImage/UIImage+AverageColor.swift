@@ -15,7 +15,11 @@ nonisolated extension UIImage {
     ///     let color: UIColor? = UIImage(named: "Image")?.averageColor
     ///
     public var averageColor: UIColor? {
-        guard let ciImage: CIImage = .init(image: self) else { return nil }
+        guard
+            let ciImage: CIImage = .init(image: self)
+        else {
+            return nil
+        }
 
         let vector: CIVector = .init(
             x: ciImage.extent.origin.x,

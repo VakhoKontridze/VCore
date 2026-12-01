@@ -20,7 +20,9 @@ nonisolated extension Image {
     ) {
 #if canImport(UIKit)
 
-        if let uiImage: UIImage = .init(data: data) {
+        if
+            let uiImage: UIImage = .init(data: data)
+        {
             self.init(uiImage: uiImage)
 
         } else {
@@ -30,7 +32,9 @@ nonisolated extension Image {
 
 #elseif canImport(AppKit)
 
-        if let nsImage: NSImage = .init(data: data) {
+        if
+            let nsImage: NSImage = .init(data: data)
+        {
             self.init(nsImage: nsImage)
 
         } else {

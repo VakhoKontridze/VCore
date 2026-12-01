@@ -22,9 +22,7 @@ extension UIScrollView {
         return didScrollToBottom
     }
 
-    var contentHeightExceedsHeight: Bool {
-        contentSize.height > frame.size.height
-    }
+    var contentHeightExceedsHeight: Bool { contentSize.height > frame.size.height }
 }
 
 #endif

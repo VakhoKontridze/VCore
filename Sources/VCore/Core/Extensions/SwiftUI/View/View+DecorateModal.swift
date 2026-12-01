@@ -115,7 +115,9 @@ private final class ModalDecoratorView: UIView {
     ) -> UIView? {
         if predicate(view) {
             view
-        } else if let superview: UIView = view.superview {
+        } else if
+            let superview: UIView = view.superview
+        {
             findSuperview(ofView: superview, where: predicate)
         } else {
             nil

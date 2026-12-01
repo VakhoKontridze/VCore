@@ -27,7 +27,12 @@ nonisolated extension Sequence {
             if
                 !result.isEmpty,
                 let index: Int = try result.firstIndex(where: { group in
-                    guard let firstGroupElement: Element = group.first else { return false }
+                    guard
+                        let firstGroupElement: Element = group.first
+                    else {
+                        return false
+                    }
+
                     return try areEqual(firstGroupElement, element)
                 })
             {

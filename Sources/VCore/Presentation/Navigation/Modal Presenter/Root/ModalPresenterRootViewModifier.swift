@@ -31,9 +31,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
 
     // Delays presentation until values are read
     @State private var didReadSafeAreaInsets: Bool = false
-    private var didReadEnvironment: Bool {
-        didReadSafeAreaInsets
-    }
+    private var didReadEnvironment: Bool { didReadSafeAreaInsets }
 
     // MARK: Properties - Modals
     @State private var modals: [ModalPresenterRootModalData] = []
@@ -223,7 +221,11 @@ struct ModalPresenterRootViewModifier: ViewModifier {
     private func onReceiveInternalUpdateRequest(
         _ updateData: ModalPresenterInternalContext.UpdateData
     ) {
-        guard let index: Int = modals.firstIndex(where: { $0.id == updateData.link.linkID }) else { return }
+        guard
+            let index: Int = modals.firstIndex(where: { $0.id == updateData.link.linkID })
+        else {
+            return
+        }
 
         modals[index].appearance = updateData.appearance
         modals[index].view = updateData.view
@@ -232,7 +234,11 @@ struct ModalPresenterRootViewModifier: ViewModifier {
     private func onReceiveInternalDismissRequest(
         _ dismissData: ModalPresenterInternalContext.DismissData
     ) {
-        guard let modal: ModalPresenterRootModalData = modals.first(where: { $0.id == dismissData.link.linkID }) else { return }
+        guard
+            let modal: ModalPresenterRootModalData = modals.first(where: { $0.id == dismissData.link.linkID })
+        else {
+            return
+        }
 
         modal.context.dismissSubject.send /*completion: */{
             modals.removeAll { $0.id == dismissData.link.linkID }

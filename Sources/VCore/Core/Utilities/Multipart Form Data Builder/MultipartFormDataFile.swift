@@ -61,7 +61,9 @@ nonisolated public struct MultipartFormDataFile: Sendable {
     ) -> String {
         if let filename {
             filename
-        } else if let fileExtension: String = mimeType.components(separatedBy: "/").last?.nonEmpty {
+        } else if
+            let fileExtension: String = mimeType.components(separatedBy: "/").last?.nonEmpty
+        {
             "\(key).\(fileExtension)"
         } else {
             key

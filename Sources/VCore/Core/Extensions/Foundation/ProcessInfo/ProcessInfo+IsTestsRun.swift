@@ -14,7 +14,5 @@ nonisolated extension ProcessInfo {
     ///
     ///     let isTestsRun: Bool = ProcessInfo.processInfo.isTestsRun
     ///
-    public var isTestsRun: Bool {
-        environment["XCTestConfigurationFilePath"] != nil
-    }
+    public var isTestsRun: Bool { environment["XCTestConfigurationFilePath"] != nil }
 }

@@ -57,7 +57,9 @@ open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
                 sectionInset.right -
                 layoutAttributes.frame.size.width
 
-        } else if let nextItemLayoutAttributes: UICollectionViewLayoutAttributes = layoutAttributesForItem(at: nextIndexPath) {
+        } else if
+            let nextItemLayoutAttributes: UICollectionViewLayoutAttributes = layoutAttributesForItem(at: nextIndexPath)
+        {
             layoutAttributes.frame.origin.x =
                 nextItemLayoutAttributes.frame.minX -
                 minimumInteritemSpacing -
@@ -78,7 +80,9 @@ open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
 
         if indexPath.item >= numberOfItemsInSection - 1 {
             return true
-        } else if let nextItemLayoutAttributes: UICollectionViewLayoutAttributes = super.layoutAttributesForItem(at: nextIndexPath) {
+        } else if
+            let nextItemLayoutAttributes: UICollectionViewLayoutAttributes = super.layoutAttributesForItem(at: nextIndexPath)
+        {
             return !areOnTheSameRow(collectionView: collectionView, lhs: layoutAttributes, rhs: nextItemLayoutAttributes)
         } else {
             return true

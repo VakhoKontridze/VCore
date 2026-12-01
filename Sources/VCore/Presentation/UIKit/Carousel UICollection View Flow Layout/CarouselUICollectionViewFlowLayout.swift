@@ -119,9 +119,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
     }
 
     // MARK: Collection View Layout
-    override open var flipsHorizontallyInOppositeLayoutDirection: Bool {
-        true
-    }
+    override open var flipsHorizontallyInOppositeLayoutDirection: Bool { true }
 
     override open func shouldInvalidateLayout(forBoundsChange newBounds: CGRect) -> Bool {
         newBounds.size != collectionView?.bounds.size

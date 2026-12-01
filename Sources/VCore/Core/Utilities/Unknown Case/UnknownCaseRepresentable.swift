@@ -26,9 +26,7 @@ nonisolated public protocol UnknownCaseRepresentable: CaseIterable, Equatable {
 
 nonisolated extension UnknownCaseRepresentable {
     /// Indicates if value is `unknown`.
-    public var isUnknown: Bool {
-        self == .unknown
-    }
+    public var isUnknown: Bool { self == .unknown }
 
     /// All cases, except `unknown`.
     public static var knownCases: [Self] {

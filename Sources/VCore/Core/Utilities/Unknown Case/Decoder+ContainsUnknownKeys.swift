@@ -31,7 +31,8 @@ nonisolated extension Decoder {
     ) throws -> Bool {
         let container: KeyedDecodingContainer = try container(keyedBy: AnyCodingKey.self)
 
-        let unknownKeys: [String] = container.allKeys
+        let unknownKeys: [String] = container
+            .allKeys
             .map { $0.stringValue }
             .filter { !knownKeys.contains($0) }
             .sorted()

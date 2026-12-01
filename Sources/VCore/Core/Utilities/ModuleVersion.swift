@@ -57,9 +57,15 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
         let components: [Int] = string.components(separatedBy: ".").compactMap { Int($0) }
         guard (1...3).contains(components.count) else { return nil }
 
-        if let major: Int = components[safe: 0] {
-            if let minor: Int = components[safe: 1] {
-                if let patch: Int = components[safe: 2] {
+        if
+            let major: Int = components[safe: 0]
+        {
+            if
+                let minor: Int = components[safe: 1]
+            {
+                if
+                    let patch: Int = components[safe: 2]
+                {
                     self.init(major, minor, patch)
                 } else {
                     self.init(major, minor, nil)
@@ -110,7 +116,5 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
     }
 
     // MARK: Custom String Convertible
-    public var description: String {
-        versionString()
-    }
+    public var description: String { versionString() }
 }

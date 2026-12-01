@@ -12,7 +12,5 @@ nonisolated extension ClosedRange where Bound: AdditiveArithmetic {
     ///
     ///     let boundRange: Double = (3...10).boundRange // 7.0
     ///
-    public var boundRange: Bound {
-        upperBound - lowerBound
-    }
+    public var boundRange: Bound { upperBound - lowerBound }
 }

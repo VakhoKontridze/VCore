@@ -53,7 +53,9 @@ extension View {
                     }
                 }(),
                 actions: {
-                    if let buttons: [any ConfirmationDialogButtonProtocol] = parameters.wrappedValue?.buttons() {
+                    if
+                        let buttons: [any ConfirmationDialogButtonProtocol] = parameters.wrappedValue?.buttons()
+                    {
                         // Native `View.alert(...)` doesn't react to changes, so using `offset` as ID is okay
                         ForEach(buttons.enumeratedArray(), id: \.offset) { (_, button) in
                             button.makeBody(animateOut: { completion in
@@ -63,7 +65,9 @@ extension View {
                     }
                 },
                 message: {
-                    if let message: String = parameters.wrappedValue?.message {
+                    if
+                        let message: String = parameters.wrappedValue?.message
+                    {
                         Text(message)
                     }
                 }

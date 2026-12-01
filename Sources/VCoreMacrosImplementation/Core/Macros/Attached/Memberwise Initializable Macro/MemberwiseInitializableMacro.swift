@@ -130,7 +130,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         guard
             let valueString: String = parameter
-                .expression.as(MemberAccessExprSyntax.self)?
+                .expression
+                .as(MemberAccessExprSyntax.self)?
                 .declName
                 .baseName
                 .trimmedDescription,
@@ -160,7 +161,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         guard
             let dictionaryExpression: DictionaryExprSyntax = parameter
-                .expression.as(DictionaryExprSyntax.self)
+                .expression
+                .as(DictionaryExprSyntax.self)
         else {
             let error: RawStringError = .init("Invalid 'externalParameterNames' parameter")
             context.addDiagnostics(from: error, node: parameter)
@@ -169,15 +171,18 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         guard
             let value: [String: String] = try dictionaryExpression
-                .content.as(DictionaryElementListSyntax.self)?
+                .content
+                .as(DictionaryElementListSyntax.self)?
                 .reduce(
                     into: [:],
                     { (result, element) in
                         guard
                             let key: String = element
-                                .key.as(StringLiteralExprSyntax.self)?
+                                .key
+                                .as(StringLiteralExprSyntax.self)?
                                 .segments
-                                .first?.as(StringSegmentSyntax.self)?
+                                .first?
+                                .as(StringSegmentSyntax.self)?
                                 .content
                                 .trimmedDescription
                         else {
@@ -188,9 +193,11 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
                         guard
                             let value: String = element
-                                .value.as(StringLiteralExprSyntax.self)?
+                                .value
+                                .as(StringLiteralExprSyntax.self)?
                                 .segments
-                                .first?.as(StringSegmentSyntax.self)?
+                                .first?
+                                .as(StringSegmentSyntax.self)?
                                 .content
                                 .trimmedDescription
                         else {
@@ -224,7 +231,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         guard
             let dictionaryExpression: DictionaryExprSyntax = parameter
-                .expression.as(DictionaryExprSyntax.self)
+                .expression
+                .as(DictionaryExprSyntax.self)
         else {
             let error: RawStringError = .init("Invalid 'parameterDefaultValues' parameter")
             context.addDiagnostics(from: error, node: parameter)
@@ -233,15 +241,18 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         guard
             let value: [String: MemberwiseInitializableParameterDefaultValue] = try dictionaryExpression
-                .content.as(DictionaryElementListSyntax.self)?
+                .content
+                .as(DictionaryElementListSyntax.self)?
                 .reduce(
                     into: [:],
                     { (result, element) in
                         guard
                             let key: String = element
-                                .key.as(StringLiteralExprSyntax.self)?
+                                .key
+                                .as(StringLiteralExprSyntax.self)?
                                 .segments
-                                .first?.as(StringSegmentSyntax.self)?
+                                .first?
+                                .as(StringSegmentSyntax.self)?
                                 .content
                                 .trimmedDescription
                         else {
@@ -253,8 +264,10 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                         let value: MemberwiseInitializableParameterDefaultValue = try {
                             if
                                 let caseName: String = element
-                                    .value.as(FunctionCallExprSyntax.self)?
-                                    .calledExpression.as(MemberAccessExprSyntax.self)?
+                                    .value
+                                    .as(FunctionCallExprSyntax.self)?
+                                    .calledExpression
+                                    .as(MemberAccessExprSyntax.self)?
                                     .declName
                                     .baseName
                                     .trimmedDescription,
@@ -263,7 +276,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                             {
                                 guard
                                     let value: String = element
-                                        .value.as(FunctionCallExprSyntax.self)?
+                                        .value
+                                        .as(FunctionCallExprSyntax.self)?
                                         .arguments
                                         .first?
                                         .expression
@@ -278,7 +292,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
                             } else if
                                 let caseName: String = element
-                                    .value.as(MemberAccessExprSyntax.self)?
+                                    .value
+                                    .as(MemberAccessExprSyntax.self)?
                                     .declName
                                     .baseName
                                     .trimmedDescription,
@@ -319,14 +334,17 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         guard
             let value: [String] = try parameter
-                .expression.as(ArrayExprSyntax.self)?
+                .expression
+                .as(ArrayExprSyntax.self)?
                 .elements
                 .map({ element in
                     guard
                         let value: String = element
-                            .expression.as(StringLiteralExprSyntax.self)?
+                            .expression
+                            .as(StringLiteralExprSyntax.self)?
                             .segments
-                            .first?.as(StringSegmentSyntax.self)?
+                            .first?
+                            .as(StringSegmentSyntax.self)?
                             .content
                             .trimmedDescription
                     else {
@@ -361,7 +379,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         guard
             let value: String = parameter
-                .expression.as(StringLiteralExprSyntax.self)?
+                .expression
+                .as(StringLiteralExprSyntax.self)?
                 .representedLiteralValue
         else {
             let error: RawStringError = .init("Invalid 'comment' parameter")
@@ -515,7 +534,9 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         // Parameter name
         let externalParameterNames: String? = {
-            if let specifiedExternalParameterNames: String = externalParameterNamesStrings[propertyName] {
+            if
+                let specifiedExternalParameterNames: String = externalParameterNamesStrings[propertyName]
+            {
                 return specifiedExternalParameterNames
             } else {
                 return nil
@@ -548,7 +569,9 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         // Parameter default value
         let parameterDefaultValue: String? = {
-            if let specifiedDefaultValue: MemberwiseInitializableParameterDefaultValue = parameterDefaultValuesStrings[propertyName] {
+            if
+                let specifiedDefaultValue: MemberwiseInitializableParameterDefaultValue = parameterDefaultValuesStrings[propertyName]
+            {
                 switch specifiedDefaultValue {
                 case .value(let string): return string
                 case .omit: return nil
@@ -597,11 +620,15 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             string.append("\n")
 
             for (i, parameter) in parameters.enumerated() {
-                if let attributes: String = parameter.attributes {
+                if
+                    let attributes: String = parameter.attributes
+                {
                     string.append("\(attributes) ")
                 }
 
-                if let externalName: String = parameter.externalName {
+                if
+                    let externalName: String = parameter.externalName
+                {
                     string.append("\(externalName) ")
                 }
 
@@ -616,7 +643,9 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
                 string.append(parameter.type)
 
-                if let defaultValue: String = parameter.defaultValue {
+                if
+                    let defaultValue: String = parameter.defaultValue
+                {
                     string.append(" = \(defaultValue)")
                 }
 

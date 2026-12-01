@@ -60,7 +60,8 @@ nonisolated struct ColorMacro_InitWithHexString: ExpressionMacro {
 
         guard
             let value: String = parameter
-                .expression.as(MemberAccessExprSyntax.self)?
+                .expression
+                .as(MemberAccessExprSyntax.self)?
                 .declName
                 .baseName
                 .trimmedDescription
@@ -84,7 +85,8 @@ nonisolated struct ColorMacro_InitWithHexString: ExpressionMacro {
 
         guard
             let value: String = parameter
-                .expression.as(StringLiteralExprSyntax.self)?
+                .expression
+                .as(StringLiteralExprSyntax.self)?
                 .representedLiteralValue
         else {
             throw RawStringError("Invalid 'hex' parameter")
@@ -106,7 +108,8 @@ nonisolated struct ColorMacro_InitWithHexString: ExpressionMacro {
 
         guard
             let valueString: String = parameter
-                .expression.as(FloatLiteralExprSyntax.self)?
+                .expression
+                .as(FloatLiteralExprSyntax.self)?
                 .literal
                 .trimmedDescription,
 

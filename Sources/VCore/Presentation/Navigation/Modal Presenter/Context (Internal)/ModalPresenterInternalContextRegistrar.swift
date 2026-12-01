@@ -21,7 +21,9 @@ final class ModalPresenterInternalContextRegistrar {
     func resolve(
         key: ModalPresenterInternalContextKey
     ) -> ModalPresenterInternalContext {
-        if let internalContext: ModalPresenterInternalContext = registrar[key.value] {
+        if
+            let internalContext: ModalPresenterInternalContext = registrar[key.value]
+        {
             return internalContext
 
         } else {

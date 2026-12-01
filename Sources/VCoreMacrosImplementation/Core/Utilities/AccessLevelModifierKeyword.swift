@@ -32,7 +32,9 @@ nonisolated enum AccessLevelModifierKeyword: String, CaseIterable {
     }
 
     // MARK: Initializers
-    static var `default`: Self { .internal }
+    static var `default`: Self {
+        .internal
+    }
 }
 
 #endif

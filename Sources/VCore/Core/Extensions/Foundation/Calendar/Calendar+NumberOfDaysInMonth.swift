@@ -35,7 +35,11 @@ nonisolated extension Calendar {
         components.year = year
         components.month = month
 
-        guard let date: Date = self.date(from: components) else { return nil }
+        guard
+            let date: Date = self.date(from: components)
+        else {
+            return nil
+        }
 
         return numberOfDaysInMonth(date: date)
     }

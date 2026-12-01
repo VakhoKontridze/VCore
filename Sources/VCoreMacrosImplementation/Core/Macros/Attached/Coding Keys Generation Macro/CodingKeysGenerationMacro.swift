@@ -86,7 +86,8 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
 
         guard
             let valueString: String = parameter
-                .expression.as(MemberAccessExprSyntax.self)?
+                .expression
+                .as(MemberAccessExprSyntax.self)?
                 .declName
                 .baseName
                 .trimmedDescription,
@@ -115,13 +116,17 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         // `CKGProperty`
         guard
             let propertyMacro: AttributeSyntax = member
-                .decl.asProtocol((any WithAttributesSyntax).self)?
+                .decl
+                .asProtocol((any WithAttributesSyntax).self)?
                 .attributes
                 .first(where: { attribute in
-                    attribute.as(AttributeSyntax.self)?
-                        .attributeName.as(IdentifierTypeSyntax.self)?
+                    attribute
+                        .as(AttributeSyntax.self)?
+                        .attributeName
+                        .as(IdentifierTypeSyntax.self)?
                         .trimmedDescription == "CKGProperty"
-                })?.as(AttributeSyntax.self)
+                })?
+                .as(AttributeSyntax.self)
         else {
             return nil
         }
@@ -163,7 +168,8 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         // Property name
         guard
             let propertyName: String = propertyBinding
-                .pattern.as(IdentifierPatternSyntax.self)?
+                .pattern
+                .as(IdentifierPatternSyntax.self)?
                 .identifier
                 .trimmedDescription
         else {
@@ -176,7 +182,8 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         let propertyKey: String? = try {
             guard
                 let parameter: LabeledExprSyntax = propertyMacro
-                    .arguments?.as(LabeledExprListSyntax.self)?
+                    .arguments?
+                    .as(LabeledExprListSyntax.self)?
                     .first // Only one argument, with no name
             else {
                 return nil // Default value
@@ -184,9 +191,11 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
 
             guard
                 let value: String = parameter
-                    .expression.as(StringLiteralExprSyntax.self)?
+                    .expression
+                    .as(StringLiteralExprSyntax.self)?
                     .segments
-                    .first?.as(StringSegmentSyntax.self)?
+                    .first?
+                    .as(StringSegmentSyntax.self)?
                     .content
                     .trimmedDescription
             else {
@@ -219,7 +228,9 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
             string.append("\n")
 
             for property in properties {
-                if let key: String = property.key {
+                if
+                    let key: String = property.key
+                {
                     string.append("case \(property.name) = \"\(key)\"")
                 } else {
                     string.append("case \(property.name)")

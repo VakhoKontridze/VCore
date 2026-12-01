@@ -43,9 +43,7 @@ public actor SessionManager {
 
     // MARK: Management
     /// Current ID.
-    public var currentID: Int {
-        id
-    }
+    public var currentID: Int { id }
 
     /// Increments and returns new ID.
     public func generateNewID() -> Int {

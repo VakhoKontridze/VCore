@@ -36,9 +36,7 @@ nonisolated public enum LayoutDirectionOmni: Int, Sendable, CaseIterable {
     }
 
     /// Indicates if layout direction is vertical.
-    public var isVertical: Bool {
-        !isHorizontal
-    }
+    public var isVertical: Bool { !isHorizontal }
 
     /// Indicates if layout direction is reversed.
     public var isReversed: Bool {
