@@ -23,7 +23,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
         cacheOriginalConfiguration: Configuration = .defaultMemoryOriginal,
         cacheResizedConfiguration: Configuration = .defaultMemoryResized
     ) {
-        self.lock = .init(
+        self.lock = OSAllocatedUnfairLock(
             uncheckedState: State( // Unchecked, as `NSCache` isn't `Sendable`
                 originalCache: {
                     let cache: NSCache<ImageMemoryCacheOriginalKey, PlatformImage> = .init()

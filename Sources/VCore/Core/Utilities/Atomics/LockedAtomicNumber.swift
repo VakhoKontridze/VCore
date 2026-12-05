@@ -25,7 +25,7 @@ nonisolated public final class LockedAtomicNumber<Number>: @unchecked Sendable w
     public init(
         value: Number = .zero // `zero` used instead of `0` to avoid automatically inferring `Int`
     ) {
-        self.lock = .init(uncheckedState: State(value: value)) // Unchecked, as `Number` isn't `Sendable`
+        self.lock = OSAllocatedUnfairLock(uncheckedState: State(value: value)) // Unchecked, as `Number` isn't `Sendable`
     }
 
     // MARK: Reading

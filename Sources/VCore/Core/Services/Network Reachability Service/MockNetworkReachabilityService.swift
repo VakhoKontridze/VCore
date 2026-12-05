@@ -34,7 +34,7 @@ nonisolated open class MockNetworkReachabilityService: NetworkReachabilityServic
     public init(
         status: NWPath.Status? = .satisfied
     ) {
-        self.statusSubject = .init(status)
+        self.statusSubject = CurrentValueSubject(status)
         self.status = status
     }
 }

@@ -49,7 +49,7 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
     public init(
         configuration: Configuration
     ) {
-        self.lock = .init(uncheckedState: State(configuration: configuration)) // Unchecked, as `Configuration` holds `[String: Any]` queries
+        self.lock = OSAllocatedUnfairLock(uncheckedState: State(configuration: configuration)) // Unchecked, as `Configuration` holds `[String: Any]` queries
     }
 
     // MARK: Operations

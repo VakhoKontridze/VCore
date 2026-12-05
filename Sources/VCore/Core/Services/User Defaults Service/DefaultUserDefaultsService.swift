@@ -47,7 +47,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
     public init(
         userDefaults: UserDefaults
     ) {
-        self.lock = .init(uncheckedState: State(userDefaults: userDefaults)) // Unchecked, as `UserDefaults` isn't `Sendable`
+        self.lock = OSAllocatedUnfairLock(uncheckedState: State(userDefaults: userDefaults)) // Unchecked, as `UserDefaults` isn't `Sendable`
     }
 
     // MARK: Operations
