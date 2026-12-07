@@ -43,6 +43,13 @@ nonisolated extension Locale {
             return false
         }
 
+//        if
+//            (variantIdentifierOrCurrent != nil || other.variantIdentifierOrCurrent != nil) &&
+//            variantIdentifierOrCurrent != other.variantIdentifierOrCurrent
+//        {
+//            return false
+//        }
+
         return true
     }
 

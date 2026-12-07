@@ -55,8 +55,10 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
         case none
         case fixed(lineLimit: Int?)
         case fixedSpaceReserved(lineLimit: Int, reservesSpace: Bool)
+        //case partialRangeUpTo(range: PartialRangeUpTo<Int>) // Not supported natively
         case partialRangeThrough(range: PartialRangeThrough<Int>)
         case partialRangeFrom(range: PartialRangeFrom<Int>)
+        //case range(range: Range<Int>) // Not supported natively
         case closedRange(range: ClosedRange<Int>)
 
         // MARK: Equatable
