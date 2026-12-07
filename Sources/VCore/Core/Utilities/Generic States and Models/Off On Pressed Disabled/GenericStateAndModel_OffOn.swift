@@ -111,17 +111,26 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnDisabled`.
     public init(_ model: GenericStateModel_OffOnDisabled<Value>) {
-        self.init(off: model.off, on: model.on)
+        self.init(
+            off: model.off,
+            on: model.on
+        )
     }
 
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnPressed`.
     public init(_ model: GenericStateModel_OffOnPressed<Value>) {
-        self.init(off: model.off, on: model.on)
+        self.init(
+            off: model.off,
+            on: model.on
+        )
     }
 
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnPressedDisabled`.
     public init(_ model: GenericStateModel_OffOnPressedDisabled<Value>) {
-        self.init(off: model.off, on: model.on)
+        self.init(
+            off: model.off,
+            on: model.on
+        )
     }
 
     // MARK: Transforms

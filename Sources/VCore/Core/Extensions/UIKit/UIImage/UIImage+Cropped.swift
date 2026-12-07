@@ -26,11 +26,7 @@ nonisolated extension UIImage {
         let normalizedImage: UIImage = {
             guard imageOrientation != .up else { return self }
 
-            UIGraphicsBeginImageContextWithOptions(
-                size,
-                false,
-                scale
-            )
+            UIGraphicsBeginImageContextWithOptions(size, false, scale)
             defer { UIGraphicsEndImageContext() }
 
             draw(

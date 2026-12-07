@@ -105,12 +105,18 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
 
     /// Insets `EdgeInsetsAxis` by a given horizontal value.
     public func insetBy(horizontal horizontalInset: CGFloat) -> Self {
-        .init(horizontal: horizontal + horizontalInset, vertical: vertical)
+        .init(
+            horizontal: horizontal + horizontalInset,
+            vertical: vertical
+        )
     }
 
     /// Insets `EdgeInsetsAxis` by a given vertical value.
     public func insetBy(vertical verticalInset: CGFloat) -> Self {
-        .init(horizontal: horizontal, vertical: vertical + verticalInset)
+        .init(
+            horizontal: horizontal,
+            vertical: vertical + verticalInset
+        )
     }
 
     // MARK: Operators

@@ -113,7 +113,10 @@ nonisolated public struct GenericStateModel_CollapsedExpanded<Value> {
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_CollapsedExpanded` with `GenericStateModel_CollapsedExpandedDisabled`.
     public init(_ model: GenericStateModel_CollapsedExpandedDisabled<Value>) {
-        self.init(collapsed: model.collapsed, expanded: model.expanded)
+        self.init(
+            collapsed: model.collapsed,
+            expanded: model.expanded
+        )
     }
 
     // MARK: Transforms

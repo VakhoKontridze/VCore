@@ -72,7 +72,10 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
             options.resizeMode = .none
             options.isSynchronous = false
 
-            PHImageManager.default().requestImageDataAndOrientation(for: asset, options: options) { (data, _, _, info) in
+            PHImageManager.default().requestImageDataAndOrientation(
+                for: asset,
+                options: options
+            ) { (data, _, _, info) in
                 if
                     let isDegraded = info?[PHImageResultIsDegradedKey] as? Bool,
                     isDegraded

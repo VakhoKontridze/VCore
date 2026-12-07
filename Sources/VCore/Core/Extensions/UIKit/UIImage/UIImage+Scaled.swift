@@ -89,11 +89,7 @@ nonisolated extension UIImage {
     private func scaled(toSize newSize: CGSize) -> UIImage? {
 #if os(watchOS)
 
-        UIGraphicsBeginImageContextWithOptions(
-            newSize,
-            false,
-            1
-        )
+        UIGraphicsBeginImageContextWithOptions(newSize, false, 1)
         defer { UIGraphicsEndImageContext() }
 
         draw(

@@ -85,22 +85,34 @@ nonisolated public struct GenericStateModel_EnabledDisabled<Value> {
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledPressedDisabled`.
     public init(_ model: GenericStateModel_EnabledPressedDisabled<Value>) {
-        self.init(enabled: model.enabled, disabled: model.disabled)
+        self.init(
+            enabled: model.enabled,
+            disabled: model.disabled
+        )
     }
 
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledFocusedDisabled`.
     public init(_ model: GenericStateModel_EnabledFocusedDisabled<Value>) {
-        self.init(enabled: model.enabled, disabled: model.disabled)
+        self.init(
+            enabled: model.enabled,
+            disabled: model.disabled
+        )
     }
 
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledPressedLoadingDisabled`.
     public init(_ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>) {
-        self.init(enabled: model.enabled, disabled: model.disabled)
+        self.init(
+            enabled: model.enabled,
+            disabled: model.disabled
+        )
     }
 
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledPressedFocusedDisabled`.
     public init(_ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>) {
-        self.init(enabled: model.enabled, disabled: model.disabled)
+        self.init(
+            enabled: model.enabled,
+            disabled: model.disabled
+        )
     }
 
     // MARK: Transforms

@@ -249,7 +249,10 @@ public final class KeyboardObserver {
 
                 let viewDistanceToBottom: CGFloat = windowHeight - baselineMaxY
 
-                let obscuredHeight: CGFloat = max(0, systemKeyboardHeight + additionalOffset - viewDistanceToBottom)
+                let obscuredHeight: CGFloat = max(
+                    0,
+                    systemKeyboardHeight + additionalOffset - viewDistanceToBottom
+                )
 
                 return obscuredHeight
             }

@@ -19,8 +19,11 @@ nonisolated extension UIImage {
         let radians: CGFloat = .init(angle.converted(to: .radians).value)
 
         let newRect: CGRect = {
-            let rotatedRect: CGRect = .init(origin: .zero, size: size)
-                .applying(CGAffineTransform(rotationAngle: radians))
+            let rotatedRect: CGRect = .init(
+                origin: .zero,
+                size: size
+            )
+            .applying(CGAffineTransform(rotationAngle: radians))
 
             return CGRect(
                 origin: .zero,
@@ -33,11 +36,7 @@ nonisolated extension UIImage {
 
 #if os(watchOS)
 
-        UIGraphicsBeginImageContextWithOptions(
-            newRect.size,
-            false,
-            scale
-        )
+        UIGraphicsBeginImageContextWithOptions(newRect.size, false, scale)
         defer { UIGraphicsEndImageContext() }
 
         guard let cgContext: CGContext = UIGraphicsGetCurrentContext() else {

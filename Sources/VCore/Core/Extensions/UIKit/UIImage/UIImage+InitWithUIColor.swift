@@ -20,11 +20,7 @@ nonisolated extension UIImage {
     public convenience init?(size: CGSize, color: UIColor) {
 #if os(watchOS)
 
-        UIGraphicsBeginImageContextWithOptions(
-            size,
-            false,
-            1
-        )
+        UIGraphicsBeginImageContextWithOptions(size, false, 1)
         defer { UIGraphicsEndImageContext() }
 
         color.setFill()

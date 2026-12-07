@@ -24,7 +24,10 @@ nonisolated extension NSImage {
         defer { unlockFocus() }
 
         color.drawSwatch(
-            in: NSRect(origin: .zero, size: size)
+            in: NSRect(
+                origin: .zero,
+                size: size
+            )
         )
     }
 }

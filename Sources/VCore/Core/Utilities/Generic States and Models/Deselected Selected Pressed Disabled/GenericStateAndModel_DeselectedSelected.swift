@@ -113,17 +113,26 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedDisabled`.
     public init(_ model: GenericStateModel_DeselectedSelectedDisabled<Value>) {
-        self.init(deselected: model.deselected, selected: model.selected)
+        self.init(
+            deselected: model.deselected,
+            selected: model.selected
+        )
     }
 
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedPressed`.
     public init(_ model: GenericStateModel_DeselectedSelectedPressed<Value>) {
-        self.init(deselected: model.deselected, selected: model.selected)
+        self.init(
+            deselected: model.deselected,
+            selected: model.selected
+        )
     }
 
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedPressedDisabled`.
     public init(_ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>) {
-        self.init(deselected: model.deselected, selected: model.selected)
+        self.init(
+            deselected: model.deselected,
+            selected: model.selected
+        )
     }
 
     // MARK: Transforms

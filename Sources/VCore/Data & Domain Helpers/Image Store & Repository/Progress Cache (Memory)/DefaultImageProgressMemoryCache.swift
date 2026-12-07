@@ -41,18 +41,27 @@ nonisolated open class DefaultImageProgressMemoryCache: ImageProgressMemoryCache
     // MARK: Operations - Cancel
     /// Cancels in-flight original image for all waiters.
     open func cancel(key: ImageProgressMemoryCacheOriginalKey) {
-        originalTask.reset(key: key, cancelForAllWaiters: true)
+        originalTask.reset(
+            key: key,
+            cancelForAllWaiters: true
+        )
     }
 
     /// Cancels in-flight resized image for all waiters.
     open func cancel(key: ImageProgressMemoryCacheResizedKey, cancelAllSizes: Bool) {
         if cancelAllSizes {
             for key in resizedTask.keys.filter({ $0.parameter == key.parameter }) {
-                resizedTask.reset(key: key, cancelForAllWaiters: true)
+                resizedTask.reset(
+                    key: key,
+                    cancelForAllWaiters: true
+                )
             }
 
         } else {
-            resizedTask.reset(key: key, cancelForAllWaiters: true)
+            resizedTask.reset(
+                key: key,
+                cancelForAllWaiters: true
+            )
         }
     }
 
