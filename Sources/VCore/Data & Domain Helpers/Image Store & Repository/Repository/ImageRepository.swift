@@ -180,7 +180,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
 
         case .data(let data):
             // Raw hex, as `ImageDiskCache` will SHA256 this along with everything else
-            let hex: String = data.withUnsafeBytes { bytes -> String in
+            let hex: String = data.withUnsafeBytes { bytes in
                 var hasher: SHA256 = .init()
                 hasher.update(bufferPointer: bytes)
 

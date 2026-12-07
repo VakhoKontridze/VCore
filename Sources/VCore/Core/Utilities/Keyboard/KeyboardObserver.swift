@@ -138,7 +138,7 @@ public final class KeyboardObserver {
     // MARK: Actions
 #if canImport(UIKit) && !os(watchOS)
 
-    private func onKeyboardWillShow(notification: Notification) {
+    private func onKeyboardWillShow(_ notification: Notification) {
         self.notification = notification
 
         isVisible = true
@@ -146,7 +146,7 @@ public final class KeyboardObserver {
         offsetVisibleKeyboard(notification: notification)
     }
 
-    private func onKeyboardWillHide(notification: Notification) {
+    private func onKeyboardWillHide(_ notification: Notification) {
         self.notification = notification
 
         isVisible = false
@@ -165,12 +165,12 @@ public final class KeyboardObserver {
 
         NotificationCenter.default
             .publisher(for: UIResponder.keyboardWillShowNotification)
-            .sink { [weak self] in self?.onKeyboardWillShow(notification: $0) }
+            .sink { [weak self] in self?.onKeyboardWillShow($0) }
             .store(in: &cancellables)
 
         NotificationCenter.default
             .publisher(for: UIResponder.keyboardWillHideNotification)
-            .sink { [weak self] in self?.onKeyboardWillHide(notification: $0) }
+            .sink { [weak self] in self?.onKeyboardWillHide($0) }
             .store(in: &cancellables)
 
 #endif

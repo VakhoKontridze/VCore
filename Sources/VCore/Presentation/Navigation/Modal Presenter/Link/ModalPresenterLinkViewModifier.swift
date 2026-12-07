@@ -241,7 +241,7 @@ private struct Modal<Content>: View where Content: View {
     }
 
     private func onDismiss(
-        completion: @escaping () -> Void
+        _ completion: @escaping () -> Void
     ) {
         withAnimation(
             .easeInOut(duration: 0.3),
