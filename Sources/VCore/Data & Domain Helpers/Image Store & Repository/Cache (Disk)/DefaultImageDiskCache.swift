@@ -60,13 +60,12 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
         let defaultRootURL: URL = Self.defaultRootURL
 
         self.init(
-            rootURL:
-                defaultRootURL
-                    .deletingLastPathComponent()
-                    .appending(
-                        path: "\(defaultRootURL.lastPathComponent).\(folderNameSuffix)",
-                        directoryHint: .isDirectory
-                    ),
+            rootURL: defaultRootURL
+                .deletingLastPathComponent()
+                .appending(
+                    path: "\(defaultRootURL.lastPathComponent).\(folderNameSuffix)",
+                    directoryHint: .isDirectory
+                ),
             configuration: configuration
         )
     }
