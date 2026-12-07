@@ -23,11 +23,19 @@ nonisolated public enum InfiniteScrollingPaginationState: Sendable, CaseIterable
 
     // MARK: Properties
     var isLoading: Bool {
-        if case .loading = self { true } else { false }
+        if case .loading = self {
+            true
+        } else {
+            false
+        }
     }
 
     var isCanPaginate: Bool {
-        if case .canPaginate = self { true } else { false }
+        if case .canPaginate = self {
+            true
+        } else {
+            false
+        }
     }
 }
 

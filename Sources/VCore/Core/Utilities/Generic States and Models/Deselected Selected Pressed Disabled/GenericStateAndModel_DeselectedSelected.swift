@@ -23,7 +23,11 @@ nonisolated public enum GenericState_DeselectedSelected: Int, Sendable, CaseIter
 
     // MARK: Properties
     var isSelected: Bool {
-        if case .selected = self { true } else { false }
+        if case .selected = self {
+            true
+        } else {
+            false
+        }
     }
 
     // MARK: Initializers

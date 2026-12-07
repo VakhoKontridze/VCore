@@ -23,7 +23,11 @@ nonisolated public enum GenericState_CollapsedExpanded: Int, Sendable, CaseItera
 
     // MARK: Properties
     var isExpanded: Bool {
-        if case .expanded = self { true } else { false }
+        if case .expanded = self {
+            true
+        } else {
+            false
+        }
     }
 
     // MARK: Initializers

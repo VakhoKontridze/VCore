@@ -59,32 +59,43 @@ nonisolated public struct DynamicTypeSizeType: Equatable, Sendable {
 
         // MARK: Equatable
         static func == (lhs: Self, rhs: Self) -> Bool {
-            switch lhs {
-            case .fixed(let lhsSize):
-                guard case .fixed(let rhsSize) = rhs else { return false }
-                return lhsSize == rhsSize
-
-            case .partialRangeUpTo(let lhs):
-                guard case .partialRangeUpTo(let rhs) = rhs else { return false }
-                return lhs.upperBound == rhs.upperBound
-
-            case .partialRangeThrough(let lhs):
-                guard case .partialRangeThrough(let rhs) = rhs else { return false }
-                return lhs.upperBound == rhs.upperBound
-
-            case .partialRangeFrom(let lhs):
-                guard case .partialRangeFrom(let rhs) = rhs else { return false }
-                return lhs.lowerBound == rhs.lowerBound
-
-            case .range(let lhs):
-                guard case .range(let rhs) = rhs else { return false }
-                return
-                    lhs.lowerBound == rhs.lowerBound &&
-                    lhs.upperBound == rhs.upperBound
-
-            case .closedRange(let lhs):
-                guard case .closedRange(let rhs) = rhs else { return false }
-                return lhs == rhs
+            switch (lhs, rhs) {
+            case (.fixed(let lhs), .fixed(let rhs)): lhs == rhs
+            case (.fixed, .partialRangeUpTo): false
+            case (.fixed, .partialRangeThrough): false
+            case (.fixed, .partialRangeFrom): false
+            case (.fixed, .range): false
+            case (.fixed, .closedRange): false
+            case (.partialRangeUpTo, .fixed): false
+            case (.partialRangeUpTo(let lhs), .partialRangeUpTo(let rhs)): lhs.upperBound == rhs.upperBound
+            case (.partialRangeUpTo, .partialRangeThrough): false
+            case (.partialRangeUpTo, .partialRangeFrom): false
+            case (.partialRangeUpTo, .range): false
+            case (.partialRangeUpTo, .closedRange): false
+            case (.partialRangeThrough, .fixed): false
+            case (.partialRangeThrough, .partialRangeUpTo): false
+            case (.partialRangeThrough(let lhs), .partialRangeThrough(let rhs)): lhs.upperBound == rhs.upperBound
+            case (.partialRangeThrough, .partialRangeFrom): false
+            case (.partialRangeThrough, .range): false
+            case (.partialRangeThrough, .closedRange): false
+            case (.partialRangeFrom, .fixed): false
+            case (.partialRangeFrom, .partialRangeUpTo): false
+            case (.partialRangeFrom, .partialRangeThrough): false
+            case (.partialRangeFrom(let lhs), .partialRangeFrom(let rhs)): lhs.lowerBound == rhs.lowerBound
+            case (.partialRangeFrom, .range): false
+            case (.partialRangeFrom, .closedRange): false
+            case (.range, .fixed): false
+            case (.range, .partialRangeUpTo): false
+            case (.range, .partialRangeThrough): false
+            case (.range, .partialRangeFrom): false
+            case (.range(let lhs), .range(let rhs)): lhs == rhs
+            case (.range, .closedRange): false
+            case (.closedRange, .fixed): false
+            case (.closedRange, .partialRangeUpTo): false
+            case (.closedRange, .partialRangeThrough): false
+            case (.closedRange, .partialRangeFrom): false
+            case (.closedRange, .range): false
+            case (.closedRange(let lhs), .closedRange(let rhs)): lhs == rhs
             }
         }
     }

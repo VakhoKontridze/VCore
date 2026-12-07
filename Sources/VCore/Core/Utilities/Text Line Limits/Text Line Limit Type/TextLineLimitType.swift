@@ -61,32 +61,43 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
 
         // MARK: Equatable
         static func == (lhs: Self, rhs: Self) -> Bool {
-            switch lhs {
-            case .none:
-                guard case .none = rhs else { return false }
-                return true
-
-            case .fixed(let lhs):
-                guard case .fixed(let rhs) = rhs else { return false }
-                return lhs == rhs
-
-            case .fixedSpaceReserved(let lhsLimit, let lhsReserves):
-                guard case .fixedSpaceReserved(let rhsLimit, let rhsReserves) = rhs else { return false }
-                return
-                    lhsLimit == rhsLimit &&
-                    lhsReserves == rhsReserves
-
-            case .partialRangeThrough(let lhs):
-                guard case .partialRangeThrough(let rhs) = rhs else { return false }
-                return lhs.upperBound == rhs.upperBound
-
-            case .partialRangeFrom(let lhs):
-                guard case .partialRangeFrom(let rhs) = rhs else { return false }
-                return lhs.lowerBound == rhs.lowerBound
-
-            case .closedRange(let lhs):
-                guard case .closedRange(let rhs) = rhs else { return false }
-                return lhs == rhs
+            switch (lhs, rhs) {
+            case (.none, .none): true
+            case (.none, .fixed): false
+            case (.none, .fixedSpaceReserved): false
+            case (.none, .partialRangeThrough): false
+            case (.none, .partialRangeFrom): false
+            case (.none, .closedRange): false
+            case (.fixed, .none): false
+            case (.fixed(let lhs), .fixed(let rhs)): lhs == rhs
+            case (.fixed, .fixedSpaceReserved): false
+            case (.fixed, .partialRangeThrough): false
+            case (.fixed, .partialRangeFrom): false
+            case (.fixed, .closedRange): false
+            case (.fixedSpaceReserved, .none): false
+            case (.fixedSpaceReserved, .fixed): false
+            case (.fixedSpaceReserved(let lhsLimit, let lhsReserves), .fixedSpaceReserved(let rhsLimit, let rhsReserves)): (lhsLimit, lhsReserves) == (rhsLimit, rhsReserves)
+            case (.fixedSpaceReserved, .partialRangeThrough): false
+            case (.fixedSpaceReserved, .partialRangeFrom): false
+            case (.fixedSpaceReserved, .closedRange): false
+            case (.partialRangeThrough, .none): false
+            case (.partialRangeThrough, .fixed): false
+            case (.partialRangeThrough, .fixedSpaceReserved): false
+            case (.partialRangeThrough(let lhs), .partialRangeThrough(let rhs)): lhs.upperBound == rhs.upperBound
+            case (.partialRangeThrough, .partialRangeFrom): false
+            case (.partialRangeThrough, .closedRange): false
+            case (.partialRangeFrom, .none): false
+            case (.partialRangeFrom, .fixed): false
+            case (.partialRangeFrom, .fixedSpaceReserved): false
+            case (.partialRangeFrom, .partialRangeThrough): false
+            case (.partialRangeFrom(let lhs), .partialRangeFrom(let rhs)): lhs.lowerBound == rhs.lowerBound
+            case (.partialRangeFrom, .closedRange): false
+            case (.closedRange, .none): false
+            case (.closedRange, .fixed): false
+            case (.closedRange, .fixedSpaceReserved): false
+            case (.closedRange, .partialRangeThrough): false
+            case (.closedRange, .partialRangeFrom): false
+            case (.closedRange(let lhs), .closedRange(let rhs)): lhs == rhs
             }
         }
     }

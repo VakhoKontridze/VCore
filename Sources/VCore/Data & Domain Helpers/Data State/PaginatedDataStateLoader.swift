@@ -94,7 +94,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
         _ source: FetchSource,
         onError: (@MainActor (any Error) -> Void)? = nil
     ) {
-        if source == .onRefresh {
+        if source.isOnRefresh {
             supersede()
 
         } else {
@@ -131,7 +131,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     /// Loads a page, and returns the rows and rethrows.
     @discardableResult
     public func load(_ source: FetchSource) async throws -> [Element] {
-        if source == .onRefresh {
+        if source.isOnRefresh {
             supersede()
         }
 
@@ -208,8 +208,8 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
         return try await fetchPageTask.run { @MainActor in
             let token: UInt64 = activeToken
 
-            let isRefresh: Bool = source == .onRefresh
-            let isListLoaded: Bool = state.cursorState != .unknown
+            let isRefresh: Bool = source.isOnRefresh
+            let isListLoaded: Bool = !state.cursorState.isUnknown
             let isReplacing: Bool = isRefresh || !isListLoaded
 
             let cursor: Cursor? = isReplacing ? nil : state.cursorState.cursor
@@ -301,6 +301,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
 
     /// Source that triggers a fetch.
     nonisolated public enum FetchSource: Sendable {
+        // MARK: Cases
         /// First page.
         case onLoad
 
@@ -312,6 +313,15 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
 
         /// Next page, when the loaded rows don't fill the screen.
         case onDetectSmallContent
+
+        // MARK: Properties
+        var isOnRefresh: Bool {
+            if case .onRefresh = self {
+                true
+            } else {
+                false
+            }
+        }
     }
 }
 

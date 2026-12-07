@@ -127,6 +127,14 @@ nonisolated public struct PaginatedDataState<Element, Failure, Source, Cursor> {
             case .unknown: nil
             }
         }
+
+        var isUnknown: Bool {
+            if case .unknown = self {
+                true
+            } else {
+                false
+            }
+        }
     }
 
     /// Next page state.

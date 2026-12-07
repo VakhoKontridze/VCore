@@ -90,7 +90,11 @@ public struct ModalPresenterRootAppearance {
         }
 
         var isSendActionToTopmostModal: Bool {
-            if case .sendActionToTopmostModal = self { true } else { false }
+            if case .sendActionToTopmostModal = self {
+                true
+            } else {
+                false
+            }
         }
 
         // MARK: Initializers

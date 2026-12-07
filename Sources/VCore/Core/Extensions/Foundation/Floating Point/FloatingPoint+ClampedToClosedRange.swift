@@ -32,7 +32,7 @@ nonisolated extension FloatingPoint {
                 return self
             }
 
-        case .some(let step):
+        case let step?:
             let stepRoundedValue: Self = range.lowerBound + ((self - range.lowerBound) / step).rounded() * step
             return stepRoundedValue.clamped(to: range)
         }

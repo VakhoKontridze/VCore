@@ -23,7 +23,11 @@ nonisolated public enum GenericState_OffOn: Int, Sendable, CaseIterable {
 
     // MARK: Properties
     var isOn: Bool {
-        if case .on = self { true } else { false }
+        if case .on = self {
+            true
+        } else {
+            false
+        }
     }
 
     // MARK: Initializers
