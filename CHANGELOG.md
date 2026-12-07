@@ -38,6 +38,7 @@ Core - Services
 - `LocalizationManager` is no longer main-actor isolated, and synchronizes its state with a lock, so that it can localize from `nonisolated` code
 - Issue with `MockKeychainService.setCodable(key:value:)` and `MockKeychainService.getCodable(key:)` deadlocking is fixed
 - Issue with `MockUserDefaultsService.setCodable(key:value:)` reading `jsonEncoder` without synchronization is fixed
+- `MockImageRepositoryFetchWorker` no longer subclasses `DefaultImageRepositoryFetchWorker`, and forwards to one instead
 
 Core - Utilities
 
@@ -56,9 +57,6 @@ Core - Utilities
 - `ManagedTask`, `KeyedManagedTask`, `CachedManagedTask`, and `CachedKeyedManagedTask` now report a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
 - `PlatformInterfaceOrientation` now conforms to `Sendable`
 - `PublishedPropertyWrapperPublisher` is now `nonisolated`
-
-Data & Domain Helpers
-
 - `DataState` is added, that describes `idle`, `loading`, `success`, and `failure` states of a fetched value, with `mutate(_:)` and `aggregate(_:)` methods
 - `AggregateError` is added, that combines failures of `DataState.aggregate(_:)`
 - `fetchDataState(object:state:task:isRefresh:fetch:)` and `fetchDataState(object:states:key:task:isRefresh:fetch:)` global functions are added, that fill a `DataState` through `ManagedTask` or `KeyedManagedTask`
@@ -67,9 +65,11 @@ Data & Domain Helpers
 - `QueryDataStateLoader` is added, that holds a `DataState` fetched for an external parameter, with latest-wins loads
 - `PaginatedDataState`, `PaginatedDataStateLoader`, and `PaginatedDataStateLoaderPage` are added, that page through a cursor-based list
 - `View.autoLoad(loader:isEnabled:onError:)` method is added, that loads the first page of `PaginatedDataStateLoader` whenever its content is `idle`
+
+Data - Repositories
+
 - `ImageRepository.imageFetchWorker`, `ImageRepository.imageMemoryCache`, `ImageRepository.imageDiskCache`, and `ImageRepository.imageProgressMemoryCache` properties are removed, and `DefaultImageRepository` and `MockImageRepository` now hold them privately
 - `originalImageFromMemoryCache(parameter:)`, `resizedImageFromMemoryCache(parameter:size:)`, `copyImagesInCache(sourceParameter:destinationParameter:)`, `deleteOriginalImageFromCache(parameter:)`, `deleteResizedImageFromCache(parameter:size:deleteAllSizes:)`, `deleteAllImagesFromCache(imageMemoryCacheType:imageDiskCacheType:imageProgressMemoryCacheType:)`, and `evictDiskCacheIfNeeded()` methods are added to `ImageRepository`, through which `ImageStore` now reaches the caches
-- `MockImageRepositoryFetchWorker` no longer subclasses `DefaultImageRepositoryFetchWorker`, and forwards to one instead
 
 Presentation
 
