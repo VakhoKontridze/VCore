@@ -37,6 +37,10 @@ nonisolated public struct CastingError: BaseErrorProtocol {
 
     // MARK: Equatable
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.fromType == rhs.fromType && lhs.toType == rhs.toType
+        isEqual(
+            lhs,
+            to: rhs,
+            by: \.fromType, \.toType
+        )
     }
 }
