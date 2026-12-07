@@ -192,7 +192,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
 #elseif os(macOS)
         Color.clear
 #else
-#error("Unsupported platform")
+        fatalError()
 #endif
     }()
 

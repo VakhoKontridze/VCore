@@ -17,8 +17,5 @@ public typealias PlatformColor = UIColor
 public typealias PlatformImage = NSImage
 public typealias PlatformColor = NSColor
 
-#else
-
-#error("Unsupported platform")
 
 #endif
