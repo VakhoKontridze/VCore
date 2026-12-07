@@ -21,7 +21,7 @@ extension [any AlertButtonProtocol]: AlertButtonConvertible {
 
 extension Never: AlertButtonConvertible {
     public func toButtons() -> [any AlertButtonProtocol] {
-        switch self {}
+        fatalError()
     }
 }
 
