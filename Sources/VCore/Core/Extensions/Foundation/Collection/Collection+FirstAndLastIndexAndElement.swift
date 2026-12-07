@@ -18,9 +18,7 @@ nonisolated extension Collection {
     public func firstIndexAndElement(
         where predicate: (Element) throws -> Bool
     ) rethrows -> (index: Index, element: Element)? {
-        guard
-            let index: Index = try firstIndex(where: predicate)
-        else {
+        guard let index: Index = try firstIndex(where: predicate) else {
             return nil
         }
 
@@ -39,9 +37,7 @@ nonisolated extension BidirectionalCollection {
     public func lastIndexAndElement(
         where predicate: (Element) throws -> Bool
     ) rethrows -> (index: Index, element: Element)? {
-        guard
-            let index: Index = try lastIndex(where: predicate)
-        else {
+        guard let index: Index = try lastIndex(where: predicate) else {
             return nil
         }
 

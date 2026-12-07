@@ -46,10 +46,7 @@ private struct WindowReaderViewRepresentable: UIViewRepresentable {
         .init(onMoveToWindow: onMoveToWindow)
     }
 
-    func updateUIView(
-        _ uiView: WindowReaderView,
-        context: Context
-    ) {}
+    func updateUIView(_ uiView: WindowReaderView, context: Context) {}
 }
 
 private final class WindowReaderView: UIView {

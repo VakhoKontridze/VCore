@@ -16,9 +16,7 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let scaledImage: UIImage? = image.scaled(toWidth: 500)
     ///
-    public func scaled(
-        toWidth newWidth: CGFloat
-    ) -> UIImage? {
+    public func scaled(toWidth newWidth: CGFloat) -> UIImage? {
         scaled(
             toSize: CGSize(
                 width: newWidth,
@@ -32,9 +30,7 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let scaledImage: UIImage? = image.scaled(toHeight: 500)
     ///
-    public func scaled(
-        toHeight newHeight: CGFloat
-    ) -> UIImage? {
+    public func scaled(toHeight newHeight: CGFloat) -> UIImage? {
         scaled(
             toSize: CGSize(
                 width: size.width * (newHeight / size.height),
@@ -48,9 +44,7 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let scaledDownImage: UIImage? = image.scaledDown(toWidth: 500)
     ///
-    public func scaledDown(
-        toWidth newWidth: CGFloat
-    ) -> UIImage? {
+    public func scaledDown(toWidth newWidth: CGFloat) -> UIImage? {
         guard size.width > newWidth else { return self }
         return scaled(toWidth: newWidth)
     }
@@ -60,9 +54,7 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let scaledDownImage: UIImage? = image.scaledDown(toHeight: 500)
     ///
-    public func scaledDown(
-        toHeight newHeight: CGFloat
-    ) -> UIImage? {
+    public func scaledDown(toHeight newHeight: CGFloat) -> UIImage? {
         guard size.height > newHeight else { return self }
         return scaled(toHeight: newHeight)
     }
@@ -72,9 +64,7 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let scaledDownImage: UIImage? = image.scaledDown(toMinDimension: 500)
     ///
-    public func scaledDown(
-        toMinDimension newDimension: CGFloat
-    ) -> UIImage? {
+    public func scaledDown(toMinDimension newDimension: CGFloat) -> UIImage? {
         if size.width > size.height {
             scaledDown(toHeight: newDimension)
         } else {
@@ -87,9 +77,7 @@ nonisolated extension UIImage {
     ///     let image: UIImage = .init(named: "Image")!
     ///     let scaledDownImage: UIImage? = image.scaledDown(toMaxDimension: 500)
     ///
-    public func scaledDown(
-        toMaxDimension newDimension: CGFloat
-    ) -> UIImage? {
+    public func scaledDown(toMaxDimension newDimension: CGFloat) -> UIImage? {
         if size.height > size.width {
             scaledDown(toHeight: newDimension)
         } else {
@@ -98,15 +86,20 @@ nonisolated extension UIImage {
     }
 
     // MARK: Helpers
-    private func scaled(
-        toSize newSize: CGSize
-    ) -> UIImage? {
+    private func scaled(toSize newSize: CGSize) -> UIImage? {
 #if os(watchOS)
-        UIGraphicsBeginImageContextWithOptions(newSize, false, 1)
+        UIGraphicsBeginImageContextWithOptions(
+            newSize,
+            false,
+            1
+        )
         defer { UIGraphicsEndImageContext() }
 
         draw(
-            in: CGRect(origin: .zero, size: newSize)
+            in: CGRect(
+                origin: .zero,
+                size: newSize
+            )
         )
 
         return UIGraphicsGetImageFromCurrentImageContext()
@@ -118,7 +111,10 @@ nonisolated extension UIImage {
 
         return renderer.image { _ in
             draw(
-                in: CGRect(origin: .zero, size: newSize)
+                in: CGRect(
+                    origin: .zero,
+                    size: newSize
+                )
             )
         }
 #endif

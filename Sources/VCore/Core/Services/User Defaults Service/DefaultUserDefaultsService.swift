@@ -44,65 +44,45 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
 
     // MARK: Initializers
     /// Initializes `DefaultUserDefaultsService` with `UserDefaults`.
-    public init(
-        userDefaults: UserDefaults
-    ) {
+    public init(userDefaults: UserDefaults) {
         self.lock = OSAllocatedUnfairLock(uncheckedState: State(userDefaults: userDefaults)) // Unchecked, as `UserDefaults` isn't `Sendable`
     }
 
     // MARK: Operations
     /// Returns object associated with the key.
-    open func get<Value>(
-        key: String
-    ) throws -> Value {
-        guard
-            let valueAny: Any = userDefaults.object(forKey: key)
-        else {
+    open func get<Value>(key: String) throws -> Value {
+        guard let valueAny: Any = userDefaults.object(forKey: key) else {
             throw UserDefaultsServiceError.failedToGet // Error shouldn't be logged if data simply isn't there
         }
 
-        guard
-            let value: Value = valueAny as? Value
-        else {
+        guard let value: Value = valueAny as? Value else {
             let fromType: any Any.Type = type(of: valueAny)
             Logger.default.error("Failed to cast '\(fromType)' to '\(Value.self)' in 'DefaultUserDefaultsService.get(key:)'")
 
-            throw CastingError(
-                from: "\(fromType)",
-                to: "\(Value.self)"
-            )
+            throw CastingError(from: "\(fromType)", to: "\(Value.self)")
         }
 
         return value
     }
 
     /// Sets object with the key.
-    open func set<Value>(
-        key: String,
-        value: Value
-    ) {
+    open func set<Value>(key: String, value: Value) {
         userDefaults.set(value, forKey: key)
     }
 
     /// Deletes object associated with the key.
-    open func delete(
-        key: String
-    ) {
+    open func delete(key: String) {
         userDefaults.removeObject(forKey: key)
     }
 
     // MARK: Operations - Raw Representable
     /// Returns `RawRepresentable` associated with the key.
-    open func getRawRepresentable<Value>(
-        key: String
-    ) throws -> Value
+    open func getRawRepresentable<Value>(key: String) throws -> Value
         where Value: RawRepresentable
     {
         let rawValue: Value.RawValue = try get(key: key)
 
-        guard
-            let value: Value = .init(rawValue: rawValue)
-        else {
+        guard let value: Value = .init(rawValue: rawValue) else {
             Logger.default.error("Failed to initialize '\(Value.self)' with 'rawValue' '\(String(describing: rawValue))' in 'DefaultUserDefaultsService.getRawRepresentable(key:)'")
             throw UserDefaultsServiceError.failedToGet
         }
@@ -111,27 +91,20 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
     }
 
     /// Sets `RawRepresentable` with the key.
-    open func setRawRepresentable<Value>(
-        key: String,
-        value: Value
-    )
+    open func setRawRepresentable<Value>(key: String, value: Value)
         where Value: RawRepresentable
     {
         set(key: key, value: value.rawValue)
     }
 
     /// Deletes `RawRepresentable` associated with the key.
-    open func deleteRawRepresentable(
-        key: String
-    ) {
+    open func deleteRawRepresentable(key: String) {
         delete(key: key)
     }
 
     // MARK: Operations - Codable
     /// Returns `Codable` associated with the key.
-    open func getCodable<Value>(
-        key: String
-    ) throws -> Value
+    open func getCodable<Value>(key: String) throws -> Value
         where Value: Decodable
     {
         let data: Data = try get(key: key)
@@ -149,10 +122,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
     }
 
     /// Sets `Codable` with the key.
-    open func setCodable<Value>(
-        key: String,
-        value: Value
-    ) throws
+    open func setCodable<Value>(key: String, value: Value) throws
         where Value: Encodable
     {
         let data: Data
@@ -168,9 +138,7 @@ nonisolated open class DefaultUserDefaultsService: UserDefaultsService, @uncheck
     }
 
     /// Deletes `Codable` associated with the key.
-    open func deleteCodable(
-        key: String
-    ) {
+    open func deleteCodable(key: String) {
         delete(key: key)
     }
 

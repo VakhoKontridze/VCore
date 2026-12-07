@@ -102,9 +102,7 @@ nonisolated public enum DataState<Success, Failure> {
     ///         projectStore.currentProjectState
     ///     )
     ///
-    public static func aggregate<each S>(
-        _ states: repeat DataState<each S, any Error>
-    ) -> Self
+    public static func aggregate<each S>(_ states: repeat DataState<each S, any Error>) -> Self
         where
             Success == (repeat each S),
             Failure == AggregateError

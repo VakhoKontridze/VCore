@@ -55,9 +55,7 @@ public func fetchDataState<Object, Success>(
 
         } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
             // A reset followed by a write-through, or a refresh, leaves a state that this cancelled run doesn't own
-            if
-                case .loading = object[keyPath: state]
-            {
+            if case .loading = object[keyPath: state] {
                 object[keyPath: state] = .idle
             }
 
@@ -127,9 +125,7 @@ public func fetchDataState<Object, Key, Success>(
 
         } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
             // A reset followed by a write-through, or a refresh, leaves a state that this cancelled run doesn't own
-            if
-                case .loading = object[keyPath: states][key]
-            {
+            if case .loading = object[keyPath: states][key] {
                 object[keyPath: states][key] = .idle
             }
 

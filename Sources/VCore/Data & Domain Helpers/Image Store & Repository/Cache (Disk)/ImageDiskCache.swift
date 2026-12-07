@@ -15,45 +15,28 @@ public import AppKit
 nonisolated public protocol ImageDiskCache: AnyObject, Sendable {
     // MARK: Operations - Get
     /// Gets original image.
-    func get(
-        key: ImageDiskCacheOriginalKey
-    ) -> PlatformImage?
+    func get(key: ImageDiskCacheOriginalKey) -> PlatformImage?
 
     /// Gets resized image.
-    func get(
-        key: ImageDiskCacheResizedKey
-    ) -> PlatformImage?
+    func get(key: ImageDiskCacheResizedKey) -> PlatformImage?
 
     // MARK: Operations - Set
     /// Sets original image.
-    func set(
-        key: ImageDiskCacheOriginalKey,
-        image: PlatformImage
-    )
+    func set(key: ImageDiskCacheOriginalKey, image: PlatformImage)
 
     /// Sets resized image.
-    func set(
-        key: ImageDiskCacheResizedKey,
-        image: PlatformImage
-    )
+    func set(key: ImageDiskCacheResizedKey, image: PlatformImage)
 
     // MARK: Operations - Delete
     /// Deletes original image.
-    func delete(
-        key: ImageDiskCacheOriginalKey
-    )
+    func delete(key: ImageDiskCacheOriginalKey)
 
     /// Deletes resized image.
-    func delete(
-        key: ImageDiskCacheResizedKey,
-        deleteAllSizes: Bool
-    )
+    func delete(key: ImageDiskCacheResizedKey, deleteAllSizes: Bool)
 
     // MARK: Operations - Delete All
     /// Deletes all images.
-    func deleteAll(
-        type: ImageDiskCacheCacheType
-    )
+    func deleteAll(type: ImageDiskCacheCacheType)
 
     // MARK: Operations - Copy
     /// Copies original image and all of its resized images from one parameter to another.
@@ -88,9 +71,7 @@ nonisolated public struct ImageDiskCacheOriginalKey: Sendable {
 
     // MARK: Initializers
     /// Initializes `ImageDiskCacheOriginalKey`.
-    public init(
-        parameter: ImageRepositoryParameter
-    ) {
+    public init(parameter: ImageRepositoryParameter) {
         self.parameter = parameter
     }
 }
@@ -109,10 +90,7 @@ nonisolated public struct ImageDiskCacheResizedKey: Sendable {
 
     // MARK: Initializers
     /// Initializes `ImageDiskCacheResizedKey`.
-    public init(
-        parameter: ImageRepositoryParameter,
-        size: CGSize
-    ) {
+    public init(parameter: ImageRepositoryParameter, size: CGSize) {
         let quantizedSize: CGSize = size.quantized()
 
         self.parameter = parameter
@@ -128,7 +106,10 @@ nonisolated public struct ImageDiskCacheResizedKey: Sendable {
     ) {
         self.init(
             parameter: parameter,
-            size: CGSize(width: width, height: height)
+            size: CGSize(
+                width: width,
+                height: height
+            )
         )
     }
 }

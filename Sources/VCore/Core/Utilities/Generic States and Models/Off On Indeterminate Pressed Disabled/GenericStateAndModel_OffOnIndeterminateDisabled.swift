@@ -29,10 +29,7 @@ nonisolated public enum GenericState_OffOnIndeterminateDisabled: Int, Sendable, 
 
     // MARK: Initializers
     /// Initializes `GenericState_OffOnPressedDisabled` with flags.
-    public init(
-        isEnabled: Bool,
-        state: GenericState_OffOnIndeterminate
-    ) {
+    public init(isEnabled: Bool, state: GenericState_OffOnIndeterminate) {
         switch (isEnabled, state) {
         case (false, _): self = .disabled
         case (true, .off): self = .off
@@ -72,9 +69,7 @@ nonisolated public struct GenericStateModel_OffOnIndeterminateDisabled<Value> {
     public var disabled: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_OffOnIndeterminateDisabled
-    ) -> Value {
+    public func value(for state: GenericState_OffOnIndeterminateDisabled) -> Value {
         switch state {
         case .off: off
         case .on: on
@@ -85,9 +80,7 @@ nonisolated public struct GenericStateModel_OffOnIndeterminateDisabled<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnIndeterminateDisabled` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.off = value
         self.on = value
         self.indeterminate = value
@@ -120,9 +113,7 @@ nonisolated public struct GenericStateModel_OffOnIndeterminateDisabled<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_OffOnIndeterminateDisabled` with `GenericStateModel_OffOnIndeterminatePressedDisabled`.
-    public init(
-        _ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>) {
         self.init(
             off: model.off,
             on: model.on,

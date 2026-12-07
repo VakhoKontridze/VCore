@@ -18,9 +18,7 @@ extension UIViewController {
     ///         HomeViewController().withTabBarItem(UITabBarItem(title: "Home", image: nil, tag: 1))
     ///     ]
     ///
-    public func withTabBarItem(
-        _ tabBarItem: UITabBarItem
-    ) -> UIViewController {
+    public func withTabBarItem(_ tabBarItem: UITabBarItem) -> UIViewController {
         self.tabBarItem = tabBarItem
         return self
     }

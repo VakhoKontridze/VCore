@@ -14,12 +14,8 @@ extension UIApplication {
     ///
     /// `UIViewController` that is being dismissed is skipped, as a `UIViewController` presented from it is never shown.
     /// This happens when a modal is presented while the previous one is still being dismissed.
-    public func topmostViewController(
-        inWindow window: UIWindow
-    ) -> UIViewController? {
-        guard
-            var topmostViewController: UIViewController = window.rootViewController
-        else {
+    public func topmostViewController(inWindow window: UIWindow) -> UIViewController? {
+        guard var topmostViewController: UIViewController = window.rootViewController else {
             return nil
         }
 

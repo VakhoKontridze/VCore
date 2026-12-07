@@ -18,9 +18,7 @@ nonisolated public enum PointPixelMeasurement: Equatable, Hashable, Sendable {
 
     // MARK: Mapping
     /// Converts pixels to points based on scale.
-    public func toPoints(
-        scale: CGFloat
-    ) -> CGFloat {
+    public func toPoints(scale: CGFloat) -> CGFloat {
         switch self {
         case .points(let value):
             value

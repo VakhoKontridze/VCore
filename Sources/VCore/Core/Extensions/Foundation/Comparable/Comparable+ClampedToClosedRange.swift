@@ -16,9 +16,7 @@ nonisolated extension Comparable {
     ///     let value2: String = "c".clamped(to: "b"..."d") // "c"
     ///     let value3: String = "e".clamped(to: "b"..."d") // "d"
     ///
-    public func clamped(
-        to range: ClosedRange<Self>
-    ) -> Self {
+    public func clamped(to range: ClosedRange<Self>) -> Self {
         if self > range.upperBound {
             range.upperBound
         } else if self < range.lowerBound {
@@ -39,9 +37,7 @@ nonisolated extension Comparable {
     ///     var value3: String = "e"
     ///     value3.clamp(to: "b"..."d") // "d"
     ///
-    public mutating func clamp(
-        to range: ClosedRange<Self>
-    ) {
+    public mutating func clamp(to range: ClosedRange<Self>) {
         self = clamped(to: range)
     }
 
@@ -51,10 +47,7 @@ nonisolated extension Comparable {
     ///     let value2: String = "c".clamped(min: "b", max: "d") // "c"
     ///     let value3: String = "e".clamped(min: "b", max: "d") // "d"
     ///
-    public func clamped(
-        min: Self,
-        max: Self
-    ) -> Self {
+    public func clamped(min: Self, max: Self) -> Self {
         clamped(to: min...max)
     }
 
@@ -69,10 +62,7 @@ nonisolated extension Comparable {
     ///     var value3: String = "e"
     ///     value3.clamp(min: "b", max: "d") // "d"
     ///
-    public mutating func clamp(
-        min: Self,
-        max: Self
-    ) {
+    public mutating func clamp(min: Self, max: Self) {
         self = clamped(min: min, max: max)
     }
 }

@@ -14,9 +14,7 @@ nonisolated extension Set {
     ///     let numbers2: Set<Int> = numbers1.toggling(1) // [3, 5]
     ///     let numbers3: Set<Int> = numbers2.toggling(1) // [1, 3, 5]
     ///
-    public func toggling(
-        _ element: Element
-    ) -> Self {
+    public func toggling(_ element: Element) -> Self {
         var set: Self = self
         set.toggle(element)
         return set
@@ -28,9 +26,7 @@ nonisolated extension Set {
     ///     numbers.toggle(1) // [3, 5]
     ///     numbers.toggle(1) // [1, 3, 5]
     ///
-    public mutating func toggle(
-        _ element: Element
-    ) {
+    public mutating func toggle(_ element: Element) {
         if contains(element) {
             remove(element)
         } else {

@@ -34,9 +34,7 @@ extension View {
     ///         .alert(parameters: $parameters)
     ///     }
     ///
-    public func alert(
-        parameters: Binding<AlertParameters?>
-    ) -> some View {
+    public func alert(parameters: Binding<AlertParameters?>) -> some View {
         self
             .alert(
                 parameters.wrappedValue?.title ?? "",
@@ -45,9 +43,7 @@ extension View {
                     set: { if !$0 { parameters.wrappedValue = nil } }
                 ),
                 actions: {
-                    if
-                        let buttons: [any AlertButtonProtocol] = parameters.wrappedValue?.buttons()
-                    {
+                    if let buttons: [any AlertButtonProtocol] = parameters.wrappedValue?.buttons() {
                         // Native `View.alert(...)` doesn't react to changes, so using `offset` as ID is okay
                         ForEach(buttons.enumeratedArray(), id: \.offset) { (_, button) in
                             button.makeBody(animateOut: { completion in
@@ -57,9 +53,7 @@ extension View {
                     }
                 },
                 message: {
-                    if
-                        let message: String = parameters.wrappedValue?.message
-                    {
+                    if let message: String = parameters.wrappedValue?.message {
                         Text(message)
                     }
                 }

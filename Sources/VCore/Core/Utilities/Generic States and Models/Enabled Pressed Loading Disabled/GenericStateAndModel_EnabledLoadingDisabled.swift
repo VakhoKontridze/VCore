@@ -26,10 +26,7 @@ nonisolated public enum GenericState_EnabledLoadingDisabled: Int, Sendable, Case
 
     // MARK: Initializers
     /// Initializes `GenericState_EnabledLoadingDisabled` with flags.
-    public init(
-        isEnabled: Bool,
-        isLoading: Bool
-    ) {
+    public init(isEnabled: Bool, isLoading: Bool) {
         switch (isEnabled, isLoading) {
         case (false, _): self = .disabled
         case (true, false): self = .enabled
@@ -54,9 +51,7 @@ nonisolated public struct GenericStateModel_EnabledLoadingDisabled<Value> {
     public var disabled: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_EnabledLoadingDisabled
-    ) -> Value {
+    public func value(for state: GenericState_EnabledLoadingDisabled) -> Value {
         switch state {
         case .enabled: enabled
         case .loading: loading
@@ -66,9 +61,7 @@ nonisolated public struct GenericStateModel_EnabledLoadingDisabled<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledLoadingDisabled` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.enabled = value
         self.loading = value
         self.disabled = value
@@ -100,10 +93,12 @@ nonisolated public struct GenericStateModel_EnabledLoadingDisabled<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_EnabledLoadingDisabled` with `GenericStateModel_EnabledPressedLoadingDisabled`.
-    public init(
-        _ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>
-    ) {
-        self.init(enabled: model.enabled, loading: model.loading, disabled: model.disabled)
+    public init(_ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>) {
+        self.init(
+            enabled: model.enabled,
+            loading: model.loading,
+            disabled: model.disabled
+        )
     }
 
     // MARK: Transforms

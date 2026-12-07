@@ -15,45 +15,28 @@ public import AppKit
 nonisolated public protocol ImageMemoryCache: AnyObject, Sendable {
     // MARK: Operations - Get
     /// Gets original image.
-    func get(
-        key: ImageMemoryCacheOriginalKey
-    ) -> PlatformImage?
+    func get(key: ImageMemoryCacheOriginalKey) -> PlatformImage?
 
     /// Gets resized image.
-    func get(
-        key: ImageMemoryCacheResizedKey
-    ) -> PlatformImage?
+    func get(key: ImageMemoryCacheResizedKey) -> PlatformImage?
 
     // MARK: Operations - Set
     /// Sets original image.
-    func set(
-        key: ImageMemoryCacheOriginalKey,
-        image: PlatformImage
-    )
+    func set(key: ImageMemoryCacheOriginalKey, image: PlatformImage)
 
     /// Sets resized image.
-    func set(
-        key: ImageMemoryCacheResizedKey,
-        image: PlatformImage
-    )
+    func set(key: ImageMemoryCacheResizedKey, image: PlatformImage)
 
     // MARK: Operations - Delete
     /// Deletes original image.
-    func delete(
-        key: ImageMemoryCacheOriginalKey
-    )
+    func delete(key: ImageMemoryCacheOriginalKey)
 
     /// Deletes resized image.
-    func delete(
-        key: ImageMemoryCacheResizedKey,
-        deleteAllSizes: Bool
-    )
+    func delete(key: ImageMemoryCacheResizedKey, deleteAllSizes: Bool)
 
     // MARK: Operations - Delete All
     /// Deletes all images.
-    func deleteAll(
-        type: ImageMemoryCacheCacheType
-    )
+    func deleteAll(type: ImageMemoryCacheCacheType)
 
     // MARK: Operations - Copy
     /// Copies original image and all of its resized images from one parameter to another.
@@ -80,9 +63,7 @@ nonisolated public final class ImageMemoryCacheOriginalKey: NSObject, Sendable {
 
     // MARK: Initializers
     /// Initializes `ImageMemoryCacheOriginalKey`.
-    public init(
-        parameter: ImageRepositoryParameter
-    ) {
+    public init(parameter: ImageRepositoryParameter) {
         self.parameter = parameter
     }
 
@@ -114,10 +95,7 @@ nonisolated public final class ImageMemoryCacheResizedKey: NSObject, Sendable {
 
     // MARK: Initializers
     /// Initializes `ImageMemoryCacheResizedKey`.
-    public init(
-        parameter: ImageRepositoryParameter,
-        size: CGSize
-    ) {
+    public init(parameter: ImageRepositoryParameter, size: CGSize) {
         let quantizedSize: CGSize = size.quantized()
 
         self.parameter = parameter
@@ -133,7 +111,10 @@ nonisolated public final class ImageMemoryCacheResizedKey: NSObject, Sendable {
     ) {
         self.init(
             parameter: parameter,
-            size: CGSize(width: width, height: height)
+            size: CGSize(
+                width: width,
+                height: height
+            )
         )
     }
 

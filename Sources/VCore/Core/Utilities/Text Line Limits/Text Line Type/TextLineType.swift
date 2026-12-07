@@ -29,9 +29,7 @@ nonisolated public struct TextLineType: Equatable, Sendable {
     }
 
     // MARK: Initializers
-    private init(
-        _ storage: Storage
-    ) {
+    private init(_ storage: Storage) {
         self.storage = storage
     }
 
@@ -41,10 +39,7 @@ nonisolated public struct TextLineType: Equatable, Sendable {
     }
 
     /// Multi-line.
-    public static func multiLine(
-        alignment: TextAlignment,
-        lineLimit: Int?
-    ) -> Self {
+    public static func multiLine(alignment: TextAlignment, lineLimit: Int?) -> Self {
         .init(
             .multiLine(
                 alignment: alignment,
@@ -94,10 +89,7 @@ nonisolated public struct TextLineType: Equatable, Sendable {
     }
 
     /// Multi-line.
-    public static func multiLine(
-        alignment: TextAlignment,
-        lineLimit: ClosedRange<Int>
-    ) -> Self {
+    public static func multiLine(alignment: TextAlignment, lineLimit: ClosedRange<Int>) -> Self {
         .init(
             .multiLine(
                 alignment: alignment,

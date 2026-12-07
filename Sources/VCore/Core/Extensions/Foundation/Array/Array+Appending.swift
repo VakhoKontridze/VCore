@@ -12,9 +12,7 @@ nonisolated extension Array {
     ///
     ///     [1, 2].appending(3) // [1, 2, 3]
     ///
-    public func appending(
-        _ newElement: Element
-    ) -> Self {
+    public func appending(_ newElement: Element) -> Self {
         self + CollectionOfOne(newElement)
     }
 
@@ -22,9 +20,7 @@ nonisolated extension Array {
     ///
     ///     [1, 2].appending(contentsOf: [3, 4]) // [1, 2, 3, 4]
     ///
-    public func appending<S>(
-        contentsOf newElements: S
-    ) -> Self
+    public func appending<S>(contentsOf newElements: S) -> Self
         where
             S: Sequence,
             Element == S.Element

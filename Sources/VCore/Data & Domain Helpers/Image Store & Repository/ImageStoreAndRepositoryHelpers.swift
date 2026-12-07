@@ -73,9 +73,7 @@ nonisolated extension PlatformImage {
 
 nonisolated extension NSImage {
     fileprivate var scale: CGFloat {
-        guard
-            let representation: NSImageRep = representations.first
-        else {
+        guard let representation: NSImageRep = representations.first else {
             return 1
         }
 

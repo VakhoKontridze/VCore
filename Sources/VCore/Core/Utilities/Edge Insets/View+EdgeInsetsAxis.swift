@@ -20,9 +20,7 @@ extension View {
     ///             .padding(insets)
     ///     }
     ///
-    public func padding(
-        _ insets: EdgeInsetsAxis
-    ) -> some View {
+    public func padding(_ insets: EdgeInsetsAxis) -> some View {
         self
             .padding(.leading, insets.horizontal)
             .padding(.trailing, insets.horizontal)

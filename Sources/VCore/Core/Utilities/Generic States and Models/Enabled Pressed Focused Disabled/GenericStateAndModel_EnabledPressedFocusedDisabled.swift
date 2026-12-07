@@ -62,9 +62,7 @@ nonisolated public struct GenericStateModel_EnabledPressedFocusedDisabled<Value>
     public var disabled: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_EnabledPressedFocusedDisabled
-    ) -> Value {
+    public func value(for state: GenericState_EnabledPressedFocusedDisabled) -> Value {
         switch state {
         case .enabled: enabled
         case .pressed: pressed
@@ -75,9 +73,7 @@ nonisolated public struct GenericStateModel_EnabledPressedFocusedDisabled<Value>
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledPressedFocusedDisabled` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.enabled = value
         self.pressed = value
         self.focused = value

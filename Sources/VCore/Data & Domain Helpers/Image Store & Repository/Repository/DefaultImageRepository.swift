@@ -115,9 +115,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
 
     // MARK: Operations - Memory Cache
     /// Returns original image from memory cache, if present.
-    open func originalImageFromMemoryCache(
-        parameter: ImageRepositoryParameter
-    ) -> PlatformImage? {
+    open func originalImageFromMemoryCache(parameter: ImageRepositoryParameter) -> PlatformImage? {
         imageMemoryCache.get(key: ImageMemoryCacheOriginalKey(parameter: parameter))
     }
 
@@ -150,9 +148,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
 
     // MARK: Operations - Delete
     /// Deletes original image from memory and disk caches, and cancels its in-flight fetch.
-    open func deleteOriginalImageFromCache(
-        parameter: ImageRepositoryParameter
-    ) {
+    open func deleteOriginalImageFromCache(parameter: ImageRepositoryParameter) {
         imageMemoryCache.delete(key: ImageMemoryCacheOriginalKey(parameter: parameter))
 
         imageDiskCache.delete(key: ImageDiskCacheOriginalKey(parameter: parameter))
@@ -326,9 +322,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     }
 
     @concurrent
-    private func fetchImage(
-        parameter: ImageRepositoryParameter
-    ) async throws -> PlatformImage {
+    private func fetchImage(parameter: ImageRepositoryParameter) async throws -> PlatformImage {
         let image: PlatformImage = try await {
             switch parameter.storage {
             case .image(let image):
@@ -377,9 +371,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
 
     // Images passed as-is, or managed by the platform, such as assets, are left untouched.
     // Rasterizing them would discard vector data and symbol configurations.
-    private func preparesForDisplay(
-        parameter: ImageRepositoryParameter
-    ) -> Bool {
+    private func preparesForDisplay(parameter: ImageRepositoryParameter) -> Bool {
         switch parameter.storage {
         case .image: false
         case .data: true
@@ -400,9 +392,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
 
     // Decodes bitmap ahead of the first draw. Falls back to the image itself, if it can't be prepared.
     @concurrent
-    private func prepareForDisplay(
-        image: PlatformImage
-    ) async -> PlatformImage {
+    private func prepareForDisplay(image: PlatformImage) async -> PlatformImage {
 #if canImport(UIKit)
 #if os(watchOS)
         let preparedImage: PlatformImage? = image.byPreparingForDisplayWatchOS()
@@ -419,29 +409,20 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     }
 
     @concurrent
-    private func makeThumbnail(
-        image: PlatformImage,
-        size: CGSize
-    ) async throws -> PlatformImage {
+    private func makeThumbnail(image: PlatformImage, size: CGSize) async throws -> PlatformImage {
 #if canImport(UIKit)
 #if os(watchOS)
-        guard
-            let thumbnail: PlatformImage = image.byPreparingThumbnailWatchOS(ofSize: size)
-        else {
+        guard let thumbnail: PlatformImage = image.byPreparingThumbnailWatchOS(ofSize: size) else {
             throw ImageRepositoryError.failedToResizeImage
         }
 #else
-        guard
-            let thumbnail: PlatformImage = await image.byPreparingThumbnail(ofSize: size)
-        else {
+        guard let thumbnail: PlatformImage = await image.byPreparingThumbnail(ofSize: size) else {
             throw ImageRepositoryError.failedToResizeImage
         }
         try Task.checkCancellation()
 #endif
 #elseif canImport(AppKit)
-        guard
-            let thumbnail: PlatformImage = image.byPreparingThumbnail(ofSize: size)
-        else {
+        guard let thumbnail: PlatformImage = image.byPreparingThumbnail(ofSize: size) else {
             throw ImageRepositoryError.failedToResizeImage
         }
 #else

@@ -27,9 +27,7 @@ nonisolated extension Sequence {
             if
                 !result.isEmpty,
                 let index: Int = try result.firstIndex(where: { group in
-                    guard
-                        let firstGroupElement: Element = group.first
-                    else {
+                    guard let firstGroupElement: Element = group.first else {
                         return false
                     }
 
@@ -61,9 +59,7 @@ nonisolated extension Sequence {
     ///
     ///     // [[Student(name: "Kofi"), Student(name: "Kweku")], [Student(name: "Abena"), Student(name: "Akosua")], [Student(name: "Efua")]]
     ///
-    public func grouped(
-        by keyPath: KeyPath<Element, some Equatable>
-    ) -> [[Element]] {
+    public func grouped(by keyPath: KeyPath<Element, some Equatable>) -> [[Element]] {
         grouped { (lhs, rhs) in
             lhs[keyPath: keyPath] == rhs[keyPath: keyPath]
         }

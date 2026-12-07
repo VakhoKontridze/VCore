@@ -47,9 +47,7 @@ public final class PaddedUIView: UIView {
 
     // MARK: Initializers
     /// Initializes `PaddedUIView` with underlying view.
-    public init(
-        view: UIView
-    ) {
+    public init(view: UIView) {
         self.view = view
         super.init(frame: .zero)
         setUp()
@@ -85,20 +83,14 @@ public final class PaddedUIView: UIView {
     }
 
     /// Initializes `PaddedUIView` with underlying view and margins.
-    public convenience init(
-        margin: CGFloat,
-        view: UIView
-    ) {
+    public convenience init(margin: CGFloat, view: UIView) {
         self.init(view: view)
 
         setMargins(margin: margin)
     }
 
     /// Initializes `PaddedUIView` with underlying view and margins.
-    public convenience init(
-        edgeInsets: UIEdgeInsets,
-        view: UIView
-    ) {
+    public convenience init(edgeInsets: UIEdgeInsets, view: UIView) {
         self.init(view: view)
 
         setMargins(edgeInsets: edgeInsets)
@@ -147,10 +139,7 @@ public final class PaddedUIView: UIView {
     }
 
     /// Sets horizontal and vertical margins.
-    public func setMargins(
-        horizontal: CGFloat,
-        vertical: CGFloat
-    ) {
+    public func setMargins(horizontal: CGFloat, vertical: CGFloat) {
         marginLeading = horizontal
         marginTrailing = horizontal
         marginTop = vertical
@@ -158,9 +147,7 @@ public final class PaddedUIView: UIView {
     }
 
     /// Sets margin.
-    public func setMargins(
-        margin: CGFloat
-    ) {
+    public func setMargins(margin: CGFloat) {
         marginLeading = margin
         marginTrailing = margin
         marginTop = margin
@@ -168,9 +155,7 @@ public final class PaddedUIView: UIView {
     }
 
     /// Sets margins from `UIEdgeInsets`.
-    public func setMargins(
-        edgeInsets: UIEdgeInsets
-    ) {
+    public func setMargins(edgeInsets: UIEdgeInsets) {
         marginLeading = edgeInsets.left
         marginTrailing = edgeInsets.right
         marginTop = edgeInsets.top

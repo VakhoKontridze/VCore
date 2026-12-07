@@ -21,18 +21,23 @@ nonisolated extension UIImage {
     ///         )
     ///     )
     ///
-    public func cropped(
-        to newRect: CGRect
-    ) -> UIImage {
+    public func cropped(to newRect: CGRect) -> UIImage {
 #if os(watchOS)
         let normalizedImage: UIImage = {
             guard imageOrientation != .up else { return self }
 
-            UIGraphicsBeginImageContextWithOptions(size, false, scale)
+            UIGraphicsBeginImageContextWithOptions(
+                size,
+                false,
+                scale
+            )
             defer { UIGraphicsEndImageContext() }
 
             draw(
-                in: CGRect(origin: .zero, size: size)
+                in: CGRect(
+                    origin: .zero,
+                    size: size
+                )
             )
 
             return UIGraphicsGetImageFromCurrentImageContext() ?? self
@@ -45,7 +50,10 @@ nonisolated extension UIImage {
 
             return renderer.image { _ in
                 draw(
-                    in: CGRect(origin: .zero, size: size)
+                    in: CGRect(
+                        origin: .zero,
+                        size: size
+                    )
                 )
             }
         }()
@@ -56,14 +64,21 @@ nonisolated extension UIImage {
             newRect.size.height <= normalizedImage.size.height,
             let croppedImage: CGImage = normalizedImage.cgImage?.cropping(
                 to: newRect.applying(
-                    CGAffineTransform(scaleX: scale, y: scale)
+                    CGAffineTransform(
+                        scaleX: scale,
+                        y: scale
+                    )
                 )
             )
         else {
             return self
         }
 
-        return UIImage(cgImage: croppedImage, scale: scale, orientation: .up)
+        return UIImage(
+            cgImage: croppedImage,
+            scale: scale,
+            orientation: .up
+        )
     }
 
     /// Returns `UIImage`cropped with size starting at the origin.
@@ -77,11 +92,12 @@ nonisolated extension UIImage {
     ///         )
     ///     )
     ///
-    public func cropped(
-        to newSize: CGSize
-    ) -> UIImage {
+    public func cropped(to newSize: CGSize) -> UIImage {
         cropped(
-            to: CGRect(origin: .zero, size: newSize)
+            to: CGRect(
+                origin: .zero,
+                size: newSize
+            )
         )
     }
 }
@@ -91,15 +107,16 @@ nonisolated extension UIImage {
 import SwiftUI
 
 #Preview {
-    guard
-        let image: UIImage = .init(systemName: "swift")
-    else {
+    guard let image: UIImage = .init(systemName: "swift") else {
         return EmptyView()
     }
 
     let croppedImage: UIImage = image.cropped(
         to: CGRect(
-            origin: CGPoint(x: image.size.width/2, y: image.size.height/2),
+            origin: CGPoint(
+                x: image.size.width/2,
+                y: image.size.height/2
+            ),
             size: image.size.scaledDown(withMultiplier: 2)
         )
     )

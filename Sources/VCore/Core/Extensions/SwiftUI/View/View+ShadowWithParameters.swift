@@ -21,9 +21,7 @@ extension View {
     ///             .shadow(parameters: parameters)
     ///     }
     ///
-    public func shadow(
-        parameters: SwiftUIDropShadowParameters
-    ) -> some View {
+    public func shadow(parameters: SwiftUIDropShadowParameters) -> some View {
         self
             .shadow(color: parameters.color, radius: parameters.radius, offset: parameters.offset)
     }

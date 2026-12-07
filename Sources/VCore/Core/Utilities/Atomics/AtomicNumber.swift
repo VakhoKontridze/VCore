@@ -42,16 +42,12 @@ public actor AtomicNumber<Number> where Number: SignedNumeric & Sendable {
     }
 
     /// Sets current value to a given value.
-    public func set(
-        _ newValue: Number
-    ) {
+    public func set(_ newValue: Number) {
         modify { _ in newValue }
     }
 
     /// Adds a given value to current value.
-    public func add(
-        _ valueToAdd: Number
-    ) {
+    public func add(_ valueToAdd: Number) {
         modify { $0 + valueToAdd }
     }
 
@@ -75,16 +71,12 @@ public actor AtomicNumber<Number> where Number: SignedNumeric & Sendable {
     }
 
     /// Sets current value to a given value, and returns it.
-    public func setAndGet(
-        _ newValue: Number
-    ) -> Number {
+    public func setAndGet(_ newValue: Number) -> Number {
         modifyAndGet { _ in newValue }
     }
 
     /// Adds a given value to current value, and returns it.
-    public func addAndGet(
-        _ valueToAdd: Number
-    ) -> Number {
+    public func addAndGet(_ valueToAdd: Number) -> Number {
         modifyAndGet { $0 + valueToAdd }
     }
 
@@ -109,16 +101,12 @@ public actor AtomicNumber<Number> where Number: SignedNumeric & Sendable {
     }
 
     /// Returns current value, and sets it to a given value.
-    public func getAndSet(
-        _ newValue: Number
-    ) -> Number {
+    public func getAndSet(_ newValue: Number) -> Number {
         getAndModify { _ in newValue }
     }
 
     /// Returns current value, and adds a given value to it.
-    public func getAndAdd(
-        _ valueToAdd: Number
-    ) -> Number {
+    public func getAndAdd(_ valueToAdd: Number) -> Number {
         getAndModify { $0 + valueToAdd }
     }
 

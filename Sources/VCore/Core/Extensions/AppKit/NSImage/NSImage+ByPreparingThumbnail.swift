@@ -15,19 +15,13 @@ nonisolated extension NSImage {
     ///     let thumbnail: NSImage? = NSImage(named: "Image")?
     ///         .byPreparingThumbnail(ofSize: CGSize(dimension: 32))
     ///
-    public func byPreparingThumbnail(
-        ofSize size: CGSize
-    ) -> NSImage? {
-        guard
-            let cgImage: CGImage = cgImage(forProposedRect: nil, context: nil, hints: nil)
-        else {
+    public func byPreparingThumbnail(ofSize size: CGSize) -> NSImage? {
+        guard let cgImage: CGImage = cgImage(forProposedRect: nil, context: nil, hints: nil) else {
             return nil
         }
 
         return NSImage(size: size, flipped: false) { frame in
-            guard
-                let context: CGContext = NSGraphicsContext.current?.cgContext
-            else {
+            guard let context: CGContext = NSGraphicsContext.current?.cgContext else {
                 return false
             }
 

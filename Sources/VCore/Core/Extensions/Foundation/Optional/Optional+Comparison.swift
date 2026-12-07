@@ -43,10 +43,7 @@ nonisolated extension Optional where Wrapped: Comparable {
     ///
     ///     a.isOptionalLess(than: b, order: .nilIsLess) // false
     ///
-    public func isOptionalLess(
-        than other: Self,
-        order: OptionalComparisonNilOrder
-    ) -> Bool {
+    public func isOptionalLess(than other: Self, order: OptionalComparisonNilOrder) -> Bool {
         switch (self, other, order) {
         case (nil, nil, _): false
         case (nil, _?, .nilIsLess): true
@@ -64,10 +61,7 @@ nonisolated extension Optional where Wrapped: Comparable {
     ///
     ///     a.isOptionalGreater(than: b, order: .nilIsLess) // true
     ///
-    public func isOptionalGreater(
-        than other: Self,
-        order: OptionalComparisonNilOrder
-    ) -> Bool {
+    public func isOptionalGreater(than other: Self, order: OptionalComparisonNilOrder) -> Bool {
         other.isOptionalLess(than: self, order: order)
     }
 

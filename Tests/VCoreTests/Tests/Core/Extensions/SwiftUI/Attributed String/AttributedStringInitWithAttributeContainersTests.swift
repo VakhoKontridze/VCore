@@ -227,9 +227,7 @@ nonisolated struct AttributedStringInitWithAttributeContainersTests {
         )
     }
 
-    private func testable(
-        _ values: [(Character?, String)]
-    ) -> [Wrapper] {
+    private func testable(_ values: [(Character?, String)]) -> [Wrapper] {
         values.map { Wrapper(tagName: $0, substring: $1) }
     }
 

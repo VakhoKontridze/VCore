@@ -14,9 +14,7 @@ nonisolated final class PublishedPropertyWrapperBox<Value> {
     var wrappedValue: PublishedPropertyWrapperStorage<Value>
 
     // MARK: Initializers
-    init(
-        wrappedValue: PublishedPropertyWrapperStorage<Value>
-    ) {
+    init(wrappedValue: PublishedPropertyWrapperStorage<Value>) {
         self.wrappedValue = wrappedValue
     }
 }
@@ -49,9 +47,7 @@ nonisolated enum PublishedPropertyWrapperStorage<Value> {
         }
     }
 
-    mutating func update(
-        _ newValue: Value
-    ) {
+    mutating func update(_ newValue: Value) {
         publisher.subject.value = newValue
     }
 }
@@ -62,16 +58,12 @@ nonisolated public struct PublishedPropertyWrapperPublisher<Value>: Publisher {
     let subject: CurrentValueSubject<Value, Never>
 
     // MARK: Initializers
-    init(
-        _ output: Output
-    ) {
+    init(_ output: Output) {
         self.subject = CurrentValueSubject(output)
     }
 
     // MARK: Publisher
-    public func receive<S>(
-        subscriber: S
-    )
+    public func receive<S>(subscriber: S)
         where
             S: Subscriber,
             Never == S.Failure,

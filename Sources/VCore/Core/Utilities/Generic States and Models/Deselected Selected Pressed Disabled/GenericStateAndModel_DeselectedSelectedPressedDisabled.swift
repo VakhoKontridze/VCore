@@ -81,9 +81,7 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressedDisabled<Va
     public var disabled: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_DeselectedSelectedPressedDisabled
-    ) -> Value {
+    public func value(for state: GenericState_DeselectedSelectedPressedDisabled) -> Value {
         switch state {
         case .deselected: deselected
         case .selected: selected
@@ -95,9 +93,7 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressedDisabled<Va
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_DeselectedSelectedPressedDisabled` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.deselected = value
         self.selected = value
         self.pressedDeselected = value

@@ -75,9 +75,7 @@ extension View {
     ///         }
     ///     }
     ///
-    public func bindToModalContext(
-        _ value: some Equatable
-    ) -> some View {
+    public func bindToModalContext(_ value: some Equatable) -> some View {
         self
             .onChange(of: value) {}
     }

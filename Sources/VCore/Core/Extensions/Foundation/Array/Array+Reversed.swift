@@ -13,9 +13,7 @@ nonisolated extension Array {
     ///     ["London", "Paris", "New York"]
     ///         .reversed(reversesOrder)
     ///
-    public func reversed(
-        _ condition: Bool
-    ) -> Self {
+    public func reversed(_ condition: Bool) -> Self {
         if condition {
             self.reversed()
         } else {
@@ -28,9 +26,7 @@ nonisolated extension Array {
     ///     var array: [String] = ["London", "Paris", "New York"]
     ///     array.reverse(reversesOrder)
     ///
-    public mutating func reverse(
-        _ condition: Bool
-    ) {
+    public mutating func reverse(_ condition: Bool) {
         if condition {
             reverse()
         }

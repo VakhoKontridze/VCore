@@ -14,10 +14,7 @@ nonisolated extension NSColor {
     ///
     ///     let purple: NSColor = .red.mix(with: .blue, by: 0.5)
     ///
-    public func mix(
-        with otherColor: NSColor,
-        by fraction: Double
-    ) -> NSColor {
+    public func mix(with otherColor: NSColor, by fraction: Double) -> NSColor {
         let fraction: Double = fraction.clamped(to: 0...1)
         let otherFraction: Double = 1 - fraction
 

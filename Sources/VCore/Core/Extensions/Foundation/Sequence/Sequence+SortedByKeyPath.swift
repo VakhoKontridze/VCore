@@ -23,9 +23,7 @@ nonisolated extension Sequence {
     ///     let sortedCities: [City] = cities.sorted(by: \.name)
     ///     // [City(name: "London"), City(name: "New York"), City(name: "Paris")]
     ///
-    public func sorted(
-        by keyPath: KeyPath<Element, some Comparable>
-    ) -> [Element] {
+    public func sorted(by keyPath: KeyPath<Element, some Comparable>) -> [Element] {
         sorted { $0[keyPath: keyPath] < $1[keyPath: keyPath] }
     }
 }
@@ -42,9 +40,7 @@ nonisolated extension Array {
     ///     cities.sort(by: \.name)
     ///     // [City(name: "London"), City(name: "New York"), City(name: "Paris")]
     ///
-    public mutating func sort(
-        by keyPath: KeyPath<Element, some Comparable>
-    ) {
+    public mutating func sort(by keyPath: KeyPath<Element, some Comparable>) {
         sort { $0[keyPath: keyPath] < $1[keyPath: keyPath] }
     }
 }

@@ -26,10 +26,7 @@ nonisolated public struct CastingError: BaseErrorProtocol {
 
     // MARK: Initializers
     /// Indicates that casting has failed.
-    public init(
-        from fromType: String,
-        to toType: String
-    ) {
+    public init(from fromType: String, to toType: String) {
         self.init(
             code: 1,
             description: VCoreLocalizationManager.shared.localizationProvider.castingErrorDescription,

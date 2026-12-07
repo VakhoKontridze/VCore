@@ -46,17 +46,13 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
 
     // MARK: Initializers
     /// Initializes `DefaultKeychainService`.
-    public init(
-        configuration: Configuration
-    ) {
+    public init(configuration: Configuration) {
         self.lock = OSAllocatedUnfairLock(uncheckedState: State(configuration: configuration)) // Unchecked, as `Configuration` holds `[String: Any]` queries
     }
 
     // MARK: Operations
     /// Returns `Data` associated with the key.
-    open func getData(
-        key: String
-    ) throws -> Data {
+    open func getData(key: String) throws -> Data {
         let query: [String: Any] = configuration.getQuery.build(key: key)
 
         var valueObject: AnyObject?
@@ -66,26 +62,18 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
             throw KeychainServiceError.failedToGet // Error shouldn't be logged if data simply isn't there
         }
 
-        guard
-            let data: Data = valueObject as? Data
-        else {
+        guard let data: Data = valueObject as? Data else {
             let fromType: AnyObject?.Type = type(of: valueObject)
             Logger.default.error("Failed to cast '\(fromType)' to 'Data' in 'DefaultKeychainService.getData(key:)'")
 
-            throw CastingError(
-                from: "\(fromType)",
-                to: "Data"
-            )
+            throw CastingError(from: "\(fromType)", to: "Data")
         }
 
         return data
     }
 
     /// Sets `Data` with the key.
-    open func setData(
-        key: String,
-        value: Data
-    ) throws {
+    open func setData(key: String, value: Data) throws {
         // `deleteQuery` is reused here as a lookup query, since it contains only the necessary attributes
         let updateQuery: [String: Any] = configuration.deleteQuery.build(key: key)
         let updateAttributes: [String: Any] = [kSecValueData as String: value]
@@ -115,16 +103,11 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
     }
 
     /// Deletes `Data` associated with the key.
-    open func deleteData(
-        key: String
-    ) throws {
+    open func deleteData(key: String) throws {
         try deleteData(key: key, logsError: true)
     }
 
-    private func deleteData(
-        key: String,
-        logsError: Bool
-    ) throws {
+    private func deleteData(key: String, logsError: Bool) throws {
         let query: [String: Any] = configuration.deleteQuery.build(key: key)
 
         let status: OSStatus = SecItemDelete(query as CFDictionary)
@@ -137,9 +120,7 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
 
     // MARK: Operations - Codable
     /// Returns `Codable` associated with the key.
-    open func getCodable<Value>(
-        key: String
-    ) throws -> Value
+    open func getCodable<Value>(key: String) throws -> Value
         where Value: Decodable
     {
         let data: Data = try getData(key: key)
@@ -157,10 +138,7 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
     }
 
     /// Sets `Codable` with the key.
-    open func setCodable<Value>(
-        key: String,
-        value: Value
-    ) throws
+    open func setCodable<Value>(key: String, value: Value) throws
         where Value: Encodable
     {
         let data: Data
@@ -176,16 +154,12 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
     }
 
     /// Deletes `Codable` associated with the key.
-    open func deleteCodable(
-        key: String
-    ) throws {
+    open func deleteCodable(key: String) throws {
         try deleteData(key: key)
     }
 
     // MARK: Subscripts
-    open subscript(
-        _ key: String
-    ) -> Data? {
+    open subscript(_ key: String) -> Data? {
         get {
             try? getData(key: key)
         }

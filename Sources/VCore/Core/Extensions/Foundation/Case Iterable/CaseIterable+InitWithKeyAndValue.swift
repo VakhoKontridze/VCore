@@ -27,15 +27,10 @@ nonisolated extension CaseIterable {
     ///         value: 2
     ///     )
     ///
-    public init?<Property>(
-        key keyPath: KeyPath<Self, Property>,
-        value: Property
-    )
+    public init?<Property>(key keyPath: KeyPath<Self, Property>, value: Property)
         where Property: Equatable
     {
-        guard
-            let match: Self = .allCases.first(where: { $0[keyPath: keyPath] == value })
-        else {
+        guard let match: Self = .allCases.first(where: { $0[keyPath: keyPath] == value }) else {
             return nil
         }
 

@@ -17,9 +17,7 @@ nonisolated extension Binding {
     ///             .textFieldStyle(.roundedBorder)
     ///     }
     ///
-    public func unwrappedBinding<T>(
-        default defaultValue: T
-    ) -> Binding<T>
+    public func unwrappedBinding<T>(default defaultValue: T) -> Binding<T>
         where
             Value == T?,
             T: Sendable

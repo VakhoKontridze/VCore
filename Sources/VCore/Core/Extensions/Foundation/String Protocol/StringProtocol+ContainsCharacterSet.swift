@@ -13,9 +13,7 @@ nonisolated extension StringProtocol {
     ///     let phoneNumber: String = "0123456789"
     ///     let flag: Bool = phoneNumber.contains(.decimalDigits) // true
     ///
-    public func contains(
-        _ characterSet: CharacterSet
-    ) -> Bool {
+    public func contains(_ characterSet: CharacterSet) -> Bool {
         contains { char in
             char.unicodeScalars.allSatisfy { unicodeScalar in
                 characterSet.contains(unicodeScalar)
@@ -28,9 +26,7 @@ nonisolated extension StringProtocol {
     ///     let phoneNumber: String = "+0123456789"
     ///     let flag: Bool = phoneNumber.contains(any: [.decimalDigits, .symbols]) // true
     ///
-    public func contains(
-        any characterSets: [CharacterSet]
-    ) -> Bool {
+    public func contains(any characterSets: [CharacterSet]) -> Bool {
         contains(characterSets.unified)
     }
 
@@ -39,9 +35,7 @@ nonisolated extension StringProtocol {
     ///     let phoneNumber: String = "+0123456789"
     ///     let flag: Bool = phoneNumber.contains(all: [.decimalDigits, .symbols]) // true
     ///
-    public func contains(
-        all characterSets: [CharacterSet]
-    ) -> Bool {
+    public func contains(all characterSets: [CharacterSet]) -> Bool {
         for characterSet in characterSets {
             if !contains(characterSet) {
                 return false

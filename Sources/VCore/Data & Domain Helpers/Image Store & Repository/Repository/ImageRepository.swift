@@ -59,9 +59,7 @@ nonisolated public protocol ImageRepository: AnyObject, Sendable {
 
     // MARK: Operations - Memory Cache
     /// Returns original image from memory cache, if present.
-    func originalImageFromMemoryCache(
-        parameter: ImageRepositoryParameter
-    ) -> PlatformImage?
+    func originalImageFromMemoryCache(parameter: ImageRepositoryParameter) -> PlatformImage?
 
     /// Returns resized image from memory cache, if present.
     func resizedImageFromMemoryCache(
@@ -78,9 +76,7 @@ nonisolated public protocol ImageRepository: AnyObject, Sendable {
 
     // MARK: Operations - Delete
     /// Deletes original image from memory and disk caches, and cancels its in-flight fetch.
-    func deleteOriginalImageFromCache(
-        parameter: ImageRepositoryParameter
-    )
+    func deleteOriginalImageFromCache(parameter: ImageRepositoryParameter)
 
     /// Deletes resized image from memory and disk caches, and cancels its in-flight fetch.
     ///
@@ -225,9 +221,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
 
 #if !os(tvOS) && !os(watchOS)
         case .photo_Item(let item):
-            guard
-                let itemIdentifier: String = item.itemIdentifier
-            else {
+            guard let itemIdentifier: String = item.itemIdentifier else {
                 return nil
             }
 
@@ -242,23 +236,17 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
     }
 
     // MARK: Initializers
-    private init(
-        _ storage: Storage
-    ) {
+    private init(_ storage: Storage) {
         self.storage = storage
     }
 
     /// Image
-    public static func image(
-        image: PlatformImage
-    ) -> Self {
+    public static func image(image: PlatformImage) -> Self {
         .init(.image(image: image))
     }
 
     /// Data.
-    public static func data(
-        data: Data
-    ) -> Self {
+    public static func data(data: Data) -> Self {
         .init(.data(data: data))
     }
 
@@ -273,42 +261,32 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
     }
 
     /// Local image.
-    public static func local(
-        url: URL
-    ) -> Self {
+    public static func local(url: URL) -> Self {
         .init(.local(url: url))
     }
 
     /// Remote image.
-    public static func remote(
-        url: URL
-    ) -> Self {
+    public static func remote(url: URL) -> Self {
         .init(.remote(url: url))
     }
 
 #if !os(watchOS)
     /// `Photos` asset.
-    public static func photo(
-        asset: PHAsset
-    ) -> Self {
+    public static func photo(asset: PHAsset) -> Self {
         .init(.photo_Asset(asset: asset))
     }
 #endif
 
 #if !os(tvOS) && !os(watchOS)
     /// `Photos` item.
-    public static func photo(
-        item: PhotosPickerItem
-    ) -> Self {
+    public static func photo(item: PhotosPickerItem) -> Self {
         .init(.photo_Item(item: item))
     }
 #endif
 
 #if !os(watchOS)
     /// `Photos` asset identifier.
-    public static func photo(
-        assetIdentifier: String
-    ) -> Self {
+    public static func photo(assetIdentifier: String) -> Self {
         .init(.photo_AssetIdentifier(assetIdentifier: assetIdentifier))
     }
 #endif

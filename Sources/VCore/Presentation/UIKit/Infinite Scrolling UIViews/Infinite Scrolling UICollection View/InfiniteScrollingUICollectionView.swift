@@ -206,9 +206,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
 
     // MARK: Pagination
     /// Detects pagination on scroll.
-    open func detectPaginationFromScrollViewDidScroll(
-        _ scrollView: UIScrollView
-    ) {
+    open func detectPaginationFromScrollViewDidScroll(_ scrollView: UIScrollView) {
         guard scrollView.didScrollToBottom(offset: appearance.paginationOffset) else { return }
 
         paginate()
@@ -313,10 +311,7 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
             collectionView.dataSource = self
             collectionView.infiniteScrollingDelegate = self
 
-            collectionView.register(
-                UICollectionViewCell.self,
-                forCellWithReuseIdentifier: "cell"
-            )
+            collectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "cell")
 
             return collectionView
         }()

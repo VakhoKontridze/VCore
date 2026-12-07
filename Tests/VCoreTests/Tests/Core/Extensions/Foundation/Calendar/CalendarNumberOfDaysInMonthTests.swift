@@ -27,10 +27,7 @@ nonisolated struct CalendarNumberOfDaysInMonthTests {
             )
         ]
     )
-    func test(
-        year: Int,
-        numberOfDaysInMonths: [Int]
-    ) {
+    func test(year: Int, numberOfDaysInMonths: [Int]) {
         for i in 1...12 {
             let numberOfDaysInMonth1: Int? = calendar
                 .date(

@@ -23,9 +23,7 @@ nonisolated public enum GenericState_EnabledFocused: Int, Sendable, CaseIterable
 
     // MARK: Initializers
     /// Initializes `GenericState_EnabledFocused` with flag.
-    public init(
-        isFocused: Bool
-    ) {
+    public init(isFocused: Bool) {
         switch isFocused {
         case false: self = .enabled
         case true: self = .focused
@@ -44,9 +42,7 @@ nonisolated public struct GenericStateModel_EnabledFocused<Value> {
     public var focused: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_EnabledFocused
-    ) -> Value {
+    public func value(for state: GenericState_EnabledFocused) -> Value {
         switch state {
         case .enabled: enabled
         case .focused: focused
@@ -55,9 +51,7 @@ nonisolated public struct GenericStateModel_EnabledFocused<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledFocused` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.enabled = value
         self.focused = value
     }

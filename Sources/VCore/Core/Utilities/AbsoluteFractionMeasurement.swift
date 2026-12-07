@@ -24,9 +24,7 @@ nonisolated public enum AbsoluteFractionMeasurement: Equatable, Hashable, Sendab
 
     // MARK: Mapping
     /// Converts fractional to absolute dimension.
-    public func toAbsolute(
-        dimension: CGFloat
-    ) -> CGFloat {
+    public func toAbsolute(dimension: CGFloat) -> CGFloat {
         switch self {
         case .absolute(let value): value
         case .fraction(let value): value * dimension
@@ -34,9 +32,7 @@ nonisolated public enum AbsoluteFractionMeasurement: Equatable, Hashable, Sendab
     }
 
     /// Converts absolute to fractional dimension.
-    public func toFraction(
-        dimension: CGFloat
-    ) -> CGFloat {
+    public func toFraction(dimension: CGFloat) -> CGFloat {
         switch self {
         case .absolute(let value):
             if dimension == 0 {

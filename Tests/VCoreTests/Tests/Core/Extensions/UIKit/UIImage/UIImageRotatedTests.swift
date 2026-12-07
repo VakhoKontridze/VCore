@@ -29,10 +29,7 @@ struct UIImageRotatedTests {
             )
         )
 
-        let mergedImage: UIImage = .mergeHorizontally(
-            leadingImage: image1,
-            trailingImage: image2
-        )
+        let mergedImage: UIImage = .mergeHorizontally(leadingImage: image1, trailingImage: image2)
 
         let rotatedImage: UIImage = try #require(
             mergedImage.rotated(

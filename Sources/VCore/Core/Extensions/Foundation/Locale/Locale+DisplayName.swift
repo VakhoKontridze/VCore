@@ -12,9 +12,7 @@ nonisolated extension Locale {
     ///
     ///     Locale(identifier: "es").displayName(forKey: .identifier) // In English `Locale`, returns "Spanish"
     ///
-    public func displayName(
-        forKey key: NSLocale.Key
-    ) -> String? {
+    public func displayName(forKey key: NSLocale.Key) -> String? {
         guard
             let currentLocaleID: String = (UserDefaults.standard.object(forKey: "AppleLanguages") as? [String])?.first
         else {

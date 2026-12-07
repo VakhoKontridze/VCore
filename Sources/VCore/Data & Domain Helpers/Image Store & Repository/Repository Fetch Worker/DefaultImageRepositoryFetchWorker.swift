@@ -20,26 +20,17 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
     public init() {}
 
     // MARK: Operations
-    open func fetchImage(
-        image: PlatformImage
-    ) async throws -> PlatformImage {
+    open func fetchImage(image: PlatformImage) async throws -> PlatformImage {
         image
     }
 
-    open func fetchImage(
-        data: Data
-    ) async throws -> PlatformImage {
+    open func fetchImage(data: Data) async throws -> PlatformImage {
         try makeImage(data: data)
     }
 
-    open func fetchAssetImage(
-        name: String,
-        bundle: Bundle?
-    ) async throws -> PlatformImage {
+    open func fetchAssetImage(name: String, bundle: Bundle?) async throws -> PlatformImage {
 #if canImport(UIKit)
-        guard
-            let image: PlatformImage = .init(named: name, in: bundle, with: nil)
-        else {
+        guard let image: PlatformImage = .init(named: name, in: bundle, with: nil) else {
             throw ImageRepositoryError.failedToCreateImage
         }
 #elseif canImport(AppKit)
@@ -57,21 +48,15 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
         return image
     }
 
-    open func fetchLocalImage(
-        url: URL
-    ) async throws -> PlatformImage {
-        guard
-            let image: PlatformImage = .init(contentsOfFile: url.path())
-        else {
+    open func fetchLocalImage(url: URL) async throws -> PlatformImage {
+        guard let image: PlatformImage = .init(contentsOfFile: url.path()) else {
             throw URLError(.cannotDecodeContentData)
         }
 
         return image
     }
 
-    open func fetchRemoteImage(
-        url: URL
-    ) async throws -> PlatformImage {
+    open func fetchRemoteImage(url: URL) async throws -> PlatformImage {
         let data: Data = try await URLSession.shared.data(from: url).0
         try Task.checkCancellation()
 
@@ -79,9 +64,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
     }
 
 #if !os(watchOS)
-    open func fetchPhotoImage(
-        asset: PHAsset
-    ) async throws -> PlatformImage {
+    open func fetchPhotoImage(asset: PHAsset) async throws -> PlatformImage {
         try await withCheckedThrowingContinuation { continuation in
             let options: PHImageRequestOptions = .init()
             options.isNetworkAccessAllowed = true
@@ -100,9 +83,7 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
                         return
                     }
 
-                    if
-                        let error = info?[PHImageErrorKey] as? any Error
-                    {
+                    if let error = info?[PHImageErrorKey] as? any Error {
                         continuation.resume(throwing: error)
                         return
                     }
@@ -123,12 +104,8 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
 #endif
 
 #if !os(tvOS)
-    open func fetchPhotoImage(
-        item: PhotosPickerItem
-    ) async throws -> PlatformImage {
-        guard
-            let data: Data = try await item.loadTransferable(type: Data.self)
-        else {
+    open func fetchPhotoImage(item: PhotosPickerItem) async throws -> PlatformImage {
+        guard let data: Data = try await item.loadTransferable(type: Data.self) else {
             throw ImageRepositoryError.failedToCreateImage
         }
         try Task.checkCancellation()
@@ -138,17 +115,13 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
 #endif
 
 #if !os(watchOS)
-    open func fetchPhotoImage(
-        assetIdentifier: String
-    ) async throws -> PlatformImage {
+    open func fetchPhotoImage(assetIdentifier: String) async throws -> PlatformImage {
         let result: PHFetchResult<PHAsset> = PHAsset.fetchAssets(
             withLocalIdentifiers: [assetIdentifier],
             options: nil
         )
 
-        guard
-            let asset: PHAsset = result.firstObject
-        else {
+        guard let asset: PHAsset = result.firstObject else {
             throw URLError(.fileDoesNotExist)
         }
 
@@ -157,12 +130,8 @@ nonisolated open class DefaultImageRepositoryFetchWorker: ImageRepositoryFetchWo
 #endif
 
     // MARK: Helpers
-    private func makeImage(
-        data: Data
-    ) throws -> PlatformImage {
-        guard
-            let image: PlatformImage = .init(data: data)
-        else {
+    private func makeImage(data: Data) throws -> PlatformImage {
+        guard let image: PlatformImage = .init(data: data) else {
             throw ImageRepositoryError.failedToCreateImage
         }
 

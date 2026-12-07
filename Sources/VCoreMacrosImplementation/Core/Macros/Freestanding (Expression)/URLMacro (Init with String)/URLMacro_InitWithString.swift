@@ -24,9 +24,7 @@ nonisolated struct URLMacro_InitWithString: ExpressionMacro {
         )
 
         // Checks compilation
-        guard
-            URL(string: urlString) != nil
-        else {
+        guard URL(string: urlString) != nil else {
             throw RawStringError("Invalid 'urlString' parameter")
         }
 

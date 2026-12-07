@@ -47,10 +47,6 @@ extension View {
         where T: Equatable
     {
         self
-            .onScrollGeometryChange(
-                for: T.self,
-                of: transform,
-                action: action
-            )
+            .onScrollGeometryChange(for: T.self, of: transform, action: action)
     }
 }

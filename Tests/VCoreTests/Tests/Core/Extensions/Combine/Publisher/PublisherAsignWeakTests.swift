@@ -43,10 +43,7 @@ nonisolated final class PublisherAssignWeakTests: XCTestCase {
         // MARK: Subscriptions
         private func addSubscriptions() {
             publisher
-                .assignWeak(
-                    to: \.value,
-                    on: self
-                )
+                .assignWeak(to: \.value, on: self)
                 .store(in: &cancellables)
         }
     }

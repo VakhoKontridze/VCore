@@ -15,9 +15,7 @@ nonisolated extension UIImage {
     ///     let color: UIColor? = UIImage(named: "Image")?.averageColor
     ///
     public var averageColor: UIColor? {
-        guard
-            let ciImage: CIImage = .init(image: self)
-        else {
+        guard let ciImage: CIImage = .init(image: self) else {
             return nil
         }
 

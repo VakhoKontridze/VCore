@@ -138,9 +138,7 @@ public final class KeyboardObserver {
 
     // MARK: Actions
 #if canImport(UIKit) && !os(watchOS)
-    private func onKeyboardWillShow(
-        notification: Notification
-    ) {
+    private func onKeyboardWillShow(notification: Notification) {
         self.notification = notification
 
         isVisible = true
@@ -148,9 +146,7 @@ public final class KeyboardObserver {
         offsetVisibleKeyboard(notification: notification)
     }
 
-    private func onKeyboardWillHide(
-        notification: Notification
-    ) {
+    private func onKeyboardWillHide(notification: Notification) {
         self.notification = notification
 
         isVisible = false
@@ -205,25 +201,19 @@ public final class KeyboardObserver {
                 return systemKeyboardHeight + additionalOffset
 
             case .offsetByObscuredViewHeight(let additionalOffset):
-                guard
-                    let window: UIWindow = keyWindow(notification: notification)
-                else {
+                guard let window: UIWindow = keyWindow(notification: notification) else {
                     Logger.default.error("Failed to retrieve key 'UIWindow' from 'Notification' in 'KeyboardObserver': '\(notification)'")
                     return nil
                 }
 
                 let windowHeight: CGFloat = window.frame.size.height
 
-                guard
-                    let firstResponderView: UIView = window.childFirstResponderView
-                else {
+                guard let firstResponderView: UIView = window.childFirstResponderView else {
                     Logger.default.error("Failed to retrieve child first responder 'UIView' from 'UIWindow' in 'KeyboardObserver': '\(window)'")
                     return nil
                 }
 
-                guard
-                    let firstResponderViewSuperView: UIView = firstResponderView.superview
-                else {
+                guard let firstResponderViewSuperView: UIView = firstResponderView.superview else {
                     Logger.default.error("Failed to retrieve superview from 'UIView' in 'KeyboardObserver': '\(firstResponderView)'")
                     return nil
                 }
@@ -311,12 +301,8 @@ public final class KeyboardObserver {
     }
 
 #if canImport(UIKit) && !os(watchOS)
-    private func keyWindow(
-        notification: Notification
-    ) -> UIWindow? {
-        guard
-            let screen: UIScreen = notification.object as? UIScreen
-        else {
+    private func keyWindow(notification: Notification) -> UIWindow? {
+        guard let screen: UIScreen = notification.object as? UIScreen else {
             return nil
         }
 

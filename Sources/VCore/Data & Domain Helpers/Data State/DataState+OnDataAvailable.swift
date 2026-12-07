@@ -101,9 +101,7 @@ private struct DataStateChange<Success, Failure>: Equatable {
     let name: DataState<Success, Failure>.Name
 
     // MARK: Initializers
-    init(
-        _ state: DataState<Success, Failure>
-    ) {
+    init(_ state: DataState<Success, Failure>) {
         self.state = state
         self.name = state.toName()
     }

@@ -34,9 +34,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
         let (sessionID, task): (Int, TaskType) = lock.withLock { state in
             var entry: Entry = state.entries[key] ?? Entry()
 
-            if
-                let existingTask: TaskType = entry.task
-            {
+            if let existingTask: TaskType = entry.task {
                 entry.waiterCount += 1
                 state.entries[key] = entry
 
@@ -118,10 +116,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
     ///
     /// If `cancelForAllWaiters` is `true`, operation will be cancelled regardless of how many callers are waiting.
     /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no other callers are currently waiting.
-    public func reset(
-        key: Key,
-        cancelForAllWaiters: Bool
-    ) {
+    public func reset(key: Key, cancelForAllWaiters: Bool) {
         let taskToCancel: TaskType? = lock.withLock { state in
             if !cancelForAllWaiters {
                 guard (state.entries[key]?.waiterCount ?? 0) <= 1 else { return nil }
@@ -140,9 +135,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
     ///
     /// If `cancelForAllWaiters` is `true`, all operations will be cancelled regardless of how many callers are waiting.
     /// If `cancelForAllWaiters` is `false`, only operations with no other callers currently waiting will be cancelled.
-    public func resetAll(
-        cancelForAllWaiters: Bool
-    ) {
+    public func resetAll(cancelForAllWaiters: Bool) {
         let tasksToCancel: [TaskType] = lock.withLock { state in
             var tasksToCancel: [TaskType] = []
 
@@ -151,9 +144,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
                     guard (state.entries[key]?.waiterCount ?? 0) <= 1 else { continue }
                 }
 
-                if
-                    let task: TaskType = state.entries[key]?.task
-                {
+                if let task: TaskType = state.entries[key]?.task {
                     tasksToCancel.append(task)
                 }
 

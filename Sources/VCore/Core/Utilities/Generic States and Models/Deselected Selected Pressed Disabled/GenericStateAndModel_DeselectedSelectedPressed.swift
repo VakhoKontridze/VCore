@@ -29,10 +29,7 @@ nonisolated public enum GenericState_DeselectedSelectedPressed: Int, Sendable, C
 
     // MARK: Initializers
     /// Initializes `GenericState_DeselectedSelectedPressed` with flags.
-    public init(
-        isSelected: Bool,
-        isPressed: Bool
-    ) {
+    public init(isSelected: Bool, isPressed: Bool) {
         switch (isSelected, isPressed) {
         case (false, false): self = .deselected
         case (false, true): self = .pressedDeselected
@@ -72,9 +69,7 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressed<Value> {
     public var pressedSelected: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_DeselectedSelectedPressed
-    ) -> Value {
+    public func value(for state: GenericState_DeselectedSelectedPressed) -> Value {
         switch state {
         case .deselected: deselected
         case .selected: selected
@@ -85,9 +80,7 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressed<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_DeselectedSelectedPressed` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.deselected = value
         self.selected = value
         self.pressedDeselected = value
@@ -120,9 +113,7 @@ nonisolated public struct GenericStateModel_DeselectedSelectedPressed<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_DeselectedSelectedPressed` with `GenericStateModel_DeselectedSelectedPressedDisabled`.
-    public init(
-        _ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>) {
         self.init(
             deselected: model.deselected,
             selected: model.selected,

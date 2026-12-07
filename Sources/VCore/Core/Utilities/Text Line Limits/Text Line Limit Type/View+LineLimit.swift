@@ -16,9 +16,7 @@ extension View {
     ///     }
     ///
     @ViewBuilder
-    public func lineLimit(
-        type textLineLimitType: TextLineLimitType
-    ) -> some View {
+    public func lineLimit(type textLineLimitType: TextLineLimitType) -> some View {
         switch textLineLimitType.storage {
         case .none:
             self

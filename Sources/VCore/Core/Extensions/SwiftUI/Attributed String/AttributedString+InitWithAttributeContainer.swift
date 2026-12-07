@@ -37,10 +37,7 @@ nonisolated extension AttributedString {
     ///         .padding(.horizontal)
     ///     }
     ///
-    public init(
-        string: String,
-        attributeContainers: [Character: AttributeContainer]
-    ) {
+    public init(string: String, attributeContainers: [Character: AttributeContainer]) {
         let tagNames: [Character] = .init(attributeContainers.keys)
         let components: [(tagName: Character?, substring: String)] = string.components(separatedByTagNames: tagNames)
 

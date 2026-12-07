@@ -12,9 +12,7 @@ nonisolated struct RawStringError: Error, CustomStringConvertible {
     let description: String
 
     // MARK: Initializers
-    init(
-        _ description: String
-    ) {
+    init(_ description: String) {
         self.description = description
     }
 }

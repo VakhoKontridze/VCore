@@ -11,9 +11,7 @@ import ImageIO
 import UIKit
 
 nonisolated extension UIImage {
-    func byPreparingThumbnailWatchOS(
-        ofSize size: CGSize
-    ) -> UIImage? {
+    func byPreparingThumbnailWatchOS(ofSize size: CGSize) -> UIImage? {
         guard let cgImage else {
             return nil
         }
@@ -41,16 +39,21 @@ nonisolated extension UIImage {
 
         context.draw(
             cgImage,
-            in: CGRect(origin: .zero, size: pixelSize)
+            in: CGRect(
+                origin: .zero,
+                size: pixelSize
+            )
         )
 
-        guard
-            let scaledCGImage: CGImage = context.makeImage()
-        else {
+        guard let scaledCGImage: CGImage = context.makeImage() else {
             return nil
         }
 
-        return UIImage(cgImage: scaledCGImage, scale: scale, orientation: imageOrientation)
+        return UIImage(
+            cgImage: scaledCGImage,
+            scale: scale,
+            orientation: imageOrientation
+        )
     }
 }
 

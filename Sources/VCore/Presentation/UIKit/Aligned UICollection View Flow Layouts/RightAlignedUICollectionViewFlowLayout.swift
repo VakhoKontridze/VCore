@@ -94,7 +94,10 @@ open class RightAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         rhs: UICollectionViewLayoutAttributes
     ) -> Bool {
         let rowRect: CGRect = .init(
-            origin: CGPoint(x: sectionInset.left, y: lhs.frame.origin.y),
+            origin: CGPoint(
+                x: sectionInset.left,
+                y: lhs.frame.origin.y
+            ),
             size: CGSize(
                 width: collectionView.frame.size.width - sectionInset.left - sectionInset.right,
                 height: lhs.frame.size.height

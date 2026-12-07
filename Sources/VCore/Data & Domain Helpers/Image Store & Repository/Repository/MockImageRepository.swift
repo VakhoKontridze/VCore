@@ -58,9 +58,7 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
 
     // MARK: Operations - Memory Cache
     /// Returns original image from memory cache, if present.
-    open func originalImageFromMemoryCache(
-        parameter: ImageRepositoryParameter
-    ) -> PlatformImage? {
+    open func originalImageFromMemoryCache(parameter: ImageRepositoryParameter) -> PlatformImage? {
         imageMemoryCache.get(key: ImageMemoryCacheOriginalKey(parameter: parameter))
     }
 
@@ -93,9 +91,7 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
 
     // MARK: Operations - Delete
     /// Deletes original image from memory and disk caches, and cancels its in-flight fetch.
-    open func deleteOriginalImageFromCache(
-        parameter: ImageRepositoryParameter
-    ) {
+    open func deleteOriginalImageFromCache(parameter: ImageRepositoryParameter) {
         imageMemoryCache.delete(key: ImageMemoryCacheOriginalKey(parameter: parameter))
 
         imageDiskCache.delete(key: ImageDiskCacheOriginalKey(parameter: parameter))
@@ -153,9 +149,7 @@ nonisolated open class MockImageRepository: ImageRepository, @unchecked Sendable
     }
 
     // MARK: Helpers
-    private func fetchImage(
-        parameter: ImageRepositoryParameter
-    ) async throws -> PlatformImage {
+    private func fetchImage(parameter: ImageRepositoryParameter) async throws -> PlatformImage {
         switch parameter.storage {
         case .image(let image):
             try await imageFetchWorker.fetchImage(image: image)

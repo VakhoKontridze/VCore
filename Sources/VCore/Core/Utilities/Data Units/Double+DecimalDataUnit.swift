@@ -10,9 +10,7 @@ nonisolated extension Double {
     ///
     ///     let kilobytes: Double = 1000.decimalBytesConverted(to: .kB) // 1
     ///
-    public func decimalBytesConverted(
-        to dataUnit: DecimalDataUnit
-    ) -> Double {
+    public func decimalBytesConverted(to dataUnit: DecimalDataUnit) -> Double {
         DecimalDataUnit.convert(self, .B, to: dataUnit)
     }
 }

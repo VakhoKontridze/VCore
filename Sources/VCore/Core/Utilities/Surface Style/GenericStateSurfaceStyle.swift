@@ -62,16 +62,12 @@ nonisolated public struct GenericStateSurfaceStyle<Colors> {
     }
 
     // MARK: Initializers
-    init(
-        _ storage: Storage
-    ) {
+    init(_ storage: Storage) {
         self.storage = storage
     }
 
     /// Solid `Color` surface.
-    public static func color(
-        _ colors: Colors
-    ) -> Self {
+    public static func color(_ colors: Colors) -> Self {
         .init(.color(colors: colors))
     }
 
@@ -139,9 +135,7 @@ nonisolated public struct GenericStateSurfaceStyle<Colors> {
 
         // MARK: Modifiers
         /// Returns copy tinted with state-bound `Colors`.
-        public func tint(
-            _ colors: Colors?
-        ) -> Self {
+        public func tint(_ colors: Colors?) -> Self {
             var copy: Self = self
             copy.tintColors = colors
             return copy

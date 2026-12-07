@@ -70,9 +70,7 @@ final class AlignedUICollectionViewFlowLayoutViewController:
     private let layout: UICollectionViewFlowLayout
 
     // MARK: Initializers
-    init(
-        layout: UICollectionViewFlowLayout
-    ) {
+    init(layout: UICollectionViewFlowLayout) {
         self.layout = layout
         super.init(nibName: nil, bundle: nil)
     }
@@ -122,7 +120,10 @@ final class AlignedUICollectionViewFlowLayoutViewController:
 
             view.frame = CGRect(
                 origin: view.frame.origin,
-                size: CGSize(width: collectionView.frame.size.width, height: 10)
+                size: CGSize(
+                    width: collectionView.frame.size.width,
+                    height: 10
+                )
             )
 
             view.backgroundColor = UIColor.red
@@ -138,7 +139,10 @@ final class AlignedUICollectionViewFlowLayoutViewController:
 
             view.frame = CGRect(
                 origin: view.frame.origin,
-                size: CGSize(width: collectionView.frame.size.width, height: 10)
+                size: CGSize(
+                    width: collectionView.frame.size.width,
+                    height: 10
+                )
             )
 
             view.backgroundColor = UIColor.blue
@@ -198,9 +202,7 @@ private final class AlignedUICollectionViewCell: UICollectionViewCell {
     }
 
     // MARK: Configuration
-    func configure(
-        color: UIColor
-    ) {
+    func configure(color: UIColor) {
         contentView.backgroundColor = color.withAlphaComponent(0.3)
         contentViewConstraintWidth?.constant = CGFloat.random(in: 20...100)
     }

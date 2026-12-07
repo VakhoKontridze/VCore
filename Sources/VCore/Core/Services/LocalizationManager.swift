@@ -108,9 +108,7 @@ nonisolated public final class LocalizationManager: @unchecked Sendable {
     // MARK: Initializers
     private init() {
         let _defaultLocale: Locale = {
-            guard
-                let identifier: String = Bundle.main.preferredLocalizations.first
-            else {
+            guard let identifier: String = Bundle.main.preferredLocalizations.first else {
                 Logger.default.critical("Failed to read the default localization from 'Bundle.main' in 'LocalizationManager'")
                 fatalError()
             }
@@ -165,15 +163,11 @@ nonisolated public final class LocalizationManager: @unchecked Sendable {
         return locale
     }
 
-    private static func setCurrentLocaleToUserDefaults(
-        _ locale: Locale
-    ) {
+    private static func setCurrentLocaleToUserDefaults(_ locale: Locale) {
         UserDefaults.standard.set([locale.identifier], forKey: "AppleLanguages")
     }
 
-    private static func validateLocaleIsAdded(
-        _ locale: Locale
-    ) -> Bool {
+    private static func validateLocaleIsAdded(_ locale: Locale) -> Bool {
         if Self.locales.contains(locale) {
             return true
         } else {

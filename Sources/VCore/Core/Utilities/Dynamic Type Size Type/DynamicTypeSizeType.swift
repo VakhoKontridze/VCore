@@ -13,51 +13,37 @@ nonisolated public struct DynamicTypeSizeType: Equatable, Sendable {
     let storage: Storage
 
     // MARK: Initializers
-    private init(
-        _ storage: Storage
-    ) {
+    private init(_ storage: Storage) {
         self.storage = storage
     }
 
     /// Fixed `DynamicTypeSize`.
-    public static func fixed(
-        _ size: DynamicTypeSize
-    ) -> Self {
+    public static func fixed(_ size: DynamicTypeSize) -> Self {
         self.init(.fixed(size: size))
     }
 
     /// Partial range (up to) `DynamicTypeSize`.
-    public static func partialRangeUpTo(
-        _ range: PartialRangeUpTo<DynamicTypeSize>
-    ) -> Self {
+    public static func partialRangeUpTo(_ range: PartialRangeUpTo<DynamicTypeSize>) -> Self {
         self.init(.partialRangeUpTo(range: range))
     }
 
     /// Partial range (through) `DynamicTypeSize`.
-    public static func partialRangeThrough(
-        _ range: PartialRangeThrough<DynamicTypeSize>
-    ) -> Self {
+    public static func partialRangeThrough(_ range: PartialRangeThrough<DynamicTypeSize>) -> Self {
         self.init(.partialRangeThrough(range: range))
     }
 
     /// Partial range (from) `DynamicTypeSize`.
-    public static func partialRangeFrom(
-        _ range: PartialRangeFrom<DynamicTypeSize>
-    ) -> Self {
+    public static func partialRangeFrom(_ range: PartialRangeFrom<DynamicTypeSize>) -> Self {
         self.init(.partialRangeFrom(range: range))
     }
 
     /// Range `DynamicTypeSize`.
-    public static func range(
-        _ range: Range<DynamicTypeSize>
-    ) -> Self {
+    public static func range(_ range: Range<DynamicTypeSize>) -> Self {
         self.init(.range(range: range))
     }
 
     /// Closed range `DynamicTypeSize`.
-    public static func closedRange(
-        _ range: ClosedRange<DynamicTypeSize>
-    ) -> Self {
+    public static func closedRange(_ range: ClosedRange<DynamicTypeSize>) -> Self {
         self.init(.closedRange(range: range))
     }
 

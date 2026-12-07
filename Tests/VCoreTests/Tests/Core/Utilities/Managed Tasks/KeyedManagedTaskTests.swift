@@ -362,9 +362,7 @@ struct KeyedManagedTaskTests {
             task.reset(key: id, cancelForAllWaiters: forAllWaiters)
         }
 
-        func cancelAll(
-            forAllWaiters: Bool
-        ) {
+        func cancelAll(forAllWaiters: Bool) {
             task.resetAll(cancelForAllWaiters: forAllWaiters)
         }
     }

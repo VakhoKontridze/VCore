@@ -130,9 +130,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
 
     /// Loads a page, and returns the rows and rethrows.
     @discardableResult
-    public func load(
-        _ source: FetchSource
-    ) async throws -> [Element] {
+    public func load(_ source: FetchSource) async throws -> [Element] {
         if source == .onRefresh {
             supersede()
         }
@@ -158,9 +156,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     }
 
     /// Starts a new list, such as after a changed filter or query.
-    public func reset(
-        request: Request
-    ) {
+    public func reset(request: Request) {
         supersede()
 
         self.request = request
@@ -168,9 +164,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     }
 
     // MARK: Helpers
-    private func canLoad(
-        source: FetchSource
-    ) -> Bool {
+    private func canLoad(source: FetchSource) -> Bool {
         switch source {
         case .onLoad:
             if
@@ -208,9 +202,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     }
 
     @discardableResult
-    private func performLoad(
-        source: FetchSource
-    ) async throws -> [Element] {
+    private func performLoad(source: FetchSource) async throws -> [Element] {
         guard canLoad(source: source) else { return state.success }
 
         return try await fetchPageTask.run { @MainActor in

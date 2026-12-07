@@ -81,9 +81,7 @@ nonisolated public struct GenericStateModel_OffOnPressedDisabled<Value> {
     public var disabled: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_OffOnPressedDisabled
-    ) -> Value {
+    public func value(for state: GenericState_OffOnPressedDisabled) -> Value {
         switch state {
         case .off: off
         case .on: on
@@ -95,9 +93,7 @@ nonisolated public struct GenericStateModel_OffOnPressedDisabled<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnPressedDisabled` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.off = value
         self.on = value
         self.pressedOff = value

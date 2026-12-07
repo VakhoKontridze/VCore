@@ -22,9 +22,7 @@ extension View {
     ///     }
     ///     .border(.green)
     ///
-    public func rotationEffectWithFrame(
-        _ angle: Angle
-    ) -> some View {
+    public func rotationEffectWithFrame(_ angle: Angle) -> some View {
         modifier(RotationEffectWithFrameViewModifier(angle: angle))
     }
 }
@@ -35,18 +33,19 @@ private struct RotationEffectWithFrameViewModifier: ViewModifier {
 
     @State private var size: CGSize = .zero
     private var bounds: CGRect {
-        CGRect(origin: CGPoint.zero, size: size)
-            .offsetBy(
-                dx: -size.width / 2,
-                dy: -size.height / 2
-            )
-            .applying(CGAffineTransform(rotationAngle: CGFloat(angle.radians)))
+        CGRect(
+            origin: CGPoint.zero,
+            size: size
+        )
+        .offsetBy(
+            dx: -size.width / 2,
+            dy: -size.height / 2
+        )
+        .applying(CGAffineTransform(rotationAngle: CGFloat(angle.radians)))
     }
 
     // MARK: Initializers
-    init(
-        angle: Angle
-    ) {
+    init(angle: Angle) {
         self.angle = angle
     }
 

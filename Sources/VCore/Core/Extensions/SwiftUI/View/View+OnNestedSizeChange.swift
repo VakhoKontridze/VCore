@@ -33,18 +33,13 @@ extension View {
         action: @escaping (CGSize) -> Void
     ) -> some View {
         self
-            .onPreferenceChange(
-                NestedSizePreferenceKey.self,
-                perform: action
-            )
+            .onPreferenceChange(NestedSizePreferenceKey.self, perform: action)
     }
 
     /// Retrieves nested nested size from child `View` and assigns it on a `Binding`.
     ///
     /// For additional info, refer to `View.getNestedSize(_:)` method.
-    public func onNestedSizeChange(
-        assignTo binding: Binding<CGSize>
-    ) -> some View {
+    public func onNestedSizeChange(assignTo binding: Binding<CGSize>) -> some View {
         self
             .onNestedSizeChange { binding.wrappedValue = $0 }
     }
@@ -55,10 +50,7 @@ extension View {
             .background {
                 GeometryReader { geometryProxy in
                     Color.clear
-                        .preference(
-                            key: NestedSizePreferenceKey.self,
-                            value: geometryProxy.size
-                        )
+                        .preference(key: NestedSizePreferenceKey.self, value: geometryProxy.size)
                 }
                 .allowsHitTesting(false) // Avoids blocking gestures
             }

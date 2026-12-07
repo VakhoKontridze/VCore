@@ -28,9 +28,7 @@ nonisolated public enum GenericState_CollapsedExpanded: Int, Sendable, CaseItera
 
     // MARK: Initializers
     /// Initializes `GenericState_CollapsedExpanded` with flags.
-    public init(
-        isExpanded: Bool
-    ) {
+    public init(isExpanded: Bool) {
         switch isExpanded {
         case false: self = .collapsed
         case true: self = .expanded
@@ -49,9 +47,7 @@ nonisolated public enum GenericState_CollapsedExpanded: Int, Sendable, CaseItera
 
 nonisolated extension Binding<GenericState_CollapsedExpanded> {
     /// Initializes `GenericState_CollapsedExpanded` with `Bool`.
-    public init(
-        isExpanded: Binding<Bool>
-    ) {
+    public init(isExpanded: Binding<Bool>) {
         self.init(
             get: { GenericState_CollapsedExpanded(isExpanded: isExpanded.wrappedValue) },
             set: { isExpanded.wrappedValue = $0.isExpanded }
@@ -72,9 +68,7 @@ nonisolated public struct GenericStateModel_CollapsedExpanded<Value> {
     public var expanded: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_CollapsedExpanded
-    ) -> Value {
+    public func value(for state: GenericState_CollapsedExpanded) -> Value {
         switch state {
         case .collapsed: collapsed
         case .expanded: expanded
@@ -83,9 +77,7 @@ nonisolated public struct GenericStateModel_CollapsedExpanded<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_CollapsedExpanded` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.collapsed = value
         self.expanded = value
     }
@@ -116,9 +108,7 @@ nonisolated public struct GenericStateModel_CollapsedExpanded<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_CollapsedExpanded` with `GenericStateModel_CollapsedExpandedDisabled`.
-    public init(
-        _ model: GenericStateModel_CollapsedExpandedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_CollapsedExpandedDisabled<Value>) {
         self.init(collapsed: model.collapsed, expanded: model.expanded)
     }
 

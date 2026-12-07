@@ -28,9 +28,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
     public var values: [Key: Success] { lock.withLock { $0.entries } }
 
     /// Cached value for the given key.
-    public func value(
-        key: Key
-    ) -> Success? {
+    public func value(key: Key) -> Success? {
         lock.withLock { $0.entries[key] }
     }
 
@@ -40,9 +38,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
         key: Key,
         @_implicitSelfCapture operation: @Sendable @escaping () async throws -> Success
     ) async throws -> Success {
-        if
-            let success: Success = lock.withLock({ $0.entries[key] })
-        {
+        if let success: Success = lock.withLock({ $0.entries[key] }) {
             return success
         }
 
@@ -62,10 +58,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
     /// Caches a value for the given key obtained outside `run(key:operation:)`, such as one returned by a write.
     ///
     /// Writes only if empty, as `run(key:operation:)` does. To overwrite a cached value, call `reset(key:cancelForAllWaiters:clearCache:)` first.
-    public func seed(
-        key: Key,
-        value: Success
-    ) {
+    public func seed(key: Key, value: Success) {
         lock.withLock { state in
             if state.entries[key] == nil {
                 state.entries[key] = value
@@ -95,10 +88,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
     ///
     /// If `cancelForAllWaiters` is `true`, all operations will be cancelled regardless of how many callers are waiting.
     /// If `cancelForAllWaiters` is `false`, only operations with no other callers currently waiting will be cancelled.
-    public func resetAll(
-        cancelForAllWaiters: Bool,
-        clearCache: Bool
-    ) {
+    public func resetAll(cancelForAllWaiters: Bool, clearCache: Bool) {
         task.resetAll(cancelForAllWaiters: cancelForAllWaiters)
 
         if clearCache {

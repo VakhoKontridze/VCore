@@ -26,10 +26,7 @@ nonisolated public enum GenericState_EnabledPressedFocused: Int, Sendable, CaseI
 
     // MARK: Initializers
     /// Initializes `GenericState_EnabledPressedFocused` with flags.
-    public init(
-        isPressed: Bool,
-        isFocused: Bool
-    ) {
+    public init(isPressed: Bool, isFocused: Bool) {
         switch (isPressed, isFocused) {
         case (false, false): self = .enabled
         case (true, false): self = .pressed
@@ -54,9 +51,7 @@ nonisolated public struct GenericStateModel_EnabledPressedFocused<Value> {
     public var focused: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_EnabledPressedFocused
-    ) -> Value {
+    public func value(for state: GenericState_EnabledPressedFocused) -> Value {
         switch state {
         case .enabled: enabled
         case .pressed: pressed
@@ -66,9 +61,7 @@ nonisolated public struct GenericStateModel_EnabledPressedFocused<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledPressedFocused` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.enabled = value
         self.pressed = value
         self.focused = value
@@ -100,10 +93,12 @@ nonisolated public struct GenericStateModel_EnabledPressedFocused<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_EnabledPressedFocused` with `GenericStateModel_EnabledPressedFocusedDisabled`.
-    public init(
-        _ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>
-    ) {
-        self.init(enabled: model.enabled, pressed: model.pressed, focused: model.focused)
+    public init(_ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>) {
+        self.init(
+            enabled: model.enabled,
+            pressed: model.pressed,
+            focused: model.focused
+        )
     }
 
     // MARK: Transforms

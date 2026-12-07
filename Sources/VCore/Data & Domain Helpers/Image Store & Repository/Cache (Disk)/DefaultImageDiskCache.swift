@@ -80,12 +80,8 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
 
     // MARK: Operations - Get
     /// Gets original image.
-    open func get(
-        key: ImageDiskCacheOriginalKey
-    ) -> PlatformImage? {
-        guard
-            let filename: String = filename(key: key)
-        else {
+    open func get(key: ImageDiskCacheOriginalKey) -> PlatformImage? {
+        guard let filename: String = filename(key: key) else {
             return nil
         }
 
@@ -95,12 +91,8 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
     }
 
     /// Gets resized image.
-    open func get(
-        key: ImageDiskCacheResizedKey
-    ) -> PlatformImage? {
-        guard
-            let filename: String = filename(key: key)
-        else {
+    open func get(key: ImageDiskCacheResizedKey) -> PlatformImage? {
+        guard let filename: String = filename(key: key) else {
             return nil
         }
 
@@ -111,13 +103,8 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
 
     // MARK: Operations - Set
     /// Sets original image.
-    open func set(
-        key: ImageDiskCacheOriginalKey,
-        image: PlatformImage
-    ) {
-        guard
-            let filename: String = filename(key: key)
-        else {
+    open func set(key: ImageDiskCacheOriginalKey, image: PlatformImage) {
+        guard let filename: String = filename(key: key) else {
             return
         }
 
@@ -127,13 +114,8 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
     }
 
     /// Sets resized image.
-    open func set(
-        key: ImageDiskCacheResizedKey,
-        image: PlatformImage
-    ) {
-        guard
-            let filename: String = filename(key: key)
-        else {
+    open func set(key: ImageDiskCacheResizedKey, image: PlatformImage) {
+        guard let filename: String = filename(key: key) else {
             return
         }
 
@@ -144,12 +126,8 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
 
     // MARK: Operations - Delete
     /// Deletes original image.
-    open func delete(
-        key: ImageDiskCacheOriginalKey
-    ) {
-        guard
-            let filename: String = filename(key: key)
-        else {
+    open func delete(key: ImageDiskCacheOriginalKey) {
+        guard let filename: String = filename(key: key) else {
             return
         }
 
@@ -167,14 +145,9 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
     }
 
     /// Deletes resized image.
-    open func delete(
-        key: ImageDiskCacheResizedKey,
-        deleteAllSizes: Bool
-    ) {
+    open func delete(key: ImageDiskCacheResizedKey, deleteAllSizes: Bool) {
         if deleteAllSizes {
-            guard
-                let identifier: String = key.parameter.diskIdentifier
-            else {
+            guard let identifier: String = key.parameter.diskIdentifier else {
                 return
             }
 
@@ -210,9 +183,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             }
 
         } else {
-            guard
-                let filename: String = filename(key: key)
-            else {
+            guard let filename: String = filename(key: key) else {
                 return
             }
 
@@ -232,9 +203,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
 
     // MARK: Operations - Delete All
     /// Deletes all images.
-    open func deleteAll(
-        type: ImageDiskCacheCacheType
-    ) {
+    open func deleteAll(type: ImageDiskCacheCacheType) {
         if type.contains(.original) {
             do {
                 try FileManager.default.removeItem(at: originalDirectory)
@@ -300,9 +269,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
         for url in fileURLs {
             let name: String = url.deletingPathExtension().lastPathComponent
 
-            guard
-                name.hasPrefix("\(sourceHash)_")
-            else {
+            guard name.hasPrefix("\(sourceHash)_") else {
                 continue
             }
 
@@ -317,13 +284,8 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
         }
     }
 
-    private func copyFile(
-        sourceURL: URL,
-        destinationURL: URL
-    ) {
-        guard
-            FileManager.default.fileExists(atPath: sourceURL.path())
-        else {
+    private func copyFile(sourceURL: URL, destinationURL: URL) {
+        guard FileManager.default.fileExists(atPath: sourceURL.path()) else {
             return
         }
 
@@ -450,48 +412,30 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
     }
 
     // MARK: Helpers - File
-    private func filename(
-        key: ImageDiskCacheOriginalKey
-    ) -> String? {
-        guard
-            let identifier: String = key.parameter.diskIdentifier
-        else {
+    private func filename(key: ImageDiskCacheOriginalKey) -> String? {
+        guard let identifier: String = key.parameter.diskIdentifier else {
             return nil
         }
 
         return sha256(identifier)
     }
 
-    private func filename(
-        key: ImageDiskCacheResizedKey
-    ) -> String? {
-        guard
-            let identifier: String = key.parameter.diskIdentifier
-        else {
+    private func filename(key: ImageDiskCacheResizedKey) -> String? {
+        guard let identifier: String = key.parameter.diskIdentifier else {
             return nil
         }
 
         return "\(sha256(identifier))_\(Int(key.width))x\(Int(key.height))"
     }
 
-    private func fileURL(
-        directory: URL,
-        filename: String
-    ) -> URL {
+    private func fileURL(directory: URL, filename: String) -> URL {
         directory
-            .appending(
-                path: "\(filename).jpg",
-                directoryHint: .notDirectory
-            )
+            .appending(path: "\(filename).jpg", directoryHint: .notDirectory)
     }
 
     // MARK: Helpers - Read / Write
-    private func read(
-        url: URL
-    ) -> PlatformImage? {
-        guard
-            FileManager.default.fileExists(atPath: url.path())
-        else {
+    private func read(url: URL) -> PlatformImage? {
+        guard FileManager.default.fileExists(atPath: url.path()) else {
             return nil
         }
 
@@ -536,9 +480,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             Logger.default.error("Failed to create directory at '\(self.resizedDirectory.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
         }
 
-        guard
-            let data: Data = image.jpegData(compressionQuality: quality)
-        else {
+        guard let data: Data = image.jpegData(compressionQuality: quality) else {
             return
         }
 
@@ -554,9 +496,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
     }
 
     // MARK: Helpers - Hashing
-    private func sha256(
-        _ string: String
-    ) -> String {
+    private func sha256(_ string: String) -> String {
         SHA256
             .hash(data: Data(string.utf8))
             .map {

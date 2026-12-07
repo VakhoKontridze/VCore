@@ -48,14 +48,10 @@ nonisolated public struct MultipartFormDataFile: Sendable {
     public var data: Data?
 
     // MARK: Helpers
-    func filename(
-        key: String
-    ) -> String {
+    func filename(key: String) -> String {
         if let filename {
             filename
-        } else if
-            let fileExtension: String = mimeType.components(separatedBy: "/").last?.nonEmpty
-        {
+        } else if let fileExtension: String = mimeType.components(separatedBy: "/").last?.nonEmpty {
             "\(key).\(fileExtension)"
         } else {
             key

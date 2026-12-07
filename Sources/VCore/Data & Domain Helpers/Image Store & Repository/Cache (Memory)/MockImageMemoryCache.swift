@@ -31,49 +31,32 @@ nonisolated open class MockImageMemoryCache: ImageMemoryCache, @unchecked Sendab
 
     // MARK: Operations - Get
     /// Gets original image.
-    open func get(
-        key: ImageMemoryCacheOriginalKey
-    ) -> PlatformImage? {
+    open func get(key: ImageMemoryCacheOriginalKey) -> PlatformImage? {
         image
     }
 
     /// Gets resized image.
-    open func get(
-        key: ImageMemoryCacheResizedKey
-    ) -> PlatformImage? {
+    open func get(key: ImageMemoryCacheResizedKey) -> PlatformImage? {
         image
     }
 
     // MARK: Operations - Set
     /// Sets original image.
-    open func set(
-        key: ImageMemoryCacheOriginalKey,
-        image: PlatformImage
-    ) {}
+    open func set(key: ImageMemoryCacheOriginalKey, image: PlatformImage) {}
 
     /// Sets resized image.
-    open func set(
-        key: ImageMemoryCacheResizedKey,
-        image: PlatformImage
-    ) {}
+    open func set(key: ImageMemoryCacheResizedKey, image: PlatformImage) {}
 
     // MARK: Operations - Delete
     /// Deletes original image.
-    open func delete(
-        key: ImageMemoryCacheOriginalKey
-    ) {}
+    open func delete(key: ImageMemoryCacheOriginalKey) {}
 
     /// Deletes resized image.
-    open func delete(
-        key: ImageMemoryCacheResizedKey,
-        deleteAllSizes: Bool
-    ) {}
+    open func delete(key: ImageMemoryCacheResizedKey, deleteAllSizes: Bool) {}
 
     // MARK: Operations - Delete All
     /// Deletes all images.
-    open func deleteAll(
-        type: ImageMemoryCacheCacheType
-    ) {}
+    open func deleteAll(type: ImageMemoryCacheCacheType) {}
 
     // MARK: Operations - Copy
     /// Copies original image and all of its resized images from one parameter to another.

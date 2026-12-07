@@ -78,10 +78,7 @@ nonisolated struct ComparableClampedToClosedRangeTests {
     // MARK: Tests - Generic
     @Test
     func testClampedInGenericContext() {
-        func clamped<Value>(
-            _ value: Value,
-            to range: ClosedRange<Value>
-        ) -> Value
+        func clamped<Value>(_ value: Value, to range: ClosedRange<Value>) -> Value
             where Value: Comparable
         {
             value.clamped(to: range)

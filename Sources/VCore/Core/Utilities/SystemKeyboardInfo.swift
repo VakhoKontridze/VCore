@@ -51,9 +51,7 @@ nonisolated public struct SystemKeyboardInfo: Sendable {
 
     // MARK: Initializers
     /// Initializes `SystemKeyboardInfo` with `Notification`.
-    public init(
-        notification: Notification
-    ) {
+    public init(notification: Notification) {
         self.frame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
 
         self.animationDuration = {

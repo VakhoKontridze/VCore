@@ -24,18 +24,13 @@ nonisolated public struct CarouselUICollectionViewFlowLayoutItemSize: Sendable {
 
     // MARK: Initializers
     /// Initializes `CarouselUICollectionViewFlowLayoutItemSize` with inset and height.
-    public init(
-        inset: CGFloat,
-        height: CGFloat?
-    ) {
+    public init(inset: CGFloat, height: CGFloat?) {
         self.inset = inset
         self.height = height
     }
 
     // MARK: Size Calculation
-    func size(
-        containerSize: CGSize
-    ) -> CGSize {
+    func size(containerSize: CGSize) -> CGSize {
         .init(
             width: containerSize.width - 2*inset,
             height: height ?? containerSize.height

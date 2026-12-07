@@ -26,10 +26,7 @@ nonisolated public enum GenericState_DeselectedSelectedDisabled: Int, Sendable, 
 
     // MARK: Initializers
     /// Initializes `GenericState_DeselectedSelectedDisabled` with flags.
-    public init(
-        isEnabled: Bool,
-        isSelected: Bool
-    ) {
+    public init(isEnabled: Bool, isSelected: Bool) {
         switch (isEnabled, isSelected) {
         case (false, _): self = .disabled
         case (true, false): self = .deselected
@@ -64,9 +61,7 @@ nonisolated public struct GenericStateModel_DeselectedSelectedDisabled<Value> {
     public var disabled: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_DeselectedSelectedDisabled
-    ) -> Value {
+    public func value(for state: GenericState_DeselectedSelectedDisabled) -> Value {
         switch state {
         case .deselected: deselected
         case .selected: selected
@@ -76,9 +71,7 @@ nonisolated public struct GenericStateModel_DeselectedSelectedDisabled<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_DeselectedSelectedDisabled` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.deselected = value
         self.selected = value
         self.disabled = value
@@ -110,10 +103,12 @@ nonisolated public struct GenericStateModel_DeselectedSelectedDisabled<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_DeselectedSelectedDisabled` with `GenericStateModel_DeselectedSelectedPressedDisabled`.
-    public init(
-        _ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>
-    ) {
-        self.init(deselected: model.deselected, selected: model.selected, disabled: model.disabled)
+    public init(_ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>) {
+        self.init(
+            deselected: model.deselected,
+            selected: model.selected,
+            disabled: model.disabled
+        )
     }
 
     // MARK: Transforms

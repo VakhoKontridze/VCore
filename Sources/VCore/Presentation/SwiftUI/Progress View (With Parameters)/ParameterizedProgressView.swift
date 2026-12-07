@@ -47,9 +47,7 @@ public struct ParameterizedProgressView: View {
             .accessibilityHidden(!isVisible)
 
             .task(id: parameters.appearanceDelay) {
-                if
-                    let delay: Duration = parameters.appearanceDelay
-                {
+                if let delay: Duration = parameters.appearanceDelay {
                     do {
                         try await Task.sleep(for: delay)
                         try Task.checkCancellation()

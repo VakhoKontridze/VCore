@@ -40,9 +40,7 @@ public struct AlertButton: AlertButtonProtocol {
 
     // MARK: Modifiers
     /// Adds a condition that controls whether users can interact with the button.
-    public func disabled(
-        _ disabled: Bool
-    ) -> Self {
+    public func disabled(_ disabled: Bool) -> Self {
         var button: Self = self
         button.isEnabled = !disabled
         return button

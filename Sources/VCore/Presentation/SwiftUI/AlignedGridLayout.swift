@@ -122,7 +122,10 @@ public struct AlignedGridLayout: Layout {
 
         let height: CGFloat = rects.last?.maxY ?? 0
 
-        return CGSize(width: width, height: height)
+        return CGSize(
+            width: width,
+            height: height
+        )
     }
 
     public func placeSubviews(
@@ -172,9 +175,7 @@ public struct AlignedGridLayout: Layout {
                     let biggestHeightInGridRow: CGFloat = {
                         let heights: [CGFloat] = rects[gridRowIndex].map { $0.size.height } // Unsafe
 
-                        if
-                            let maxHeight: CGFloat = heights.max()
-                        {
+                        if let maxHeight: CGFloat = heights.max() {
                             return max(maxHeight, size.height)
 
                         } else {
@@ -227,9 +228,7 @@ public struct AlignedGridLayout: Layout {
         // Positions rows vertically
         do {
             for i in rects.indices {
-                guard
-                    let maxHeight: CGFloat = rects[i].max(by: \.size.height)?.size.height
-                else {
+                guard let maxHeight: CGFloat = rects[i].max(by: \.size.height)?.size.height else {
                     continue
                 }
 
@@ -276,11 +275,23 @@ public struct AlignedGridLayout: Layout {
 
 #Preview("Vertical Alignments") {
     VStack {
-        GridSection(horizontalAlignment: .center, verticalAlignment: .top, hasDifferentHeights: true)
+        GridSection(
+            horizontalAlignment: .center,
+            verticalAlignment: .top,
+            hasDifferentHeights: true
+        )
         Divider()
-        GridSection(horizontalAlignment: .center, verticalAlignment: .center, hasDifferentHeights: true)
+        GridSection(
+            horizontalAlignment: .center,
+            verticalAlignment: .center,
+            hasDifferentHeights: true
+        )
         Divider()
-        GridSection(horizontalAlignment: .center, verticalAlignment: .bottom, hasDifferentHeights: true)
+        GridSection(
+            horizontalAlignment: .center,
+            verticalAlignment: .bottom,
+            hasDifferentHeights: true
+        )
     }
 }
 

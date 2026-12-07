@@ -42,10 +42,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
 #endif
 
     // MARK: Initializers
-    init(
-        root: ModalPresenterRoot,
-        appearance: ModalPresenterRootAppearance
-    ) {
+    init(root: ModalPresenterRoot, appearance: ModalPresenterRootAppearance) {
         self.root = root
 
         self.appearance = appearance
@@ -178,9 +175,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
     // If two modals are presented, where top-most one is smaller,
     // the larger one behind it would be hiding most of interactive portion of the view.
     // So, it's better to insert `interactiveDimmingView` behind topmost modal.
-    private func interactiveDimmingView(
-        modal: ModalPresenterRootModalData
-    ) -> some View {
+    private func interactiveDimmingView(modal: ModalPresenterRootModalData) -> some View {
         Color.clear
             .contentShape(.rect)
             .allowsHitTesting(appearance.dimmingViewTapAction.allowsHitTesting)
@@ -192,9 +187,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
     }
 
     // MARK: Actions - Internal
-    private func onSafeAreaInsetsChange(
-        _ safeAreaInsets: EdgeInsets
-    ) {
+    private func onSafeAreaInsetsChange(_ safeAreaInsets: EdgeInsets) {
         self.safeAreaInsets = safeAreaInsets
 
         didReadSafeAreaInsets = true
@@ -221,9 +214,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
     private func onReceiveInternalUpdateRequest(
         _ updateData: ModalPresenterInternalContext.UpdateData
     ) {
-        guard
-            let index: Int = modals.firstIndex(where: { $0.id == updateData.link.linkID })
-        else {
+        guard let index: Int = modals.firstIndex(where: { $0.id == updateData.link.linkID }) else {
             return
         }
 

@@ -99,9 +99,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         return value
     }
 
-    private static func isNonIsolated(
-        declaration: some DeclGroupSyntax
-    ) -> Bool {
+    private static func isNonIsolated(declaration: some DeclGroupSyntax) -> Bool {
         declaration.modifiers.contains { $0.name.tokenKind == .keyword(.nonisolated) }
     }
 
@@ -151,9 +149,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
         }
 
         // Skips computed properties
-        guard
-            propertyBinding.accessorBlock == nil
-        else {
+        guard propertyBinding.accessorBlock == nil else {
             let error: RawStringError = .init(
                 "'CKGProperty' macro can not be applied to computed properties"
             )
@@ -222,9 +218,7 @@ nonisolated struct CodingKeysGenerationMacro: MemberMacro {
             string.append("\n")
 
             for property in properties {
-                if
-                    let key: String = property.key
-                {
+                if let key: String = property.key {
                     string.append("case \(property.name) = \"\(key)\"")
                 } else {
                     string.append("case \(property.name)")

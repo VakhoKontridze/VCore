@@ -59,9 +59,7 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             return super.layoutAttributesForItem(at: indexPath)
         }
 
-        if
-            let attributes: UICollectionViewLayoutAttributes = itemLayoutAttributes[indexPath]
-        {
+        if let attributes: UICollectionViewLayoutAttributes = itemLayoutAttributes[indexPath] {
             return attributes
         }
 

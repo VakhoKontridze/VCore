@@ -10,9 +10,7 @@ nonisolated extension Double {
     ///
     ///     let kibibytes: Double = 1024.binaryBytesConverted(to: .KiB) // 1
     ///
-    public func binaryBytesConverted(
-        to dataUnit: BinaryDataUnit
-    ) -> Double {
+    public func binaryBytesConverted(to dataUnit: BinaryDataUnit) -> Double {
         BinaryDataUnit.convert(self, .B, to: dataUnit)
     }
 }

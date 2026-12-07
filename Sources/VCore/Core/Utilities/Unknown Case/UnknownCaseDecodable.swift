@@ -35,9 +35,7 @@ nonisolated extension UnknownCaseDecodable {
         let container: any SingleValueDecodingContainer = try decoder.singleValueContainer()
         let rawValue: DecodeType = try container.decode(DecodeType.self)
 
-        guard
-            let aCase: Self = .init(rawValue: rawValue)
-        else {
+        guard let aCase: Self = .init(rawValue: rawValue) else {
             Logger.default.error("Unknown case '\(String(describing: rawValue))' in '\(Self.self)'")
             if !ProcessInfo.processInfo.isTestsRun { assertionFailure() }
             self = .unknown

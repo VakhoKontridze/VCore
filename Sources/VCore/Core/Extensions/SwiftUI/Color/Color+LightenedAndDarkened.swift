@@ -14,9 +14,7 @@ nonisolated extension Color {
     ///
     ///     let lightBlue: Color = .systemBlue.lightened(by: 0.1)
     ///
-    public func lightened(
-        by fraction: CGFloat
-    ) -> Color {
+    public func lightened(by fraction: CGFloat) -> Color {
 #if canImport(UIKit)
         Color(uiColor: UIColor(self).lightened(by: fraction))
 #elseif canImport(AppKit)
@@ -28,9 +26,7 @@ nonisolated extension Color {
     ///
     ///     let darkBlue: Color = .systemBlue.darkened(by: 0.1)
     ///
-    public func darkened(
-        by fraction: CGFloat
-    ) -> Color {
+    public func darkened(by fraction: CGFloat) -> Color {
 #if canImport(UIKit)
         Color(uiColor: UIColor(self).darkened(by: fraction))
 #elseif canImport(AppKit)

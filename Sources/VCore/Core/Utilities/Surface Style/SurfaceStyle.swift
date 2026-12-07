@@ -61,16 +61,12 @@ nonisolated public struct SurfaceStyle: Equatable, Hashable, Sendable {
     }
 
     // MARK: Initializers
-    init(
-        _ storage: Storage
-    ) {
+    init(_ storage: Storage) {
         self.storage = storage
     }
 
     /// Solid `Color` surface.
-    public static func color(
-        _ color: Color
-    ) -> Self {
+    public static func color(_ color: Color) -> Self {
         .init(.color(color: color))
     }
 
@@ -115,9 +111,7 @@ nonisolated public struct SurfaceStyle: Equatable, Hashable, Sendable {
 
         // MARK: Modifiers
         /// Returns copy tinted with `Color`.
-        public func tint(
-            _ color: Color?
-        ) -> Self {
+        public func tint(_ color: Color?) -> Self {
             var copy: Self = self
             copy.tintColor = color
             return copy

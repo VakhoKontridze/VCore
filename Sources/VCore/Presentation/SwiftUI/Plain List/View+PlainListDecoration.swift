@@ -13,10 +13,7 @@ extension View {
     /// Removes `List` decoration for `PlainList`.
     public func removingListDecoration() -> some View {
         self
-            .environment(
-                \.defaultMinListRowHeight,
-                0
-            )
+            .environment(\.defaultMinListRowHeight, 0)
     }
 
     /// Removes `List` content decoration for `PlainList`.

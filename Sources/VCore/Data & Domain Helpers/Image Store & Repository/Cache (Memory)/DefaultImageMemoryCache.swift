@@ -43,18 +43,14 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
 
     // MARK: Operations - Get
     /// Gets original image.
-    open func get(
-        key: ImageMemoryCacheOriginalKey
-    ) -> PlatformImage? {
+    open func get(key: ImageMemoryCacheOriginalKey) -> PlatformImage? {
         lock.withLockUnchecked { state in
             state.originalCache.object(forKey: key)
         }
     }
 
     /// Gets resized image.
-    open func get(
-        key: ImageMemoryCacheResizedKey
-    ) -> PlatformImage? {
+    open func get(key: ImageMemoryCacheResizedKey) -> PlatformImage? {
         lock.withLockUnchecked { state in
             state.resizedCache.object(forKey: key)
         }
@@ -62,10 +58,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
 
     // MARK: Operations - Set
     /// Sets original image.
-    open func set(
-        key: ImageMemoryCacheOriginalKey,
-        image: PlatformImage
-    ) {
+    open func set(key: ImageMemoryCacheOriginalKey, image: PlatformImage) {
         lock.withLockUnchecked { state in
             state.originalCache.setObject(image, forKey: key, cost: image.cacheCost)
             state.originalCacheKeys.insert(key)
@@ -73,10 +66,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
     }
 
     /// Sets resized image.
-    open func set(
-        key: ImageMemoryCacheResizedKey,
-        image: PlatformImage
-    ) {
+    open func set(key: ImageMemoryCacheResizedKey, image: PlatformImage) {
         lock.withLockUnchecked { state in
             state.resizedCache.setObject(image, forKey: key, cost: image.cacheCost)
             state.resizedCacheKeys.insert(key)
@@ -85,9 +75,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
 
     // MARK: Operations - Delete
     /// Deletes original image.
-    open func delete(
-        key: ImageMemoryCacheOriginalKey
-    ) {
+    open func delete(key: ImageMemoryCacheOriginalKey) {
         lock.withLockUnchecked { state in
             state.originalCache.removeObject(forKey: key)
             state.originalCacheKeys.remove(key)
@@ -95,10 +83,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
     }
 
     /// Deletes resized image.
-    open func delete(
-        key: ImageMemoryCacheResizedKey,
-        deleteAllSizes: Bool
-    ) {
+    open func delete(key: ImageMemoryCacheResizedKey, deleteAllSizes: Bool) {
         lock.withLockUnchecked { state in
             if deleteAllSizes {
                 let keys: [ImageMemoryCacheResizedKey] = state.resizedCacheKeys.filter { $0.parameter == key.parameter }
@@ -117,9 +102,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
 
     // MARK: Operations - Delete All
     /// Deletes all images.
-    open func deleteAll(
-        type: ImageMemoryCacheCacheType
-    ) {
+    open func deleteAll(type: ImageMemoryCacheCacheType) {
         lock.withLockUnchecked { state in
             if type.contains(.original) {
                 state.originalCache.removeAllObjects()
@@ -156,9 +139,7 @@ nonisolated open class DefaultImageMemoryCache: ImageMemoryCache, @unchecked Sen
             let sourceKeys: [ImageMemoryCacheResizedKey] = state.resizedCacheKeys.filter { $0.parameter == sourceParameter }
 
             for sourceKey in sourceKeys {
-                guard
-                    let image: PlatformImage = state.resizedCache.object(forKey: sourceKey)
-                else {
+                guard let image: PlatformImage = state.resizedCache.object(forKey: sourceKey) else {
                     continue
                 }
 

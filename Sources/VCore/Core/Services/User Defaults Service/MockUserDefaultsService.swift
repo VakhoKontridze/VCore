@@ -37,28 +37,21 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
 
     // MARK: Operations
     /// Returns object associated with the key.
-    open func get<Value>(
-        key: String
-    ) throws -> Value {
+    open func get<Value>(key: String) throws -> Value {
         try lock.withLockUnchecked { state in
             try storedValue(state: state, key: key)
         }
     }
 
     /// Sets object with the key.
-    open func set<Value>(
-        key: String,
-        value: Value
-    ) {
+    open func set<Value>(key: String, value: Value) {
         lock.withLockUnchecked { state in
             state.storage[key] = value
         }
     }
 
     /// Deletes object associated with the key.
-    open func delete(
-        key: String
-    ) {
+    open func delete(key: String) {
         _ = lock.withLockUnchecked { state in
             state.storage.removeValue(forKey: key)
         }
@@ -66,17 +59,13 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
 
     // MARK: Operations - Raw Representable
     /// Returns `RawRepresentable` associated with the key.
-    open func getRawRepresentable<Value>(
-        key: String
-    ) throws -> Value
+    open func getRawRepresentable<Value>(key: String) throws -> Value
         where Value: RawRepresentable
     {
         try lock.withLockUnchecked { state in
             let rawValue: Value.RawValue = try storedValue(state: state, key: key)
 
-            guard
-                let value: Value = .init(rawValue: rawValue)
-            else {
+            guard let value: Value = .init(rawValue: rawValue) else {
                 throw UserDefaultsServiceError.failedToGet
             }
 
@@ -85,27 +74,20 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
     }
 
     /// Sets `RawRepresentable` with the key.
-    open func setRawRepresentable<Value>(
-        key: String,
-        value: Value
-    )
+    open func setRawRepresentable<Value>(key: String, value: Value)
         where Value: RawRepresentable
     {
         set(key: key, value: value.rawValue)
     }
 
     /// Deletes `RawRepresentable` associated with the key.
-    open func deleteRawRepresentable(
-        key: String
-    ) {
+    open func deleteRawRepresentable(key: String) {
         delete(key: key)
     }
 
     // MARK: Operations - Codable
     /// Returns `Codable` associated with the key.
-    open func getCodable<Value>(
-        key: String
-    ) throws -> Value
+    open func getCodable<Value>(key: String) throws -> Value
         where Value: Decodable
     {
         try lock.withLockUnchecked { state in
@@ -124,10 +106,7 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
     }
 
     /// Sets `Codable` with the key.
-    open func setCodable<Value>(
-        key: String,
-        value: Value
-    ) throws
+    open func setCodable<Value>(key: String, value: Value) throws
         where Value: Encodable
     {
         try lock.withLockUnchecked { state in
@@ -144,26 +123,17 @@ nonisolated open class MockUserDefaultsService: UserDefaultsService, @unchecked 
     }
 
     /// Deletes `Codable` associated with the key.
-    open func deleteCodable(
-        key: String
-    ) {
+    open func deleteCodable(key: String) {
         delete(key: key)
     }
 
     // MARK: Helpers
-    private func storedValue<Value>(
-        state: State,
-        key: String
-    ) throws -> Value {
-        guard
-            let valueAny: Any = state.storage[key]
-        else {
+    private func storedValue<Value>(state: State, key: String) throws -> Value {
+        guard let valueAny: Any = state.storage[key] else {
             throw UserDefaultsServiceError.failedToGet
         }
 
-        guard
-            let value: Value = valueAny as? Value
-        else {
+        guard let value: Value = valueAny as? Value else {
             throw CastingError(
                 from: "\(type(of: valueAny))",
                 to: "\(Value.self)"

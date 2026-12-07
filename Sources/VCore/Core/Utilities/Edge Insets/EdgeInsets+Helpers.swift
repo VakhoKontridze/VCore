@@ -38,10 +38,7 @@ nonisolated extension EdgeInsets {
     }
 
     /// Initializes `EdgeInsets` with horizontal and vertical values.
-    public init(
-        horizontal: CGFloat,
-        vertical: CGFloat
-    ) {
+    public init(horizontal: CGFloat, vertical: CGFloat) {
         self.init(
             leading: horizontal,
             trailing: horizontal,
@@ -51,9 +48,7 @@ nonisolated extension EdgeInsets {
     }
 
     /// Initializes `EdgeInsets` with value.
-    public init(
-        _ value: CGFloat
-    ) {
+    public init(_ value: CGFloat) {
         self.init(
             leading: value,
             trailing: value,
@@ -63,9 +58,7 @@ nonisolated extension EdgeInsets {
     }
 
     /// Initializes `EdgeInsets` with `NSDirectionalEdgeInsets`.
-    public init(
-        _ nsEdgeInsets: NSDirectionalEdgeInsets
-    ) {
+    public init(_ nsEdgeInsets: NSDirectionalEdgeInsets) {
         self.init(
             leading: nsEdgeInsets.leading,
             trailing: nsEdgeInsets.trailing,
@@ -76,9 +69,7 @@ nonisolated extension EdgeInsets {
 
 #if canImport(UIKit)
     /// Initializes `EdgeInsets` with `UIEdgeInsets`.
-    public init(
-        _ uiEdgeInsets: UIEdgeInsets
-    ) {
+    public init(_ uiEdgeInsets: UIEdgeInsets) {
         self.init(
             leading: uiEdgeInsets.left,
             trailing: uiEdgeInsets.right,
@@ -88,9 +79,7 @@ nonisolated extension EdgeInsets {
     }
 #elseif canImport(AppKit)
     /// Initializes `EdgeInsets` with `NSEdgeInsets`.
-    public init(
-        _ nsEdgeInsets: NSEdgeInsets
-    ) {
+    public init(_ nsEdgeInsets: NSEdgeInsets) {
         self.init(
             leading: nsEdgeInsets.left,
             trailing: nsEdgeInsets.right,
@@ -147,9 +136,7 @@ nonisolated extension EdgeInsets {
     }
 
     /// Insets `EdgeInsets` by a given value.
-    public func insetBy(
-        inset: CGFloat
-    ) -> EdgeInsets {
+    public func insetBy(inset: CGFloat) -> EdgeInsets {
         .init(
             leading: leading + inset,
             trailing: trailing + inset,
@@ -172,9 +159,7 @@ nonisolated extension EdgeInsets {
     }
 
     /// Insets `EdgeInsets` by a given leading value.
-    public func insetBy(
-        leading leadingInset: CGFloat
-    ) -> EdgeInsets {
+    public func insetBy(leading leadingInset: CGFloat) -> EdgeInsets {
         .init(
             leading: leading + leadingInset,
             trailing: trailing,
@@ -184,9 +169,7 @@ nonisolated extension EdgeInsets {
     }
 
     /// Insets `EdgeInsets` by a given trailing value.
-    public func insetBy(
-        trailing trailingInset: CGFloat
-    ) -> EdgeInsets {
+    public func insetBy(trailing trailingInset: CGFloat) -> EdgeInsets {
         .init(
             leading: leading,
             trailing: trailing + trailingInset,
@@ -196,9 +179,7 @@ nonisolated extension EdgeInsets {
     }
 
     /// Insets `EdgeInsets` by a given top value.
-    public func insetBy(
-        top topInset: CGFloat
-    ) -> EdgeInsets {
+    public func insetBy(top topInset: CGFloat) -> EdgeInsets {
         .init(
             leading: leading,
             trailing: trailing,
@@ -208,9 +189,7 @@ nonisolated extension EdgeInsets {
     }
 
     /// Insets `EdgeInsets` by a given bottom value.
-    public func insetBy(
-        bottom bottomInset: CGFloat
-    ) -> EdgeInsets {
+    public func insetBy(bottom bottomInset: CGFloat) -> EdgeInsets {
         .init(
             leading: leading,
             trailing: trailing,

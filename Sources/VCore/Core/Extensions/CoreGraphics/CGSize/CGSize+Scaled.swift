@@ -13,9 +13,7 @@ nonisolated extension CGSize {
     ///     let size: CGSize = .init(width: 3, height: 4)
     ///         .scaledUp(withConstant: 1) // 4x5
     ///
-    public func scaledUp(
-        withConstant value: CGFloat
-    ) -> CGSize {
+    public func scaledUp(withConstant value: CGFloat) -> CGSize {
         .init(
             width: width + value,
             height: height + value
@@ -27,9 +25,7 @@ nonisolated extension CGSize {
     ///     var size: CGSize = .init(width: 3, height: 4)
     ///     size.scaleUp(withConstant: 1) // 4x5
     ///
-    public mutating func scaleUp(
-        withConstant value: CGFloat
-    ) {
+    public mutating func scaleUp(withConstant value: CGFloat) {
         width += value
         height += value
     }
@@ -39,9 +35,7 @@ nonisolated extension CGSize {
     ///     let size: CGSize = .init(width: 3, height: 4)
     ///         .scaledDown(withConstant: 1) // 2x3
     ///
-    public func scaledDown(
-        withConstant value: CGFloat
-    ) -> CGSize {
+    public func scaledDown(withConstant value: CGFloat) -> CGSize {
         .init(
             width: width - value,
             height: height - value
@@ -53,9 +47,7 @@ nonisolated extension CGSize {
     ///     var size: CGSize = .init(width: 3, height: 4)
     ///     size.scaleDown(withConstant: 1) // 2x3
     ///
-    public mutating func scaleDown(
-        withConstant value: CGFloat
-    ) {
+    public mutating func scaleDown(withConstant value: CGFloat) {
         width -= value
         height -= value
     }
@@ -65,9 +57,7 @@ nonisolated extension CGSize {
     ///     let size: CGSize = .init(width: 3, height: 4)
     ///         .scaledUp(withMultiplier: 2) // 6x8
     ///
-    public func scaledUp(
-        withMultiplier value: CGFloat
-    ) -> CGSize {
+    public func scaledUp(withMultiplier value: CGFloat) -> CGSize {
         .init(
             width: width * value,
             height: height * value
@@ -79,9 +69,7 @@ nonisolated extension CGSize {
     ///     var size: CGSize = .init(width: 3, height: 4)
     ///     size.scaleUp(withMultiplier: 2) // 6x8
     ///
-    public mutating func scaleUp(
-        withMultiplier value: CGFloat
-    ) {
+    public mutating func scaleUp(withMultiplier value: CGFloat) {
         width *= value
         height *= value
     }
@@ -91,9 +79,7 @@ nonisolated extension CGSize {
     ///     let size: CGSize = .init(width: 3, height: 4)
     ///         .scaledDown(withMultiplier: 2) // 1.5x2
     ///
-    public func scaledDown(
-        withMultiplier value: CGFloat
-    ) -> CGSize {
+    public func scaledDown(withMultiplier value: CGFloat) -> CGSize {
         .init(
             width: width / value,
             height: height / value
@@ -105,9 +91,7 @@ nonisolated extension CGSize {
     ///     var size: CGSize = .init(width: 3, height: 4)
     ///     size.scaleDown(withMultiplier: 2) // 1.5x2
     ///
-    public mutating func scaleDown(
-        withMultiplier value: CGFloat
-    ) {
+    public mutating func scaleDown(withMultiplier value: CGFloat) {
         width /= value
         height /= value
     }

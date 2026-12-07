@@ -54,9 +54,7 @@ nonisolated extension Color {
     ///     let color2: Color = .red
     ///     let isEqual: Bool = color1.isRGBAEqual(to: color2) // true
     ///
-    public func isRGBAEqual(
-        to otherColor: Color
-    ) -> Bool {
+    public func isRGBAEqual(to otherColor: Color) -> Bool {
 #if canImport(UIKit)
         UIColor(self).isRGBAEqual(to: UIColor(otherColor))
 #elseif canImport(AppKit)

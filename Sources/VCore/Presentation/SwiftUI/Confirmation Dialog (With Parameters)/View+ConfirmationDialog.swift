@@ -65,9 +65,7 @@ extension View {
                     }
                 },
                 message: {
-                    if
-                        let message: String = parameters.wrappedValue?.message
-                    {
+                    if let message: String = parameters.wrappedValue?.message {
                         Text(message)
                     }
                 }

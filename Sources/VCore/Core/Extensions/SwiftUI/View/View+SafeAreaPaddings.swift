@@ -36,10 +36,7 @@ extension View {
     ///         }
     ///     }
     ///
-    public func safeAreaPaddings(
-        edges: Edge.Set,
-        insets: EdgeInsets
-    ) -> some View {
+    public func safeAreaPaddings(edges: Edge.Set, insets: EdgeInsets) -> some View {
         self
             .safeAreaPadding(
                 .leading,

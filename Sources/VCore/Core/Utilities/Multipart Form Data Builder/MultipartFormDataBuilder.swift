@@ -112,12 +112,8 @@ nonisolated public struct MultipartFormDataBuilder: Sendable {
 }
 
 nonisolated extension Data {
-    mutating func appendString(
-        _ string: String
-    ) throws {
-        guard
-            let data: Data = string.data(using: .utf8)
-        else {
+    mutating func appendString(_ string: String) throws {
+        guard let data: Data = string.data(using: .utf8) else {
             throw CastingError(from: "String", to: "Data")
         }
 

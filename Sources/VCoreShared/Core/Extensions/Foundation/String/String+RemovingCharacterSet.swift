@@ -8,9 +8,7 @@
 package import Foundation
 
 nonisolated extension String {
-    package func _removing(
-        _ characterSet: CharacterSet
-    ) -> String {
+    package func _removing(_ characterSet: CharacterSet) -> String {
         filter { char in
             char.unicodeScalars.allSatisfy { unicodeScalar in
                 !characterSet.contains(unicodeScalar)

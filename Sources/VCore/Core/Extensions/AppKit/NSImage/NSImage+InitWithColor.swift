@@ -17,10 +17,7 @@ nonisolated extension NSImage {
     ///         color: .systemBlue
     ///     )!
     ///
-    public convenience init?(
-        size: CGSize,
-        color: NSColor
-    ) {
+    public convenience init?(size: CGSize, color: NSColor) {
         self.init(size: size)
 
         lockFocus()

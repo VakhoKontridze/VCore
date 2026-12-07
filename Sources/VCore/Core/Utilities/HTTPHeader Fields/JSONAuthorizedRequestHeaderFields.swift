@@ -32,9 +32,7 @@ nonisolated public struct JSONAuthorizedRequestHeaderFields: Sendable, Encodable
 
     // MARK: Initializers
     /// Initializes `JSONAuthorizedRequestHeaderFields` with token.
-    public init(
-        token: String
-    ) {
+    public init(token: String) {
         self.authorization = "Bearer \(token)"
     }
 }

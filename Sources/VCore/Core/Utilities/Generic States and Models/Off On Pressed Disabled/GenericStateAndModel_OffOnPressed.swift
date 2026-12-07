@@ -29,10 +29,7 @@ nonisolated public enum GenericState_OffOnPressed: Int, Sendable, CaseIterable {
 
     // MARK: Initializers
     /// Initializes `GenericState_OffOnPressed` with flags.
-    public init(
-        isOn: Bool,
-        isPressed: Bool
-    ) {
+    public init(isOn: Bool, isPressed: Bool) {
         switch (isOn, isPressed) {
         case (false, false): self = .off
         case (false, true): self = .pressedOff
@@ -70,9 +67,7 @@ nonisolated public struct GenericStateModel_OffOnPressed<Value> {
     public var pressedOn: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_OffOnPressed
-    ) -> Value {
+    public func value(for state: GenericState_OffOnPressed) -> Value {
         switch state {
         case .off: off
         case .on: on
@@ -83,9 +78,7 @@ nonisolated public struct GenericStateModel_OffOnPressed<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnPressed` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.off = value
         self.on = value
         self.pressedOff = value
@@ -118,9 +111,7 @@ nonisolated public struct GenericStateModel_OffOnPressed<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_OffOnPressed` with `GenericStateModel_OffOnPressedDisabled`.
-    public init(
-        _ model: GenericStateModel_OffOnPressedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_OffOnPressedDisabled<Value>) {
         self.init(
             off: model.off,
             on: model.on,

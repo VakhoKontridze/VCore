@@ -311,9 +311,7 @@ struct PaginatedDataStateLoaderTests {
         private var heldContinuations: [CheckedContinuation<Void, Never>] = []
 
         // MARK: Initializers
-        init(
-            results: [Result<PaginatedDataStateLoaderPage<Item, String>, any Error>]
-        ) {
+        init(results: [Result<PaginatedDataStateLoaderPage<Item, String>, any Error>]) {
             self.results = results
         }
 
@@ -328,9 +326,7 @@ struct PaginatedDataStateLoaderTests {
             )
         }
 
-        func waitForCall(
-            count: Int
-        ) async throws {
+        func waitForCall(count: Int) async throws {
             for _ in 0..<1_000 {
                 if calls.count >= count { return }
                 await Task.yield()

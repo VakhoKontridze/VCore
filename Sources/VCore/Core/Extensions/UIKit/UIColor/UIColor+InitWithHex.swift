@@ -106,9 +106,7 @@ import SwiftUI
 
 #Preview {
     VStack {
-        if
-            let uiColor: UIColor = .init(hex: "#007AFF")
-        {
+        if let uiColor: UIColor = .init(hex: "#007AFF") {
             Color(uiColor: uiColor)
         }
 

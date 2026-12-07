@@ -56,7 +56,11 @@ public struct KeychainStorage<Value>: DynamicProperty where Value: Codable {
     )
         where Value: ExpressibleByNilLiteral
     {
-        self.init(wrappedValue: nil, key, keychainService: keychainService)
+        self.init(
+            wrappedValue: nil,
+            key,
+            keychainService: keychainService
+        )
     }
 
     // MARK: Subscripts

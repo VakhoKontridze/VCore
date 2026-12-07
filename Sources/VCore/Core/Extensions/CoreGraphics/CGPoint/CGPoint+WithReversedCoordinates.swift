@@ -17,7 +17,10 @@ nonisolated extension CGPoint {
         _ condition: Bool = true
     ) -> Self {
         if condition {
-            CGPoint(x: y, y: x)
+            CGPoint(
+                x: y,
+                y: x
+            )
         } else {
             self
         }

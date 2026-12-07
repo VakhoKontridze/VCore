@@ -19,9 +19,7 @@ nonisolated public struct AggregateError: BaseErrorProtocol {
 
     // MARK: Initializers
     /// Initializes `AggregateError` with errors.
-    public init(
-        _ errors: [any Error]
-    ) {
+    public init(_ errors: [any Error]) {
         self.description = errors
             .map { $0.localizedDescription }
             .joinedAsParagraph()

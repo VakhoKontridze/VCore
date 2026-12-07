@@ -30,9 +30,7 @@ nonisolated private struct StableRefreshableRefreshToken {
     let continuation: CheckedContinuation<Void, Never>
 
     // MARK: Initializers
-    init(
-        continuation: CheckedContinuation<Void, Never>
-    ) {
+    init(continuation: CheckedContinuation<Void, Never>) {
         self.id = UUID()
         self.continuation = continuation
     }

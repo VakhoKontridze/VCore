@@ -60,9 +60,7 @@ public final class ModalPresenterContext {
     @ObservationIgnored public var onDimmingViewTapActionPublisher: AnyPublisher<Void, Never> { onDimmingViewTapActionSubject.eraseToAnyPublisher() }
 
     // MARK: Initializers
-    init(
-        link: ModalPresenterLink
-    ) {
+    init(link: ModalPresenterLink) {
         self.link = link
     }
 }

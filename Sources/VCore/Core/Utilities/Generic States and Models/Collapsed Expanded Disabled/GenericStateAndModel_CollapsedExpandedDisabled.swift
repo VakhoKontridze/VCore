@@ -26,10 +26,7 @@ nonisolated public enum GenericState_CollapsedExpandedDisabled: Int, Sendable, C
 
     // MARK: Initializers
     /// Initializes `GenericState_CollapsedExpandedDisabled` with flags.
-    public init(
-        isEnabled: Bool,
-        isExpanded: Bool
-    ) {
+    public init(isEnabled: Bool, isExpanded: Bool) {
         switch (isEnabled, isExpanded) {
         case (false, _): self = .disabled
         case (true, false): self = .collapsed
@@ -64,9 +61,7 @@ nonisolated public struct GenericStateModel_CollapsedExpandedDisabled<Value> {
     public var disabled: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_CollapsedExpandedDisabled
-    ) -> Value {
+    public func value(for state: GenericState_CollapsedExpandedDisabled) -> Value {
         switch state {
         case .collapsed: collapsed
         case .expanded: expanded
@@ -76,9 +71,7 @@ nonisolated public struct GenericStateModel_CollapsedExpandedDisabled<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_CollapsedExpandedDisabled` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.collapsed = value
         self.expanded = value
         self.disabled = value

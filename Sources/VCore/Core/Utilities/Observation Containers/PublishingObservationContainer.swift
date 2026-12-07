@@ -70,9 +70,7 @@ public final class PublishingObservationContainer<Value> {
 
     // MARK: Initializers
     /// Initializes `PublishingObservationContainer` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self._value = value
     }
 }

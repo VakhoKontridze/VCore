@@ -76,9 +76,7 @@ public final class ImageStore {
 
     // MARK: Initializers
     /// Initializes `ImageStore`.
-    public init(
-        imageRepository: any ImageRepository
-    ) {
+    public init(imageRepository: any ImageRepository) {
         self.imageRepository = imageRepository
 
         addSubscriptions()
@@ -197,12 +195,8 @@ public final class ImageStore {
     /// Returns original image from memory cache, if present.
     ///
     /// Synchronous, so a view can show an already-loaded image in its first frame.
-    public func originalImageFromMemoryCache(
-        parameter: ImageRepositoryParameter
-    ) -> Image? {
-        guard
-            let image: PlatformImage = originalImageFromMemoryCache(parameter: parameter)
-        else {
+    public func originalImageFromMemoryCache(parameter: ImageRepositoryParameter) -> Image? {
+        guard let image: PlatformImage = originalImageFromMemoryCache(parameter: parameter) else {
             return nil
         }
 
@@ -256,9 +250,7 @@ public final class ImageStore {
     }
 
     /// Deletes original image from cache.
-    public func deleteOriginalImageFromCache(
-        parameter: ImageRepositoryParameter
-    ) {
+    public func deleteOriginalImageFromCache(parameter: ImageRepositoryParameter) {
         imageRepository.deleteOriginalImageFromCache(parameter: parameter)
     }
 

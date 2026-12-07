@@ -16,9 +16,7 @@ extension View {
     ///     }
     ///
     @ViewBuilder
-    public func dynamicTypeSize(
-        type dynamicTypeSizeType: DynamicTypeSizeType
-    ) -> some View {
+    public func dynamicTypeSize(type dynamicTypeSizeType: DynamicTypeSizeType) -> some View {
         switch dynamicTypeSizeType.storage {
         case .fixed(let size):
             self

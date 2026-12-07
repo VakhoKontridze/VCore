@@ -16,9 +16,7 @@ nonisolated extension URLRequest {
     ///         "key": "value"
     ///     ])
     ///
-    public mutating func addHTTPHeaderFields(
-        _ httpHeaderFields: [String: String?]
-    ) {
+    public mutating func addHTTPHeaderFields(_ httpHeaderFields: [String: String?]) {
         for (key, value) in httpHeaderFields {
             guard let value else { continue }
 
@@ -36,9 +34,7 @@ nonisolated extension URLRequest {
     ///         ]
     ///     )
     ///
-    public mutating func addHTTPHeaderFields(
-        json httpHeaderFields: [String: Any]
-    ) {
+    public mutating func addHTTPHeaderFields(json httpHeaderFields: [String: Any]) {
         for (key, value) in httpHeaderFields {
             let valueStr: String = .init(describing: value)
 
@@ -51,9 +47,7 @@ nonisolated extension URLRequest {
     ///     var request: URLRequest = ...
     ///     try request.addHTTPHeaderFields(object: JSONRequestHeaderFields())
     ///
-    public mutating func addHTTPHeaderFields(
-        object: some Encodable
-    ) throws {
+    public mutating func addHTTPHeaderFields(object: some Encodable) throws {
         addHTTPHeaderFields(json: try JSONEncoder().encodeObjectToJSON(object))
     }
 }

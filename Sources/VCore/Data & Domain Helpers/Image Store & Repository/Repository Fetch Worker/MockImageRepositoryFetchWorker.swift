@@ -37,61 +37,41 @@ nonisolated open class MockImageRepositoryFetchWorker: ImageRepositoryFetchWorke
     }
 
     // MARK: Operations
-    open func fetchImage(
-        image: PlatformImage
-    ) async throws -> PlatformImage {
+    open func fetchImage(image: PlatformImage) async throws -> PlatformImage {
         try await defaultFetchWorker.fetchImage(image: image)
     }
 
-    open func fetchImage(
-        data: Data
-    ) async throws -> PlatformImage {
+    open func fetchImage(data: Data) async throws -> PlatformImage {
         try await defaultFetchWorker.fetchImage(data: data)
     }
 
-    open func fetchAssetImage(
-        name: String,
-        bundle: Bundle?
-    ) async throws -> PlatformImage {
-        try await defaultFetchWorker.fetchAssetImage(
-            name: name,
-            bundle: bundle
-        )
+    open func fetchAssetImage(name: String, bundle: Bundle?) async throws -> PlatformImage {
+        try await defaultFetchWorker.fetchAssetImage(name: name, bundle: bundle)
     }
 
-    open func fetchLocalImage(
-        url: URL
-    ) async throws -> PlatformImage {
+    open func fetchLocalImage(url: URL) async throws -> PlatformImage {
         try await defaultFetchWorker.fetchLocalImage(url: url)
     }
 
     // swiftlint:disable async_without_await unused_parameter - Signatures are fixed by `ImageRepositoryFetchWorker`
-    open func fetchRemoteImage(
-        url: URL
-    ) async throws -> PlatformImage {
+    open func fetchRemoteImage(url: URL) async throws -> PlatformImage {
         try fetchImage()
     }
 
 #if !os(watchOS)
-    open func fetchPhotoImage(
-        asset: PHAsset
-    ) async throws -> PlatformImage {
+    open func fetchPhotoImage(asset: PHAsset) async throws -> PlatformImage {
         try fetchImage()
     }
 #endif
 
 #if !os(tvOS)
-    open func fetchPhotoImage(
-        item: PhotosPickerItem
-    ) async throws -> PlatformImage {
+    open func fetchPhotoImage(item: PhotosPickerItem) async throws -> PlatformImage {
         try fetchImage()
     }
 #endif
 
 #if !os(watchOS)
-    open func fetchPhotoImage(
-        assetIdentifier: String
-    ) async throws -> PlatformImage {
+    open func fetchPhotoImage(assetIdentifier: String) async throws -> PlatformImage {
         try fetchImage()
     }
 #endif
@@ -99,9 +79,7 @@ nonisolated open class MockImageRepositoryFetchWorker: ImageRepositoryFetchWorke
 
     // MARK: Helpers
     private func fetchImage() throws -> PlatformImage {
-        guard
-            let image
-        else {
+        guard let image else {
             throw ImageRepositoryError.failedToCreateImage
         }
 

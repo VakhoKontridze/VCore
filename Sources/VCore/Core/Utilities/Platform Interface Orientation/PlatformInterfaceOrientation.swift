@@ -35,9 +35,7 @@ nonisolated public enum PlatformInterfaceOrientation: Sendable {
 
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS))
     /// Initializes `PlatformInterfaceOrientation` from interface orientation.
-    public init(
-        uiInterfaceOrientation: UIInterfaceOrientation
-    ) {
+    public init(uiInterfaceOrientation: UIInterfaceOrientation) {
         self = {
             if uiInterfaceOrientation.isLandscape {
                 .landscape

@@ -28,9 +28,7 @@ nonisolated public final class CachedManagedTask<Success>: Sendable where Succes
     public func run(
         @_implicitSelfCapture operation: @Sendable @escaping () async throws -> Success
     ) async throws -> Success {
-        if
-            let success: Success = lock.withLock({ $0 })
-        {
+        if let success: Success = lock.withLock({ $0 }) {
             return success
         }
 
@@ -50,9 +48,7 @@ nonisolated public final class CachedManagedTask<Success>: Sendable where Succes
     /// Caches a value obtained outside `run(operation:)`, such as one returned by a write.
     ///
     /// Writes only if empty, as `run(operation:)` does. To overwrite a cached value, call `reset(cancelForAllWaiters:clearCache:)` first.
-    public func seed(
-        value: Success
-    ) {
+    public func seed(value: Success) {
         lock.withLock { state in
             if state == nil {
                 state = value
@@ -64,10 +60,7 @@ nonisolated public final class CachedManagedTask<Success>: Sendable where Succes
     ///
     /// If `forAllWaiters` is `true`, operation will be cancelled regardless of how many callers are waiting.
     /// If `forAllWaiters` is `false`, operation will only be cancelled if no other callers are currently waiting.
-    public func reset(
-        cancelForAllWaiters: Bool,
-        clearCache: Bool
-    ) {
+    public func reset(cancelForAllWaiters: Bool, clearCache: Bool) {
         task.reset(cancelForAllWaiters: cancelForAllWaiters)
 
         if clearCache {

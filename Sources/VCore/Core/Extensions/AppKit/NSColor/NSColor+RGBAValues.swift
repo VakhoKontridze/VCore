@@ -21,9 +21,7 @@ nonisolated extension NSColor {
     ///
     public var rgbaValues: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
         let color: NSColor = {
-            if
-                let calibratedColor: NSColor = usingColorSpace(.deviceRGB)
-            {
+            if let calibratedColor: NSColor = usingColorSpace(.deviceRGB) {
                 return calibratedColor
 
             } else {
@@ -79,9 +77,7 @@ nonisolated extension NSColor {
     ///     let color2: NSColor = .red
     ///     let isEqual: Bool = color1.isRGBAEqual(to: color2) // true
     ///
-    public func isRGBAEqual(
-        to otherColor: NSColor
-    ) -> Bool {
+    public func isRGBAEqual(to otherColor: NSColor) -> Bool {
         VCore::isEqual(
             rgbaValues,
             to: otherColor.rgbaValues,

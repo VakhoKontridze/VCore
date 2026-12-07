@@ -16,10 +16,7 @@ extension View {
     ///         .frame(dimension: 200)
     ///         .background(Color.primary)
     ///
-    public func fitToAspect(
-        _ aspectRatio: Double,
-        contentMode: ContentMode
-    ) -> some View {
+    public func fitToAspect(_ aspectRatio: Double, contentMode: ContentMode) -> some View {
         Color.clear
             .scaledToFill()
             .aspectRatio(aspectRatio, contentMode: .fit)
@@ -51,9 +48,7 @@ extension View {
 
     let image: Image = .init(uiImage: uiImage)
 #elseif canImport(AppKit)
-    guard
-        let nsImage: NSImage = .init(size: size, color: .systemBlue)
-    else {
+    guard let nsImage: NSImage = .init(size: size, color: .systemBlue) else {
         return EmptyView()
     }
 

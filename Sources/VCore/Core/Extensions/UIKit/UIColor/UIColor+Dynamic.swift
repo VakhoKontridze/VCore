@@ -17,10 +17,7 @@ nonisolated extension UIColor {
     ///
     ///     let color: UIColor = .dynamic(UIColor.black, UIColor.white)
     ///
-    public static func dynamic(
-        _ light: UIColor,
-        _ dark: UIColor
-    ) -> UIColor {
+    public static func dynamic(_ light: UIColor, _ dark: UIColor) -> UIColor {
 #if !os(watchOS)
         UIColor { traitCollection in
             switch traitCollection.userInterfaceStyle {

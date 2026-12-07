@@ -13,9 +13,7 @@ nonisolated extension String {
     ///     let phoneNumber: String = "+0123456789"
     ///     let phoneNumber2: String = phoneNumber.keeping(only: .decimalDigits) // "0123456789"
     ///
-    public func keeping(
-        only characterSet: CharacterSet
-    ) -> String {
+    public func keeping(only characterSet: CharacterSet) -> String {
         filter { char in
             char.unicodeScalars.allSatisfy { unicodeScalar in
                 characterSet.contains(unicodeScalar)
@@ -28,9 +26,7 @@ nonisolated extension String {
     ///     var phoneNumber: String = "+0123456789"
     ///     phoneNumber.keep(only: .decimalDigits) // "0123456789"
     ///
-    public mutating func keep(
-        only characterSet: CharacterSet
-    ) {
+    public mutating func keep(only characterSet: CharacterSet) {
         self = keeping(only: characterSet)
     }
 
@@ -39,9 +35,7 @@ nonisolated extension String {
     ///     let phoneNumber: String = "+0123456789A"
     ///     let phoneNumber2: String = phoneNumber.keeping(only: [.decimalDigits, .symbols]) // "+0123456789"
     ///
-    public func keeping(
-        only characterSets: [CharacterSet]
-    ) -> String {
+    public func keeping(only characterSets: [CharacterSet]) -> String {
         self.keeping(only: characterSets.unified)
     }
 
@@ -50,9 +44,7 @@ nonisolated extension String {
     ///     var phoneNumber: String = "+0123456789A"
     ///     phoneNumber.keep(only: [.decimalDigits, .symbols]) // "+0123456789"
     ///
-    public mutating func keep(
-        only characterSets: [CharacterSet]
-    ) {
+    public mutating func keep(only characterSets: [CharacterSet]) {
         self = keeping(only: characterSets)
     }
 }

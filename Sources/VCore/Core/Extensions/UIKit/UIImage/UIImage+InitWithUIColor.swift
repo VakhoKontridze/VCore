@@ -17,23 +17,25 @@ nonisolated extension UIImage {
     ///         color: .systemBlue
     ///     )!
     ///
-    public convenience init?(
-        size: CGSize,
-        color: UIColor
-    ) {
+    public convenience init?(size: CGSize, color: UIColor) {
 #if os(watchOS)
-        UIGraphicsBeginImageContextWithOptions(size, false, 1)
+        UIGraphicsBeginImageContextWithOptions(
+            size,
+            false,
+            1
+        )
         defer { UIGraphicsEndImageContext() }
 
         color.setFill()
 
         UIRectFill(
-            CGRect(origin: .zero, size: size)
+            CGRect(
+                origin: .zero,
+                size: size
+            )
         )
 
-        guard
-            let cgImage: CGImage = UIGraphicsGetImageFromCurrentImageContext()?.cgImage
-        else {
+        guard let cgImage: CGImage = UIGraphicsGetImageFromCurrentImageContext()?.cgImage else {
             return nil
         }
 
@@ -45,13 +47,14 @@ nonisolated extension UIImage {
             color.setFill()
 
             UIRectFill(
-                CGRect(origin: .zero, size: size)
+                CGRect(
+                    origin: .zero,
+                    size: size
+                )
             )
         }
 
-        guard
-            let cgImage: CGImage = renderedImage.cgImage
-        else {
+        guard let cgImage: CGImage = renderedImage.cgImage else {
             return nil
         }
 

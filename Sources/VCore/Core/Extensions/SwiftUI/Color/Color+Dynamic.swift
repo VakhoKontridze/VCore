@@ -14,10 +14,7 @@ nonisolated extension Color {
     ///
     ///     let color: Color = .dynamic(Color.black, Color.white)
     ///
-    public static func dynamic(
-        _ light: Color,
-        _ dark: Color
-    ) -> Self {
+    public static func dynamic(_ light: Color, _ dark: Color) -> Self {
 #if canImport(UIKit)
         Color(
             uiColor: UIColor.dynamic(UIColor(light), UIColor(dark))

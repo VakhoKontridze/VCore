@@ -25,10 +25,7 @@ nonisolated extension Decoder {
     ///         )
     ///     }
     ///
-    public func containsUnknownKeys(
-        knownKeys: Set<String>,
-        type: Any.Type
-    ) throws -> Bool {
+    public func containsUnknownKeys(knownKeys: Set<String>, type: Any.Type) throws -> Bool {
         let container: KeyedDecodingContainer = try container(keyedBy: AnyCodingKey.self)
 
         let unknownKeys: [String] = container

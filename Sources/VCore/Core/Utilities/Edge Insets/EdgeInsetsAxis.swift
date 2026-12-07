@@ -19,9 +19,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
 
     // MARK: Initializers
     /// Initializes `EdgeInsetsAxis` with value.
-    public init(
-        _ value: CGFloat
-    ) {
+    public init(_ value: CGFloat) {
         self.horizontal = value
         self.vertical = value
     }
@@ -87,9 +85,7 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
     }
 
     /// Insets `EdgeInsetsAxis` by a given value.
-    public func insetBy(
-        inset: CGFloat
-    ) -> Self {
+    public func insetBy(inset: CGFloat) -> Self {
         .init(
             horizontal: horizontal + inset,
             vertical: vertical + inset
@@ -108,16 +104,12 @@ nonisolated public struct EdgeInsetsAxis: Equatable, Hashable, Sendable {
     }
 
     /// Insets `EdgeInsetsAxis` by a given horizontal value.
-    public func insetBy(
-        horizontal horizontalInset: CGFloat
-    ) -> Self {
+    public func insetBy(horizontal horizontalInset: CGFloat) -> Self {
         .init(horizontal: horizontal + horizontalInset, vertical: vertical)
     }
 
     /// Insets `EdgeInsetsAxis` by a given vertical value.
-    public func insetBy(
-        vertical verticalInset: CGFloat
-    ) -> Self {
+    public func insetBy(vertical verticalInset: CGFloat) -> Self {
         .init(horizontal: horizontal, vertical: vertical + verticalInset)
     }
 

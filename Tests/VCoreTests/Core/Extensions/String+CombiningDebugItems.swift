@@ -9,9 +9,7 @@ import Foundation
 import VCore
 
 nonisolated extension String {
-    static func combiningDebugItems(
-        _ items: Any...
-    ) -> String {
+    static func combiningDebugItems(_ items: Any...) -> String {
         let messages: [String] = items
             .map { item in
                 switch item {

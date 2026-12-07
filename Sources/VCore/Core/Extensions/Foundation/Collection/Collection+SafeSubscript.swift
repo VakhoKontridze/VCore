@@ -15,9 +15,7 @@ nonisolated extension Collection {
     ///     let firstNum: Int? = numbers[safe: 0] // 1
     ///     let fourthNum: Int? = numbers[safe: 4] // nil
     ///
-    public subscript(
-        safe index: Index
-    ) -> Element? {
+    public subscript(safe index: Index) -> Element? {
         guard indices.contains(index) else { return nil }
 
         return self[index]

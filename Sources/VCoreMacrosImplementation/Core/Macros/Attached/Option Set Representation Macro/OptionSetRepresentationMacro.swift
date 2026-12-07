@@ -191,9 +191,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
         let isNonIsolated: Bool = isNonIsolated(declaration: declaration)
 
         // Limits declaration to `struct`s
-        guard
-            let structDeclaration: StructDeclSyntax = declaration.as(StructDeclSyntax.self)
-        else {
+        guard let structDeclaration: StructDeclSyntax = declaration.as(StructDeclSyntax.self) else {
             let error: RawStringError = .init(
                 "'OptionSetRepresentation' macro can only be applied to 'struct's"
             )
@@ -288,9 +286,7 @@ nonisolated struct OptionSetRepresentationMacro: MemberMacro, ExtensionMacro {
         return value
     }
 
-    private static func isNonIsolated(
-        declaration: some DeclGroupSyntax
-    ) -> Bool {
+    private static func isNonIsolated(declaration: some DeclGroupSyntax) -> Bool {
         declaration.modifiers.contains { $0.name.tokenKind == .keyword(.nonisolated) }
     }
 

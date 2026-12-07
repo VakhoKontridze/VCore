@@ -22,17 +22,13 @@ public actor AtomicContainer<Value> where Value: Sendable {
 
     // MARK: Initializers
     /// Initializes `AtomicContainer` with an initial value.
-    public init(
-        value: Value
-    ) {
+    public init(value: Value) {
         self.value = value
     }
 
     // MARK: Mutating
     /// Sets wrapped value to specified value.
-    public func setValue(
-        to value: Value
-    ) {
+    public func setValue(to value: Value) {
         self.value = value
     }
 

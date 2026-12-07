@@ -31,21 +31,14 @@ nonisolated public protocol ImageProgressMemoryCache: AnyObject, Sendable {
 
     // MARK: Operations - Cancel
     /// Cancels in-flight original image for all waiters.
-    func cancel(
-        key: ImageProgressMemoryCacheOriginalKey
-    )
+    func cancel(key: ImageProgressMemoryCacheOriginalKey)
 
     /// Cancels in-flight resized image for all waiters.
-    func cancel(
-        key: ImageProgressMemoryCacheResizedKey,
-        cancelAllSizes: Bool
-    )
+    func cancel(key: ImageProgressMemoryCacheResizedKey, cancelAllSizes: Bool)
 
     // MARK: Operations - Cancel All
     /// Cancels all in-flight images for all waiters.
-    func cancelAll(
-        type: ImageProgressMemoryCacheCacheType
-    )
+    func cancelAll(type: ImageProgressMemoryCacheCacheType)
 }
 
 /// Image cache type.
@@ -65,9 +58,7 @@ nonisolated public final class ImageProgressMemoryCacheOriginalKey: NSObject, Se
 
     // MARK: Initializers
     /// Initializes `ImageProgressMemoryCacheOriginalKey`.
-    public init(
-        parameter: ImageRepositoryParameter
-    ) {
+    public init(parameter: ImageRepositoryParameter) {
         self.parameter = parameter
     }
 
@@ -99,10 +90,7 @@ nonisolated public final class ImageProgressMemoryCacheResizedKey: NSObject, Sen
 
     // MARK: Initializers
     /// Initializes `ImageProgressMemoryCacheResizedKey`.
-    public init(
-        parameter: ImageRepositoryParameter,
-        size: CGSize
-    ) {
+    public init(parameter: ImageRepositoryParameter, size: CGSize) {
         let quantizedSize: CGSize = size.quantized()
 
         self.parameter = parameter
@@ -118,7 +106,10 @@ nonisolated public final class ImageProgressMemoryCacheResizedKey: NSObject, Sen
     ) {
         self.init(
             parameter: parameter,
-            size: CGSize(width: width, height: height)
+            size: CGSize(
+                width: width,
+                height: height
+            )
         )
     }
 

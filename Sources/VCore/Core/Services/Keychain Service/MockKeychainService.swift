@@ -37,28 +37,21 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
 
     // MARK: Operations
     /// Returns `Data` associated with the key.
-    open func getData(
-        key: String
-    ) throws -> Data {
+    open func getData(key: String) throws -> Data {
         try lock.withLockUnchecked { state in
             try storedData(state: state, key: key)
         }
     }
 
     /// Sets `Data` with the key.
-    open func setData(
-        key: String,
-        value: Data
-    ) throws {
+    open func setData(key: String, value: Data) throws {
         lock.withLockUnchecked { state in
             state.storage[key] = value
         }
     }
 
     /// Deletes `Data` associated with the key.
-    open func deleteData(
-        key: String
-    ) throws {
+    open func deleteData(key: String) throws {
         _ = lock.withLockUnchecked { state in
             state.storage.removeValue(forKey: key)
         }
@@ -66,9 +59,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
 
     // MARK: Operations - Codable
     /// Returns `Codable` associated with the key.
-    open func getCodable<Value>(
-        key: String
-    ) throws -> Value
+    open func getCodable<Value>(key: String) throws -> Value
         where Value: Decodable
     {
         try lock.withLockUnchecked { state in
@@ -87,10 +78,7 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
     }
 
     /// Sets `Codable` with the key.
-    open func setCodable<Value>(
-        key: String,
-        value: Value
-    ) throws
+    open func setCodable<Value>(key: String, value: Value) throws
         where Value: Encodable
     {
         try lock.withLockUnchecked { state in
@@ -107,16 +95,12 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
     }
 
     /// Deletes `Codable` associated with the key.
-    open func deleteCodable(
-        key: String
-    ) throws {
+    open func deleteCodable(key: String) throws {
         try deleteData(key: key)
     }
 
     // MARK: Subscripts
-    open subscript(
-        key: String
-    ) -> Data? {
+    open subscript(key: String) -> Data? {
         get {
             try? getData(key: key)
         }
@@ -130,19 +114,12 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
     }
 
     // MARK: Helpers
-    private func storedData(
-        state: State,
-        key: String
-    ) throws -> Data {
-        guard
-            let valueAny: Any = state.storage[key]
-        else {
+    private func storedData(state: State, key: String) throws -> Data {
+        guard let valueAny: Any = state.storage[key] else {
             throw KeychainServiceError.failedToGet
         }
 
-        guard
-            let data: Data = valueAny as? Data
-        else {
+        guard let data: Data = valueAny as? Data else {
             throw CastingError(
                 from: "\(type(of: valueAny))",
                 to: "Data"

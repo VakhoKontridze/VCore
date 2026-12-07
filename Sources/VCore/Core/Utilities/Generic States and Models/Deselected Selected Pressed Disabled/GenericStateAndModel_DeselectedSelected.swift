@@ -28,9 +28,7 @@ nonisolated public enum GenericState_DeselectedSelected: Int, Sendable, CaseIter
 
     // MARK: Initializers
     /// Initializes `GenericState_DeselectedSelected` with flags.
-    public init(
-        isSelected: Bool
-    ) {
+    public init(isSelected: Bool) {
         switch isSelected {
         case false: self = .deselected
         case true: self = .selected
@@ -49,9 +47,7 @@ nonisolated public enum GenericState_DeselectedSelected: Int, Sendable, CaseIter
 
 nonisolated extension Binding<GenericState_DeselectedSelected> {
     /// Initializes `GenericState_DeselectedSelected` with `Bool`.
-    public init(
-        isSelected: Binding<Bool>
-    ) {
+    public init(isSelected: Binding<Bool>) {
         self.init(
             get: { GenericState_DeselectedSelected(isSelected: isSelected.wrappedValue) },
             set: { isSelected.wrappedValue = $0.isSelected }
@@ -72,9 +68,7 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
     public var selected: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_DeselectedSelected
-    ) -> Value {
+    public func value(for state: GenericState_DeselectedSelected) -> Value {
         switch state {
         case .deselected: deselected
         case .selected: selected
@@ -83,9 +77,7 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_DeselectedSelected` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.deselected = value
         self.selected = value
     }
@@ -116,23 +108,17 @@ nonisolated public struct GenericStateModel_DeselectedSelected<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedDisabled`.
-    public init(
-        _ model: GenericStateModel_DeselectedSelectedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_DeselectedSelectedDisabled<Value>) {
         self.init(deselected: model.deselected, selected: model.selected)
     }
 
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedPressed`.
-    public init(
-        _ model: GenericStateModel_DeselectedSelectedPressed<Value>
-    ) {
+    public init(_ model: GenericStateModel_DeselectedSelectedPressed<Value>) {
         self.init(deselected: model.deselected, selected: model.selected)
     }
 
     /// Initializes `GenericStateModel_DeselectedSelected` with `GenericStateModel_DeselectedSelectedPressedDisabled`.
-    public init(
-        _ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_DeselectedSelectedPressedDisabled<Value>) {
         self.init(deselected: model.deselected, selected: model.selected)
     }
 

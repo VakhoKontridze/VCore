@@ -159,9 +159,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
     }
 
     // MARK: Actions
-    private func onChangeIsExpanded(
-        newValue: Bool
-    ) {
+    private func onChangeIsExpanded(newValue: Bool) {
         withAnimation(appearance.expandCollapseAnimation) {
             isExpanded.wrappedValue = newValue
         }

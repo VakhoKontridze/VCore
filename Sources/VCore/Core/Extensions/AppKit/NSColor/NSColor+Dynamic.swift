@@ -15,10 +15,7 @@ nonisolated extension NSColor {
     ///
     ///     let color: NSColor = .dynamic(NSColor.black, NSColor.white)
     ///
-    public static func dynamic(
-        _ light: NSColor,
-        _ dark: NSColor
-    ) -> NSColor {
+    public static func dynamic(_ light: NSColor, _ dark: NSColor) -> NSColor {
         .init(name: nil) { appearance in
             let resolved: NSAppearance.Name? = appearance.bestMatch(from: [.aqua, .darkAqua])
             return resolved == .darkAqua ? dark : light

@@ -155,10 +155,7 @@ extension View {
         where Content: View
     {
         self
-            .modalPresenterLink(
-                link: link,
-                isPresented: isPresented
-            ) {
+            .modalPresenterLink(link: link, isPresented: isPresented) {
                 Modal(isPresented: isPresented, content: content)
             }
     }

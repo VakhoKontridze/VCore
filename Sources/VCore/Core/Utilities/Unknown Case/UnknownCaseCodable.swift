@@ -20,9 +20,7 @@ nonisolated public protocol UnknownCaseCodable: UnknownCaseDecodable, Encodable 
 
 nonisolated extension UnknownCaseCodable {
     public func encode(to encoder: any Encoder) throws {
-        guard
-            rawValue != Self.unknown.rawValue
-        else {
+        guard rawValue != Self.unknown.rawValue else {
             throw UnknownCaseEncodingError.unknownCase
         }
 

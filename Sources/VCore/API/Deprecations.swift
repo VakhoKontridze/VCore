@@ -15,10 +15,7 @@ nonisolated extension CachedKeyedManagedTask {
 
 nonisolated extension ImageProgressMemoryCache {
     @available(*, deprecated, renamed: "cancel(key:)")
-    public func delete(
-        key: ImageProgressMemoryCacheOriginalKey,
-        cancel: Bool
-    ) {
+    public func delete(key: ImageProgressMemoryCacheOriginalKey, cancel: Bool) {
         if cancel {
             self.cancel(key: key)
         }
@@ -36,10 +33,7 @@ nonisolated extension ImageProgressMemoryCache {
     }
 
     @available(*, deprecated, renamed: "cancelAll(type:)")
-    public func deleteAll(
-        type: ImageProgressMemoryCacheCacheType,
-        cancel: Bool
-    ) {
+    public func deleteAll(type: ImageProgressMemoryCacheCacheType, cancel: Bool) {
         if cancel {
             cancelAll(type: type)
         }

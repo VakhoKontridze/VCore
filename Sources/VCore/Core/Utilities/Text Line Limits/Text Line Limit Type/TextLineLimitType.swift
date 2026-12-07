@@ -13,9 +13,7 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
     let storage: Storage
 
     // MARK: Initializers
-    private init(
-        _ storage: Storage
-    ) {
+    private init(_ storage: Storage) {
         self.storage = storage
     }
 
@@ -25,40 +23,29 @@ nonisolated public struct TextLineLimitType: Equatable, Sendable {
     }
 
     /// Fixed line limit.
-    public static func fixed(
-        _ lineLimit: Int?
-    ) -> Self {
+    public static func fixed(_ lineLimit: Int?) -> Self {
         .init(.fixed(lineLimit: lineLimit))
     }
 
     /// Fixed line limit with reserved space.
-    public static func fixed(
-        _ lineLimit: Int,
-        reservesSpace: Bool
-    ) -> Self {
+    public static func fixed(_ lineLimit: Int, reservesSpace: Bool) -> Self {
         .init(
             .fixedSpaceReserved(lineLimit: lineLimit, reservesSpace: reservesSpace)
         )
     }
 
     /// Partial range (through) line limit.
-    public static func partialRangeThrough(
-        _ range: PartialRangeThrough<Int>
-    ) -> Self {
+    public static func partialRangeThrough(_ range: PartialRangeThrough<Int>) -> Self {
         .init(.partialRangeThrough(range: range))
     }
 
     /// Partial range (from) line limit.
-    public static func partialRangeFrom(
-        _ range: PartialRangeFrom<Int>
-    ) -> Self {
+    public static func partialRangeFrom(_ range: PartialRangeFrom<Int>) -> Self {
         .init(.partialRangeFrom(range: range))
     }
 
     /// Closed range line limit.
-    public static func closedRange(
-        _ range: ClosedRange<Int>
-    ) -> Self {
+    public static func closedRange(_ range: ClosedRange<Int>) -> Self {
         .init(.closedRange(range: range))
     }
 

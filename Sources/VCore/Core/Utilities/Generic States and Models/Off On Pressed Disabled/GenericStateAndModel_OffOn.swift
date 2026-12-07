@@ -28,9 +28,7 @@ nonisolated public enum GenericState_OffOn: Int, Sendable, CaseIterable {
 
     // MARK: Initializers
     /// Initializes `GenericState_OffOn` with flags.
-    public init(
-        isOn: Bool
-    ) {
+    public init(isOn: Bool) {
         switch isOn {
         case false: self = .off
         case true: self = .on
@@ -49,9 +47,7 @@ nonisolated public enum GenericState_OffOn: Int, Sendable, CaseIterable {
 
 nonisolated extension Binding<GenericState_OffOn> {
     /// Initializes `GenericState_OffOn` with `Bool`.
-    public init(
-        isOn: Binding<Bool>
-    ) {
+    public init(isOn: Binding<Bool>) {
         self.init(
             get: { GenericState_OffOn(isOn: isOn.wrappedValue) },
             set: { isOn.wrappedValue = $0.isOn }
@@ -70,9 +66,7 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
     public var on: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_OffOn
-    ) -> Value {
+    public func value(for state: GenericState_OffOn) -> Value {
         switch state {
         case .off: off
         case .on: on
@@ -81,9 +75,7 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOn` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.off = value
         self.on = value
     }
@@ -114,23 +106,17 @@ nonisolated public struct GenericStateModel_OffOn<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnDisabled`.
-    public init(
-        _ model: GenericStateModel_OffOnDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_OffOnDisabled<Value>) {
         self.init(off: model.off, on: model.on)
     }
 
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnPressed`.
-    public init(
-        _ model: GenericStateModel_OffOnPressed<Value>
-    ) {
+    public init(_ model: GenericStateModel_OffOnPressed<Value>) {
         self.init(off: model.off, on: model.on)
     }
 
     /// Initializes `GenericStateModel_OffOn` with `GenericStateModel_OffOnPressedDisabled`.
-    public init(
-        _ model: GenericStateModel_OffOnPressedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_OffOnPressedDisabled<Value>) {
         self.init(off: model.off, on: model.on)
     }
 

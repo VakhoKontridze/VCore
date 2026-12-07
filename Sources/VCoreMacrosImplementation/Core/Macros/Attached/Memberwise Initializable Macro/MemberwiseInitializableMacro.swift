@@ -76,9 +76,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         }
 
         // Skips `enum`s
-        guard
-            !declaration.is(EnumDeclSyntax.self)
-        else {
+        guard !declaration.is(EnumDeclSyntax.self) else {
             let error: RawStringError = .init(
                 "'MemberwiseInitializable' macro cannot be applied to 'enum's"
             )
@@ -520,9 +518,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         }
 
         // Skips computed properties
-        guard
-            propertyBinding.accessorBlock == nil
-        else {
+        guard propertyBinding.accessorBlock == nil else {
             return nil
         }
 
@@ -609,15 +605,11 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
             string.append("\n")
 
             for (i, parameter) in parameters.enumerated() {
-                if
-                    let attributes: String = parameter.attributes
-                {
+                if let attributes: String = parameter.attributes {
                     string.append("\(attributes) ")
                 }
 
-                if
-                    let externalName: String = parameter.externalName
-                {
+                if let externalName: String = parameter.externalName {
                     string.append("\(externalName) ")
                 }
 
@@ -632,9 +624,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
                 string.append(parameter.type)
 
-                if
-                    let defaultValue: String = parameter.defaultValue
-                {
+                if let defaultValue: String = parameter.defaultValue {
                     string.append(" = \(defaultValue)")
                 }
 

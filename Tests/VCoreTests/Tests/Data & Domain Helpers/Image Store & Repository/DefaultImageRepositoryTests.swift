@@ -78,9 +78,7 @@ struct DefaultImageRepositoryTests {
         var didFetchOnMainThread: Bool? { lock.withLock { $0 } }
 
         // MARK: Operations
-        override func fetchImage(
-            data: Data
-        ) async throws -> PlatformImage {
+        override func fetchImage(data: Data) async throws -> PlatformImage {
             lock.withLock { $0 = Thread.isMainThread }
 
             return try await super.fetchImage(data: data)
@@ -109,18 +107,13 @@ struct DefaultImageRepositoryTests {
         }
 
         // MARK: Operations
-        override func get(
-            key: ImageDiskCacheOriginalKey
-        ) -> PlatformImage? {
+        override func get(key: ImageDiskCacheOriginalKey) -> PlatformImage? {
             lock.withLock { $0 = Thread.isMainThread }
 
             return nil // Misses, so that repository fetches
         }
 
-        override func set(
-            key: ImageDiskCacheOriginalKey,
-            image: PlatformImage
-        ) {
+        override func set(key: ImageDiskCacheOriginalKey, image: PlatformImage) {
             writeContinuation.yield(Thread.isMainThread)
         }
     }

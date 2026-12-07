@@ -17,7 +17,10 @@ nonisolated extension CGSize {
         _ condition: Bool = true
     ) -> Self {
         if condition {
-            CGSize(width: height, height: width)
+            CGSize(
+                width: height,
+                height: width
+            )
         } else {
             self
         }

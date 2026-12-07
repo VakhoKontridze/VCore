@@ -23,9 +23,7 @@ nonisolated public enum GenericState_EnabledDisabled: Int, Sendable, CaseIterabl
 
     // MARK: Initializers
     /// Initializes`GenericState_EnabledPressedDisabled` with flag.
-    public init(
-        isEnabled: Bool
-    ) {
+    public init(isEnabled: Bool) {
         switch isEnabled {
         case false: self = .disabled
         case true: self = .enabled
@@ -46,9 +44,7 @@ nonisolated public struct GenericStateModel_EnabledDisabled<Value> {
     public var disabled: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_EnabledDisabled
-    ) -> Value {
+    public func value(for state: GenericState_EnabledDisabled) -> Value {
         switch state {
         case .enabled: enabled
         case .disabled: disabled
@@ -57,9 +53,7 @@ nonisolated public struct GenericStateModel_EnabledDisabled<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledDisabled` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.enabled = value
         self.disabled = value
     }
@@ -90,30 +84,22 @@ nonisolated public struct GenericStateModel_EnabledDisabled<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledPressedDisabled`.
-    public init(
-        _ model: GenericStateModel_EnabledPressedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_EnabledPressedDisabled<Value>) {
         self.init(enabled: model.enabled, disabled: model.disabled)
     }
 
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledFocusedDisabled`.
-    public init(
-        _ model: GenericStateModel_EnabledFocusedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_EnabledFocusedDisabled<Value>) {
         self.init(enabled: model.enabled, disabled: model.disabled)
     }
 
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledPressedLoadingDisabled`.
-    public init(
-        _ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_EnabledPressedLoadingDisabled<Value>) {
         self.init(enabled: model.enabled, disabled: model.disabled)
     }
 
     /// Initializes `GenericStateModel_EnabledDisabled` with `GenericStateModel_EnabledPressedFocusedDisabled`.
-    public init(
-        _ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>
-    ) {
+    public init(_ model: GenericStateModel_EnabledPressedFocusedDisabled<Value>) {
         self.init(enabled: model.enabled, disabled: model.disabled)
     }
 

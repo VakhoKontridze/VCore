@@ -69,9 +69,7 @@ nonisolated struct ColorMacro_InitWithHexString: ExpressionMacro {
         return value
     }
 
-    private static func hexParameter(
-        node: some FreestandingMacroExpansionSyntax
-    ) throws -> String {
+    private static func hexParameter(node: some FreestandingMacroExpansionSyntax) throws -> String {
         guard
             let parameter: LabeledExprSyntax = node
                 .arguments

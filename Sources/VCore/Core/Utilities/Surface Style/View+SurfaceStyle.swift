@@ -26,10 +26,7 @@ extension View {
     ///     }
     ///
     @ViewBuilder
-    public func surfaceStyle(
-        _ surfaceStyle: SurfaceStyle,
-        in shape: some Shape
-    ) -> some View {
+    public func surfaceStyle(_ surfaceStyle: SurfaceStyle, in shape: some Shape) -> some View {
         switch surfaceStyle.storage {
         case .color(let color):
             self

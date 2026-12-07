@@ -36,19 +36,12 @@ nonisolated open class MockImageProgressMemoryCache: ImageProgressMemoryCache, @
 
     // MARK: Operations - Cancel
     /// Cancels in-flight original image.
-    open func cancel(
-        key: ImageProgressMemoryCacheOriginalKey
-    ) {}
+    open func cancel(key: ImageProgressMemoryCacheOriginalKey) {}
 
     /// Cancels in-flight resized image.
-    open func cancel(
-        key: ImageProgressMemoryCacheResizedKey,
-        cancelAllSizes: Bool
-    ) {}
+    open func cancel(key: ImageProgressMemoryCacheResizedKey, cancelAllSizes: Bool) {}
 
     // MARK: Operations - Cancel All
     /// Cancels all in-flight images.
-    open func cancelAll(
-        type: ImageProgressMemoryCacheCacheType
-    ) {}
+    open func cancelAll(type: ImageProgressMemoryCacheCacheType) {}
 }

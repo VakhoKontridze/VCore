@@ -54,9 +54,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         }
 
         // Limits declaration to `enum`s
-        guard
-            declaration.is(EnumDeclSyntax.self)
-        else {
+        guard declaration.is(EnumDeclSyntax.self) else {
             let error: RawStringError = .init(
                 "'CaseNameGeneration' macro can only be applied to 'enum's"
             )
@@ -67,9 +65,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
 
         var cases: [CaseData] = []
         for member in declaration.memberBlock.members {
-            guard
-                let cases_: [CaseData] = self.cases(member: member)
-            else {
+            guard let cases_: [CaseData] = self.cases(member: member) else {
                 continue
             }
 
@@ -137,9 +133,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
             return nil
         }
 
-        guard
-            !parameter.expression.is(NilLiteralExprSyntax.self)
-        else {
+        guard !parameter.expression.is(NilLiteralExprSyntax.self) else {
             return nil
         }
 
@@ -202,9 +196,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
         return value
     }
 
-    private static func isNonIsolated(
-        declaration: some DeclGroupSyntax
-    ) -> Bool {
+    private static func isNonIsolated(declaration: some DeclGroupSyntax) -> Bool {
         declaration.modifiers.contains { $0.name.tokenKind == .keyword(.nonisolated) }
     }
 
@@ -297,9 +289,7 @@ nonisolated struct CaseNameGenerationMacro: MemberMacro {
     }
 
     // MARK: Helpers - Cases
-    private static func cases(
-        member: MemberBlockItemSyntax
-    ) -> [CaseData]? {
+    private static func cases(member: MemberBlockItemSyntax) -> [CaseData]? {
         // Limits declaration to `case`s
         guard
             let enumCaseDeclaration: EnumCaseDeclSyntax = member.decl.as(EnumCaseDeclSyntax.self)

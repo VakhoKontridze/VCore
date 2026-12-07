@@ -15,10 +15,7 @@ nonisolated extension Image {
     ///         Image(systemName: "shuffle", weight: .bold)!
     ///     }
     ///
-    public init?(
-        systemName: String,
-        weight: UIImage.SymbolWeight
-    ) {
+    public init?(systemName: String, weight: UIImage.SymbolWeight) {
         guard
             let uiImage: UIImage = .init(
                 systemName: systemName,
@@ -37,14 +34,9 @@ nonisolated extension Image {
     ///         Image(systemName: "shuffle", weight: .bold)
     ///     }
     ///
-    public init(
-        systemNameAndDefault: String,
-        weight: UIImage.SymbolWeight
-    ) {
+    public init(systemNameAndDefault: String, weight: UIImage.SymbolWeight) {
         self = {
-            if
-                let image: Image = .init(systemName: systemNameAndDefault, weight: weight)
-            {
+            if let image: Image = .init(systemName: systemNameAndDefault, weight: weight) {
                 image
             } else {
                 Image(systemName: systemNameAndDefault)
@@ -58,10 +50,7 @@ nonisolated extension Image {
     ///         Image(systemName: "shuffle", weight: .bold)!
     ///     }
     ///
-    public init?(
-        systemName: String,
-        weight: NSFont.Weight
-    ) {
+    public init?(systemName: String, weight: NSFont.Weight) {
         // `AppKit` has no weight-only configuration, so the system font size stands in.
         // The stroke scales with the symbol, so the weight carries over when the image is resized.
         guard
@@ -85,14 +74,9 @@ nonisolated extension Image {
     ///         Image(systemName: "shuffle", weight: .bold)
     ///     }
     ///
-    public init(
-        systemNameAndDefault: String,
-        weight: NSFont.Weight
-    ) {
+    public init(systemNameAndDefault: String, weight: NSFont.Weight) {
         self = {
-            if
-                let image: Image = .init(systemName: systemNameAndDefault, weight: weight)
-            {
+            if let image: Image = .init(systemName: systemNameAndDefault, weight: weight) {
                 image
             } else {
                 Image(systemName: systemNameAndDefault)

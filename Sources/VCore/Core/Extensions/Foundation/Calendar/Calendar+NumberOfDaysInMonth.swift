@@ -14,9 +14,7 @@ nonisolated extension Calendar {
     ///
     ///     let numberOfDaysInMonth: Int? = Calendar.current.numberOfDaysInMonth(date: date)) // 31
     ///
-    public func numberOfDaysInMonth(
-        date: Date
-    ) -> Int? {
+    public func numberOfDaysInMonth(date: Date) -> Int? {
         range(of: .day, in: .month, for: date)?.count
     }
 
@@ -27,17 +25,12 @@ nonisolated extension Calendar {
     ///
     ///     let numberOfDaysInMonth: Int? = Calendar.current.numberOfDaysInMonth(year: year, month: month)) // 31
     ///
-    public func numberOfDaysInMonth(
-        year: Int,
-        month: Int
-    ) -> Int? {
+    public func numberOfDaysInMonth(year: Int, month: Int) -> Int? {
         var components: DateComponents = .init()
         components.year = year
         components.month = month
 
-        guard
-            let date: Date = self.date(from: components)
-        else {
+        guard let date: Date = self.date(from: components) else {
             return nil
         }
 

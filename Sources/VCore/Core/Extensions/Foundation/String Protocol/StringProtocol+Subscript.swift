@@ -14,9 +14,7 @@ nonisolated extension StringProtocol {
     ///     let string: String = "Lorem Ipsum"
     ///     let firstChar: Character = string[0] // "L"
     ///
-    public subscript(
-        _ i: Int
-    ) -> Element {
+    public subscript(_ i: Int) -> Element {
         get {
             guard i >= 0, i < count else {
                 Logger.default.critical("Index '\(i)' out of bounds in 'StringProtocol.subscript(_:)'")

@@ -14,9 +14,7 @@ nonisolated extension NSImage {
     ///
     ///     let data: Data = image.jpegData(compressionQuality: 0.9)
     ///
-    public func jpegData(
-        compressionQuality: CGFloat
-    ) -> Data? {
+    public func jpegData(compressionQuality: CGFloat) -> Data? {
         guard
             let tiffData: Data = tiffRepresentation,
             let bitmap: NSBitmapImageRep = .init(data: tiffData)

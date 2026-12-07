@@ -13,9 +13,7 @@ nonisolated extension NavigationPath {
     ///     var path: NavigationPath = .init()
     ///     path.append(contentsOf: ["Destination1", "Destination2"])
     ///
-    public mutating func append(
-        contentsOf newElements: some Sequence<some Hashable>
-    ) {
+    public mutating func append(contentsOf newElements: some Sequence<some Hashable>) {
         newElements.forEach { append($0) }
     }
 

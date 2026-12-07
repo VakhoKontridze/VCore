@@ -13,9 +13,7 @@ nonisolated extension CGPoint {
     ///     let size: CGPoint = .init(x: 3, y: 4)
     ///         .movedLeft(withValue: 1) // 2x4
     ///
-    public func movedLeft(
-        withValue value: CGFloat
-    ) -> CGPoint {
+    public func movedLeft(withValue value: CGFloat) -> CGPoint {
         .init(x: x - value, y: y)
     }
 
@@ -24,9 +22,7 @@ nonisolated extension CGPoint {
     ///     var size: CGPoint = .init(x: 3, y: 4)
     ///     size.moveLeft(withValue: 1) // 2x4
     ///
-    public mutating func moveLeft(
-        withValue value: CGFloat
-    ) {
+    public mutating func moveLeft(withValue value: CGFloat) {
         x -= value
     }
 
@@ -35,9 +31,7 @@ nonisolated extension CGPoint {
     ///     let size: CGPoint = .init(x: 3, y: 4)
     ///         .movedRight(withValue: 1) // 4x4
     ///
-    public func movedRight(
-        withValue value: CGFloat
-    ) -> CGPoint {
+    public func movedRight(withValue value: CGFloat) -> CGPoint {
         .init(x: x + value, y: y)
     }
 
@@ -46,9 +40,7 @@ nonisolated extension CGPoint {
     ///     var size: CGPoint = .init(x: 3, y: 4)
     ///     size.moveRight(withValue: 1) // 4x4
     ///
-    public mutating func moveRight(
-        withValue value: CGFloat
-    ) {
+    public mutating func moveRight(withValue value: CGFloat) {
         x += value
     }
 
@@ -57,9 +49,7 @@ nonisolated extension CGPoint {
     ///     let size: CGPoint = .init(x: 3, y: 4)
     ///         .movedUp(withValue: 1) // 3x3
     ///
-    public func movedUp(
-        withValue value: CGFloat
-    ) -> CGPoint {
+    public func movedUp(withValue value: CGFloat) -> CGPoint {
         .init(x: x, y: y - value)
     }
 
@@ -68,9 +58,7 @@ nonisolated extension CGPoint {
     ///     var size: CGPoint = .init(x: 3, y: 4)
     ///     size.moveUp(withValue: 1) // 3x3
     ///
-    public mutating func moveUp(
-        withValue value: CGFloat
-    ) {
+    public mutating func moveUp(withValue value: CGFloat) {
         y -= value
     }
 
@@ -79,9 +67,7 @@ nonisolated extension CGPoint {
     ///     let size: CGPoint = .init(x: 3, y: 4)
     ///         .movedDown(withValue: 1) // 3x5
     ///
-    public func movedDown(
-        withValue value: CGFloat
-    ) -> CGPoint {
+    public func movedDown(withValue value: CGFloat) -> CGPoint {
         .init(x: x, y: y + value)
     }
 
@@ -90,9 +76,7 @@ nonisolated extension CGPoint {
     ///     var size: CGPoint = .init(x: 3, y: 4)
     ///     size.moveDown(withValue: 1) // 3x5
     ///
-    public mutating func moveDown(
-        withValue value: CGFloat
-    ) {
+    public mutating func moveDown(withValue value: CGFloat) {
         y += value
     }
 }

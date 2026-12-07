@@ -31,49 +31,32 @@ nonisolated open class MockImageDiskCache: ImageDiskCache, @unchecked Sendable {
 
     // MARK: Operations - Get
     /// Gets original image.
-    open func get(
-        key: ImageDiskCacheOriginalKey
-    ) -> PlatformImage? {
+    open func get(key: ImageDiskCacheOriginalKey) -> PlatformImage? {
         image
     }
 
     /// Gets resized image.
-    open func get(
-        key: ImageDiskCacheResizedKey
-    ) -> PlatformImage? {
+    open func get(key: ImageDiskCacheResizedKey) -> PlatformImage? {
         image
     }
 
     // MARK: Operations - Set
     /// Sets original image.
-    open func set(
-        key: ImageDiskCacheOriginalKey,
-        image: PlatformImage
-    ) {}
+    open func set(key: ImageDiskCacheOriginalKey, image: PlatformImage) {}
 
     /// Sets resized image.
-    open func set(
-        key: ImageDiskCacheResizedKey,
-        image: PlatformImage
-    ) {}
+    open func set(key: ImageDiskCacheResizedKey, image: PlatformImage) {}
 
     // MARK: Operations - Delete
     /// Deletes original image.
-    open func delete(
-        key: ImageDiskCacheOriginalKey
-    ) {}
+    open func delete(key: ImageDiskCacheOriginalKey) {}
 
     /// Deletes resized image.
-    open func delete(
-        key: ImageDiskCacheResizedKey,
-        deleteAllSizes: Bool
-    ) {}
+    open func delete(key: ImageDiskCacheResizedKey, deleteAllSizes: Bool) {}
 
     // MARK: Operations - Delete All
     /// Deletes all images.
-    open func deleteAll(
-        type: ImageDiskCacheCacheType
-    ) {}
+    open func deleteAll(type: ImageDiskCacheCacheType) {}
 
     // MARK: Operations - Copy
     /// Copies original image and all of its resized images from one parameter to another.

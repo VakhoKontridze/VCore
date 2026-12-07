@@ -9,9 +9,7 @@ public import SwiftUI
 
 nonisolated extension RectangleCornerRadii {
     /// Initializes `RectangleCornerRadii` with value.
-    public init(
-        _ value: CGFloat
-    ) {
+    public init(_ value: CGFloat) {
         self.init(
             topLeading: value,
             bottomLeading: value,
@@ -21,10 +19,7 @@ nonisolated extension RectangleCornerRadii {
     }
 
     /// Initializes `RectangleCornerRadii` with leading and trailing values.
-    public init(
-        leadingCorners: CGFloat,
-        trailingCorners: CGFloat
-    ) {
+    public init(leadingCorners: CGFloat, trailingCorners: CGFloat) {
         self.init(
             topLeading: leadingCorners,
             bottomLeading: leadingCorners,
@@ -34,24 +29,17 @@ nonisolated extension RectangleCornerRadii {
     }
 
     /// Initializes `RectangleCornerRadii` with leading value.
-    public init(
-        leadingCorners: CGFloat
-    ) {
+    public init(leadingCorners: CGFloat) {
         self.init(topLeading: leadingCorners, bottomLeading: leadingCorners)
     }
 
     /// Initializes `RectangleCornerRadii` with trailing value.
-    public init(
-        trailingCorners: CGFloat
-    ) {
+    public init(trailingCorners: CGFloat) {
         self.init(bottomTrailing: trailingCorners, topTrailing: trailingCorners)
     }
 
     /// Initializes `RectangleCornerRadii` with top and bottom values.
-    public init(
-        topCorners: CGFloat,
-        bottomCorners: CGFloat
-    ) {
+    public init(topCorners: CGFloat, bottomCorners: CGFloat) {
         self.init(
             topLeading: topCorners,
             bottomLeading: bottomCorners,
@@ -61,16 +49,12 @@ nonisolated extension RectangleCornerRadii {
     }
 
     /// Initializes `RectangleCornerRadii` with top value.
-    public init(
-        topCorners: CGFloat
-    ) {
+    public init(topCorners: CGFloat) {
         self.init(topLeading: topCorners, topTrailing: topCorners)
     }
 
     /// Initializes `RectangleCornerRadii` with bottom value.
-    public init(
-        bottomCorners: CGFloat
-    ) {
+    public init(bottomCorners: CGFloat) {
         self.init(bottomLeading: bottomCorners, bottomTrailing: bottomCorners)
     }
 }

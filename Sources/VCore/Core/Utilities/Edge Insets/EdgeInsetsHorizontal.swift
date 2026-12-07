@@ -26,9 +26,7 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
 
     // MARK: Initializers
     /// Initializes `EdgeInsetsHorizontal` with value.
-    public init(
-        _ value: CGFloat
-    ) {
+    public init(_ value: CGFloat) {
         self.leading = value
         self.trailing = value
     }
@@ -51,9 +49,7 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
     }
 
     /// Insets `EdgeInsetsHorizontal` by a given value.
-    public func insetBy(
-        inset: CGFloat
-    ) -> Self {
+    public func insetBy(inset: CGFloat) -> Self {
         .init(
             leading: leading + inset,
             trailing: trailing + inset
@@ -61,10 +57,7 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
     }
 
     /// Insets `EdgeInsetsHorizontal` by a given leading and trailing values.
-    public func insetBy(
-        leading leadingInset: CGFloat,
-        trailing trailingInset: CGFloat
-    ) -> Self {
+    public func insetBy(leading leadingInset: CGFloat, trailing trailingInset: CGFloat) -> Self {
         .init(
             leading: leading + leadingInset,
             trailing: trailing + trailingInset
@@ -72,16 +65,12 @@ nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
     }
 
     /// Insets `EdgeInsetsHorizontal` by a given leading value.
-    public func insetBy(
-        leading leadingInset: CGFloat
-    ) -> Self {
+    public func insetBy(leading leadingInset: CGFloat) -> Self {
         .init(leading: leading + leadingInset, trailing: trailing)
     }
 
     /// Insets `EdgeInsetsHorizontal` by a given trailing value.
-    public func insetBy(
-        trailing trailingInset: CGFloat
-    ) -> Self {
+    public func insetBy(trailing trailingInset: CGFloat) -> Self {
         .init(leading: leading, trailing: trailing + trailingInset)
     }
 

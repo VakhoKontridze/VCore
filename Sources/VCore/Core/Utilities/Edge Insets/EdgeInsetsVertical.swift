@@ -26,9 +26,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
 
     // MARK: Initializers
     /// Initializes `EdgeInsetsVertical` with value.
-    public init(
-        _ value: CGFloat
-    ) {
+    public init(_ value: CGFloat) {
         self.top = value
         self.bottom = value
     }
@@ -51,9 +49,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
     }
 
     /// Insets `EdgeInsetsVertical` by a given value.
-    public func insetBy(
-        inset: CGFloat
-    ) -> Self {
+    public func insetBy(inset: CGFloat) -> Self {
         .init(
             top: top + inset,
             bottom: bottom + inset
@@ -61,10 +57,7 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
     }
 
     /// Insets `EdgeInsetsVertical` by a given top and bottom values.
-    public func insetBy(
-        top topInset: CGFloat,
-        bottom bottomInset: CGFloat
-    ) -> Self {
+    public func insetBy(top topInset: CGFloat, bottom bottomInset: CGFloat) -> Self {
         .init(
             top: top + topInset,
             bottom: bottom + bottomInset
@@ -72,16 +65,12 @@ nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
     }
 
     /// Insets `EdgeInsetsVertical` by a given top value.
-    public func insetBy(
-        top topInset: CGFloat
-    ) -> Self {
+    public func insetBy(top topInset: CGFloat) -> Self {
         .init(top: top + topInset, bottom: bottom)
     }
 
     /// Insets `EdgeInsetsVertical` by a given bottom value.
-    public func insetBy(
-        bottom bottomInset: CGFloat
-    ) -> Self {
+    public func insetBy(bottom bottomInset: CGFloat) -> Self {
         .init(top: top, bottom: bottom + bottomInset)
     }
 

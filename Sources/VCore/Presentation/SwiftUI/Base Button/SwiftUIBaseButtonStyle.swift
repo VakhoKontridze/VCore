@@ -14,9 +14,7 @@ struct SwiftUIBaseButtonStyle<Label>: ButtonStyle where Label: View {
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
 
-    private func internalState(
-        _ isPressed: Bool
-    ) -> SwiftUIBaseButtonState {
+    private func internalState(_ isPressed: Bool) -> SwiftUIBaseButtonState {
         .init(isEnabled: isEnabled, isPressed: isPressed)
     }
 

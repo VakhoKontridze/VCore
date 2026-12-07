@@ -24,11 +24,7 @@ extension View {
             T: Sendable
     {
         self
-            .onGeometryChange(
-                for: T.self,
-                of: transform,
-                action: action
-            )
+            .onGeometryChange(for: T.self, of: transform, action: action)
     }
 
     /// Adds an action to be performed when a value, created from a `GeometryProxy`, changes.
@@ -47,10 +43,6 @@ extension View {
             T: Sendable
     {
         self
-            .onGeometryChange(
-                for: T.self,
-                of: transform,
-                action: action
-            )
+            .onGeometryChange(for: T.self, of: transform, action: action)
     }
 }

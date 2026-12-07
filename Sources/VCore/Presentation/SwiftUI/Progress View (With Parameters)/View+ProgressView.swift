@@ -17,9 +17,7 @@ extension View {
     ///             .progressView(parameters: parameters)
     ///     }
     ///
-    public func progressView(
-        parameters: ProgressViewParameters?
-    ) -> some View {
+    public func progressView(parameters: ProgressViewParameters?) -> some View {
         self
             .blocksHitTesting(parameters?.isInteractionEnabled == false)
             .overlay {

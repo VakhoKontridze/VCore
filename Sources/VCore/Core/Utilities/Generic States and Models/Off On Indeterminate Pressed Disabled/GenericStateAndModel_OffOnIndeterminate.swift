@@ -31,9 +31,7 @@ nonisolated public enum GenericState_OffOnIndeterminate: Int, Sendable, CaseIter
 
     // MARK: Initializers
     /// Initializes `GenericState_OOI` with flags.
-    public init(
-        isOn: Bool
-    ) {
+    public init(isOn: Bool) {
         switch isOn {
         case false: self = .off
         case true: self = .on
@@ -53,9 +51,7 @@ nonisolated public enum GenericState_OffOnIndeterminate: Int, Sendable, CaseIter
 
 nonisolated extension Binding<GenericState_OffOnIndeterminate> {
     /// Initializes `GenericState_OOI` with `Bool`.
-    public init(
-        isOn: Binding<Bool>
-    ) {
+    public init(isOn: Binding<Bool>) {
         self.init(
             get: { GenericState_OffOnIndeterminate(isOn: isOn.wrappedValue) },
             set: { isOn.wrappedValue = $0.isOn }
@@ -79,9 +75,7 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
     public var indeterminate: Value
 
     /// Maps state to model.
-    public func value(
-        for state: GenericState_OffOnIndeterminate
-    ) -> Value {
+    public func value(for state: GenericState_OffOnIndeterminate) -> Value {
         switch state {
         case .off: off
         case .on: on
@@ -91,9 +85,7 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_OffOnIndeterminate` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.off = value
         self.on = value
         self.indeterminate = value
@@ -125,24 +117,30 @@ nonisolated public struct GenericStateModel_OffOnIndeterminate<Value> {
 
     // MARK: Initializers - Model Casting
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `GenericStateModel_OffOnIndeterminateDisabled`.
-    public init(
-        _ model: GenericStateModel_OffOnIndeterminateDisabled<Value>
-    ) {
-        self.init(off: model.off, on: model.on, indeterminate: model.indeterminate)
+    public init(_ model: GenericStateModel_OffOnIndeterminateDisabled<Value>) {
+        self.init(
+            off: model.off,
+            on: model.on,
+            indeterminate: model.indeterminate
+        )
     }
 
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `GenericStateModel_OffOnIndeterminatePressed`.
-    public init(
-        _ model: GenericStateModel_OffOnIndeterminatePressed<Value>
-    ) {
-        self.init(off: model.off, on: model.on, indeterminate: model.indeterminate)
+    public init(_ model: GenericStateModel_OffOnIndeterminatePressed<Value>) {
+        self.init(
+            off: model.off,
+            on: model.on,
+            indeterminate: model.indeterminate
+        )
     }
 
     /// Initializes `GenericStateModel_OffOnIndeterminate` with `GenericStateModel_OffOnIndeterminatePressedDisabled`.
-    public init(
-        _ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>
-    ) {
-        self.init(off: model.off, on: model.on, indeterminate: model.indeterminate)
+    public init(_ model: GenericStateModel_OffOnIndeterminatePressedDisabled<Value>) {
+        self.init(
+            off: model.off,
+            on: model.on,
+            indeterminate: model.indeterminate
+        )
     }
 
     // MARK: Transforms

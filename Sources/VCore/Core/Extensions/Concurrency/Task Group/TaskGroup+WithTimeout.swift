@@ -64,9 +64,7 @@ public func withTimeout<ResultType>(
             throw timeoutError()
         }
 
-        guard
-            let result: ResultType = try await group.next()
-        else {
+        guard let result: ResultType = try await group.next() else {
             throw WithTimeoutError.failedToGetResult
         }
 

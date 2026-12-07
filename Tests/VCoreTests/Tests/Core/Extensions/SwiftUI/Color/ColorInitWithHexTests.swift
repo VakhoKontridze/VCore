@@ -17,7 +17,11 @@ nonisolated struct ColorInitWithHexTests {
     func test() {
         #expect(
             Color(hex: "#007AFF") ==
-            Color(red: 0/255, green: 122/255, blue: 255/255)
+            Color(
+                red: 0/255,
+                green: 122/255,
+                blue: 255/255
+            )
         )
     }
 }

@@ -24,9 +24,7 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
         @_implicitSelfCapture operation: @Sendable @escaping () async throws -> Success
     ) async throws -> Success {
         let (sessionID, task): (Int, TaskType) = lock.withLock { state in
-            if
-                let existingTask: TaskType = state.task
-            {
+            if let existingTask: TaskType = state.task {
                 state.waiterCount += 1
 
                 return (state.sessionID, existingTask)
@@ -103,9 +101,7 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
     ///
     /// If `cancelForAllWaiters` is `true`, operation will be cancelled regardless of how many callers are waiting.
     /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no other callers are currently waiting.
-    public func reset(
-        cancelForAllWaiters: Bool
-    ) {
+    public func reset(cancelForAllWaiters: Bool) {
         let taskToCancel: TaskType? = lock.withLock { state in
             if !cancelForAllWaiters {
                 guard state.waiterCount <= 1 else { return nil }

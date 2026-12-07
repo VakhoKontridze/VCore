@@ -18,9 +18,7 @@ nonisolated extension Sequence {
     ///
     ///     let max: Item? = items.min(by: \.value)
     ///
-    public func min(
-        by keyPath: KeyPath<Element, some Comparable>
-    ) -> Element? {
+    public func min(by keyPath: KeyPath<Element, some Comparable>) -> Element? {
         self.min { $0[keyPath: keyPath] < $1[keyPath: keyPath] }
     }
 
@@ -34,9 +32,7 @@ nonisolated extension Sequence {
     ///
     ///     let min: Item? = items.max(by: \.value)
     ///
-    public func max(
-        by keyPath: KeyPath<Element, some Comparable>
-    ) -> Element? {
+    public func max(by keyPath: KeyPath<Element, some Comparable>) -> Element? {
         self.max { $0[keyPath: keyPath] < $1[keyPath: keyPath] }
     }
 }

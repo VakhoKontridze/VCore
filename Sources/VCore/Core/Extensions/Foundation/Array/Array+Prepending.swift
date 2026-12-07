@@ -12,9 +12,7 @@ nonisolated extension Array {
     ///
     ///     [2, 3].prepending(1) // [1, 2, 3]
     ///
-    public func prepending(
-        _ newElement: Element
-    ) -> Self {
+    public func prepending(_ newElement: Element) -> Self {
         CollectionOfOne(newElement) + self
     }
 
@@ -24,9 +22,7 @@ nonisolated extension Array {
     ///     numbers.prepend(1)
     ///     // [1, 2, 3]
     ///
-    public mutating func prepend(
-        _ newElement: Element
-    ) {
+    public mutating func prepend(_ newElement: Element) {
         insert(newElement, at: 0)
     }
 
@@ -34,9 +30,7 @@ nonisolated extension Array {
     ///
     ///     [3, 4].prepending(contentsOf: [1, 2]) // [1, 2, 3, 4]
     ///
-    public func prepending<S>(
-        contentsOf newElements: S
-    ) -> Self
+    public func prepending<S>(contentsOf newElements: S) -> Self
         where
             S: Sequence,
             Element == S.Element
@@ -50,9 +44,7 @@ nonisolated extension Array {
     ///     numbers.prepend(contentsOf: [1, 2])
     ///     // [1, 2, 3, 4]
     ///
-    public mutating func prepend<S>(
-        contentsOf newElements: S
-    )
+    public mutating func prepend<S>(contentsOf newElements: S)
         where
             Element == S.Element,
             S: Collection

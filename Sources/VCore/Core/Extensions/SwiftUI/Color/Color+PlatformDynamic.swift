@@ -12,10 +12,7 @@ nonisolated extension Color {
     ///
     ///     let color: Color = .dynamic(Color.black, Color.white)
     ///
-    public static func platformDynamic(
-        _ light: Color,
-        _ dark: Color
-    ) -> Self {
+    public static func platformDynamic(_ light: Color, _ dark: Color) -> Self {
 #if os(iOS)
         Color.dynamic(light, dark)
 #elseif os(macOS)

@@ -256,10 +256,7 @@ struct ManagedTaskTests {
         private let task: ManagedTask<Int> = .init()
 
         // MARK: Operations
-        func fetch(
-            tag: Int,
-            delay: Duration?
-        ) async throws -> Int {
+        func fetch(tag: Int, delay: Duration?) async throws -> Int {
             try await task.run {
                 if let delay {
                     try await Task.sleep(for: delay)
@@ -269,9 +266,7 @@ struct ManagedTaskTests {
             }
         }
 
-        func reset(
-            forAllWaiters: Bool
-        ) {
+        func reset(forAllWaiters: Bool) {
             task.reset(cancelForAllWaiters: forAllWaiters)
         }
     }

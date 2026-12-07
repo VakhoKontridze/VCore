@@ -48,7 +48,11 @@ public struct TouchSensitiveContainerAppearance {
 #endif
         }()
 
-        return StateColors(enabled: color, pressed: pressedColor, disabled: color)
+        return StateColors(
+            enabled: color,
+            pressed: pressedColor,
+            disabled: color
+        )
     }()
 
     // MARK: Properties - Content

@@ -15,16 +15,12 @@ nonisolated extension MultipartFormDataBuilder {
         private var lineBreak: String { MultipartFormDataBuilder.lineBreak }
 
         // MARK: Initializers
-        init(
-            boundary: String
-        ) {
+        init(boundary: String) {
             self.boundary = boundary
         }
 
         // MARK: Building
-        func build(
-            json: [String: Any]
-        ) throws -> Data {
+        func build(json: [String: Any]) throws -> Data {
             var data: Data = .init()
 
             for (key, value) in json {
