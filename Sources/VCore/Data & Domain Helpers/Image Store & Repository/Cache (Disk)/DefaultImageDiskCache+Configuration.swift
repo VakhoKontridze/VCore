@@ -33,8 +33,10 @@ nonisolated extension DefaultImageDiskCache {
             .init(
                 originalCompressionQuality: 0.9,
                 resizedCompressionQuality: 0.7,
+
                 originalMaxBytes: 500 * 1_024 * 1_024,
                 resizedMaxBytes: 200 * 1_024 * 1_024,
+
                 maxAge: 7 * 24 * 3_600
             )
         }

@@ -44,14 +44,17 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     ) async throws -> PlatformImage {
         try await fetchImageThroughCache(
             parameter: parameter,
+
             memoryCacheKey: .original(ImageMemoryCacheOriginalKey(parameter: parameter)),
             diskCacheKey: .original(ImageDiskCacheOriginalKey(parameter: parameter)),
             progressMemoryCacheKey: .original(
                 ImageProgressMemoryCacheOriginalKey(parameter: parameter)
             ),
+
             cachePolicy: cachePolicy,
             cacheStorage: cacheStorage,
             progressCacheStorage: progressCacheStorage,
+
             fetchImage: { [weak self] parameter in
                 guard let self else { throw CancellationError() }
 
@@ -71,6 +74,7 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     ) async throws -> PlatformImage {
         try await fetchImageThroughCache(
             parameter: parameter,
+
             memoryCacheKey: .resized(
                 ImageMemoryCacheResizedKey(parameter: parameter, size: size)
             ),
@@ -80,24 +84,29 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
             progressMemoryCacheKey: .resized(
                 ImageProgressMemoryCacheResizedKey(parameter: parameter, size: size)
             ),
+
             cachePolicy: cachePolicy,
             cachePolicy_WritesToCache: imageVariantCachingPolicy.contains(.resized),
             cacheStorage: cacheStorage,
             progressCacheStorage: progressCacheStorage,
+
             fetchImage: { [weak self] parameter in
                 guard let self else { throw CancellationError() }
 
                 let originalImage: PlatformImage = try await fetchImageThroughCache(
                     parameter: parameter,
+
                     memoryCacheKey: .original(ImageMemoryCacheOriginalKey(parameter: parameter)),
                     diskCacheKey: .original(ImageDiskCacheOriginalKey(parameter: parameter)),
                     progressMemoryCacheKey: .original(
                         ImageProgressMemoryCacheOriginalKey(parameter: parameter)
                     ),
+
                     cachePolicy: .useCache,
                     cachePolicy_WritesToCache: imageVariantCachingPolicy.contains(.original),
                     cacheStorage: cacheStorage,
                     progressCacheStorage: progressCacheStorage,
+
                     fetchImage: fetchImage
                 )
                 try Task.checkCancellation()
@@ -209,13 +218,16 @@ nonisolated open class DefaultImageRepository: ImageRepository, @unchecked Senda
     @concurrent
     private func fetchImageThroughCache(
         parameter: ImageRepositoryParameter,
+
         memoryCacheKey: Key<ImageMemoryCacheOriginalKey, ImageMemoryCacheResizedKey>,
         diskCacheKey: Key<ImageDiskCacheOriginalKey, ImageDiskCacheResizedKey>,
         progressMemoryCacheKey: Key<ImageProgressMemoryCacheOriginalKey, ImageProgressMemoryCacheResizedKey>,
+
         cachePolicy: ImageRepositoryCachePolicy,
         cachePolicy_WritesToCache: Bool = true,
         cacheStorage: ImageRepositoryCacheStorage,
         progressCacheStorage: ImageRepositoryProgressCacheStorage?,
+
         fetchImage: @escaping @Sendable (ImageRepositoryParameter) async throws -> PlatformImage
     ) async throws -> PlatformImage {
         // 1. Reads from cache

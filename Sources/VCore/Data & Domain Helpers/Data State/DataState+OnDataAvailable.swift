@@ -71,6 +71,7 @@ private struct OnDataAvailableViewModifier<Success, Failure>: ViewModifier {
                     perform(value)
                 }
             }
+
             .onChange(of: DataStateChange(state)) { (_, newValue) in
                 if
                     isEnabled,

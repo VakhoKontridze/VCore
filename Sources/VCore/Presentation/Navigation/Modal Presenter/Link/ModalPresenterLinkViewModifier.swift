@@ -56,6 +56,8 @@ struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalCon
         updateModal()
 
         return content
+            .onDisappear(perform: onDisappear)
+
             .onChange(of: isPresented, initial: true) { (_, newValue) in
                 if newValue {
                     presentModal()
@@ -63,7 +65,6 @@ struct ModalPresenterLinkViewModifier<ModalContent>: ViewModifier where ModalCon
                     dismissModal()
                 }
             }
-            .onDisappear(perform: onDisappear)
     }
 
     // MARK: Lifecycle

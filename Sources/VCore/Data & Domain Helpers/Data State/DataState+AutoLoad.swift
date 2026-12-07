@@ -31,6 +31,7 @@ extension View {
                     perform()
                 }
             }
+
             .onChange(of: state.toName()) { (_, newValue) in
                 if
                     isEnabled,
