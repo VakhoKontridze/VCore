@@ -161,7 +161,6 @@ struct ModalPresenterRootViewModifier: ViewModifier {
                 let color: Color = topmostModal.appearance.preferredDimmingViewColor
             {
                 color
-
             } else {
                 appearance.dimmingViewColor
             }

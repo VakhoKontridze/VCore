@@ -63,6 +63,7 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
                         minor,
                         patch
                     )
+
                 } else {
                     self.init(
                         major,

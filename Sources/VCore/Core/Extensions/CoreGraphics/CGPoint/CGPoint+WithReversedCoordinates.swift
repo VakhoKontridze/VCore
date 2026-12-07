@@ -21,6 +21,7 @@ nonisolated extension CGPoint {
                 x: y,
                 y: x
             )
+
         } else {
             self
         }

@@ -177,7 +177,6 @@ public struct AlignedGridLayout: Layout {
 
                         if let maxHeight: CGFloat = heights.max() {
                             return max(maxHeight, size.height)
-
                         } else {
                             return size.height
                         }

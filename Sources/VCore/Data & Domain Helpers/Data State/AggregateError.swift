@@ -48,7 +48,6 @@ nonisolated extension [String] {
                     ".!?".contains(last)
                 {
                     element
-
                 } else {
                     element + "."
                 }

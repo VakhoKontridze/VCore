@@ -169,6 +169,7 @@ nonisolated public final class LocalizationManager: @unchecked Sendable {
     private static func validateLocaleIsAdded(_ locale: Locale) -> Bool {
         if Self.locales.contains(locale) {
             return true
+
         } else {
             Logger.default.warning("Localization '\(locale.identifier)' is not added to 'Bundle.main'")
             return false

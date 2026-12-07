@@ -130,7 +130,6 @@ public final class KeyboardObserver {
 
         if isVisible {
             offsetVisibleKeyboard(notification: notification, animated: animated)
-
         } else {
             offsetHiddenKeyboard(notification: notification, animated: animated)
         }

@@ -21,6 +21,7 @@ nonisolated extension CGSize {
                 width: height,
                 height: width
             )
+
         } else {
             self
         }
