@@ -54,7 +54,13 @@ nonisolated extension Locale {
     }
 
     // MARK: Helpers
-    private var regionIdentifierOrCurrent: String? { region?.identifier ?? Locale.current.region?.identifier }
+    private var regionIdentifierOrCurrent: String? {
+        region?.identifier ??
+        Locale.current.region?.identifier
+    }
 
-    private var languageScriptIdentifierOrCurrent: String? { language.script?.identifier ?? Locale.current.language.script?.identifier }
+    private var languageScriptIdentifierOrCurrent: String? {
+        language.script?.identifier ??
+        Locale.current.language.script?.identifier
+    }
 }

@@ -138,7 +138,10 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
                 guard previousIndex >= 0 else { break }
 
                 let previousIndexPath: IndexPath = .init(row: previousIndex, section: indexPath.section)
-                let previousFrame: CGRect = super.layoutAttributesForItem(at: previousIndexPath)?.frame ?? .zero
+
+                let previousFrame: CGRect =
+                    super.layoutAttributesForItem(at: previousIndexPath)?.frame ??
+                    .zero
 
                 guard previousFrame.intersects(defaultRowFrame) else { break }
 
@@ -183,12 +186,13 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             return minimumInteritemSpacing
         }
 
-        return flowDelegate.collectionView?(
-            collectionView,
-            layout: self,
-            minimumInteritemSpacingForSectionAt: indexPath.section
-        ) ??
-        0
+        return
+            flowDelegate.collectionView?(
+                collectionView,
+                layout: self,
+                minimumInteritemSpacingForSectionAt: indexPath.section
+            ) ??
+            0
     }
 
     private func calculateXOffset(

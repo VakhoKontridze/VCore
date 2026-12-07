@@ -89,8 +89,21 @@ open class ScrollableUIView: UIView {
     }
 
     private func setUpLayout() {
-        let widthConstraintPriority: UILayoutPriority? = scrollDirection.contains(.horizontal) ? .defaultLow : nil
-        let heightConstraintPriority: UILayoutPriority? = scrollDirection.contains(.vertical) ? .defaultLow : nil
+        let widthConstraintPriority: UILayoutPriority? = {
+            if scrollDirection.contains(.horizontal) {
+                .defaultLow
+            } else {
+                nil
+            }
+        }()
+
+        let heightConstraintPriority: UILayoutPriority? = {
+            if scrollDirection.contains(.vertical) {
+                .defaultLow
+            } else {
+                nil
+            }
+        }()
 
         NSLayoutConstraint.activate([
             scrollView.leadingAnchor.constraint(equalTo: leadingAnchor),
