@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import OSLog
 
 /// State of a value that is fetched.
 ///
@@ -134,8 +135,7 @@ nonisolated public enum DataState<Success, Failure> {
             return .success((repeat try (each states).successOrError))
 
         } catch {
-            // Should never happen
-            assertionFailure()
+            Logger.default.fault("Failed to aggregate states past their failures in 'DataState': \(String(reflecting: error))")
             return .loading
         }
     }
