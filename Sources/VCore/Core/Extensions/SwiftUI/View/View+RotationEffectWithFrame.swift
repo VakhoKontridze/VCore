@@ -34,7 +34,7 @@ private struct RotationEffectWithFrameViewModifier: ViewModifier {
     @State private var size: CGSize = .zero
     private var bounds: CGRect {
         CGRect(
-            origin: CGPoint.zero,
+            origin: .zero,
             size: size
         )
         .offsetBy(

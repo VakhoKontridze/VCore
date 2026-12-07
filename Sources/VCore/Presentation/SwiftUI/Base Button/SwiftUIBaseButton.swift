@@ -111,9 +111,9 @@ public struct SwiftUIBaseButton<Label>: View where Label: View {
 private struct ContentView: View {
     // MARK: Properties
     let colors: GenericStateModel_EnabledPressedDisabled<Color> = .init(
-        enabled: Color.primary,
-        pressed: Color.secondary,
-        disabled: Color.secondary
+        enabled: .primary,
+        pressed: .secondary,
+        disabled: .secondary
     )
 
     // MARK: Body

@@ -17,11 +17,11 @@ nonisolated extension Color {
     public static func dynamic(_ light: Color, _ dark: Color) -> Self {
 #if canImport(UIKit)
         Color(
-            uiColor: UIColor.dynamic(UIColor(light), UIColor(dark))
+            uiColor: .dynamic(UIColor(light), UIColor(dark))
         )
 #elseif canImport(AppKit)
         Color(
-            nsColor: NSColor.dynamic(NSColor(light), NSColor(dark))
+            nsColor: .dynamic(NSColor(light), NSColor(dark))
         )
 #endif
     }

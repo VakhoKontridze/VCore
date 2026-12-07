@@ -178,13 +178,13 @@ private struct Modal<Content>: View where Content: View {
 #if os(iOS)
             Color(uiColor: UIColor .systemBackground)
 #elseif os(macOS)
-            Color(nsColor: NSColor.windowBackgroundColor)
+            Color(nsColor: .windowBackgroundColor)
 #elseif os(tvOS)
             Color.dynamic(Color.white, Color.black)
 #elseif os(watchOS)
             Color.black
 #elseif os(visionOS)
-            Color(uiColor: UIColor.systemBackground)
+            Color(uiColor: .systemBackground)
 #else
 #error("Unsupported platform")
 #endif
@@ -217,7 +217,7 @@ private struct Modal<Content>: View where Content: View {
 
         .compositingGroup() // For shadow
         .shadow(
-            color: Color.black.opacity(0.15),
+            color: .black.opacity(0.15),
             radius: 10
         )
 

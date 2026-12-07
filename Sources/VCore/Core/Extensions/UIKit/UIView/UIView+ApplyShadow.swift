@@ -59,7 +59,7 @@ extension UIView {
     view.backgroundColor = UIColor.systemBlue
 
     view.applyShadow(
-        color: UIColor.black.withAlphaComponent(0.3),
+        color: .black.withAlphaComponent(0.3),
         radius: 5,
         offset: CGSize(dimension: 5)
     )

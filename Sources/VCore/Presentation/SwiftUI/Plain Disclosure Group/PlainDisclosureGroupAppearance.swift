@@ -36,7 +36,7 @@ public struct PlainDisclosureGroupAppearance {
     /// Needed for setting background color to the label.
     public var backgroundColor: Color = {
 #if os(iOS)
-        Color(uiColor: UIColor.systemBackground)
+        Color(uiColor: .systemBackground)
 #elseif os(macOS)
         Color.clear
 #else

@@ -187,7 +187,7 @@ public struct PlainDisclosureGroup<Label, Content>: View
 
     let backgroundView: some View = {
 #if os(iOS)
-        Color(uiColor: UIColor.secondarySystemBackground)
+        Color(uiColor: .secondarySystemBackground)
             .ignoresSafeArea()
 #elseif os(macOS)
         Color.clear

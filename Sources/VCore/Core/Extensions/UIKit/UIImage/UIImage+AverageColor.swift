@@ -51,7 +51,7 @@ nonisolated extension UIImage {
             toBitmap: &bitmap,
             rowBytes: 4,
             bounds: CGRect(
-                origin: CGPoint.zero,
+                origin: .zero,
                 size: CGSize(dimension: 1)
             ),
             format: .RGBA8,
@@ -80,7 +80,7 @@ import SwiftUI
     guard
         let image: UIImage = .init(
             size: CGSize(dimension: 100),
-            color: UIColor.red.mix(with: .blue, by: 0.5)
+            color: .red.mix(with: .blue, by: 0.5)
         ),
         let averageColor: UIColor = image.averageColor
     else {

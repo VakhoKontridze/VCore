@@ -17,8 +17,8 @@ public struct ResponderChainToolbarAppearance {
 
     /// Button colors.
     public var buttonColors: ButtonStateColors = .init(
-        enabled: Color.accentColor,
-        disabled: Color.gray.opacity(0.3)
+        enabled: .accentColor,
+        disabled: .gray.opacity(0.3)
     )
 
     // MARK: Properties - Buttons - Navigation

@@ -22,7 +22,7 @@ public struct TouchSensitiveContainerAppearance {
     public var backgroundColors: StateColors = {
         let color: Color = {
 #if os(iOS)
-            Color(uiColor: UIColor.systemBackground)
+            Color(uiColor: .systemBackground)
 #elseif os(macOS)
             Color.clear
 #elseif os(watchOS)
@@ -36,13 +36,13 @@ public struct TouchSensitiveContainerAppearance {
 
         let pressedColor: Color = {
 #if os(iOS)
-            Color(uiColor: UIColor.systemFill)
+            Color(uiColor: .systemFill)
 #elseif os(macOS)
-            Color(nsColor: NSColor.windowBackgroundColor)
+            Color(nsColor: .windowBackgroundColor)
 #elseif os(watchOS)
             Color.gray.opacity(0.3)
 #elseif os(visionOS)
-            Color(uiColor: UIColor.systemFill)
+            Color(uiColor: .systemFill)
 #else
             fatalError()
 #endif
