@@ -17,7 +17,7 @@ extension View {
     ) -> some View {
         self
             .modifier(
-                ModalPresenterRootViewModifier(root: root, appearance: appearance)
+                ModalPresenterRootViewModifier(appearance: appearance, root: root)
             )
     }
 }

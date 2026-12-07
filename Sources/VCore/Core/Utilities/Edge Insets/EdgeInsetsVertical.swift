@@ -10,14 +10,13 @@ public import SwiftUI
 /// Edge insets containing `top` and `bottom` values.
 @MemberwiseInitializable(comment: "/// Initializes `EdgeInsetsVertical` with values.")
 nonisolated public struct EdgeInsetsVertical: Equatable, Hashable, Sendable {
-    // MARK: Properties - Base
+    // MARK: Properties
     /// Top value.
     public var top: CGFloat
 
     /// Bottom inset  value.
     public var bottom: CGFloat
 
-    // MARK: Properties - Derived
     /// Sum of `top` and `bottom` values.
     public var verticalSum: CGFloat { top + bottom }
 

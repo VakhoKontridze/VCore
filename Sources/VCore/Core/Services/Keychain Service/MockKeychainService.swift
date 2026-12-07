@@ -10,9 +10,6 @@ import os
 
 /// Object that performs get, set, and delete Keychain operations.
 nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable {
-    // MARK: Properties - Lock
-    private let lock: OSAllocatedUnfairLock<State> = .init(uncheckedState: State()) // Unchecked, as `State.storage` holds `Any`
-
     // MARK: Properties - JSON Encoder
     /// `JSONEncoder`.
     ///
@@ -30,6 +27,9 @@ nonisolated open class MockKeychainService: KeychainService, @unchecked Sendable
         get { lock.withLockUnchecked { $0.jsonDecoder } }
         set { lock.withLockUnchecked { $0.jsonDecoder = newValue } }
     }
+
+    // MARK: Properties - Lock
+    private let lock: OSAllocatedUnfairLock<State> = .init(uncheckedState: State()) // Unchecked, as `State.storage` holds `Any`
 
     // MARK: Initializers
     /// Initializes `MockKeychainService`.

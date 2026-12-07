@@ -9,9 +9,6 @@ import Combine
 import SwiftUI
 
 struct ModalPresenterRootViewModifier: ViewModifier {
-    // MARK: Properties - Root
-    private let root: ModalPresenterRoot
-
     // MARK: Properties - Appearance
     private let appearance: ModalPresenterRootAppearance
 
@@ -22,6 +19,9 @@ struct ModalPresenterRootViewModifier: ViewModifier {
     private var keyboardInset: CGFloat {
         max(0, keyboardInclusiveSafeAreaInsetBottom - safeAreaInsets.bottom)
     }
+
+    // MARK: Properties - Root
+    private let root: ModalPresenterRoot
 
     // MARK: Properties - Context
     @State private var internalContext: ModalPresenterInternalContext
@@ -42,10 +42,10 @@ struct ModalPresenterRootViewModifier: ViewModifier {
 #endif
 
     // MARK: Initializers
-    init(root: ModalPresenterRoot, appearance: ModalPresenterRootAppearance) {
-        self.root = root
-
+    init(appearance: ModalPresenterRootAppearance, root: ModalPresenterRoot) {
         self.appearance = appearance
+
+        self.root = root
 
         self._internalContext = State(
             wrappedValue: ModalPresenterInternalContextRegistrar.shared.resolve(

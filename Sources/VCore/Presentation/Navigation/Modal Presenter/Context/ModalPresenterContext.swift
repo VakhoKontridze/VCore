@@ -11,10 +11,6 @@ public import SwiftUI
 /// Presentation context embedded in environment of modals presented via Modal Presenter.
 @Observable
 public final class ModalPresenterContext {
-    // MARK: Properties - Identification
-    /// Link.
-    @ObservationIgnored public let link: ModalPresenterLink
-
     // MARK: Properties - Appearance
     /// Interface orientation.
     public internal(set) var interfaceOrientation: PlatformInterfaceOrientation = .portrait
@@ -36,6 +32,10 @@ public final class ModalPresenterContext {
 
     /// Animation of the latest keyboard change, with which `keyboardInset` can be animated.
     public internal(set) var keyboardAnimation: Animation?
+
+    // MARK: Properties - Identification
+    /// Link.
+    @ObservationIgnored public let link: ModalPresenterLink
 
     // MARK: Properties - Present
     @ObservationIgnored let onPresentSubject: PassthroughSubject<Void, Never> = .init()

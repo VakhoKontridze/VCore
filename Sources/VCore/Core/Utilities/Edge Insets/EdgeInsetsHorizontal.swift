@@ -10,14 +10,13 @@ public import SwiftUI
 /// Edge insets containing `leading` and `trailing` values.
 @MemberwiseInitializable(comment: "/// Initializes `EdgeInsetsHorizontal` with values.")
 nonisolated public struct EdgeInsetsHorizontal: Equatable, Hashable, Sendable {
-    // MARK: Properties - Base
+    // MARK: Properties
     /// Leading value.
     public var leading: CGFloat
 
     /// Trailing value.
     public var trailing: CGFloat
 
-    // MARK: Properties - Derived
     /// Sum of `leading` and `trailing` values.
     public var horizontalSum: CGFloat { leading + trailing }
 

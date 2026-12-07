@@ -8,7 +8,7 @@
 public import SwiftUI
 
 nonisolated extension EdgeInsets {
-    // MARK: Properties - Derived
+    // MARK: Properties
     /// Sum of `leading` and `trailing` values.
     public var horizontalSum: CGFloat { leading + trailing }
 

@@ -15,6 +15,9 @@ public import PhotosUI
 
 /// Mock worker that fetches images for `ImageRepository`.
 nonisolated open class MockImageRepositoryFetchWorker: ImageRepositoryFetchWorker, @unchecked Sendable {
+    // MARK: Properties - Dependencies
+    private let defaultFetchWorker: DefaultImageRepositoryFetchWorker
+
     // MARK: Properties - Images
     private let image: PlatformImage? = .init(
         size: CGSize(dimension: 500),
@@ -26,9 +29,6 @@ nonisolated open class MockImageRepositoryFetchWorker: ImageRepositoryFetchWorke
 #endif
         }()
     )
-
-    // MARK: Properties - Dependencies
-    private let defaultFetchWorker: DefaultImageRepositoryFetchWorker
 
     // MARK: Initializers
     /// Initializes `MockImageRepositoryFetchWorker`.

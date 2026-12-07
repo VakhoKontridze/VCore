@@ -331,7 +331,6 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     comment: "/// Initializes `PaginatedDataStateLoaderPage`."
 )
 nonisolated public struct PaginatedDataStateLoaderPage<Element, Cursor> {
-    // MARK: Properties
     /// Rows.
     public let items: [Element]
 
