@@ -332,17 +332,29 @@ public struct AlignedGridLayout: Layout {
 }
 
 private struct GridSection: View {
-    // MARK: Properties
-    let horizontalAlignment: HorizontalAlignment
-    var verticalAlignment: VerticalAlignment = .center
-    var hasDifferentHeights: Bool = false
+    // MARK: Properties - Parameters
+    private let horizontalAlignment: HorizontalAlignment
+    private let verticalAlignment: VerticalAlignment
+    private let hasDifferentHeights: Bool
 
-    let data: [String] = [
+    // MARK: Properties - Data
+    private let data: [String] = [
         "January", "February", "March",
         "April", "May", "June",
         "July", "August", "September",
         "October", "November", "December"
     ]
+
+    // MARK: Initializers
+    init(
+        horizontalAlignment: HorizontalAlignment,
+        verticalAlignment: VerticalAlignment = .center,
+        hasDifferentHeights: Bool = false
+    ) {
+        self.horizontalAlignment = horizontalAlignment
+        self.verticalAlignment = verticalAlignment
+        self.hasDifferentHeights = hasDifferentHeights
+    }
 
     // MARK: Body
     var body: some View {
