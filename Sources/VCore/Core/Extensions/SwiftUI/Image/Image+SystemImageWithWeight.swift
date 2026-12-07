@@ -9,6 +9,7 @@ public import SwiftUI
 
 nonisolated extension Image {
 #if canImport(UIKit)
+
     /// Creates a system symbol image with weight.
     ///
     ///     var body: some View {
@@ -43,7 +44,9 @@ nonisolated extension Image {
             }
         }()
     }
+
 #elseif canImport(AppKit)
+
     /// Creates a system symbol image with weight.
     ///
     ///     var body: some View {
@@ -83,6 +86,7 @@ nonisolated extension Image {
             }
         }()
     }
+
 #endif
 }
 

@@ -31,6 +31,7 @@ extension View {
     let size: CGSize = .init(width: 150, height: 200)
 
 #if canImport(UIKit)
+
     guard
         let uiImage: UIImage = .init(
             size: size,
@@ -47,14 +48,19 @@ extension View {
     }
 
     let image: Image = .init(uiImage: uiImage)
+
 #elseif canImport(AppKit)
+
     guard let nsImage: NSImage = .init(size: size, color: .systemBlue) else {
         return EmptyView()
     }
 
     let image: Image = .init(nsImage: nsImage)
+
 #else
+
 #error("Unsupported platform")
+
 #endif
 
     return image

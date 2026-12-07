@@ -23,6 +23,7 @@ nonisolated struct MultipartFormDataBuilderTests {
     @Test
     func test() async throws {
 #if canImport(UIKit)
+
         let profileImage: UIImage? = .init(
             size: CGSize(dimension: 100),
             color: .red
@@ -32,6 +33,7 @@ nonisolated struct MultipartFormDataBuilderTests {
             UIImage(size: CGSize(dimension: 100), color: .green),
             UIImage(size: CGSize(dimension: 100), color: .blue)
         ]
+
 #endif
 
         let jsonObject: JSONPart = .init(key: "value")
@@ -83,6 +85,7 @@ nonisolated struct MultipartFormDataBuilderTests {
         )
 
 #if canImport(UIKit)
+
         let firstGalleryImage: UIImage? = try #require(galleryImages?[safe: 0])
         let secondGalleryImage: UIImage? = try #require(galleryImages?[safe: 1])
 
@@ -100,6 +103,7 @@ nonisolated struct MultipartFormDataBuilderTests {
             ((result["files"] as? [String: Any])?["gallery[1]"] as? String)?.replacingOccurrences(of: imagePrefix, with: "") ==
             secondGalleryImage?.jpegData(compressionQuality: 0.25)?.base64EncodedString()
         )
+
 #endif
     }
 

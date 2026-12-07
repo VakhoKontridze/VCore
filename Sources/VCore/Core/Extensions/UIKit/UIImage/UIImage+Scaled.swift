@@ -88,6 +88,7 @@ nonisolated extension UIImage {
     // MARK: Helpers
     private func scaled(toSize newSize: CGSize) -> UIImage? {
 #if os(watchOS)
+
         UIGraphicsBeginImageContextWithOptions(
             newSize,
             false,
@@ -103,7 +104,9 @@ nonisolated extension UIImage {
         )
 
         return UIGraphicsGetImageFromCurrentImageContext()
+
 #else
+
         let format: UIGraphicsImageRendererFormat = .init()
         format.scale = 1
 
@@ -117,6 +120,7 @@ nonisolated extension UIImage {
                 )
             )
         }
+
 #endif
     }
 }

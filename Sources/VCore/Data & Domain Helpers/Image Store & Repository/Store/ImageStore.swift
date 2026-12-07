@@ -309,6 +309,7 @@ public final class ImageStore {
     // Eviction enumerates and deletes files, so it runs in the background instead of on the main actor
     private func evictDiskCache() {
 #if canImport(UIKit) && !os(watchOS)
+
         guard evictionBackgroundTaskID == .invalid else { return } // Eviction is already in progress
 
         // Keeps the app alive until eviction finishes, as it starts right as the app is about to be suspended
@@ -320,10 +321,13 @@ public final class ImageStore {
             imageRepository.evictDiskCacheIfNeeded()
             await endEvictionBackgroundTask()
         }
+
 #else
+
         Task.detached(priority: .utility) { [self] in
             imageRepository.evictDiskCacheIfNeeded()
         }
+
 #endif
     }
 
