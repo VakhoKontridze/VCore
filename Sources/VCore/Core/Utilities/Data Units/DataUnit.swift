@@ -79,7 +79,9 @@ nonisolated extension DataUnit {
             Double(newUnit.magnitude)
         )
 
-        return size * (bytes1 / bytes2)
+        let convertedSize: Double = size * (bytes1 / bytes2)
+
+        return convertedSize
     }
 
     public static func convert(

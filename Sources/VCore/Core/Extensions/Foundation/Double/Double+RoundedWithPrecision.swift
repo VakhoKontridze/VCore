@@ -26,7 +26,9 @@ nonisolated extension Double {
             Double(fractions)
         )
 
-        return (self * power).rounded() / power
+        let roundedValue: Double = (self * power).rounded() / power
+
+        return roundedValue
     }
 
     /// Returns `Double` rounded with precision.

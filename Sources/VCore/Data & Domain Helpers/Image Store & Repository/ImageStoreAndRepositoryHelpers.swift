@@ -55,7 +55,9 @@ nonisolated extension CGFloat {
             }
         }()
 
-        return (self / step).rounded() * step
+        let quantizedValue: CGFloat = (self / step).rounded() * step
+
+        return quantizedValue
     }
 }
 

@@ -204,7 +204,9 @@ public struct AlignedGridLayout: Layout {
             let remainingRowSpacings: [CGFloat] = rects.map { group in
                 let subviewWidths: CGFloat = group.map { $0.width }.reduce(0, +)
                 let spacingWidths: CGFloat = CGFloat(group.count-1) * spacingHorizontal
-                return boundWidth - subviewWidths - spacingWidths
+                let remainingSpacing: CGFloat = boundWidth - subviewWidths - spacingWidths
+
+                return remainingSpacing
             }
 
             for i in rects.indices {
