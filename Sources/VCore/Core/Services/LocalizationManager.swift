@@ -6,7 +6,6 @@
 //
 
 public import Foundation
-import os
 import OSLog
 
 /// Object that manages localization without interfacing with identifiers and `UserDefaults`.
