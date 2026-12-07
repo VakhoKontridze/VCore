@@ -46,7 +46,7 @@ extension View {
         self
             .background {
                 ModalDecoratorViewRepresentable(decorate: decorate)
-                .allowsHitTesting(false) // Avoids blocking gestures
+                    .allowsHitTesting(false) // Avoids blocking gestures
             }
     }
 }

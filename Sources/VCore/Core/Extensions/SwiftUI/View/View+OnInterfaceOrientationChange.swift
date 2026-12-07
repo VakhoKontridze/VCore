@@ -25,7 +25,7 @@ extension View {
         self
             .background {
                 InterfaceOrientationReaderView(onChange: action)
-                .allowsHitTesting(false) // Avoids blocking gestures
+                    .allowsHitTesting(false) // Avoids blocking gestures
             }
     }
 }

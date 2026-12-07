@@ -25,7 +25,7 @@ extension View {
         self
             .background {
                 WindowReaderViewRepresentable(onMoveToWindow: action)
-                .allowsHitTesting(false) // Avoids blocking gestures
+                    .allowsHitTesting(false) // Avoids blocking gestures
             }
     }
 }
