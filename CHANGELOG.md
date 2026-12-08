@@ -31,6 +31,10 @@ Core - Global Functions
 
 - `TODO(_:)` and `FIXME(_:)` now log their message at `critical` level before calling `fatalError`, which no longer carries the message
 
+Core - Macros
+
+- A value listed by name in `MemberwiseInitializable`'s `parameterDefaultValues` now keeps its default beside the `"*": .omit` wildcard, which previously removed it
+
 Core - Services
 
 - `KeychainServiceError.domain` is changed to `com.vakhtang-kontridze.vcore.keychain-service`

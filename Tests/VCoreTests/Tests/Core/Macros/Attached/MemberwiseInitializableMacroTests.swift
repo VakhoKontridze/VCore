@@ -586,6 +586,37 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
             """
             @MemberwiseInitializable(
                 parameterDefaultValues: [
+                    "*": .omit,
+                    "b": .value(1)
+                ]
+            )
+            nonisolated struct Model {
+                var a: Int?
+                var b: Int?
+            }
+            """,
+            expandedSource:
+                """
+                nonisolated struct Model {
+                    var a: Int?
+                    var b: Int?
+
+                    internal init(
+                        a: Int?,
+                        b: Int? = 1
+                    ) {
+                        self.a = a
+                        self.b = b
+                    }
+                }
+                """,
+            macros: macros
+        )
+
+        assertMacroExpansion(
+            """
+            @MemberwiseInitializable(
+                parameterDefaultValues: [
                     "*": .value(0)
                 ]
             )

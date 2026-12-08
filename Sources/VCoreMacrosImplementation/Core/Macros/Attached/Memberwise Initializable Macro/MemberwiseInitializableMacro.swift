@@ -450,7 +450,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
         // Removes excluded parameters
         parameters.removeAll { excludedParametersStrings.contains($0.name) }
 
-        // Removes default values, if wildcard is used
+        // Removes default values, if wildcard is used, except the ones listed by name
         if
             let wildCardValue: MemberwiseInitializableParameterDefaultValue = parameterDefaultValuesStrings["*"]
         {
@@ -461,7 +461,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 throw error
 
             case .omit:
-                for i in parameters.indices {
+                for i in parameters.indices where parameterDefaultValuesStrings[parameters[i].name] == nil {
                     parameters[i].defaultValue = nil
                 }
             }
