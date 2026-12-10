@@ -9,11 +9,11 @@ import Foundation
 
 /// Type that can be passed to `MultipartFormDataBuilder`.
 ///
-/// `MultipartFormDataFile`, `Dictionary` with a value of `AnyMultipartFormDataFile`, and array of `AnyMultipartFormDataFile` all conform to this `protocol`.
-/// This allows `MultipartFormDataBuilder` to effectively send a single item, dictionary, array, combination, or a nested structure of each other.
+/// `MultipartFormDataFile`, `Dictionary` with a value of `AnyMultipartFormDataFile`, and `Array` of `AnyMultipartFormDataFile` all conform to this `protocol`.
+/// This allows `MultipartFormDataBuilder` to effectively send a single item, `Dictionary`, `Array`, combination, or a nested structure of each other.
 ///
-/// Files passed to `MultiParFormDataBuilder` via dictionary will have joined names,
-/// while those passed via array will be enumerated using indexes.
+/// Files passed to `MultiParFormDataBuilder` via `Dictionary` will have joined names,
+/// while those passed via `Array` will be enumerated using indexes.
 ///
 ///     let files: [String: (any AnyMultipartFormDataFile)?] = [
 ///         "main_image": MultipartFormDataFile(mimeType: "image/jpeg", data: mainImageData),
