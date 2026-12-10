@@ -16,7 +16,7 @@ public protocol ResponderChainUIToolbarResponder: AnyObject {
     /// Input accessory `UIView` to display when the responder becomes the first responder.
     var inputAccessoryView: UIView? { get set }
 
-    /// Asks `UIKit` to make this object the first responder in its `UIWindow`.
+    /// Asks UIKit to make this object the first responder in its `UIWindow`.
     func becomeFirstResponder() -> Bool
 
     /// Notifies this object that it has been asked to relinquish its status as first responder in its `UIWindow`.

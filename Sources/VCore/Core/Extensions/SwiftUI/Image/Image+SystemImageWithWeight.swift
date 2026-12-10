@@ -54,7 +54,7 @@ nonisolated extension Image {
     ///     }
     ///
     public init?(systemName: String, weight: NSFont.Weight) {
-        // `AppKit` has no weight-only configuration, so the system font size stands in.
+        // AppKit has no weight-only configuration, so the system font size stands in.
         // The stroke scales with the symbol, so the weight carries over when the image is resized.
         guard
             let nsImage: NSImage = .init(

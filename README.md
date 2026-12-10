@@ -211,7 +211,7 @@ Add `https://github.com/VakhoKontridze/VCore` as a Swift Package in Xcode and fo
 
 #### Platform and Version Support
 
-Package provides limited `macOS`, `tvOS`, `watchOS`, and `visionOS` support.
+Package provides limited macOS, tvOS, watchOS, and visionOS support.
 
 Versions with different majors are not directly compatible. When a new major is released, deprecated symbols are removed.
 

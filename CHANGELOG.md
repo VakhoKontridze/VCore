@@ -112,7 +112,7 @@ Data & Domain Helpers
 - `ImageRepository` work, including disk caching, decoding, and resizing, now runs off the main actor
 - `DefaultImageRepository` now decodes images before caching them in memory, so a cached image is ready to draw
 - `DefaultImageRepository` now writes to `ImageDiskCache` in a detached background task, after returning the image
-- `ImageStore` now evicts `ImageDiskCache` in the background, and inside a background task on `iOS`
+- `ImageStore` now evicts `ImageDiskCache` in the background, and inside a background task on iOS
 
 Presentation
 
@@ -150,13 +150,13 @@ General
 
 Core - Extensions
 
-- `Image.init(systemName:weight:)` and `Image.init(systemNameAndDefault:weight:)` now support `macOS`
+- `Image.init(systemName:weight:)` and `Image.init(systemNameAndDefault:weight:)` now support macOS
 
 ### [9.0.0(116)](https://github.com/VakhoKontridze/VCore/releases/tag/9.0.0) — 2026 09 15
 
 General
 
-- Minimum SDK version is increased to `iOS` `18.0`, `macOS` `15.0`, `tvOS` `18.0`, `watchOS` `11.0`, and `visionOS` `2.0`
+- Minimum SDK version is increased to iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, and visionOS 2.0
 - Previously deprecated symbols are removed
 
 Core - Macros
@@ -229,7 +229,7 @@ Core - Macros
 
 General
 
-- Compiler crash caused by `Swift` `6.3` is fixed
+- Compiler crash caused by Swift 6.3 is fixed
 
 Core - Extensions
 
@@ -239,8 +239,8 @@ Core - Extensions
 
 General
 
-- Minimum `Swift` language version is increased to `6.3`
-- Minimum SDK version is increased to `iOS` `17.0`, `macOS` `14.0`, `tvOS` `17.0`, and `watchOS` `10.0`
+- Minimum Swift language version is increased to `6.3`
+- Minimum SDK version is increased to iOS 17.0, macOS 14.0, tvOS 17.0, and watchOS 10.0
 - Previously deprecated symbols are removed
 - UI Models are renamed to Appearances
 
@@ -270,7 +270,7 @@ Core - Extensions
 - `View.getBounds(of:_:)` is removed, as it's obsoleted by `View.onGeometryChange(for:of:_:)`
 - `View.getFrame(in:_:)` is removed, as it's obsoleted by `View.onGeometryChange(for:of:_:)`
 - `View.getSize(_:)` is removed, as it's obsoleted by `View.onGeometryChange(for:of:_:)`
-- `View.withDisabledKeyboardResponsiveness(regions:edges:)` and `UIHostingController.overrideBehaviors(_:)` are removed, as they broke in `iOS` `26.0`, and are generally unsafe to use
+- `View.withDisabledKeyboardResponsiveness(regions:edges:)` and `UIHostingController.overrideBehaviors(_:)` are removed, as they broke in iOS 26.0, and are generally unsafe to use
 - `Array.asyncSorted(by:)` and `Array.asyncSort(by:)` methods are removed
 - `UIView.withTranslatesAutoresizingMaskIntoConstraints(_:)` method is removed
 - `View.getInterfaceOrientation(_:)` is renamed to `View.onInterfaceOrientationChange(action:)`
@@ -322,7 +322,7 @@ Core - Utilities
 
 General
 
-- Minimum `Swift` language version is increased to `6.1`
+- Minimum Swift language version is increased to `6.1`
 
 ### [7.5.1(110)](https://github.com/VakhoKontridze/VCore/releases/tag/7.5.1) — 2025 05 25
 
@@ -365,7 +365,7 @@ Other
 
 Extensions
 
-- Due to `View.onPreferenceChange(_:perform:)` taking `@Sendable` closure as of `XCode` `16.2`, several secondary methods have been added, to avoid assigning retrieved values to a captured `Binding`: `View.getBounds(of:assignTo:)`, `View.getFrame(in:assignTo:)`, `View.getNestedSize(assignTo:)`, `View.getSafeAreaInsets(ignoredKeyboardSafeAreaEdges:assignTo:)`, `View.getSize(assignTo:)`, `View.getWidth(assignTo:)`, `View.getHeight(assignTo:)`
+- Due to `View.onPreferenceChange(_:perform:)` taking `@Sendable` closure as of XCode 16.2, several secondary methods have been added, to avoid assigning retrieved values to a captured `Binding`: `View.getBounds(of:assignTo:)`, `View.getFrame(in:assignTo:)`, `View.getNestedSize(assignTo:)`, `View.getSafeAreaInsets(ignoredKeyboardSafeAreaEdges:assignTo:)`, `View.getSize(assignTo:)`, `View.getWidth(assignTo:)`, `View.getHeight(assignTo:)`
 
 ### [7.2.0(106)](https://github.com/VakhoKontridze/VCore/releases/tag/7.2.0) — 2024 12 12
 
@@ -415,14 +415,14 @@ Services and Managers
 - `LocalizationManager` now conforms to `ObservableObject`
 - Deadlock in `LocalizationManager` is fixed
 - `NetworkReachabilityService` now conforms to `ObservableObject`
-- Issue with `Combine` publishers in `NetworkReachabilityService` is fixed
+- Issue with Combine publishers in `NetworkReachabilityService` is fixed
 
 ### [7.0.0(102)](https://github.com/VakhoKontridze/VCore/releases/tag/7.0.0) — 2024 09 20
 
 General
 
-- Minimum `Swift` language version is increased to `6.0`
-- Minimum SDK version is increased to `iOS` `16.0`, `macOS` `13.0`, `tvOS` `16.0`, and `watchOS` `9.0`
+- Minimum Swift language version is increased to `6.0`
+- Minimum SDK version is increased to iOS 16.0, macOS 13.0, tvOS 16.0, and watchOS 9.0
 - Previously deprecated symbols are removed
 
 Views
@@ -475,13 +475,13 @@ Other
 
 Other
 
-- Build issue caused by unsafe flags in `Swift` settings is fixed
+- Build issue caused by unsafe flags in Swift settings is fixed
 
 ### [6.5.0(99)](https://github.com/VakhoKontridze/VCore/releases/tag/6.5.0) — 2024 07 09
 
 Extra - File Templates
 
-- `SwiftUI` MV template is added
+- SwiftUI MV template is added
 
 ### [6.4.0(98)](https://github.com/VakhoKontridze/VCore/releases/tag/6.4.0) — 2024 06 06
 
@@ -512,7 +512,7 @@ Extensions
 
 Extra - File Templates
 
-- `UIKit` XCode templates are removed
+- UIKit XCode templates are removed
 - Completion-based Gateway XCode template is removed
 
 ### [6.1.2(95)](https://github.com/VakhoKontridze/VCore/releases/tag/6.1.2) — 2024 04 26
@@ -560,19 +560,19 @@ Macros
 
 Extra - File Templates
 
-- XCode templates now support `Swift` Packages
+- XCode templates now support Swift Packages
 
 ### [6.0.0(91)](https://github.com/VakhoKontridze/VCore/releases/tag/6.0.0) — 2024 02 18
 
 General
 
-- Package now partially supports `visionOS` `1.0`
+- Package now partially supports visionOS 1.0
 - Colors are overhauled to better support other platforms
 - Previously deprecated symbols are removed
 
 Views
 
-- Crashes in `TouchSensitiveContainer` on `tvOS` are fixed, and view is marked as unavailable
+- Crashes in `TouchSensitiveContainer` on tvOS are fixed, and view is marked as unavailable
 - `defaultDisclosureGroupPadding` is renamed to `systemDisclosureGroupPadding`, and `systemDisclosureGroupContentHeight` is introduced to better leverage the `DisclosureGroup` API
 
 Models
@@ -684,18 +684,18 @@ Extensions
 
 Extra - File Templates
 
-- `SwiftUI` XCode templates are updated for `iOS` `17.0`
+- SwiftUI XCode templates are updated for iOS 17.0
 
 ### [5.1.0(86)](https://github.com/VakhoKontridze/VCore/releases/tag/5.1.0) — 2023 11 11
 
 Views
 
-- `TouchSensitiveContainer` now supports `tvOS`
+- `TouchSensitiveContainer` now supports tvOS
 
 Servies and Managers
 
-- `LocalizationManager` now emits notifications using `Combine`
-- `NetworkReachabilityService` now emits notifications using `Combine`
+- `LocalizationManager` now emits notifications using Combine
+- `NetworkReachabilityService` now emits notifications using Combine
 
 Services and Managers - Presentation Host
 
@@ -720,8 +720,8 @@ Extensions
 
 General
 
-- Minimum `Swift` language version is increased to `5.9`
-- Minimum SDK version is increased to `iOS` `15.0`, `macOS` `12.0`, `tvOS` `15.0`, and `watchOS` `8.0`
+- Minimum Swift language version is increased to `5.9`
+- Minimum SDK version is increased to iOS 15.0, macOS 12.0, tvOS 15.0, and watchOS 8.0
 - Previously deprecated symbols are removed
 
 Views
@@ -844,7 +844,7 @@ Extensions
 
 General
 
-- More `Mac Catalyst` support is added
+- More Mac Catalyst support is added
 
 Views
 
@@ -903,7 +903,7 @@ Extra - File Templates
 
 Views
 
-- Crash when using `UIKit`/`AppKit` base buttons with some configurations is fixed
+- Crash when using UIKit/AppKit base buttons with some configurations is fixed
 
 ### [4.8.3(78)](https://github.com/VakhoKontridze/VCore/releases/tag/4.8.3) — 2023 04 20
 
@@ -927,7 +927,7 @@ Services and managers
 
 General
 
-- Package now partially supports `Mac Catalyst`
+- Package now partially supports Mac Catalyst
 
 Models
 
@@ -941,15 +941,15 @@ Extensions
 
 General
 
-- Minimum `Swift` language version is increased to `5.8`
+- Minimum Swift language version is increased to `5.8`
 
 Views
 
 - `SwiftUIBaseButton` is renamed to `SwiftUIGestureBaseButton`
-- `SwiftUIGestureBaseButton` now supports `macOS`
+- `SwiftUIGestureBaseButton` now supports macOS
 - Completely new, `Button`-backed `SwiftUIBaseButton` is added
 - `FetchDelegatingAsyncImage` is added that allows you to write custom fetch function
-- `PlainDisclosureGroup` now supports `macOS`
+- `PlainDisclosureGroup` now supports macOS
 - `possible` is added to `GestureBaseButtonGestureState`, and some `case`s are renamed
 - `HOrVStack` is renamed to `HVStack`
 
@@ -982,7 +982,7 @@ Extensions
 Other
 
 - Demo app is removed as it served no purpose
-- `UILabel.lineBreakStrategy` is now placed under `tvOS` `14` API availability check
+- `UILabel.lineBreakStrategy` is now placed under tvOS 14 API availability check
 
 ### [4.6.1(73)](https://github.com/VakhoKontridze/VCore/releases/tag/4.6.1) — 2023 03 09
 
@@ -1001,7 +1001,7 @@ Models
 - `OldValueCache` property wrapper is added that stores value and caches old value
 - `Clamped` property wrapper now conforms to `DynamicProperty`
 - `stackView(alignmentHor:alignmentVer:spacing:content:)` method is added to `LayoutDirectionOmni`
-- `TextLineType` and `TextLineLimitType` are now exposed to APIs below `iOS` `16.0`, `macOS` `13.0`, `tvOS` `16.0`, and `watchOS` `9.0`
+- `TextLineType` and `TextLineLimitType` are now exposed to APIs below iOS 16.0, macOS 13.0, tvOS 16.0, and watchOS 9.0
 
 Extensions
 
@@ -1075,7 +1075,7 @@ API
 
 Documentation
 
-- `Swift` style guide is added
+- Swift style guide is added
 
 Other
 
@@ -1108,13 +1108,13 @@ Extensions
 
 Other
 
-- `UILabel.lineBreakStrategy` is now placed under `iOS` `14` API availability check
+- `UILabel.lineBreakStrategy` is now placed under iOS 14 API availability check
 
 ### [4.2.0(66)](https://github.com/VakhoKontridze/VCore/releases/tag/4.2.0) — 2022 10 29
 
 General
 
-- `macOS` `13.0` support is added
+- macOS 13.0 support is added
 
 ### [4.1.0(65)](https://github.com/VakhoKontridze/VCore/releases/tag/4.1.0) — 2022 10 02
 
@@ -1141,7 +1141,7 @@ Services and Managers
 
 General
 
-- Minimum `Swift` language version is increased to `5.7`
+- Minimum Swift language version is increased to `5.7`
 - Previously deprecated symbols are removed
 
 Views
@@ -1169,11 +1169,11 @@ Services and Managers
 
 Helpers - Architectural Pattern Helpers
 
-- `CoordinatingNavigationStack` is added for `SwiftUI`
-- `AlertPresentable` is added for `SwiftUI`
-- `ConfirmationDialogPresentable` is added for `SwiftUI`
-- `ProgressViewPresentable` is added for `SwiftUI`
-- `SwiftUI` `VIPER` documentation and demo is added
+- `CoordinatingNavigationStack` is added for SwiftUI
+- `AlertPresentable` is added for SwiftUI
+- `ConfirmationDialogPresentable` is added for SwiftUI
+- `ProgressViewPresentable` is added for SwiftUI
+- SwiftUI `VIPER` documentation and demo is added
 - `UITableViewDequeueable` is renamed to `ConfigurableUITableViewCell`
 - `ConfigurableUITableViewCell.dequeueID` is renamed to `ConfigurableUITableViewCell.reuseID`
 - `UICollectionViewDequeueable` is renamed to `ConfigurableUICollectionViewCell`
@@ -1198,7 +1198,7 @@ API
 
 Extra - File Templates
 
-- Package now includes templates for `SwiftUI`
+- Package now includes templates for SwiftUI
 
 Other
 
@@ -1407,13 +1407,13 @@ Extensions
 
 Extra - File Templates
 
-- `UIColor`s in `UIKit` XCode templates are no longer optional
+- `UIColor`s in UIKit XCode templates are no longer optional
 
 ### [3.13.1(43)](https://github.com/VakhoKontridze/VCore/releases/tag/3.13.1) — 2022 07 11
 
 Extra - File Templates
 
-- Routers in `UIKit` XCode templates are fixed
+- Routers in UIKit XCode templates are fixed
 
 ### [3.13.0(42)](https://github.com/VakhoKontridze/VCore/releases/tag/3.13.0) — 2022 07 09
 
@@ -1443,8 +1443,8 @@ Helpers
 
 Extensions
 
-- `AppKit` extensions are added, but only for supporting underlying `SwiftUI` types
-- Several `UIKit` extension are expanded to `macOS`, and are move to `Core Frameworks` directory
+- AppKit extensions are added, but only for supporting underlying SwiftUI types
+- Several UIKit extension are expanded to macOS, and are move to `Core Frameworks` directory
 - `Color.blend(_:ratio1:with:ratio2)` method is added
 - `Color.lighten(by:)` and `NSColor.darken(by:)` methods are added
 - `Color.rgbaValues` and `NSColor.rgbaComponents` properties are added
@@ -1492,7 +1492,7 @@ Models
 
 Services and Managers
 
-- `isConnectedToNetwork` `NetworkReachabilityService` on `watchOS` is no longer optional. Property will be set to `false` on app launch.
+- `isConnectedToNetwork` `NetworkReachabilityService` on watchOS is no longer optional. Property will be set to `false` on app launch.
 
 Other
 
@@ -1552,7 +1552,7 @@ Global Functions
 
 Extra - File Templates
 
-- `async` Gateway now contains a mock object for previews in `SwiftUI`
+- `async` Gateway now contains a mock object for previews in SwiftUI
 
 ### [3.6.0(28)](https://github.com/VakhoKontridze/VCore/releases/tag/3.6.0) — 2022 06 17
 
@@ -1577,7 +1577,7 @@ API
 
 Extra - File Templates
 
-- Background colors of `UIKit` views are now set to `UIColor.systemBackground`
+- Background colors of UIKit views are now set to `UIColor.systemBackground`
 - Issue with method signature in completion-based Gateway is fixed
 
 Other
@@ -1594,7 +1594,7 @@ Helpers - Architectural Pattern Helpers
 
 Services and Managers
 
-- `NetworkReachabilityService` now supports `watchOS`
+- `NetworkReachabilityService` now supports watchOS
 - `NetworkReachabilityService` calling connection notification twice is fixed
 
 Helpers
@@ -1671,7 +1671,7 @@ Services and Managers
 
 Views
 
-- Issue with accessing `SwiftUIBaseButton` in `SwiftUI` is fixed
+- Issue with accessing `SwiftUIBaseButton` in SwiftUI is fixed
 
 Services and Managers
 
@@ -1681,7 +1681,7 @@ Extensions
 
 - `View.bindToModalContext(_:)` method is added
 - `OptionSet.elements` property is added
-- Issue with accessing `cornerRadius` method in `SwiftUI` is fixed
+- Issue with accessing `cornerRadius` method in SwiftUI is fixed
 
 ### [3.0.2(19)](https://github.com/VakhoKontridze/VCore/releases/tag/3.0.2) — 2022 05 17
 
@@ -1699,9 +1699,9 @@ Other
 
 General
 
-- Framework is migrated from `XCFramework` to `Swift` Package
-- Minimum `Swift` language version is increased to `5.6`
-- Package now partially supports `macOS` `10.15`, `tvOS` `13.0`, and `watchOS` `6.0`
+- Framework is migrated from `XCFramework` to Swift Package
+- Minimum Swift language version is increased to `5.6`
+- Package now partially supports macOS 10.15, tvOS 13.0, and watchOS 6.0
 - Previously deprecated symbols are removed
 
 Services and Managers
@@ -1715,7 +1715,7 @@ Services and Managers - Network Client
 
 Helpers
 
-- `EdgeInsets` objects now support `SwiftUI`'s `.padding(...)` modifiers
+- `EdgeInsets` objects now support SwiftUI's `.padding(...)` modifiers
 - `JSONTypeCasts` now support `Character`
 - Issue when casting `Float` to `Double` in `JSONTypeCasts` is fixed
  
@@ -1824,7 +1824,7 @@ Extra - File Templates
 
 General
 
-- Minimum SDK version is decreased to `iOS` `13.0`
+- Minimum SDK version is decreased to iOS 13.0
 - Previously deprecated symbols are removed
 
 Views

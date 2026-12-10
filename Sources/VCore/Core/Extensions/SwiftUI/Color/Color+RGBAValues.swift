@@ -13,7 +13,7 @@ nonisolated extension Color {
     /// `red`, `green`, and `blue` values range from `0` to `1`.
     /// `alpha` value ranges from `0` to `1`.
     ///
-    /// On `macOS`, property may return slightly incorrect values due to `deviceRGB` colorspace calibration.
+    /// On macOS, property may return slightly incorrect values due to `deviceRGB` colorspace calibration.
     ///
     ///     let (red, green, blue, alpha) = Color.blue.rgbaValues
     ///     // (0.0, 0.4..., 1.0, 1.0)
@@ -31,7 +31,7 @@ nonisolated extension Color {
     /// `red`, `green`, and `blue` values range from `0` to `255`.
     /// `alpha` value ranges from `0` to `1`.
     ///
-    /// On `macOS`, property may return slightly incorrect values due to `deviceRGB` colorspace calibration.
+    /// On macOS, property may return slightly incorrect values due to `deviceRGB` colorspace calibration.
     ///
     ///     let (red, green, blue, alpha) = Color.blue.rgbaComponents
     ///     // (0, 122, 255, 1.0)
@@ -48,7 +48,7 @@ nonisolated extension Color {
     ///
     /// Comparison is made to each color component.
     ///
-    /// On `macOS`, method may return slightly incorrect values due to `deviceRGB` colorspace calibration.
+    /// On macOS, method may return slightly incorrect values due to `deviceRGB` colorspace calibration.
     ///
     ///     let color1: Color = .red
     ///     let color2: Color = .red

@@ -10,7 +10,7 @@ public import Foundation
 nonisolated extension ProcessInfo {
     /// Indicates if process is running for tests.
     ///
-    /// Set by the test host for both `XCTest` and `Swift Testing`.
+    /// Set by the test host for both XCTest and Swift Testing.
     ///
     ///     let isTestsRun: Bool = ProcessInfo.processInfo.isTestsRun
     ///

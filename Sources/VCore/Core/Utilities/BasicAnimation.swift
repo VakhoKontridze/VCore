@@ -7,7 +7,7 @@
 
 public import SwiftUI
 
-/// Wrapper for `SwiftUI`'s native `Animation` that stores curve and duration.
+/// Wrapper for SwiftUI's native `Animation` that stores curve and duration.
 ///
 /// Purpose of this model is to limit animations to basic curve and duration.
 ///

@@ -21,7 +21,7 @@ public import SwiftUI
 ///             )
 ///     }
 ///
-/// Liquid Glass requires `anyAppleOS 26.0`, and is unavailable on `visionOS`.
+/// Liquid Glass requires `anyAppleOS 26.0`, and is unavailable on visionOS.
 ///
 ///     var body: some View {
 ///         Text("Lorem ipsum")

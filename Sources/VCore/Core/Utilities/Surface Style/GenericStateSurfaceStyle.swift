@@ -28,7 +28,7 @@ public import SwiftUI
 ///             .surfaceStyle(style, state: .enabled, in: .capsule)
 ///     }
 ///
-/// Liquid Glass requires `anyAppleOS 26.0`, and is unavailable on `visionOS`.
+/// Liquid Glass requires `anyAppleOS 26.0`, and is unavailable on visionOS.
 /// Its tint colors are state-bound as well.
 ///
 ///     if #available(anyAppleOS 26.0, *) {

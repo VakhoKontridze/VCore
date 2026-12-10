@@ -34,7 +34,7 @@ extension View {
 
 #if os(visionOS)
         case .glass:
-            self // Unreachable, as `glass(_:)` is unavailable on `visionOS`
+            self // Unreachable, as `glass(_:)` is unavailable on visionOS
 #else
         case .glass(let configuration):
             if #available(anyAppleOS 26.0, *) {

@@ -43,9 +43,9 @@ var body: some View {
 
 #### Additional Info
 
-Modal Presenter is implemented in `SwiftUI`. Modals do not require a capture list that native modals, like `View.sheet(...)`, do.
+Modal Presenter is implemented in SwiftUI. Modals do not require a capture list that native modals, like `View.sheet(...)`, do.
 
-Since implementation is written in `SwiftUI`, performance won't be as good as `UIKit` or `AppKit` solutions.
+Since implementation is written in SwiftUI, performance won't be as good as UIKit or AppKit solutions.
 
 #### Working Products
 
@@ -84,7 +84,7 @@ var body: some View {
 
 Model Presenter API has two parts—root and link.
 
-For Modal Presenter to present, update, and dismiss modals, a root must be inserted in view hierarchy [1]. One root can have multiple modal links, even at the same time. Root presents modals over current `SwiftUI` context using `View.overlay(...)` modifier. Which means that modals cannot go beyond the frame of the root.
+For Modal Presenter to present, update, and dismiss modals, a root must be inserted in view hierarchy [1]. One root can have multiple modal links, even at the same time. Root presents modals over current SwiftUI context using `View.overlay(...)` modifier. Which means that modals cannot go beyond the frame of the root.
 
 You can also have multiple roots, each serving a different purpose. For additional info, refer to "Multiple Roots" section.
 
@@ -104,7 +104,7 @@ struct ExampleApp: App {
 }
 ```
 
-However, roots can also be scoped to a specific view as well. One such example would be a `SwiftUI` preview. In this case, it's best to wrap the root view under a container [2] and apply a maximum frame [3].
+However, roots can also be scoped to a specific view as well. One such example would be a SwiftUI preview. In this case, it's best to wrap the root view under a container [2] and apply a maximum frame [3].
 
 Once modal API is created (shown below), it can be called [4] similar to native `View.sheet(...)`.
 
@@ -445,7 +445,7 @@ var body: some View {
 }
 ```
 
-Root that's injected after another one will always be on top, as `SwiftUI` overlays stack.
+Root that's injected after another one will always be on top, as SwiftUI overlays stack.
 
 Generally speaking, we'd want containers, such as—sheets, side bars, and modals—to be at the bottom. Followed by alerts. And lastly, notifications and toasts.
 
@@ -492,7 +492,7 @@ struct ExampleApp: App {
 }
 ```
 
-This method can also be used for `SwiftUI` previews.
+This method can also be used for SwiftUI previews.
 
 ```swift
 #Preview {
