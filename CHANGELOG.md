@@ -365,7 +365,7 @@ Other
 
 Extensions
 
-- Due to `View.onPreferenceChange(_:perform:)` taking `@Sendable` closure as of XCode 16.2, several secondary methods have been added, to avoid assigning retrieved values to a captured `Binding`: `View.getBounds(of:assignTo:)`, `View.getFrame(in:assignTo:)`, `View.getNestedSize(assignTo:)`, `View.getSafeAreaInsets(ignoredKeyboardSafeAreaEdges:assignTo:)`, `View.getSize(assignTo:)`, `View.getWidth(assignTo:)`, `View.getHeight(assignTo:)`
+- Due to `View.onPreferenceChange(_:perform:)` taking `@Sendable` closure as of Xcode 16.2, several secondary methods have been added, to avoid assigning retrieved values to a captured `Binding`: `View.getBounds(of:assignTo:)`, `View.getFrame(in:assignTo:)`, `View.getNestedSize(assignTo:)`, `View.getSafeAreaInsets(ignoredKeyboardSafeAreaEdges:assignTo:)`, `View.getSize(assignTo:)`, `View.getWidth(assignTo:)`, `View.getHeight(assignTo:)`
 
 ### [7.2.0(106)](https://github.com/VakhoKontridze/VCore/releases/tag/7.2.0) — 2024 12 12
 
@@ -512,8 +512,8 @@ Extensions
 
 Extra - File Templates
 
-- UIKit XCode templates are removed
-- Completion-based Gateway XCode template is removed
+- UIKit Xcode templates are removed
+- Completion-based Gateway Xcode template is removed
 
 ### [6.1.2(95)](https://github.com/VakhoKontridze/VCore/releases/tag/6.1.2) — 2024 04 26
 
@@ -560,7 +560,7 @@ Macros
 
 Extra - File Templates
 
-- XCode templates now support Swift Packages
+- Xcode templates now support Swift Packages
 
 ### [6.0.0(91)](https://github.com/VakhoKontridze/VCore/releases/tag/6.0.0) — 2024 02 18
 
@@ -684,7 +684,7 @@ Extensions
 
 Extra - File Templates
 
-- SwiftUI XCode templates are updated for iOS 17.0
+- SwiftUI Xcode templates are updated for iOS 17.0
 
 ### [5.1.0(86)](https://github.com/VakhoKontridze/VCore/releases/tag/5.1.0) — 2023 11 11
 
@@ -699,7 +699,7 @@ Servies and Managers
 
 Services and Managers - Presentation Host
 
-- Issue with XCode previews is fixed
+- Issue with Xcode previews is fixed
 
 Helpers - Architectural Pattern Helpers
 
@@ -897,7 +897,7 @@ Extensions
 
 Extra - File Templates
 
-- XCode templates are revised to allow for better naming
+- Xcode templates are revised to allow for better naming
 
 ### [4.8.4(79)](https://github.com/VakhoKontridze/VCore/releases/tag/4.8.4) — 2023 04 24
 
@@ -1407,13 +1407,13 @@ Extensions
 
 Extra - File Templates
 
-- `UIColor`s in UIKit XCode templates are no longer optional
+- `UIColor`s in UIKit Xcode templates are no longer optional
 
 ### [3.13.1(43)](https://github.com/VakhoKontridze/VCore/releases/tag/3.13.1) — 2022 07 11
 
 Extra - File Templates
 
-- Routers in UIKit XCode templates are fixed
+- Routers in UIKit Xcode templates are fixed
 
 ### [3.13.0(42)](https://github.com/VakhoKontridze/VCore/releases/tag/3.13.0) — 2022 07 09
 
@@ -1502,7 +1502,7 @@ Other
 
 Extra - File Templates
 
-- Missing Package import is added to `async` Gateway XCode template
+- Missing Package import is added to `async` Gateway Xcode template
 
 ### [3.9.1(33)](https://github.com/VakhoKontridze/VCore/releases/tag/3.9.1) — 2022 06 29
 
@@ -1895,7 +1895,7 @@ Extra
 
 - Package now contains additional files under `Extra`
 - `LocalizationService` is added to `Extra`
-- XCode Templates are added to `Extra`
+- Xcode Templates are added to `Extra`
 
 ### [1.1.0(5)](https://github.com/VakhoKontridze/VCore/releases/tag/1.1.0) — 2021 10 30
 
