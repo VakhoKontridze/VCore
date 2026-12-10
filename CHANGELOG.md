@@ -69,6 +69,7 @@ Core - Utilities
 - `QueryDataStateLoader` is added, that holds a `DataState` fetched for an external parameter, with latest-wins loads
 - `PaginatedDataState`, `PaginatedDataStateLoader`, and `PaginatedDataStateLoaderPage` are added, that page through a cursor-based list
 - `View.autoLoad(loader:isEnabled:onError:)` method is added, that loads the first page of `PaginatedDataStateLoader` whenever its content is `idle`
+- `AuthorizedRequestHeaderFields` is added, that passes only `authorization` as `Bearer \(token)`, for a request whose body isn't JSON, such as a media download
 
 Data - Repositories
 
