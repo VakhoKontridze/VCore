@@ -70,6 +70,7 @@ Core - Utilities
 - `PaginatedDataState`, `PaginatedDataStateLoader`, and `PaginatedDataStateLoaderPage` are added, that page through a cursor-based list
 - `View.autoLoad(loader:isEnabled:onError:)` method is added, that loads the first page of `PaginatedDataStateLoader` whenever its content is `idle`
 - `AuthorizedRequestHeaderFields` is added, that passes only `authorization` as `Bearer \(token)`, for a request whose body isn't JSON, such as a media download
+- `DigitalTimeFormatter` now formats its components through `%lld`, so that a day count past `Int32.max` is no longer truncated
 
 Data - Repositories
 

@@ -63,26 +63,26 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
 
         if d > 0 {
             return String(
-                format: "%d\(delimiter)%02d\(delimiter)%02d\(delimiter)%02d",
+                format: "%lld\(delimiter)%02lld\(delimiter)%02lld\(delimiter)%02lld",
                 d, h, m, s
             )
 
         } else if h > 0 {
             if emptySignificantComponentsAreIncluded {
                 return String(
-                    format: "0\(delimiter)%02d\(delimiter)%02d\(delimiter)%02d",
+                    format: "0\(delimiter)%02lld\(delimiter)%02lld\(delimiter)%02lld",
                     h, m, s
                 )
 
             } else if hourComponentHasTwoDigits {
                 return String(
-                    format: "%02d\(delimiter)%02d\(delimiter)%02d",
+                    format: "%02lld\(delimiter)%02lld\(delimiter)%02lld",
                     h, m, s
                 )
 
             } else {
                 return String(
-                    format: "%d\(delimiter)%02d\(delimiter)%02d",
+                    format: "%lld\(delimiter)%02lld\(delimiter)%02lld",
                     h, m, s
                 )
             }
@@ -90,19 +90,19 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
         } else if m > 0 {
             if emptySignificantComponentsAreIncluded {
                 return String(
-                    format: "0\(delimiter)00\(delimiter)%02d\(delimiter)%02d",
+                    format: "0\(delimiter)00\(delimiter)%02lld\(delimiter)%02lld",
                     m, s
                 )
 
             } else if minuteComponentHasTwoDigits {
                 return String(
-                    format: "%02d\(delimiter)%02d",
+                    format: "%02lld\(delimiter)%02lld",
                     m, s
                 )
 
             } else {
                 return String(
-                    format: "%d\(delimiter)%02d",
+                    format: "%lld\(delimiter)%02lld",
                     m, s
                 )
             }
@@ -111,33 +111,33 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
             // if seconds >= 0 { // Checked at the top
             if emptySignificantComponentsAreIncluded {
                 return String(
-                    format: "0\(delimiter)00\(delimiter)00\(delimiter)%02d",
+                    format: "0\(delimiter)00\(delimiter)00\(delimiter)%02lld",
                     s
                 )
 
             } else if minuteComponentIsIncludedIfOnlySecondComponentIsIncluded {
                 if minuteComponentHasTwoDigits {
                     return String(
-                        format: "00\(delimiter)%02d",
+                        format: "00\(delimiter)%02lld",
                         s
                     )
 
                 } else {
                     return String(
-                        format: "0\(delimiter)%02d",
+                        format: "0\(delimiter)%02lld",
                         s
                     )
                 }
 
             } else if secondComponentHasTwoDigits {
                 return String(
-                    format: "%02d",
+                    format: "%02lld",
                     s
                 )
 
             } else {
                 return String(
-                    format: "%d",
+                    format: "%lld",
                     s
                 )
             }
