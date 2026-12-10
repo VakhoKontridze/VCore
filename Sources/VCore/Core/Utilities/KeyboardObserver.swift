@@ -222,23 +222,26 @@ public final class KeyboardObserver {
                     return nil
                 }
 
-                let baselineMaxY: CGFloat
-                if
-                    firstResponderView === baselineFirstResponderView,
-                    let storedBaselineMaxY: CGFloat = baselineViewGlobalFrameMaxY
-                {
-                    baselineMaxY = storedBaselineMaxY
+                let baselineMaxY: CGFloat = {
+                    if
+                        firstResponderView === baselineFirstResponderView,
+                        let storedBaselineMaxY: CGFloat = baselineViewGlobalFrameMaxY
+                    {
+                        return storedBaselineMaxY
 
-                } else {
-                    let liveMaxY: CGFloat = firstResponderViewSuperView.convert(firstResponderView.frame, to: nil).maxY
+                    } else {
+                        let liveMaxY: CGFloat = firstResponderViewSuperView.convert(firstResponderView.frame, to: nil).maxY
 
-                    // A responder that focuses while the container is already lifted reports a lifted frame,
-                    // so the applied offset is added back to recover the resting position
-                    baselineMaxY = liveMaxY + offset
+                        // A responder that focuses while the container is already lifted reports a lifted frame,
+                        // so the applied offset is added back to recover the resting position
+                        let baselineMaxY: CGFloat = liveMaxY + offset
 
-                    baselineFirstResponderView = firstResponderView
-                    baselineViewGlobalFrameMaxY = baselineMaxY
-                }
+                        baselineFirstResponderView = firstResponderView
+                        baselineViewGlobalFrameMaxY = baselineMaxY
+
+                        return baselineMaxY
+                    }
+                }()
 
                 guard
                     let systemKeyboardHeight: CGFloat = systemKeyboardInfo.frame?.size.height
