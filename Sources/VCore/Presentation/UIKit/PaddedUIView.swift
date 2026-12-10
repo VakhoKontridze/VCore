@@ -104,14 +104,14 @@ public final class PaddedUIView: UIView {
     // MARK: Setup
     private func setUp() {
         addSubviews()
-        setUpConstraints()
+        setUpLayout()
     }
 
     private func addSubviews() {
         addSubview(view)
     }
 
-    private func setUpConstraints() {
+    private func setUpLayout() {
         NSLayoutConstraint.activate([
             view.leadingAnchor.constraint(equalTo: leadingAnchor)
                 .storing(in: &viewConstraintLeading),
