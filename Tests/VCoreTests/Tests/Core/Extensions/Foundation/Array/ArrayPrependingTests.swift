@@ -9,21 +9,19 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ArrayPrependingTests {
+    // MARK: Tests
     @Test
-    func testPrependingElement() {
-        #expect(
-            [2, 3].prepending(1) ==
-            [1, 2, 3]
-        )
+    func returnsArrayWithPrependedElement() {
+        #expect([2, 3].prepending(1) == [1, 2, 3])
+        #expect([Int]().prepending(1) == [1])
     }
 
     @Test
-    func testPrependingElements() {
-        #expect(
-            [3, 4].prepending(contentsOf: [1, 2]) ==
-            [1, 2, 3, 4]
-        )
+    func returnsArrayWithPrependedElements() {
+        #expect([3, 4].prepending(contentsOf: [1, 2]) == [1, 2, 3, 4])
+        #expect([3, 4].prepending(contentsOf: 1...2) == [1, 2, 3, 4])
+        #expect([3, 4].prepending(contentsOf: [Int]()) == [3, 4])
+        #expect([Int]().prepending(contentsOf: [1, 2]) == [1, 2])
     }
 }

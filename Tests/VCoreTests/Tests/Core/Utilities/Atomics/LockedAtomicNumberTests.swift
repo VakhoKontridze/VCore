@@ -140,4 +140,46 @@ nonisolated struct LockedAtomicNumberTests {
         let number2: Int = atomicNumber.get()
         #expect(number2 == 9)
     }
+
+    // MARK: Tests - Modify
+    @Test
+    func modifiesValue() {
+        let atomicNumber: LockedAtomicInteger = .init(value: 10)
+
+        atomicNumber.modify { $0 * 3 }
+
+        #expect(atomicNumber.get() == 30)
+    }
+
+    @Test
+    func returnsNewValueAfterModifying() {
+        let atomicNumber: LockedAtomicInteger = .init(value: 10)
+
+        let output: Int = atomicNumber.modifyAndGet { $0 * 3 }
+
+        #expect(output == 30)
+        #expect(atomicNumber.get() == 30)
+    }
+
+    @Test
+    func returnsOldValueBeforeModifying() {
+        let atomicNumber: LockedAtomicInteger = .init(value: 10)
+
+        let output: Int = atomicNumber.getAndModify { $0 * 3 }
+
+        #expect(output == 10)
+        #expect(atomicNumber.get() == 30)
+    }
+
+    // MARK: Tests - Concurrency
+    @Test
+    func sumsConcurrentIncrementsExactly() {
+        let atomicNumber: LockedAtomicInteger = .init()
+
+        DispatchQueue.concurrentPerform(iterations: 1_000) { _ in
+            atomicNumber.increment()
+        }
+
+        #expect(atomicNumber.get() == 1_000)
+    }
 }

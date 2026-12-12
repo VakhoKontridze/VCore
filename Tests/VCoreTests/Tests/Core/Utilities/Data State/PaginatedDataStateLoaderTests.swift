@@ -9,9 +9,8 @@ import Foundation
 import Testing
 @testable import VCore
 
-@MainActor
 struct PaginatedDataStateLoaderTests {
-    // MARK: Tests
+    // MARK: Tests - Load
     @Test
     func deduplicatesOverlappingPages() async throws {
         let fetcher: PageFetcher = .init(
@@ -57,73 +56,24 @@ struct PaginatedDataStateLoaderTests {
     }
 
     @Test
-    func keepsRowsAfterFailedPage() async throws {
+    func loadsFirstPageOnlyOnce() async throws {
         let fetcher: PageFetcher = .init(
             results: [
                 .success(Self.page(ids: [1, 2], nextCursor: "a")),
-                .failure(PageFetcher.FetchError())
+                .success(Self.page(ids: [3], nextCursor: nil))
             ]
         )
 
         let loader: Loader = fetcher.makeLoader()
 
         try await loader.load(.onLoad)
+        try await loader.load(.onLoad)
 
-        await #expect(throws: PageFetcher.FetchError.self) {
-            try await loader.load(.onPaginate)
-        }
-
-        #expect(loader.state.nextPageState.toName() == .failure)
+        #expect(fetcher.calls.count == 1)
         #expect(loader.state.success.map { $0.id } == [1, 2])
-        #expect(loader.state.contentGate.success?.map { $0.id } == [1, 2])
-        #expect(!loader.state.isPaginationEnabled)
-
-        try await loader.load(.onDetectSmallContent)
-        #expect(fetcher.calls.count == 2) // Auto-paging stays off until a retry
     }
 
-    @Test
-    func retriesWithKeptSource() async throws {
-        let fetcher: PageFetcher = .init(
-            results: [
-                .success(Self.page(ids: [1, 2], nextCursor: "a")),
-                .failure(PageFetcher.FetchError()),
-                .success(Self.page(ids: [2, 3], nextCursor: nil))
-            ]
-        )
-
-        let loader: Loader = fetcher.makeLoader()
-
-        try await loader.load(.onLoad)
-        _ = try? await loader.load(.onDetectSmallContent)
-        #expect(loader.state.fetchSource == .onDetectSmallContent)
-
-        try await loader.retry()
-
-        #expect(fetcher.calls.map { $0.cursor } == [nil, "a", "a"])
-        #expect(loader.state.fetchSource == .onDetectSmallContent)
-        #expect(loader.state.nextPageState.toName() == .idle)
-        #expect(loader.state.success.map { $0.id } == [1, 2, 3])
-    }
-
-    @Test
-    func retriesFailedFirstPage() async throws {
-        let fetcher: PageFetcher = .init(
-            results: [
-                .failure(PageFetcher.FetchError()),
-                .success(Self.page(ids: [1], nextCursor: nil))
-            ]
-        )
-
-        let loader: Loader = fetcher.makeLoader()
-
-        _ = try? await loader.load(.onLoad)
-        #expect(loader.state.contentGate.toName() == .failure)
-
-        try await loader.retry()
-        #expect(loader.state.contentGate.success?.map { $0.id } == [1])
-    }
-
+    // MARK: Tests - Refresh
     @Test
     func keepsRowsDuringRefresh() async throws {
         let fetcher: PageFetcher = .init(
@@ -255,6 +205,116 @@ struct PaginatedDataStateLoaderTests {
         #expect(!loader.state.isPaginationEnabled)
     }
 
+    // MARK: Tests - Retry
+    @Test
+    func keepsRowsAfterFailedPage() async throws {
+        let fetcher: PageFetcher = .init(
+            results: [
+                .success(Self.page(ids: [1, 2], nextCursor: "a")),
+                .failure(PageFetcher.FetchError())
+            ]
+        )
+
+        let loader: Loader = fetcher.makeLoader()
+
+        try await loader.load(.onLoad)
+
+        await #expect(throws: PageFetcher.FetchError.self) {
+            try await loader.load(.onPaginate)
+        }
+
+        #expect(loader.state.nextPageState.toName() == .failure)
+        #expect(loader.state.success.map { $0.id } == [1, 2])
+        #expect(loader.state.contentGate.success?.map { $0.id } == [1, 2])
+        #expect(!loader.state.isPaginationEnabled)
+
+        try await loader.load(.onDetectSmallContent)
+        #expect(fetcher.calls.count == 2) // Auto-paging stays off until a retry
+    }
+
+    @Test
+    func retriesWithKeptSource() async throws {
+        let fetcher: PageFetcher = .init(
+            results: [
+                .success(Self.page(ids: [1, 2], nextCursor: "a")),
+                .failure(PageFetcher.FetchError()),
+                .success(Self.page(ids: [2, 3], nextCursor: nil))
+            ]
+        )
+
+        let loader: Loader = fetcher.makeLoader()
+
+        try await loader.load(.onLoad)
+        _ = try? await loader.load(.onDetectSmallContent)
+        #expect(loader.state.fetchSource == .onDetectSmallContent)
+
+        try await loader.retry()
+
+        #expect(fetcher.calls.map { $0.cursor } == [nil, "a", "a"])
+        #expect(loader.state.fetchSource == .onDetectSmallContent)
+        #expect(loader.state.nextPageState.toName() == .idle)
+        #expect(loader.state.success.map { $0.id } == [1, 2, 3])
+    }
+
+    @Test
+    func retriesFailedFirstPage() async throws {
+        let fetcher: PageFetcher = .init(
+            results: [
+                .failure(PageFetcher.FetchError()),
+                .success(Self.page(ids: [1], nextCursor: nil))
+            ]
+        )
+
+        let loader: Loader = fetcher.makeLoader()
+
+        _ = try? await loader.load(.onLoad)
+        #expect(loader.state.contentGate.toName() == .failure)
+
+        try await loader.retry()
+        #expect(loader.state.contentGate.success?.map { $0.id } == [1])
+    }
+
+    @Test
+    func retriesFailedPageThroughSynchronousRetry() async throws {
+        let fetcher: PageFetcher = .init(
+            results: [
+                .success(Self.page(ids: [1, 2], nextCursor: "a")),
+                .failure(PageFetcher.FetchError()),
+                .success(Self.page(ids: [3], nextCursor: nil))
+            ]
+        )
+
+        let loader: Loader = fetcher.makeLoader()
+
+        try await loader.load(.onLoad)
+        _ = try? await loader.load(.onPaginate)
+
+        loader.retry(onError: nil)
+
+        try await Task.waitUntil { loader.state.success.map { $0.id } == [1, 2, 3] }
+
+        #expect(loader.state.nextPageState.toName() == .idle)
+    }
+
+    @Test
+    func retryDoesNothingWithoutFailedPage() async throws {
+        let fetcher: PageFetcher = .init(
+            results: [
+                .success(Self.page(ids: [1, 2], nextCursor: "a")),
+                .success(Self.page(ids: [3, 4], nextCursor: "b"))
+            ]
+        )
+
+        let loader: Loader = fetcher.makeLoader()
+
+        try await loader.load(.onLoad)
+        try await loader.load(.onPaginate)
+
+        #expect(try await loader.retry().map { $0.id } == [1, 2, 3, 4])
+        #expect(fetcher.calls.count == 2)
+    }
+
+    // MARK: Tests - Reset
     @Test
     func resetStartsNewList() async throws {
         let fetcher: PageFetcher = .init(
@@ -278,7 +338,56 @@ struct PaginatedDataStateLoaderTests {
         #expect(loader.state.success.map { $0.id } == [9])
     }
 
-    // MARK: Helpers
+    // MARK: Tests - Synchronous Load
+    @Test
+    func reportsFailureThroughOnErrorOfSynchronousLoad() async throws {
+        let fetcher: PageFetcher = .init(
+            results: [
+                .failure(PageFetcher.FetchError())
+            ]
+        )
+
+        let loader: Loader = fetcher.makeLoader()
+        var errors: [any Error] = []
+
+        loader.load(.onLoad, onError: { errors.append($0) })
+
+        try await Task.waitUntil { errors.count == 1 }
+
+        #expect(errors.count == 1)
+        #expect(loader.state.contentGate.toName() == .failure)
+    }
+
+    @Test
+    func dropsSynchronousLoadWhileAnotherIsInFlight() async throws {
+        let fetcher: PageFetcher = .init(
+            results: [
+                .success(Self.page(ids: [1, 2], nextCursor: "a")),
+                .failure(PageFetcher.FetchError())
+            ]
+        )
+
+        let loader: Loader = fetcher.makeLoader()
+        var errors: [any Error] = []
+
+        try await loader.load(.onLoad)
+
+        fetcher.isHolding = true
+        loader.load(.onPaginate, onError: { errors.append($0) })
+        try await fetcher.waitForCall(count: 2)
+
+        loader.load(.onPaginate, onError: { errors.append($0) })
+        await Task.settle()
+
+        fetcher.release()
+        try await Task.waitUntil { !errors.isEmpty }
+        await Task.settle()
+
+        #expect(fetcher.calls.count == 2)
+        #expect(errors.count == 1)
+    }
+
+    // MARK: Fixtures
     private static let pageSize: Int = 2
 
     private static func page(
@@ -301,7 +410,6 @@ struct PaginatedDataStateLoaderTests {
     }
 
     // Serves scripted results in order, and holds each call while `isHolding` is set, until `release()`
-    @MainActor
     private final class PageFetcher {
         // MARK: Properties
         private var results: [Result<PaginatedDataStateLoaderPage<Item, String>, any Error>]
@@ -327,7 +435,9 @@ struct PaginatedDataStateLoaderTests {
         }
 
         func waitForCall(count: Int) async throws {
-            for _ in 0..<1_000 {
+            let deadline: ContinuousClock.Instant = .now + .seconds(10)
+
+            while ContinuousClock.now < deadline {
                 if calls.count >= count { return }
                 await Task.yield()
             }

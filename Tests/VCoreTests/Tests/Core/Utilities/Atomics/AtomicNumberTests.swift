@@ -140,4 +140,39 @@ nonisolated struct AtomicNumberTests {
         let number2: Int = await atomicNumber.get()
         #expect(number2 == 9)
     }
+
+    // MARK: Tests - Modify
+    @Test
+    func modifiesValue() async {
+        let atomicNumber: AtomicInteger = .init(value: 10)
+
+        await atomicNumber.modify { $0 * 3 }
+
+        let number: Int = await atomicNumber.get()
+        #expect(number == 30)
+    }
+
+    @Test
+    func returnsNewValueAfterModifying() async {
+        let atomicNumber: AtomicInteger = .init(value: 10)
+
+        let output: Int = await atomicNumber.modifyAndGet { $0 * 3 }
+
+        #expect(output == 30)
+
+        let number: Int = await atomicNumber.get()
+        #expect(number == 30)
+    }
+
+    @Test
+    func returnsOldValueBeforeModifying() async {
+        let atomicNumber: AtomicInteger = .init(value: 10)
+
+        let output: Int = await atomicNumber.getAndModify { $0 * 3 }
+
+        #expect(output == 10)
+
+        let number: Int = await atomicNumber.get()
+        #expect(number == 30)
+    }
 }

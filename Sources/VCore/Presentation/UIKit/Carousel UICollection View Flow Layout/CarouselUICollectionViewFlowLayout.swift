@@ -164,16 +164,30 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
     ///     }
     ///
     public func indexOfCenterItem(inDeceleratedEndedScrollView scrollView: UIScrollView) -> Int {
-        let stride: CGFloat = itemSize.width + minimumLineSpacing
-        let offset: CGFloat = scrollView.contentOffset.x - sectionInset.left + stride / 2
-
-        return max(
-            0,
-            Int(floor(offset / stride))
+        Self.indexOfCenterItem(
+            contentOffsetX: scrollView.contentOffset.x,
+            itemWidth: itemSize.width,
+            spacing: minimumLineSpacing,
+            sectionInsetLeft: sectionInset.left
         )
     }
 
     // MARK: Helpers
+    static func indexOfCenterItem(
+        contentOffsetX: CGFloat,
+        itemWidth: CGFloat,
+        spacing: CGFloat,
+        sectionInsetLeft: CGFloat
+    ) -> Int {
+        let stride: CGFloat = itemWidth + spacing
+        let offset: CGFloat = contentOffsetX - sectionInsetLeft + stride / 2
+
+        return max(
+            0,
+            Int(floor(offset / stride)) // Unsafe (intentional)
+        )
+    }
+
     private func isValid(collectionView: UICollectionView) -> Bool {
         guard scrollDirection == .horizontal else {
             Logger.default.error("'scrollDirection' must be set to 'horizontal' when using 'CarouselUICollectionViewFlowLayout'")

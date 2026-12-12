@@ -38,7 +38,7 @@ nonisolated public enum PointPixelMeasurement: Equatable, Hashable, Sendable {
         roundingRule: FloatingPointRoundingRule = .up
     ) -> Int {
         switch self {
-        case .points(let value): Int((value * scale).rounded(roundingRule))
+        case .points(let value): Int((value * scale).rounded(roundingRule)) // Unsafe (intentional)
         case .pixels(let value): value
         }
     }

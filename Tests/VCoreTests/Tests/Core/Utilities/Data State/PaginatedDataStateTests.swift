@@ -9,8 +9,8 @@ import Foundation
 import Testing
 @testable import VCore
 
-struct PaginatedDataStateTests {
-    // MARK: Tests
+nonisolated struct PaginatedDataStateTests {
+    // MARK: Tests - Content Gate
     @Test
     func contentGateIsIdleBeforeAnyLoad() {
         let state: State = .init()
@@ -38,7 +38,7 @@ struct PaginatedDataStateTests {
         #expect(state.isPaginationEnabled)
         #expect(state.isNextPageSpinnerVisible)
 
-        state.nextPageState = .failure(TestError())
+        state.nextPageState = .failure(MessageError())
         #expect(state.contentGate.success == [1, 2])
         #expect(!state.isPaginationEnabled)
         #expect(!state.isNextPageSpinnerVisible)
@@ -72,11 +72,26 @@ struct PaginatedDataStateTests {
     @Test
     func contentGateIsFailureOnlyWhenEmpty() {
         var state: State = .init()
-        state.nextPageState = .failure(TestError())
+        state.nextPageState = .failure(MessageError())
 
         #expect(state.contentGate.toName() == .failure)
     }
 
+    // MARK: Tests - Footer
+    @Test(arguments: Self.nextPageStatusRows)
+    private func showsNextPageStatusWhileMoreRowsCanLoad(
+        cursorState: State.CursorState,
+        nextPageState: State.NextPageState,
+        expectedIsVisible: Bool
+    ) {
+        var state: State = .init()
+        state.cursorState = cursorState
+        state.nextPageState = nextPageState
+
+        #expect(state.isNextPageStatusVisible == expectedIsVisible)
+    }
+
+    // MARK: Tests - Reset
     @Test
     func resetClearsSelectedParts() {
         var state: State = .init()
@@ -95,12 +110,46 @@ struct PaginatedDataStateTests {
         #expect(state.total == 10)
     }
 
+    // MARK: Fixtures
+    private static let nextPageStatusRows: [
+        (
+            cursorState: State.CursorState,
+            nextPageState: State.NextPageState,
+            expectedIsVisible: Bool
+        )
+    ] = [
+        (
+            cursorState: .unknown,
+            nextPageState: .idle,
+            expectedIsVisible: false
+        ),
+        (
+            cursorState: .unknown,
+            nextPageState: .loading,
+            expectedIsVisible: true
+        ),
+        (
+            cursorState: .unknown,
+            nextPageState: .failure(MessageError()),
+            expectedIsVisible: true
+        ),
+        (
+            cursorState: .value("a"),
+            nextPageState: .idle,
+            expectedIsVisible: false
+        ),
+        (
+            cursorState: .value("a"),
+            nextPageState: .failure(MessageError()),
+            expectedIsVisible: true
+        ),
+        (
+            cursorState: .value(nil),
+            nextPageState: .loading,
+            expectedIsVisible: false
+        )
+    ]
+
     // MARK: Types
     private typealias State = PaginatedDataState<Int, any Error, Int, String>
-
-    nonisolated private struct TestError: BaseErrorProtocol {
-        static let domain: String = "com.vakhtang-kontridze.vcore.tests.test"
-        let code: Int = 1
-        var description: String { "Test error" }
-    }
 }

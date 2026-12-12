@@ -117,7 +117,7 @@ public struct AlignedGridLayout: Layout {
         let rects: [CGRect] = calculateRects(
             boundOrigin: .zero,
             boundWidth: width,
-            subviews: subviews
+            sizes: subviews.map { $0.sizeThatFits(.unspecified) }
         )
 
         let height: CGFloat = rects.last?.maxY ?? 0
@@ -137,7 +137,7 @@ public struct AlignedGridLayout: Layout {
         let rects: [CGRect] = calculateRects(
             boundOrigin: bounds.origin,
             boundWidth: bounds.size.width,
-            subviews: subviews
+            sizes: subviews.map { $0.sizeThatFits(.unspecified) }
         )
 
         for (subview, rect) in zip(subviews, rects) {
@@ -149,10 +149,10 @@ public struct AlignedGridLayout: Layout {
     }
 
     // MARK: Helpers
-    private func calculateRects(
+    func calculateRects(
         boundOrigin: CGPoint,
         boundWidth: CGFloat,
-        subviews: Subviews
+        sizes: [CGSize]
     ) -> [CGRect] {
         var rects: [[CGRect]] = [[]]
 
@@ -162,9 +162,7 @@ public struct AlignedGridLayout: Layout {
             var gridRowIndex: Int = 0
             var origin: CGPoint = boundOrigin
 
-            for subview in subviews {
-                let size: CGSize = subview.sizeThatFits(.unspecified)
-
+            for size in sizes {
                 let isOutOfBoundsHorizontally: Bool =
                     origin.x + spacingHorizontal + size.width >
                     boundOrigin.x + boundWidth

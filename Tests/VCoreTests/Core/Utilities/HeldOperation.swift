@@ -43,7 +43,9 @@ nonisolated final class HeldOperation: Sendable {
     }
 
     func waitForCall(count: Int) async throws {
-        for _ in 0..<1_000 {
+        let deadline: ContinuousClock.Instant = .now + .seconds(10)
+
+        while ContinuousClock.now < deadline {
             if callCount >= count { return }
             await Task.yield()
         }

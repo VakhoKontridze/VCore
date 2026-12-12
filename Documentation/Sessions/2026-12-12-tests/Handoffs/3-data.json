@@ -1,0 +1,115 @@
+{
+  "completed": [
+    "withTimeout: TaskGroupWithTimeoutTests (value wins, timeout, custom error, losing child cancelled, URLError.cancelled to CancellationError, operation error passthrough)",
+    "Multipart builder: offline suite with a fixed boundary replaces the network test; MultipartFormDataFile suite migrated to one table",
+    "DataState, AggregateError, QueryDataStateLoader, FetchDataState, PaginatedDataState and PaginatedDataStateLoader suites written or migrated (new cases for sync load, in-flight drop, sync retry)",
+    "CachedManagedTask and CachedKeyedManagedTask suites written; ManagedTask and KeyedManagedTask suites already conformed, untouched",
+    "DefaultImageRepository (cache branches, resized-policy table, progress dedupe, off-main fetch), memory cache, disk cache, progress memory cache, cache cost and disk identifier rules, DefaultUserDefaultsService suites",
+    "Fix 1: async QueryDataStateLoader.fetch(isRefresh:operation:) keeps the shown value when a refresh is cancelled; test asyncCancelledRefreshKeepsShownValue fails without it (verified by reverting)",
+    "Fix 2: CGSize.quantized() never rounds a positive side to zero; CGSizeQuantizedTests neverRoundsPositiveSideToZero and keepsTinySizesDistinct fail without it (verified by reverting: 6 issues); CHANGELOG lines added under 9.3.0 Core - Services and Core - Utilities",
+    "Coordinator addition, guard removal check: removed each guard once, saw the test fail, restored: (1) DefaultImageRepository disk-write guard `cacheStorage.contains(.disk)` -> skipsDiskWriteWhenStorageIsMemoryOnly failed; (2) PaginatedDataStateLoader `loadTask == nil` guard -> dropsSynchronousLoadWhileAnotherIsInFlight failed only after rewriting it, as the first version passed with the guard removed because ManagedTask dedupes the fetch; it now counts onError calls; (3) QueryDataStateLoader.reset() `supersede()` -> resetReturnsToIdleAndDropsLoadInFlight failed; (4) QueryDataStateLoader and FetchDataState `!isRefresh` cache guard -> resolvesCachedValueWithoutLoading, refreshBypassesCache..., returnsStoredSuccessWithoutFetching failed",
+    "Positive controls: skipsDiskWriteWhenStorageIsMemoryOnly queues a second, allowed disk fetch and waits for its write before checking the total; dropsSynchronousLoadWhileAnotherIsInFlight waits for the first error, settles, then checks one error",
+    "Dropped tests that restate a literal or a one-line forward: returnsGivenBoundary (builder), four user defaults delete/return tests, costsNothingForParametersWithUnknownSize",
+    "Spot-checks by reasoning (beyond mutation runs): asyncCancelledRefreshKeepsShownValue, neverRoundsPositiveSideToZero ((3,2) -> (0,0) without the fix), cancelledRefreshKeepsStoredSuccess in FetchDataStateTests",
+    "Lint: swiftlint --fix and custom-rule checks on every touched file; only remaining hits are unused_parameter on fake overrides, left as audit rules allow; no build warnings in touched files",
+    "Verifier round: sync QueryDataStateLoader.fetch now resets to idle only while token == activeToken and state is loading, and clears isRevalidating, for CancellationError and URLError.cancelled; comment and the async fetch doc updated",
+    "New tests, each failing without the fix (mutation run, 6 issues): cancelledFirstLoadReturnsToIdleWithoutReportingError and cancelledRevalidationKeepsShownValueAndStops (both with CancellationError and URLError.cancelled), supersededCancelledLoadDoesNotResetNewerLoad (fails with the token guard removed, 1 issue; its first operation records when it finished, so the check follows the loader's catch deterministically)",
+    "Task.waitUntil, HeldOperation.waitForCall, and PageFetcher.waitForCall now loop to a 10-second ContinuousClock deadline",
+    "Dropped tests of Apple code, forwards, and the accessor: returnsStoredOriginalImage, keepsOriginalAndResizedImagesApart, deletesOnlyGivenOriginalImage, costsFileSizeForLocalFile, costsNothingForMissingLocalFile, sharesOneOperationBetweenRunsOfOneKey, readsValueOnlyFromSuccess",
+    "doesNotCacheResultOfCancelledCall dropped from CachedManagedTaskTests and CachedKeyedManagedTaskTests: the guard after task.run in CachedManagedTask.run and CachedKeyedManagedTask.run is redundant, as ManagedTask.run already throws for a cancelled waiter, so no branch is left to test",
+    "retryDoesNothingWithoutFailedPage rewritten: loads page two first, then retries and expects two calls; fails with prepareRetry's failure guard removed (verified)",
+    "skipsDiskWriteWhenStorageIsMemoryOnly: the control fetches its own parameter with .all, and the test asserts the writes are exactly that parameter; fails with the disk guard removed (verified)",
+    "Progress cache runResized calls wrapped one argument per line; PaginatedDataStateLoaderTests grouped into Load, Refresh, Retry, Reset, Synchronous Load; multipart builder tests bind output and expectedOutput",
+    "CHANGELOG: fix 2 line now names a side under 4 points or one that scales to zero; a third line added for the sync QueryDataStateLoader.fetch fix",
+    "Full swift test after the round: 434 tests in 112 suites passed, 0 issues"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "Sources/VCore/Core/Extensions/CoreGraphics/CGSize/CGSize+Quantized.swift",
+    "Sources/VCore/Core/Utilities/Data State/QueryDataStateLoader.swift",
+    "Tests/VCoreTests/Core/Utilities/HeldOperation.swift",
+    "Tests/VCoreTests/Core/Utilities/ImageFixtures.swift",
+    "Tests/VCoreTests/Core/Utilities/MessageError.swift",
+    "Tests/VCoreTests/Core/Utilities/Task+SuspendUntilCancelled.swift",
+    "Tests/VCoreTests/Core/Utilities/Task+WaitUntil.swift",
+    "Tests/VCoreTests/Core/Utilities/TemporaryDirectory.swift",
+    "Tests/VCoreTests/Tests/Core/Extensions/Concurrency/Task Group/TaskGroupWithTimeoutTests.swift",
+    "Tests/VCoreTests/Tests/Core/Extensions/CoreGraphics/CGSize/CGSizeQuantizedTests.swift",
+    "Tests/VCoreTests/Tests/Core/Services/Image Disk Cache/DefaultImageDiskCacheTests.swift",
+    "Tests/VCoreTests/Tests/Core/Services/Image Memory Cache/DefaultImageMemoryCacheTests.swift",
+    "Tests/VCoreTests/Tests/Core/Services/Image Progress Memory Cache/DefaultImageProgressMemoryCacheTests.swift",
+    "Tests/VCoreTests/Tests/Core/Services/User Defaults Service/DefaultUserDefaultsServiceTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Data State/AggregateErrorTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Data State/DataStateTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Data State/FetchDataStateTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Data State/PaginatedDataStateLoaderTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Data State/PaginatedDataStateTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Data State/QueryDataStateLoaderTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Managed Tasks/CachedKeyedManagedTaskTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Managed Tasks/CachedManagedTaskTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilderTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Multipart Form Data Builder/MultipartFormDataFileTests.swift",
+    "Tests/VCoreTests/Tests/Data/Repositories/Image Repository/DefaultImageRepositoryTests.swift",
+    "Tests/VCoreTests/Tests/Data/Repositories/Image Repository/ImageRepositoryParameterTests.swift"
+  ],
+  "leftUndone": [
+    "BUG Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder+JSONBuilder.swift:43 -- an NSNumber 1 or 0 in the JSON dictionary -- `case let bool as Bool` matches it and renders 'true' or 'false' -- should render '1' or '0'. Reported, not fixed, not tested",
+    "BUG Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder+JSONBuilder.swift:85 (appendArray) -- an array of arrays such as [[1, 2]] -- the inner array falls to String(describing:) -- should render indexed keys a[0][0]. Reported, not fixed, not tested",
+    "BUG Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder+FileBuilder.swift:43 -- an AnyMultipartFormDataFile that isn't a MultipartFormDataFile -- silently dropped -- should be written or reported. Reported only",
+    "B gap dropped: ImageRepositoryCachePolicy readsFromCache and fetches tables -- they restate the code",
+    "Disk write after a fetch is detached, so a negative disk-write check is made only where no detach is spawned (memory-only storage), with a positive control behind it",
+    "Mutation check not run on every negative assertion: the fetchCount == 0 checks in DefaultImageRepositoryTests follow an awaited fetch on the same task, so the call can't be still in flight; the CachedKeyedManagedTask values.isEmpty checks read synchronous state",
+    "Verifier [weak] on the CachedManagedTask guard: the `try Task.checkCancellation()` after `task.run` in CachedManagedTask.swift:36 and CachedKeyedManagedTask.swift:36 is redundant behind ManagedTask.run, reported only"
+  ],
+  "notesForNext": [
+    "SOURCE Sources/VCore/Core/Utilities/Data State/QueryDataStateLoader.swift -- fix: the async fetch(isRefresh:operation:) cancellation branch resets to .idle only while the state is .loading, so a cancelled refresh keeps the shown .success",
+    "SOURCE Sources/VCore/Core/Extensions/CoreGraphics/CGSize/CGSize+Quantized.swift -- fix: a positive side is clamped to at least 1 point, and the CGFloat step rounding to at least one step (Swift.max, as plain max resolves to CGFloat's member)",
+    "CHANGELOG.md -- two lines added under 9.3.0(120): Core - Services (image cache resized keys) and Core - Utilities (QueryDataStateLoader)",
+    "CGSizeQuantizedTests may overlap with the value-tests worker if that worker also covers CGSize.quantized(); keep one",
+    "Shared helpers added in Tests/VCoreTests/Core/Utilities/: Task+WaitUntil.swift (bounded yields, throws on timeout), Task+SuspendUntilCancelled.swift, MessageError.swift, TemporaryDirectory.swift, ImageFixtures.swift (PNG with exact pixel size, PlatformImage fixture)",
+    "SOURCE Sources/VCore/Core/Utilities/Data State/QueryDataStateLoader.swift -- fix: sync fetch(isRefresh:isRevalidation:cached:operation:onError:) cancellation branch resets a load's own loading to idle and clears isRevalidating while token == activeToken; async fetch doc extended",
+    "SPIN CHECK (View.autoLoad over a loader): autoLoad calls perform whenever the state's name changes to idle. An operation that throws a cancellation on every attempt while its load is still the active one (URLError.cancelled from a shared request cancelled for every waiter) goes loading, idle, and loads again, one asynchronous operation per cycle, never a tight loop. Reset, supersede, and view disappearance don't trigger it: the token no longer matches, so state is untouched. PaginatedDataStateLoader behaves the same, as a cancelled first page sets nextPageState to idle, so contentGate is idle and its autoLoad loads again. I applied the ruled fix on that basis; if a persistent cancellation is a concern, a retry cap belongs to both loaders and is not done here",
+    "Counts: 434 tests in 112 suites passed"
+  ],
+  "commandsResult": [
+    {
+      "command": "swift test --filter 'QueryDataStateLoaderTests|CGSizeQuantizedTests' with both fixes reverted",
+      "exitCode": 1,
+      "summary": "20 tests, 7 issues: asyncCancelledRefreshKeepsShownValue, neverRoundsPositiveSideToZero (5 rows), keepsTinySizesDistinct fail without the fixes"
+    },
+    {
+      "command": "swift test --filter 'QueryDataStateLoaderTests|FetchDataStateTests|PaginatedDataStateLoaderTests|DefaultImageRepositoryTests' with five guards removed",
+      "exitCode": 1,
+      "summary": "66 tests, 12 issues, covering four of the five guards; the fifth (loadTask == nil) was caught after the test rewrite: 16 tests, 1 issue"
+    },
+    {
+      "command": "swiftlint --fix and custom-rule checks on 25 touched Swift files",
+      "exitCode": 0,
+      "summary": "only unused_parameter hits on fake overrides in DefaultImageRepositoryTests"
+    },
+    {
+      "command": "swift test (full, after the verifier round)",
+      "exitCode": 0,
+      "summary": "434 tests in 112 suites passed, 0 issues"
+    },
+    {
+      "command": "swift test --filter 'QueryDataStateLoaderTests|PaginatedDataStateLoaderTests|DefaultImageRepositoryTests' with sync cancellation block, prepareRetry guard, and disk guard removed",
+      "exitCode": 1,
+      "summary": "49 tests, 6 issues: both new cancellation tests (4 cases), retryDoesNothingWithoutFailedPage, skipsDiskWriteWhenStorageIsMemoryOnly failed"
+    },
+    {
+      "command": "same filter with the sync token == activeToken condition removed",
+      "exitCode": 1,
+      "summary": "49 tests, 1 issue: supersededCancelledLoadDoesNotResetNewerLoad failed"
+    }
+  ],
+  "rulings": [
+    "Task.waitUntil helper with 1000 bounded yields and a thrown timeout -- some state is written by a task the subject spawns and nothing can be awaited -- a slow machine could time out a test, fix by raising the bound",
+    "Task.suspendUntilCancelled helper over AsyncStream and a cancellation handler -- cancellation tests need an operation that ends only on cancel without sleeping -- none beyond a helper to remove",
+    "Disk-cache eviction tests use file dates Date(timeIntervalSince1970:) with a huge maxAge -- the code under test reads Date.now internally, and the packet forbids .now in tests -- a changed eviction clock source would need new fixtures",
+    "Fakes for the image repository nested in DefaultImageRepositoryTests under Types -- single-suite fakes live with their suite per the decisions -- move to own files if another suite needs them",
+    "Test seam in none of the production files -- the existing initializers took the fakes -- no cost",
+    "Sync cancellation fix applied although the autoLoad check shows a persistent per-attempt cancellation would reload each cycle -- the coordinator ruled the fix and PaginatedDataStateLoader behaves the same -- if unwanted, revert the one branch and its three tests"
+  ],
+  "skillQuestions": []
+}

@@ -20,4 +20,9 @@ nonisolated struct AbsoluteFractionMeasurementTests {
     func convertsFractionToAbsolute() {
         #expect(AbsoluteFractionMeasurement.fraction(0.5).toAbsolute(dimension: 600) == 300)
     }
+
+    @Test
+    func returnsZeroFractionForZeroDimension() {
+        #expect(AbsoluteFractionMeasurement.absolute(300).toFraction(dimension: 0) == 0)
+    }
 }

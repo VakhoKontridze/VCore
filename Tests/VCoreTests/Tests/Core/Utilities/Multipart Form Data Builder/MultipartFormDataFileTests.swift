@@ -9,48 +9,43 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct MultipartFormDataFileTests {
-    @Test
-    func testFilename() {
-        do {
-            let file: MultipartFormDataFile = .init(
-                filename: nil,
+    // MARK: Tests
+    @Test(
+        arguments: [
+            (
+                filename: nil as String?,
                 mimeType: "",
-                data: Data()
-            )
-
-            #expect(file.filename(key: "file") == "file")
-        }
-
-        do {
-            let file: MultipartFormDataFile = .init(
-                filename: nil,
+                expectedFilename: "file"
+            ),
+            (
+                filename: nil as String?,
                 mimeType: "image/jpeg",
-                data: Data()
-            )
-
-            #expect(file.filename(key: "file") == "file.jpeg")
-        }
-
-        do {
-            let file: MultipartFormDataFile = .init(
-                filename: "small-image.jpg",
+                expectedFilename: "file.jpeg"
+            ),
+            (
+                filename: "small-image.jpg" as String?,
                 mimeType: "",
-                data: Data()
-            )
-
-            #expect(file.filename(key: "file") == "small-image.jpg")
-        }
-
-        do {
-            let file: MultipartFormDataFile = .init(
-                filename: "small-image.jpg",
+                expectedFilename: "small-image.jpg"
+            ),
+            (
+                filename: "small-image.jpg" as String?,
                 mimeType: "image/jpeg",
-                data: Data()
+                expectedFilename: "small-image.jpg"
             )
+        ]
+    )
+    func derivesFilename(
+        filename: String?,
+        mimeType: String,
+        expectedFilename: String
+    ) {
+        let file: MultipartFormDataFile = .init(
+            filename: filename,
+            mimeType: mimeType,
+            data: Data()
+        )
 
-            #expect(file.filename(key: "file") == "small-image.jpg")
-        }
+        #expect(file.filename(key: "file") == expectedFilename)
     }
 }
