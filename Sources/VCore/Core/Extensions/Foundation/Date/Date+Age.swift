@@ -8,15 +8,14 @@
 public import Foundation
 
 nonisolated extension Date {
-    /// Returns age as `Int` from given date to current time.
+    /// Returns age as `Int` from given date to current time, or to `now`.
     ///
     ///     let age: Int? = birthDate.age()
     ///
     public func age(
-        inCalendar calendar: Calendar = .current
+        inCalendar calendar: Calendar = .current,
+        now: Date = .now
     ) -> Int? {
-        let now: Date = .init()
-
         guard now >= self else { return nil }
 
         return calendar.dateComponents([.year], from: self, to: now).year

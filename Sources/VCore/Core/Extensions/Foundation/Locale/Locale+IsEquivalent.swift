@@ -13,7 +13,7 @@ nonisolated extension Locale {
     ///
     /// During comparison, `region?.identifier` and `language.script?.identifier`
     /// are also considered equal, even if it's present in one `Locale` and absent in another,
-    /// as long as it's a code for `Locale.current`.
+    /// as long as it's a code for `current`, which defaults to `Locale.current`.
     ///
     /// For instance, "en" and "en-US" are equivalent, if `Locale.current.region?.identifier` equals "US".
     ///
@@ -24,28 +24,24 @@ nonisolated extension Locale {
     ///
     ///     lhs.isEquivalent(to: rhs) // true, if `Locale.current.region?.identifier` is "US"
     ///
-    public func isEquivalent(to other: Locale) -> Bool {
+    public func isEquivalent(
+        to other: Locale,
+        current: Locale = .current
+    ) -> Bool {
         if language.languageCode?.identifier != other.language.languageCode?.identifier {
             return false
         }
 
-        if
-            regionIdentifierOrCurrent != nil || other.regionIdentifierOrCurrent != nil,
-            regionIdentifierOrCurrent != other.regionIdentifierOrCurrent
-        {
+        if regionIdentifier(current: current) != other.regionIdentifier(current: current) {
             return false
         }
 
-        if
-            languageScriptIdentifierOrCurrent != nil || other.languageScriptIdentifierOrCurrent != nil,
-            languageScriptIdentifierOrCurrent != other.languageScriptIdentifierOrCurrent
-        {
+        if languageScriptIdentifier(current: current) != other.languageScriptIdentifier(current: current) {
             return false
         }
 
 //        if
-//            (variantIdentifierOrCurrent != nil || other.variantIdentifierOrCurrent != nil) &&
-//            variantIdentifierOrCurrent != other.variantIdentifierOrCurrent
+//            variantIdentifier(current: current) != other.variantIdentifier(current: current)
 //        {
 //            return false
 //        }
@@ -54,13 +50,13 @@ nonisolated extension Locale {
     }
 
     // MARK: Helpers
-    private var regionIdentifierOrCurrent: String? {
+    private func regionIdentifier(current: Locale) -> String? {
         region?.identifier ??
-        Locale.current.region?.identifier
+        current.region?.identifier
     }
 
-    private var languageScriptIdentifierOrCurrent: String? {
+    private func languageScriptIdentifier(current: Locale) -> String? {
         language.script?.identifier ??
-        Locale.current.language.script?.identifier
+        current.language.script?.identifier
     }
 }

@@ -22,6 +22,8 @@ API
 Core - Extensions
 
 - `Publisher.bufferedValues` property is added, that delivers elements as an `AsyncSequence` without dropping the ones sent while the loop is busy, unlike `values`
+- `now` parameter is added to `Date.age(inCalendar:now:)`, defaulting to the current date, so that age can be read at another date
+- `current` parameter is added to `Locale.isEquivalent(to:current:)`, defaulting to `Locale.current`, so that missing identifiers can fall back to another locale
 - `ProcessInfo.isTestsRun` property is added, that indicates if process is running for tests, when `XCTestConfigurationFilePath` is set
 - `withTimeout(of:isolation:timeout:timeoutError:operation:)` now reports a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
 - `View` extension methods are now main-actor isolated, inheriting isolation from `View`, instead of being marked `nonisolated`

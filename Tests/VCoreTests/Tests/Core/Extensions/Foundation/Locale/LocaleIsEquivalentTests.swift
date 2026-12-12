@@ -9,59 +9,58 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct LocaleIsEquivalentTests {
-    // MARK: Properties
-    private let regionIdentifier: String? = Locale.current.region?.identifier
-    private var otherRegionIdentifier: String { regionIdentifier == "GB" ? "CA" : "GB" }
-
-    private let languageScriptIdentifier: String? = Locale.current.language.script?.identifier
-    private var otherLanguageScriptIdentifier: String { languageScriptIdentifier == "JP" ? "CN" : "JP" }
-
-    // MARK: Tests
+    // MARK: Tests - Language Code
     @Test
-    func testIsSameLocaleLanguageCode() {
+    func isNotEquivalentWhenLanguageCodesDiffer() {
         let lhs: Locale = .init(identifier: "en")
         let rhs: Locale = .init(identifier: "es")
 
         #expect(!lhs.isEquivalent(to: rhs))
     }
 
+    // MARK: Tests - Region
     @Test
-    func testIsSameLocaleRegionIdentifier() {
-        do {
-            let lhs: Locale = .init(identifier: "en")
-            let rhs: Locale = .init(identifier: "en_\(otherRegionIdentifier)")
+    func isNotEquivalentWhenRegionsDiffer() {
+        let lhs: Locale = .init(identifier: "en_GB")
+        let rhs: Locale = .init(identifier: "en_CA")
 
-            #expect(!lhs.isEquivalent(to: rhs))
-        }
-
-        do {
-            if let regionIdentifier {
-                let lhs: Locale = .init(identifier: "en")
-                let rhs: Locale = .init(identifier: "en_\(regionIdentifier)")
-
-                #expect(lhs.isEquivalent(to: rhs))
-            }
-        }
+        #expect(!lhs.isEquivalent(to: rhs))
     }
 
     @Test
-    func testIsSameLocaleLanguageScriptIdentifier() {
-        do {
-            let lhs: Locale = .init(identifier: "zh_Hans")
-            let rhs: Locale = .init(identifier: "zh_Hans-\(otherLanguageScriptIdentifier)")
+    func missingRegionFallsBackToCurrentRegion() {
+        let current: Locale = .init(identifier: "en_US")
+        let lhs: Locale = .init(identifier: "en")
 
-            #expect(!lhs.isEquivalent(to: rhs))
-        }
+        #expect(lhs.isEquivalent(to: Locale(identifier: "en_US"), current: current))
+        #expect(!lhs.isEquivalent(to: Locale(identifier: "en_GB"), current: current))
+    }
 
-        do {
-            if let languageScriptIdentifier {
-                let lhs: Locale = .init(identifier: "zh_Hans")
-                let rhs: Locale = .init(identifier: "zh_Hans-\(languageScriptIdentifier)")
+    // MARK: Tests - Language Script
+    @Test
+    func isNotEquivalentWhenLanguageScriptsDiffer() {
+        let lhs: Locale = .init(identifier: "zh_Hans")
+        let rhs: Locale = .init(identifier: "zh_Hant")
 
-                #expect(lhs.isEquivalent(to: rhs))
-            }
-        }
+        #expect(!lhs.isEquivalent(to: rhs))
+    }
+
+    @Test
+    func missingLanguageScriptFallsBackToCurrentLanguageScript() {
+        let current: Locale = .init(identifier: "en_US")
+        let lhs: Locale = .init(identifier: "tlh") // Klingon has no usual script for `Locale` to fill in
+
+        #expect(lhs.isEquivalent(to: Locale(identifier: "tlh_Latn"), current: current))
+        #expect(!lhs.isEquivalent(to: Locale(identifier: "tlh_Cyrl"), current: current))
+    }
+
+    // MARK: Tests - All Parts
+    @Test
+    func isEquivalentWhenLanguageRegionAndScriptMatch() {
+        let lhs: Locale = .init(identifier: "zh_Hans_CN")
+        let rhs: Locale = .init(identifier: "zh-Hans-CN")
+
+        #expect(lhs.isEquivalent(to: rhs))
     }
 }
