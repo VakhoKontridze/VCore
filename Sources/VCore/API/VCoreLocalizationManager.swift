@@ -42,8 +42,7 @@ nonisolated public final class VCoreLocalizationManager: @unchecked Sendable {
 
 /// Localization provider in package.
 ///
-/// Alternately, consider using `VCoreHumanReadableLocalizationProvider`
-/// that automatically localized errors from `DefaultLocalizationProvider`, and only exposes human-readable `String`s.
+/// No property has a default implementation, so that a conforming type doesn't compile until it localizes every value.
 nonisolated public protocol VCoreLocalizationProvider {
     /// Localized value for error title in alerts.
     var alertErrorTitle: String { get }
@@ -55,97 +54,43 @@ nonisolated public protocol VCoreLocalizationProvider {
     var responderChainToolbarDoneButtonTitle: String { get }
 
     /// Localized value for description of `CastingError`.
-    ///
-    /// Default implementation returns an English value.
     var castingErrorDescription: String { get }
 
     /// Localized value for description of `ImageRepositoryError.imageNotInCache`.
-    ///
-    /// Default implementation returns an English value.
     var imageRepositoryErrorImageNotInCacheDescription: String { get }
 
     /// Localized value for description of `ImageRepositoryError.failedToCreateImage`.
-    ///
-    /// Default implementation returns an English value.
     var imageRepositoryErrorFailedToCreateImageDescription: String { get }
 
     /// Localized value for description of `ImageRepositoryError.failedToResizeImage`.
-    ///
-    /// Default implementation returns an English value.
     var imageRepositoryErrorFailedToResizeImageDescription: String { get }
 
     /// Localized value for description of `KeychainServiceError.failedToGet`.
-    ///
-    /// Default implementation returns an English value.
     var keychainServiceErrorFailedToGetDescription: String { get }
 
     /// Localized value for description of `KeychainServiceError.failedToSet`.
-    ///
-    /// Default implementation returns an English value.
     var keychainServiceErrorFailedToSetDescription: String { get }
 
     /// Localized value for description of `KeychainServiceError.failedToDelete`.
-    ///
-    /// Default implementation returns an English value.
     var keychainServiceErrorFailedToDeleteDescription: String { get }
 
     /// Localized value for description of `UnknownCaseEncodingError.unknownCase`.
-    ///
-    /// Default implementation returns an English value.
     var unknownCaseEncodingErrorDescription: String { get }
 
     /// Localized value for description of `UserDefaultsServiceError.failedToGet`.
-    ///
-    /// Default implementation returns an English value.
     var userDefaultsServiceErrorFailedToGetDescription: String { get }
 
     /// Localized value for description of `UserDefaultsServiceError.failedToSet`.
-    ///
-    /// Default implementation returns an English value.
     var userDefaultsServiceErrorFailedToSetDescription: String { get }
 
     /// Localized value for description of `UserDefaultsServiceError.failedToDelete`.
-    ///
-    /// Default implementation returns an English value.
     var userDefaultsServiceErrorFailedToDeleteDescription: String { get }
 
     /// Localized value for description of `WithTimeoutError.timeout`.
-    ///
-    /// Default implementation returns an English value.
     var withTimeoutErrorTimeoutDescription: String { get }
 
     /// Localized value for description of `WithTimeoutError.failedToGetResult`.
-    ///
-    /// Default implementation returns an English value.
     var withTimeoutErrorFailedToGetResultDescription: String { get }
-}
-
-nonisolated extension VCoreLocalizationProvider {
-    public var castingErrorDescription: String { "Couldn't read the data" }
-
-    public var imageRepositoryErrorImageNotInCacheDescription: String { "Couldn't find the image" }
-
-    public var imageRepositoryErrorFailedToCreateImageDescription: String { "Couldn't load the image" }
-
-    public var imageRepositoryErrorFailedToResizeImageDescription: String { "Couldn't resize the image" }
-
-    public var keychainServiceErrorFailedToGetDescription: String { "Couldn't read the securely saved data" }
-
-    public var keychainServiceErrorFailedToSetDescription: String { "Couldn't securely save the data" }
-
-    public var keychainServiceErrorFailedToDeleteDescription: String { "Couldn't delete the securely saved data" }
-
-    public var unknownCaseEncodingErrorDescription: String { "This holds a value this version of the app doesn't support. Update the app to save it." }
-
-    public var userDefaultsServiceErrorFailedToGetDescription: String { "Couldn't read the saved data" }
-
-    public var userDefaultsServiceErrorFailedToSetDescription: String { "Couldn't save the data" }
-
-    public var userDefaultsServiceErrorFailedToDeleteDescription: String { "Couldn't delete the saved data" }
-
-    public var withTimeoutErrorTimeoutDescription: String { "This took too long" }
-
-    public var withTimeoutErrorFailedToGetResultDescription: String { "Couldn't get a result" }
 }
 
 /// Defaults VCore localization provider.

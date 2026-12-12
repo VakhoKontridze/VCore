@@ -4,19 +4,19 @@
 
 API
 
-- `VCoreLocalizationProvider.castingErrorDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.imageRepositoryErrorImageNotInCacheDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.imageRepositoryErrorFailedToCreateImageDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.imageRepositoryErrorFailedToResizeImageDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.keychainServiceErrorFailedToGetDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.keychainServiceErrorFailedToSetDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.keychainServiceErrorFailedToDeleteDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.unknownCaseEncodingErrorDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.userDefaultsServiceErrorFailedToGetDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.userDefaultsServiceErrorFailedToSetDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.userDefaultsServiceErrorFailedToDeleteDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.withTimeoutErrorTimeoutDescription` property is added, with a default English value
-- `VCoreLocalizationProvider.withTimeoutErrorFailedToGetResultDescription` property is added, with a default English value
+- `VCoreLocalizationProvider.castingErrorDescription` property requirement is added
+- `VCoreLocalizationProvider.imageRepositoryErrorImageNotInCacheDescription` property requirement is added
+- `VCoreLocalizationProvider.imageRepositoryErrorFailedToCreateImageDescription` property requirement is added
+- `VCoreLocalizationProvider.imageRepositoryErrorFailedToResizeImageDescription` property requirement is added
+- `VCoreLocalizationProvider.keychainServiceErrorFailedToGetDescription` property requirement is added
+- `VCoreLocalizationProvider.keychainServiceErrorFailedToSetDescription` property requirement is added
+- `VCoreLocalizationProvider.keychainServiceErrorFailedToDeleteDescription` property requirement is added
+- `VCoreLocalizationProvider.unknownCaseEncodingErrorDescription` property requirement is added
+- `VCoreLocalizationProvider.userDefaultsServiceErrorFailedToGetDescription` property requirement is added
+- `VCoreLocalizationProvider.userDefaultsServiceErrorFailedToSetDescription` property requirement is added
+- `VCoreLocalizationProvider.userDefaultsServiceErrorFailedToDeleteDescription` property requirement is added
+- `VCoreLocalizationProvider.withTimeoutErrorTimeoutDescription` property requirement is added
+- `VCoreLocalizationProvider.withTimeoutErrorFailedToGetResultDescription` property requirement is added
 - `CastingError`, `ImageRepositoryError`, `KeychainServiceError`, `UserDefaultsServiceError`, and `WithTimeoutError` now read their descriptions from `VCoreLocalizationProvider`, so that an app can localize them
 
 Core - Extensions
