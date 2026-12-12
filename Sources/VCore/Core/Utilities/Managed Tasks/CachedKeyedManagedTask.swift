@@ -33,7 +33,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
     }
 
     /// Reads from cache, runs the operation for the given key, or joins an existing in-flight operation for that key if one exists.
-    /// If the caller is cancelled, it detaches without affecting other waiters.
+    /// If the caller is cancelled, it detaches without affecting other waiters, and throws `CancellationError`, even if the operation fails.
     public func run(
         key: Key,
         @_implicitSelfCapture operation: @Sendable @escaping () async throws -> Success

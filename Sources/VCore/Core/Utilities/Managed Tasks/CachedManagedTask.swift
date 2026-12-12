@@ -24,7 +24,7 @@ nonisolated public final class CachedManagedTask<Success>: Sendable where Succes
     public var value: Success? { lock.withLock { $0 } }
 
     /// Reads from cache, runs the operation, or joins an existing in-flight operation if one exists.
-    /// If the caller is cancelled, it detaches without affecting other waiters.
+    /// If the caller is cancelled, it detaches without affecting other waiters, and throws `CancellationError`, even if the operation fails.
     public func run(
         @_implicitSelfCapture operation: @Sendable @escaping () async throws -> Success
     ) async throws -> Success {

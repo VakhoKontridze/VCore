@@ -19,7 +19,7 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
 
     // MARK: Operations
     /// Runs the operation, or joins an existing in-flight operation if one exists.
-    /// If the caller is cancelled, it detaches without affecting other waiters.
+    /// If the caller is cancelled, it detaches without affecting other waiters, and throws `CancellationError`, even if the operation fails.
     public func run(
         @_implicitSelfCapture operation: @Sendable @escaping () async throws -> Success
     ) async throws -> Success {
@@ -51,6 +51,11 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
 
                     } catch let error as URLError where error.code == .cancelled {
                         throw CancellationError() // URLSession's cancellation, from an `operation` that bypasses the network layer
+
+                    } catch {
+                        try Task.checkCancellation() // A reset cancels `operation`, which may still fail with an error of its own
+
+                        throw error
                     }
 
                     return success
@@ -73,7 +78,16 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
                     }
                 }
 
-                let success: Success = try await task.value
+                let success: Success
+                do {
+                    success = try await task.value
+
+                } catch {
+                    try Task.checkCancellation() // A cancelled waiter detaches, while the shared `operation` may fail with an error of its own
+
+                    throw error
+                }
+
                 try Task.checkCancellation()
 
                 return success

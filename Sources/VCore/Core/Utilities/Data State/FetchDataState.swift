@@ -50,7 +50,15 @@ public func fetchDataState<Object, Success>(
 
         let success: Success
         do {
-            success = try await fetch()
+            do {
+                success = try await fetch()
+
+            } catch {
+                try Task.checkCancellation() // A reset cancels this run, whose `fetch` may still fail with an error of its own
+
+                throw error
+            }
+
             try Task.checkCancellation()
 
         } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
@@ -120,7 +128,15 @@ public func fetchDataState<Object, Key, Success>(
 
         let success: Success
         do {
-            success = try await fetch()
+            do {
+                success = try await fetch()
+
+            } catch {
+                try Task.checkCancellation() // A reset cancels this run, whose `fetch` may still fail with an error of its own
+
+                throw error
+            }
+
             try Task.checkCancellation()
 
         } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {

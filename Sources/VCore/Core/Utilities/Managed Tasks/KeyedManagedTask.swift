@@ -26,7 +26,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
     public var keys: [Key] { lock.withLock { Array($0.entries.keys) } }
 
     /// Runs the operation for the given key, or joins an existing in-flight operation for that key if one exists.
-    /// If the caller is cancelled, it detaches without affecting other waiters.
+    /// If the caller is cancelled, it detaches without affecting other waiters, and throws `CancellationError`, even if the operation fails.
     public func run(
         key: Key,
         @_implicitSelfCapture operation: @Sendable @escaping () async throws -> Success
@@ -64,6 +64,11 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 
                     } catch let error as URLError where error.code == .cancelled {
                         throw CancellationError() // URLSession's cancellation, from an `operation` that bypasses the network layer
+
+                    } catch {
+                        try Task.checkCancellation() // A reset cancels `operation`, which may still fail with an error of its own
+
+                        throw error
                     }
 
                     return success
@@ -88,7 +93,16 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
                     }
                 }
 
-                let success: Success = try await task.value
+                let success: Success
+                do {
+                    success = try await task.value
+
+                } catch {
+                    try Task.checkCancellation() // A cancelled waiter detaches, while the shared `operation` may fail with an error of its own
+
+                    throw error
+                }
+
                 try Task.checkCancellation()
 
                 return success

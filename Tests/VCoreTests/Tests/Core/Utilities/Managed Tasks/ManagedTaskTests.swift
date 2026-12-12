@@ -5,269 +5,214 @@
 //  Created by Vakhtang Kontridze on 16/3/26.
 //
 
-// Needs to run on `MainActor` to simulate real-life scenario.
-// `Task`s have `try?` to avoid `CancellationError` for testing purposes.
-
 import Foundation
 import Testing
 @testable import VCore
 
-@Suite(.serialized)
 struct ManagedTaskTests {
-    // MARK: Tests
+    // MARK: Tests - Deduplication
     @Test
-    func testSimpleCall() async {
-        let store: TestStore = .init()
+    func runsSequentialCallsIndependently() async throws {
+        let managedTask: ManagedTask<Int> = .init()
 
-        let task: Task<Void, any Error> = .init { try await store.fetch(tag: 1) }
-
-        try? await task.value
-
-        #expect(store.number == 1)
-        #expect(store.error == nil)
+        #expect(try await managedTask.run { 1 } == 1)
+        #expect(try await managedTask.run { 2 } == 2)
     }
 
     @Test
-    func testSequentialCallsRunningIndependently() async {
-        let store: TestStore = .init()
+    func sharesOneOperationBetweenConcurrentCalls() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
 
-        let task1: Task<Void, any Error> = .init { try await store.fetch(tag: 1) }
+        let (firstWaiter, secondWaiter): (WaiterTask, WaiterTask) = try await Self.startWaiters(
+            managedTask: managedTask,
+            operation: operation
+        )
 
-        try? await task1.value
+        operation.succeed()
 
-        #expect(store.number == 1)
-        #expect(store.error == nil)
-
-        let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2) }
-
-        try? await task2.value
-
-        #expect(store.number == 2)
-        #expect(store.error == nil)
+        #expect(try await firstWaiter.value == 1)
+        #expect(try await secondWaiter.value == 1)
+        #expect(operation.callCount == 1)
     }
 
     @Test
-    func testConcurrentCallsDeduplicating() async throws {
-        let store: TestStore = .init()
+    func passesOperationErrorToEveryWaiter() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
 
-        let task1: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 1,
-                delay: .milliseconds(200)
-            )
-        }
+        let (firstWaiter, secondWaiter): (WaiterTask, WaiterTask) = try await Self.startWaiters(
+            managedTask: managedTask,
+            operation: operation
+        )
 
-        let task2: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 2,
-                delay: .milliseconds(200)
-            )
-        }
+        operation.fail()
 
-        _ = try await (task1.value, task2.value)
+        await #expect(throws: HeldOperation.OperationError.self) { try await firstWaiter.value }
+        await #expect(throws: HeldOperation.OperationError.self) { try await secondWaiter.value }
+    }
 
-        #expect(store.number == 1)
-        #expect(store.error == nil)
+    // MARK: Tests - Cancelled Waiter
+    @Test
+    func keepsOperationWhenFirstWaiterIsCancelled() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let (firstWaiter, secondWaiter): (WaiterTask, WaiterTask) = try await Self.startWaiters(
+            managedTask: managedTask,
+            operation: operation
+        )
+
+        firstWaiter.cancel()
+        operation.succeed()
+
+        await #expect(throws: CancellationError.self) { try await firstWaiter.value }
+        #expect(try await secondWaiter.value == 1)
     }
 
     @Test
-    func testCancel_PrimaryCancels_SecondaryReceivesResult() async {
-        let store: TestStore = .init()
+    func keepsOperationWhenSecondWaiterIsCancelled() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
 
-        let task1: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 1,
-                delay: .milliseconds(200)
-            )
-        }
+        let (firstWaiter, secondWaiter): (WaiterTask, WaiterTask) = try await Self.startWaiters(
+            managedTask: managedTask,
+            operation: operation
+        )
 
-        let task2: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 2,
-                delay: .milliseconds(200)
-            )
-        }
+        secondWaiter.cancel()
+        operation.succeed()
 
-        try? await Task.sleep(for: .milliseconds(50))
-        task1.cancel()
-        _ = try? await (task1.value, task2.value)
-
-        #expect(store.number == 1)
-        #expect(store.error == nil)
+        #expect(try await firstWaiter.value == 1)
+        await #expect(throws: CancellationError.self) { try await secondWaiter.value }
     }
 
     @Test
-    func testCancel_SecondaryCancels_PrimaryReceivesResult() async {
-        let store: TestStore = .init()
+    func cancelledWaiterThrowsCancellationErrorWhenOperationFails() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
 
-        let task1: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 1,
-                delay: .milliseconds(200)
-            )
+        let (firstWaiter, secondWaiter): (WaiterTask, WaiterTask) = try await Self.startWaiters(
+            managedTask: managedTask,
+            operation: operation
+        )
+
+        firstWaiter.cancel()
+        operation.fail()
+
+        await #expect(throws: CancellationError.self) { try await firstWaiter.value }
+        await #expect(throws: HeldOperation.OperationError.self) { try await secondWaiter.value }
+    }
+
+    // MARK: Tests - Reset
+    @Test
+    func resetCancelsOperationWithOneWaiter() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run { try await operation.run(1) }
         }
 
-        let task2: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 2,
-                delay: .milliseconds(200)
-            )
-        }
+        try await operation.waitForCall(count: 1)
 
-        try? await Task.sleep(for: .milliseconds(50))
-        task2.cancel()
-        _ = try? await (task1.value, task2.value)
+        managedTask.reset(cancelForAllWaiters: false)
+        operation.succeed()
 
-        #expect(store.number == 1)
-        #expect(store.error == nil)
+        await #expect(throws: CancellationError.self) { try await waiter.value }
     }
 
     @Test
-    func testStoreCancel_OneWaiter() async {
-        let store: TestStore = .init()
+    func resetKeepsOperationWithSeveralWaiters() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
 
-        let task: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 1,
-                delay: .milliseconds(200)
-            )
-        }
+        let (firstWaiter, secondWaiter): (WaiterTask, WaiterTask) = try await Self.startWaiters(
+            managedTask: managedTask,
+            operation: operation
+        )
 
-        try? await Task.sleep(for: .milliseconds(50))
-        store.reset()
-        try? await task.value
+        managedTask.reset(cancelForAllWaiters: false)
+        operation.succeed()
 
-        #expect(store.number == nil)
-        #expect(store.error == nil)
+        #expect(try await firstWaiter.value == 1)
+        #expect(try await secondWaiter.value == 1)
     }
 
     @Test
-    func testStoreCancel_MultipleWaiters_OnlyOne() async {
-        let store: TestStore = .init()
+    func resetForAllWaitersCancelsOperation() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
 
-        let task1: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 1,
-                delay: .milliseconds(200)
-            )
-        }
+        let (firstWaiter, secondWaiter): (WaiterTask, WaiterTask) = try await Self.startWaiters(
+            managedTask: managedTask,
+            operation: operation
+        )
 
-        let task2: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 2,
-                delay: .milliseconds(200)
-            )
-        }
+        managedTask.reset(cancelForAllWaiters: true)
+        operation.succeed()
 
-        try? await Task.sleep(for: .milliseconds(50))
-        store.reset(forAllWaiters: false, resetState: false)
-        _ = try? await (task1.value, task2.value)
-
-        #expect(store.number == 1)
-        #expect(store.error == nil)
+        await #expect(throws: CancellationError.self) { try await firstWaiter.value }
+        await #expect(throws: CancellationError.self) { try await secondWaiter.value }
     }
 
     @Test
-    func testStoreCancel_MultipleWaiters_Multiple() async {
-        let store: TestStore = .init()
+    func resetOperationThrowsCancellationErrorWhenItFails() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
 
-        let task1: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 1,
-                delay: .milliseconds(200)
-            )
+        let waiter: WaiterTask = .init {
+            try await managedTask.run { try await operation.run(1) }
         }
 
-        let task2: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 2,
-                delay: .milliseconds(200)
-            )
-        }
+        try await operation.waitForCall(count: 1)
 
-        try? await Task.sleep(for: .milliseconds(50))
-        store.reset()
-        _ = try? await (task1.value, task2.value)
+        managedTask.reset(cancelForAllWaiters: true)
+        operation.fail()
 
-        #expect(store.number == nil)
-        #expect(store.error == nil)
+        await #expect(throws: CancellationError.self) { try await waiter.value }
     }
 
     @Test
-    func testFetchAfterForceCancel() async {
-        let store: TestStore = .init()
+    func runsNewOperationAfterReset() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
 
-        let task1: Task<Void, any Error> = .init {
-            try await store.fetch(
-                tag: 1,
-                delay: .milliseconds(200)
-            )
+        let waiter: WaiterTask = .init {
+            try await managedTask.run { try await operation.run(1) }
         }
 
-        try? await Task.sleep(for: .milliseconds(50))
-        store.reset()
-        try? await task1.value
+        try await operation.waitForCall(count: 1)
 
-        #expect(store.number == nil)
-        #expect(store.error == nil)
+        managedTask.reset(cancelForAllWaiters: true)
+        #expect(try await managedTask.run { 2 } == 2)
 
-        let task2: Task<Void, any Error> = .init { try await store.fetch(tag: 2) }
+        operation.succeed()
 
-        try? await task2.value
+        await #expect(throws: CancellationError.self) { try await waiter.value }
+    }
 
-        #expect(store.number == 2)
-        #expect(store.error == nil)
+    // MARK: Helpers
+    // Starts two waiters that share the operation, which returns `1`
+    private static func startWaiters(
+        managedTask: ManagedTask<Int>,
+        operation: HeldOperation
+    ) async throws -> (WaiterTask, WaiterTask) {
+        let firstWaiter: WaiterTask = .init {
+            try await managedTask.run { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        let secondWaiter: WaiterTask = .init {
+            try await managedTask.run { try await operation.run(2) }
+        }
+
+        await Task.settle()
+
+        return (firstWaiter, secondWaiter)
     }
 
     // MARK: Types
-    @Observable
-    private final class TestStore: Observable, Sendable { // `Observable` needs to be declared because of nesting issues
-        // MARK: Properties
-        @ObservationIgnored private let repository: TestRepository = .init()
-
-        private(set) var number: Int?
-        private(set) var error: (any Error)?
-
-        // MARK: Operations
-        func fetch(
-            tag: Int,
-            delay: Duration? = nil
-        ) async throws {
-            let number: Int = try await repository.fetch(tag: tag, delay: delay)
-            try Task.checkCancellation()
-
-            self.number = number
-        }
-
-        func reset(
-            forAllWaiters: Bool = true,
-            resetState: Bool = true
-        ) {
-            repository.reset(forAllWaiters: forAllWaiters)
-
-            if resetState {
-                number = nil
-            }
-        }
-    }
-
-    nonisolated final class TestRepository: Sendable {
-        // MARK: Properties
-        private let task: ManagedTask<Int> = .init()
-
-        // MARK: Operations
-        func fetch(tag: Int, delay: Duration?) async throws -> Int {
-            try await task.run {
-                if let delay {
-                    try await Task.sleep(for: delay)
-                }
-
-                return tag
-            }
-        }
-
-        func reset(forAllWaiters: Bool) {
-            task.reset(cancelForAllWaiters: forAllWaiters)
-        }
-    }
+    private typealias WaiterTask = Task<Int, any Error>
 }
