@@ -24,15 +24,8 @@ nonisolated extension MultipartFormDataBuilder {
             var data: Data = .init()
 
             for (key, value) in files {
-                switch value {
-                case let array as [(any AnyMultipartFormDataFile)?]:
-                    try appendArray(key: key, array: array, to: &data)
-
-                case let json as [String: (any AnyMultipartFormDataFile)?]:
-                    try appendJSON(key: key, json: json, to: &data)
-
-                default:
-                    try appendElement(key: key, element: value, to: &data)
+                for (fileKey, file) in value.files(key: key) {
+                    try appendFile(key: fileKey, file: file, to: &data)
                 }
             }
 
@@ -40,18 +33,12 @@ nonisolated extension MultipartFormDataBuilder {
         }
 
         // MARK: Helpers
-        private func appendElement(
+        private func appendFile(
             key: String,
-            element: (any AnyMultipartFormDataFile)?,
+            file: MultipartFormDataFile,
             to data: inout Data
         ) throws {
-            guard
-                let element,
-                let file: MultipartFormDataFile = element as? MultipartFormDataFile,
-                let fileData: Data = file.data
-            else {
-                return
-            }
+            guard let fileData: Data = file.data else { return }
 
             let filename: String = file.filename(key: key)
 
@@ -62,48 +49,6 @@ nonisolated extension MultipartFormDataBuilder {
             data.append(fileData)
 
             try data.appendString(lineBreak)
-        }
-
-        private func appendJSON(
-            key: String,
-            json: [String: (any AnyMultipartFormDataFile)?],
-            to data: inout Data
-        ) throws {
-            for element in json {
-                let elementKey: String = "\(key)[\(element.key)]"
-
-                switch element.value {
-                case let array as [(any AnyMultipartFormDataFile)?]:
-                    try appendArray(key: elementKey, array: array, to: &data)
-
-                case let json as [String: (any AnyMultipartFormDataFile)?]:
-                    try appendJSON(key: elementKey, json: json, to: &data)
-
-                default:
-                    try appendElement(key: elementKey, element: element.value, to: &data)
-                }
-            }
-        }
-
-        private func appendArray(
-            key: String,
-            array: [(any AnyMultipartFormDataFile)?],
-            to data: inout Data
-        ) throws {
-            for (i, element) in array.enumerated() {
-                let elementKey: String = "\(key)[\(i)]"
-
-                switch element {
-                case let array as [(any AnyMultipartFormDataFile)?]:
-                    try appendArray(key: elementKey, array: array, to: &data)
-
-                case let json as [String: (any AnyMultipartFormDataFile)?]:
-                    try appendJSON(key: elementKey, json: json, to: &data)
-
-                default:
-                    try appendElement(key: elementKey, element: element, to: &data)
-                }
-            }
         }
     }
 }

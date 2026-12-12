@@ -76,6 +76,26 @@ nonisolated struct MultipartFormDataBuilderTests {
                 expectedText: "7"
             ),
             (
+                value: 1 as any Sendable,
+                expectedText: "1"
+            ),
+            (
+                value: 0 as any Sendable,
+                expectedText: "0"
+            ),
+            (
+                value: NSNumber(value: 1) as any Sendable,
+                expectedText: "1"
+            ),
+            (
+                value: NSNumber(value: 0) as any Sendable,
+                expectedText: "0"
+            ),
+            (
+                value: NSNumber(value: true) as any Sendable,
+                expectedText: "true"
+            ),
+            (
                 value: 1.5 as any Sendable,
                 expectedText: "1.5"
             ),
@@ -92,6 +112,30 @@ nonisolated struct MultipartFormDataBuilderTests {
         let output: String = try Self.output(json: ["key": value])
 
         #expect(output == Self.jsonPart(name: "key", value: expectedText) + Self.closingBoundary)
+    }
+
+    @Test(
+        arguments: [
+            (valueJSON: "1", expectedText: "1"),
+            (valueJSON: "0", expectedText: "0"),
+            (valueJSON: "true", expectedText: "true"),
+            (valueJSON: "false", expectedText: "false")
+        ]
+    )
+    func rendersNumbersAndBooleansOfJSONDataApart(
+        valueJSON: String,
+        expectedText: String
+    ) throws {
+        let builder: MultipartFormDataBuilder = .init(boundary: Self.boundary)
+
+        let (_, data): (String, Data) = try builder.build(
+            data: Data("{\"key\": \(valueJSON)}".utf8),
+            files: [:]
+        )
+
+        let expectedOutput: String = Self.jsonPart(name: "key", value: expectedText) + Self.closingBoundary
+
+        #expect(String(decoding: data, as: UTF8.self) == expectedOutput)
     }
 
     @Test
@@ -121,6 +165,19 @@ nonisolated struct MultipartFormDataBuilderTests {
         let output: String = try Self.output(json: ["a": [["b": "value"]]])
 
         #expect(output == Self.jsonPart(name: "a[0][b]", value: "value") + Self.closingBoundary)
+    }
+
+    @Test
+    func rendersIndexPerLevelOfNestedArrays() throws {
+        let output: String = try Self.output(json: ["a": [[1, 2], [3]]])
+
+        let expectedOutput: String =
+            Self.jsonPart(name: "a[0][0]", value: "1") +
+            Self.jsonPart(name: "a[0][1]", value: "2") +
+            Self.jsonPart(name: "a[1][0]", value: "3") +
+            Self.closingBoundary
+
+        #expect(output == expectedOutput)
     }
 
     // MARK: Tests - Files
@@ -188,6 +245,43 @@ nonisolated struct MultipartFormDataBuilderTests {
         #expect(output == expectedOutput)
     }
 
+    @Test
+    func rendersFilesOfArrayInsideNestedDictionary() throws {
+        let output: String = try Self.output(
+            files: [
+                "gallery": [
+                    "images": [
+                        nil,
+                        Self.file(filename: "IMG_1.jpg")
+                    ]
+                ]
+            ]
+        )
+
+        let expectedOutput: String =
+            Self.filePart(name: "gallery[images][1]", filename: "IMG_1.jpg") +
+            Self.closingBoundary
+
+        #expect(output == expectedOutput)
+    }
+
+    @Test
+    func rendersFilesOfCustomType() throws {
+        let output: String = try Self.output(
+            files: [
+                "avatar": Avatar(),
+                "gallery": nil
+            ]
+        )
+
+        let expectedOutput: String =
+            Self.filePart(name: "avatar[large]", filename: "avatar[large].jpeg", content: "LARGE") +
+            Self.filePart(name: "avatar[small]", filename: "avatar[small].jpeg", content: "SMALL") +
+            Self.closingBoundary
+
+        #expect(output == expectedOutput)
+    }
+
     // MARK: Helpers
     private static func output(
         json: [String: Any] = [:],
@@ -236,5 +330,14 @@ nonisolated struct MultipartFormDataBuilderTests {
     @CodingKeysGeneration
     nonisolated private struct Object: Encodable {
         @CKGProperty let key: String
+    }
+
+    nonisolated private struct Avatar: AnyMultipartFormDataFile {
+        func files(key: String) -> [(key: String, file: MultipartFormDataFile)] {
+            [
+                ("\(key)[large]", MultipartFormDataBuilderTests.file(content: "LARGE")),
+                ("\(key)[small]", MultipartFormDataBuilderTests.file(content: "SMALL"))
+            ]
+        }
     }
 }

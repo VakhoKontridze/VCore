@@ -24,83 +24,52 @@ nonisolated extension MultipartFormDataBuilder {
             var data: Data = .init()
 
             for (key, value) in json {
-                switch value {
-                case let array as [Any]:
-                    try appendArray(key: key, array: array, to: &data)
-
-                case let json as [String: Any]:
-                    try appendJSON(key: key, json: json, to: &data)
-
-                default:
-                    try appendElement(key: key, element: value, to: &data)
-                }
+                try appendValue(key: key, value: value, to: &data)
             }
 
             return data
         }
 
         // MARK: Helpers
-        private func appendElement(
+        private func appendValue(
             key: String,
-            element: Any,
+            value: Any,
             to data: inout Data
         ) throws {
-            let value: String = {
-                switch element {
-                case let bool as Bool: bool ? "true" : "false" // Must be checked before numbers to avoid `NSNumber` bridging
-                case let string as String: string
-                case let int as Int: String(int)
-                case let double as Double: String(double)
-                case let float as Float: String(float)
-                default: String(describing: element)
+            switch value {
+            case let array as [Any]:
+                for (i, element) in array.enumerated() {
+                    try appendValue(key: "\(key)[\(i)]", value: element, to: &data)
                 }
-            }()
 
-            try data.appendString("--\(boundary)\(lineBreak)")
-            try data.appendString("Content-Disposition: form-data; name=\"\(key)\"\(lineBreak)\(lineBreak)")
-            try data.appendString("\(value)\(lineBreak)")
-        }
-
-        private func appendJSON(
-            key: String,
-            json: [String: Any],
-            to data: inout Data
-        ) throws {
-            for element in json {
-                let elementKey: String = "\(key)[\(element.key)]"
-
-                switch element.value {
-                case let array as [Any]:
-                    try appendArray(key: elementKey, array: array, to: &data)
-
-                case let json as [String: Any]:
-                    try appendJSON(key: elementKey, json: json, to: &data)
-
-                default:
-                    try appendElement(key: elementKey, element: element.value, to: &data)
+            case let json as [String: Any]:
+                for (elementKey, element) in json {
+                    try appendValue(key: "\(key)[\(elementKey)]", value: element, to: &data)
                 }
+
+            default:
+                try data.appendString("--\(boundary)\(lineBreak)")
+                try data.appendString("Content-Disposition: form-data; name=\"\(key)\"\(lineBreak)\(lineBreak)")
+                try data.appendString("\(text(value: value))\(lineBreak)")
             }
         }
 
-        private func appendArray(
-            key: String,
-            array: [Any],
-            to data: inout Data
-        ) throws {
-            for (i, element) in array.enumerated() {
-                let elementKey: String = "\(key)[\(i)]"
-
-                switch element {
-                case let array as [[String: Any]]:
-                    try appendArray(key: elementKey, array: array, to: &data)
-
-                case let json as [String: Any]:
-                    try appendJSON(key: elementKey, json: json, to: &data)
-
-                default:
-                    try appendElement(key: elementKey, element: element, to: &data)
-                }
+        private func text(value: Any) -> String {
+            switch value {
+            case let bool as Bool where isBoolean(value: value): bool ? "true" : "false"
+            case let string as String: string
+            case let int as Int: String(int)
+            case let double as Double: String(double)
+            case let float as Float: String(float)
+            default: String(describing: value)
             }
+        }
+
+        // `NSNumber` casts to `Bool` when it's 1 or 0, so only its Core Foundation type tells the two apart
+        private func isBoolean(value: Any) -> Bool {
+            guard let number: NSNumber = value as? NSNumber else { return false }
+
+            return CFGetTypeID(number) == CFBooleanGetTypeID()
         }
     }
 }

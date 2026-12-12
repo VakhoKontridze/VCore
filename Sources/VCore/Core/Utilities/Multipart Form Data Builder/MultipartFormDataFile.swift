@@ -19,12 +19,12 @@ public import Foundation
 ///
 ///             "small_images": [
 ///                 MultipartFormDataFile(mimeType: "image/jpeg", data: smallImage1Data),
-///                 MultipartFormDataFile(mimeType: "image/jpeg", data: smallImage2Data),
+///                 MultipartFormDataFile(mimeType: "image/jpeg", data: smallImage2Data)
 ///             ],
 ///
 ///             "large_images": [
 ///                 MultipartFormDataFile(filename: "large-image-1.jpg", mimeType: "image/jpeg", data: largeImage1Data),
-///                 MultipartFormDataFile(filename: "large-image-2.jpg", mimeType: "image/jpeg", data: largeImage2Data),
+///                 MultipartFormDataFile(filename: "large-image-2.jpg", mimeType: "image/jpeg", data: largeImage2Data)
 ///             ]
 ///         ]
 ///     ]
@@ -45,6 +45,8 @@ nonisolated public struct MultipartFormDataFile: Sendable {
     public var mimeType: String
 
     /// Data associated with the file.
+    ///
+    /// If `nil`, file is not sent.
     public var data: Data?
 
     // MARK: Helpers
