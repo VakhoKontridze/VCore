@@ -44,9 +44,9 @@ nonisolated struct AlignedGridLayoutGeometryTests {
 
         let output: [CGRect] = geometry.rects(
             containerWidth: 100,
-            sizes: [
-                CGSize(width: 10, height: 10),
-                CGSize(width: 20, height: 10)
+            items: [
+                Self.item(width: 10, height: 10),
+                Self.item(width: 20, height: 10)
             ]
         )
 
@@ -59,10 +59,10 @@ nonisolated struct AlignedGridLayoutGeometryTests {
 
         let output: [CGRect] = geometry.rects(
             containerWidth: 60,
-            sizes: [
-                CGSize(width: 20, height: 10),
-                CGSize(width: 20, height: 10),
-                CGSize(width: 20, height: 10)
+            items: [
+                Self.item(width: 20, height: 10),
+                Self.item(width: 20, height: 10),
+                Self.item(width: 20, height: 10)
             ]
         )
 
@@ -109,9 +109,9 @@ nonisolated struct AlignedGridLayoutGeometryTests {
 
         let output: [CGRect] = geometry.rects(
             containerWidth: 100,
-            sizes: [
-                CGSize(width: 10, height: 10),
-                CGSize(width: 10, height: 30)
+            items: [
+                Self.item(width: 10, height: 10),
+                Self.item(width: 10, height: 30)
             ]
         )
 
@@ -133,9 +133,9 @@ nonisolated struct AlignedGridLayoutGeometryTests {
     ) {
         let output: [CGRect] = Self.makeGeometry().rects(
             containerWidth: containerWidth,
-            sizes: [
-                CGSize(width: 10, height: 10),
-                CGSize(width: 10, height: 10)
+            items: [
+                Self.item(width: 10, height: 10),
+                Self.item(width: 10, height: 10)
             ]
         )
 
@@ -149,9 +149,9 @@ nonisolated struct AlignedGridLayoutGeometryTests {
         // `0.1 + 0.2` is greater than `0.3`
         let output: [CGRect] = geometry.rects(
             containerWidth: 0.3,
-            sizes: [
-                CGSize(width: 0.1, height: 10),
-                CGSize(width: 0.2, height: 10)
+            items: [
+                Self.item(width: 0.1, height: 10),
+                Self.item(width: 0.2, height: 10)
             ]
         )
 
@@ -164,8 +164,8 @@ nonisolated struct AlignedGridLayoutGeometryTests {
 
         let output: [CGRect] = geometry.rects(
             containerWidth: 40,
-            sizes: [
-                CGSize(width: 28, height: 10)
+            items: [
+                Self.item(width: 28, height: 10)
             ]
         )
 
@@ -178,10 +178,10 @@ nonisolated struct AlignedGridLayoutGeometryTests {
 
         let output: [CGRect] = geometry.rects(
             containerWidth: 60,
-            sizes: [
-                CGSize(width: 20, height: 10),
-                CGSize(width: 20, height: 30),
-                CGSize(width: 20, height: 50)
+            items: [
+                Self.item(width: 20, height: 10),
+                Self.item(width: 20, height: 30),
+                Self.item(width: 20, height: 50)
             ]
         )
 
@@ -201,7 +201,7 @@ nonisolated struct AlignedGridLayoutGeometryTests {
             (horizontalAlignment: .trailing, expectedOriginX: -20)
         ] as [(horizontalAlignment: HorizontalAlignment, expectedOriginX: CGFloat)]
     )
-    func overflowsContainerWithSubviewWiderThanIt(
+    func overflowsContainerWithItemThatIgnoresItsWidth(
         horizontalAlignment: HorizontalAlignment,
         expectedOriginX: CGFloat
     ) {
@@ -209,9 +209,9 @@ nonisolated struct AlignedGridLayoutGeometryTests {
 
         let output: [CGRect] = geometry.rects(
             containerWidth: 40,
-            sizes: [
-                CGSize(width: 60, height: 10),
-                CGSize(width: 40, height: 10)
+            items: [
+                AlignedGridLayoutItem(maxWidth: 40, measure: { _ in CGSize(width: 60, height: 10) }),
+                Self.item(width: 40, height: 10)
             ]
         )
 
@@ -224,13 +224,71 @@ nonisolated struct AlignedGridLayoutGeometryTests {
     }
 
     @Test
-    func returnsNoRectsForNoSizes() {
+    func returnsNoRectsForNoItems() {
         let output: [CGRect] = Self.makeGeometry().rects(
             containerWidth: 100,
-            sizes: []
+            items: []
         )
 
         #expect(output.isEmpty)
+    }
+
+    // MARK: Tests - Capped Item
+    @Test(
+        arguments: [
+            (horizontalAlignment: .leading, expectedOriginX: 0),
+            (horizontalAlignment: .center, expectedOriginX: 35),
+            (horizontalAlignment: .trailing, expectedOriginX: 70)
+        ] as [(horizontalAlignment: HorizontalAlignment, expectedOriginX: CGFloat)]
+    )
+    func keepsCappedItemOnItsOwnRowEvenWhenItLeavesRoomForOthers(
+        horizontalAlignment: HorizontalAlignment,
+        expectedOriginX: CGFloat
+    ) {
+        let geometry: AlignedGridLayoutGeometry = Self.makeGeometry(horizontalAlignment: horizontalAlignment)
+
+        let output: [CGRect] = geometry.rects(
+            containerWidth: 100,
+            items: [
+                Self.item(width: 30, height: 10),
+                Self.cappedItem(width: 30, height: 40),
+                Self.item(width: 30, height: 10)
+            ]
+        )
+
+        let expectedOutput: [CGRect] = [
+            Self.rect(x: expectedOriginX, y: 0, width: 30, height: 10),
+            Self.rect(x: expectedOriginX, y: 15, width: 30, height: 40),
+            Self.rect(x: expectedOriginX, y: 60, width: 30, height: 10)
+        ]
+
+        #expect(output == expectedOutput)
+    }
+
+    @Test
+    func keepsConsecutiveCappedItemsOnRowsOfTheirOwn() {
+        let output: [CGRect] = Self.makeGeometry().rects(
+            containerWidth: 100,
+            items: [
+                Self.cappedItem(width: 30, height: 40),
+                Self.cappedItem(width: 30, height: 20)
+            ]
+        )
+
+        #expect(output.map { $0.origin.y } == [0, 45])
+    }
+
+    @Test
+    func calculatesHeightFromWrappedHeightOfCappedItem() {
+        let output: CGFloat = Self.makeGeometry().height(
+            containerWidth: 100,
+            items: [
+                Self.item(width: 30, height: 10),
+                Self.cappedItem(width: 30, height: 40)
+            ]
+        )
+
+        #expect(output == 55)
     }
 
     // MARK: Tests - Height
@@ -246,10 +304,10 @@ nonisolated struct AlignedGridLayoutGeometryTests {
 
         let output: CGFloat = geometry.height(
             containerWidth: 40,
-            sizes: [
-                CGSize(width: 40, height: 10),
-                CGSize(width: 10, height: 30),
-                CGSize(width: 10, height: 10)
+            items: [
+                Self.item(width: 40, height: 10),
+                Self.item(width: 10, height: 30),
+                Self.item(width: 10, height: 10)
             ]
         )
 
@@ -257,10 +315,10 @@ nonisolated struct AlignedGridLayoutGeometryTests {
     }
 
     @Test
-    func calculatesNoHeightForNoSizes() {
+    func calculatesNoHeightForNoItems() {
         let output: CGFloat = Self.makeGeometry().height(
             containerWidth: 100,
-            sizes: []
+            items: []
         )
 
         #expect(output == 0)
@@ -282,6 +340,38 @@ nonisolated struct AlignedGridLayoutGeometryTests {
     }
 
     // MARK: Fixtures
+    private static func item(width: CGFloat, height: CGFloat) -> AlignedGridLayoutItem {
+        .init(
+            maxWidth: nil,
+            measure: { _ in
+                CGSize(
+                    width: width,
+                    height: height
+                )
+            }
+        )
+    }
+
+    private static func cappedItem(width: CGFloat, height: CGFloat) -> AlignedGridLayoutItem {
+        .init(
+            maxWidth: 100,
+            measure: { proposal in
+                if proposal == .unspecified {
+                    CGSize(
+                        width: 200,
+                        height: 10
+                    )
+
+                } else {
+                    CGSize(
+                        width: width,
+                        height: height
+                    )
+                }
+            }
+        )
+    }
+
     private static func rect(
         x: CGFloat,
         y: CGFloat,
@@ -289,8 +379,14 @@ nonisolated struct AlignedGridLayoutGeometryTests {
         height: CGFloat
     ) -> CGRect {
         .init(
-            origin: CGPoint(x: x, y: y),
-            size: CGSize(width: width, height: height)
+            origin: CGPoint(
+                x: x,
+                y: y
+            ),
+            size: CGSize(
+                width: width,
+                height: height
+            )
         )
     }
 }

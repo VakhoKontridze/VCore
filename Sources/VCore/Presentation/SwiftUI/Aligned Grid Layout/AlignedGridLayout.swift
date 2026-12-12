@@ -69,6 +69,20 @@ public import SwiftUI
 ///         }
 ///     }
 ///
+/// A subview that's wider than the layout is proposed the layout's width, so its text wraps or truncates.
+/// It takes up a row of its own, however narrow its wrapped text is.
+/// A subview that ignores the proposal, such as one with a fixed size, overflows the layout.
+/// If the layout has no width, as in a horizontal `ScrollView`, subviews aren't limited.
+///
+///     var body: some View {
+///         AlignedGridLayout(horizontalAlignment: .leading, spacing: 5) {
+///             Text("Lorem ipsum dolor sit amet")
+///             Text("Lorem ipsum dolor sit amet").lineLimit(1)
+///             Text("Lorem ipsum dolor sit amet").fixedSize()
+///         }
+///         .frame(width: 100)
+///     }
+///
 public struct AlignedGridLayout: Layout {
     // MARK: Properties
     private let horizontalAlignment: HorizontalAlignment
@@ -117,7 +131,7 @@ public struct AlignedGridLayout: Layout {
             width: width,
             height: geometry.height(
                 containerWidth: width,
-                sizes: subviews.map { $0.sizeThatFits(.unspecified) }
+                items: items(proposal: proposal, subviews: subviews)
             )
         )
     }
@@ -128,18 +142,20 @@ public struct AlignedGridLayout: Layout {
         subviews: Subviews,
         cache: inout ()
     ) {
+        let items: [AlignedGridLayoutItem] = items(proposal: proposal, subviews: subviews)
+
         let rects: [CGRect] = geometry.rects(
             containerWidth: bounds.size.width,
-            sizes: subviews.map { $0.sizeThatFits(.unspecified) }
+            items: items
         )
 
-        for (subview, rect) in zip(subviews, rects) {
+        for (subview, (item, rect)) in zip(subviews, zip(items, rects)) {
             subview.place(
                 at: CGPoint(
                     x: bounds.origin.x + rect.origin.x,
                     y: bounds.origin.y + rect.origin.y
                 ),
-                proposal: ProposedViewSize(rect.size)
+                proposal: item.proposal
             )
         }
     }
@@ -152,6 +168,16 @@ public struct AlignedGridLayout: Layout {
             spacingHorizontal: spacingHorizontal,
             spacingVertical: spacingVertical
         )
+    }
+
+    // Capped by the proposal in both passes, so that measuring and placing give a subview the same size
+    private func items(proposal: ProposedViewSize, subviews: Subviews) -> [AlignedGridLayoutItem] {
+        subviews.map { subview in
+            AlignedGridLayoutItem(
+                maxWidth: proposal.width,
+                measure: { subview.sizeThatFits($0) }
+            )
+        }
     }
 }
 
@@ -197,6 +223,26 @@ public struct AlignedGridLayout: Layout {
     }
 }
 
+#Preview("Wide Subview") {
+    VStack {
+        GridSection(
+            horizontalAlignment: .leading,
+            hasWideSubview: true
+        )
+        Divider()
+        GridSection(
+            horizontalAlignment: .center,
+            hasWideSubview: true
+        )
+        Divider()
+        GridSection(
+            horizontalAlignment: .trailing,
+            hasWideSubview: true
+        )
+    }
+    .frame(width: 300)
+}
+
 #Preview("Vertical ScrollView & VStack") {
     ScrollView {
         VStack {
@@ -236,24 +282,38 @@ private struct GridSection: View {
     private let horizontalAlignment: HorizontalAlignment
     private let verticalAlignment: VerticalAlignment
     private let hasDifferentHeights: Bool
+    private let hasWideSubview: Bool
 
     // MARK: Properties - Data
-    private let data: [String] = [
-        "January", "February", "March",
-        "April", "May", "June",
-        "July", "August", "September",
-        "October", "November", "December"
-    ]
+    private var data: [String] {
+        if hasWideSubview {
+            [
+                "January",
+                "February, March, April, May, June, July, August, September, October, and November",
+                "December"
+            ]
+
+        } else {
+            [
+                "January", "February", "March",
+                "April", "May", "June",
+                "July", "August", "September",
+                "October", "November", "December"
+            ]
+        }
+    }
 
     // MARK: Initializers
     init(
         horizontalAlignment: HorizontalAlignment,
         verticalAlignment: VerticalAlignment = .center,
-        hasDifferentHeights: Bool = false
+        hasDifferentHeights: Bool = false,
+        hasWideSubview: Bool = false
     ) {
         self.horizontalAlignment = horizontalAlignment
         self.verticalAlignment = verticalAlignment
         self.hasDifferentHeights = hasDifferentHeights
+        self.hasWideSubview = hasWideSubview
     }
 
     // MARK: Body

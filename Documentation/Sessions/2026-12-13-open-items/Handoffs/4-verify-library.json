@@ -1,0 +1,76 @@
+{
+  "completed": [
+    "Grid, unchanged where it fits: 345 random grids whose subviews all fit gave the same frames from HEAD's layout and the new one, over every alignment, four spacings, and both layout directions. Reproduced on macOS.",
+    "Grid at its edges: 200 pt wide, infinite width, fixedSize(vertical), a vertical ScrollView, HStack, LazyVStack, and List are unchanged for subviews that fit, and a wide one wraps inside the width. Zero width, fixedSize(), and a horizontal ScrollView fail, see the first finding.",
+    "Form: 62 JSON values with no nil gave the same bytes from HEAD's builder and the new one, with bridged NSNumber and Bool values and the string 'nil' among the cases. nil, NSNull, and nested optionals are left out at every depth I tried, and indexes keep their gaps.",
+    "Public API: 'current' was renamed to 'fallback' in Locale.isEquivalent(to:fallback:), and 9.2.0 has no such parameter, so only an unreleased name changed. Nothing else public was renamed or removed.",
+    "Changelog: the four changed lines are true and in the file's style, but for the widths in the first finding, which the AlignedGridLayout line doesn't mention.",
+    "Platforms: the library builds for tvOS, watchOS, visionOS, iOS, and macOS. The touched files need no new #if or availability.",
+    "Tests can fail: with the capped row rule, the capped measuring, the NSNull case, and the Optional unwrapping undone together in a copy, 29 expectations failed across the grid and form tests. The Locale fallback test didn't fail, see the findings.",
+    "Skills read: swift-comments, swift-view, swift-testing, swift-safety, swift-explicit-types, swift-code-organization, swift-control-flow, swift-formatting, swift-spacing, swift-logging, swift-idioms, swift-component, swift-lint, swift-swiftui-pitfalls, and swift-concurrency whole. swift-naming but for the end of its parameter order section. swift-project-structure only in its opening."
+  ],
+  "files": [
+    "Documentation/Sessions/2026-12-13-open-items/Handoffs/4-verify-library.json"
+  ],
+  "leftUndone": [
+    "Whether a proposed width of 0 should cap a subview is the planner's call. The plan exempts only a width that isn't finite, and the builder ruled that 0 caps. The first finding shows what that does.",
+    "Not run: tests on an iOS, tvOS, watchOS, or visionOS simulator. They were only built there.",
+    "Not checked on a device or in an app."
+  ],
+  "notesForNext": [
+    "Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutItem.swift:24 -- [reproduced] a width of 0 caps every subview, so a grid whose subviews all fit changes: under .fixedSize() and in a horizontal ScrollView its texts are placed 0 wide and draw nothing, where HEAD drew them one per row, and it reports 58 pt of height while placing down to 234 pt. An NSHostingView window's minimum content height rises from 58 to 234 -- packet check 1 and 2, behavior that must not change -- cap only when maxWidth > 0. In a copy, that gave HEAD's frames and minimum height back, kept the wrapping at 20 and 200 pt, and kept fitting grids the same. Add a test for maxWidth 0",
+    "Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayout.swift:172 -- [reproduced] the comment says measuring and placing give a subview the same size, but with no proposed width the grid is measured uncapped and then placed with a proposal of 0, so they differ -- a comment must be true (swift-comments) -- reword it with the fix above",
+    "Tests/VCoreTests/Tests/Core/Extensions/Foundation/Locale/LocaleIsEquivalentTests.swift:32 -- [reproduced] [adjacent] readsMissingRegionFromFallback() still passes when the region is read from Locale.current, on a Mac set to en_US like this one -- a test must be able to fail (swift-testing) -- also check a second fallback, such as en_GB, against the same locale",
+    "Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutItem.swift:27 -- [read] ProposedViewSize's two arguments sit on one line -- a geometry initializer wraps one argument per line (swift-formatting) -- wrap it",
+    "Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometryTests.swift:346 and :353 -- [read] CGSize's arguments sit on one line in the new fixtures, and :365 [adjacent] too -- a geometry initializer wraps one argument per line (swift-formatting) -- wrap them",
+    "Sources/VCore/Core/Extensions/Foundation/Locale/Locale+IsEquivalent.swift:43 -- [read] the commented-out variant check gives no reason, and line 44 was edited here -- a deliberate omission keeps its reason trailing (swift-comments) -- add the reason, which only the author knows",
+    "Tests/VCoreTests/Tests/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilderTests.swift:10 -- [reproduced] [adjacent] @testable import isn't needed, as the suite builds and passes with a plain one -- a test imports plainly what is public (swift-testing) -- drop @testable",
+    "Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayout.swift:326 -- [reproduced] [adjacent] the preview's enumeratedArray() warns as deprecated when building for visionOS -- no warning in a touched file (swift-lint) -- three other uses in the library warn alike, so settle them together",
+    "Tests/VCoreTests/Tests/Data/Repositories/Image Repository/ImageRepositoryParameterTests.swift:90 -- [reproduced] outside this unit, in an untouched file: the test target doesn't build for watchOS, as ImageRepositoryParameter has no 'photo' there -- packet check 4 -- gate that case with #if",
+    "No test covers AlignedGridLayout's own wiring, that both passes read the proposal, which the builder listed too. The first finding lives there, and a hosted grid in a macOS test caught it."
+  ],
+  "commandsResult": [
+    {
+      "command": "swift test --skip Probe (copy of VCore)",
+      "exitCode": 0,
+      "summary": "592 tests in 145 suites passed, with MultipartFormDataBuilderTests switched to a plain import"
+    },
+    {
+      "command": "swift test (same copy, with my probes)",
+      "exitCode": 1,
+      "summary": "51 issues, all TimeoutErrors in untouched suites while my rendering probes held the main thread. None came back in the run above"
+    },
+    {
+      "command": "swift test --filter Probe2, then Probe3 (copy)",
+      "exitCode": 0,
+      "summary": "printed frames and window minimums for HEAD's grid, the new one, and one that skips a width of 0"
+    },
+    {
+      "command": "swift test --filter 'AlignedGrid|Multipart|LocaleIsEq' (copy with the changes undone)",
+      "exitCode": 1,
+      "summary": "47 tests run, 29 issues, as wanted. None in LocaleIsEquivalentTests"
+    },
+    {
+      "command": "xcodebuild build, for tvOS, watchOS, visionOS, iOS Simulator, and macOS (copy)",
+      "exitCode": 0,
+      "summary": "all five succeeded. visionOS warns of enumeratedArray() in four files, AlignedGridLayout.swift among them, and the rest have no warnings"
+    },
+    {
+      "command": "xcodebuild build-for-testing, tvOS and visionOS Simulator (copy)",
+      "exitCode": 0,
+      "summary": "both succeeded"
+    },
+    {
+      "command": "xcodebuild build-for-testing, watchOS Simulator (copy)",
+      "exitCode": 65,
+      "summary": "failed in ImageRepositoryParameterTests.swift, which this change doesn't touch"
+    },
+    {
+      "command": "swiftlint --fix and the ten custom rules, on a copy of the 10 touched Swift files",
+      "exitCode": 0,
+      "summary": "nothing to fix. Two unused 'cache' parameters, which the Layout protocol requires"
+    }
+  ],
+  "rulings": [],
+  "skillQuestions": []
+}

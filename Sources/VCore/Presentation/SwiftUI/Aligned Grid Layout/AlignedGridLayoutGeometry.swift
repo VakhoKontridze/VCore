@@ -16,40 +16,40 @@ nonisolated struct AlignedGridLayoutGeometry {
     let spacingHorizontal: CGFloat
     let spacingVertical: CGFloat
 
-    private static let fitTolerance: CGFloat = 0.001 // Absorbs floating-point error, so that an exact fit doesn't wrap
+    static let fitTolerance: CGFloat = 0.001 // Absorbs floating-point error, so that an exact fit doesn't wrap
 
     // MARK: Geometry
-    func height(containerWidth: CGFloat, sizes: [CGSize]) -> CGFloat {
-        rects(containerWidth: containerWidth, sizes: sizes)
+    func height(containerWidth: CGFloat, items: [AlignedGridLayoutItem]) -> CGFloat {
+        rects(containerWidth: containerWidth, items: items)
             .map { $0.maxY }
             .max() ??
             0
     }
 
-    func rects(containerWidth: CGFloat, sizes: [CGSize]) -> [CGRect] {
+    func rects(containerWidth: CGFloat, items: [AlignedGridLayoutItem]) -> [CGRect] {
         var rects: [CGRect] = []
         var rowOriginY: CGFloat = 0
 
-        for row in rows(containerWidth: containerWidth, sizes: sizes) {
-            let rowHeight: CGFloat = row.map { $0.height }.max() ?? 0
+        for row in rows(containerWidth: containerWidth, items: items) {
+            let rowHeight: CGFloat = row.map { $0.size.height }.max() ?? 0
 
             let rowWidth: CGFloat =
-                row.map { $0.width }.reduce(0, +) +
+                row.map { $0.size.width }.reduce(0, +) +
                 CGFloat(row.count - 1) * spacingHorizontal
 
             var originX: CGFloat = horizontalOffset(remainingWidth: containerWidth - rowWidth)
-            for size in row {
+            for item in row {
                 rects.append(
                     CGRect(
                         origin: CGPoint(
                             x: originX,
-                            y: rowOriginY + verticalOffset(remainingHeight: rowHeight - size.height)
+                            y: rowOriginY + verticalOffset(remainingHeight: rowHeight - item.size.height)
                         ),
-                        size: size
+                        size: item.size
                     )
                 )
 
-                originX += size.width + spacingHorizontal
+                originX += item.size.width + spacingHorizontal
             }
 
             rowOriginY += rowHeight + spacingVertical
@@ -58,24 +58,30 @@ nonisolated struct AlignedGridLayoutGeometry {
         return rects
     }
 
-    private func rows(containerWidth: CGFloat, sizes: [CGSize]) -> [[CGSize]] {
-        var rows: [[CGSize]] = []
+    private func rows(
+        containerWidth: CGFloat,
+        items: [AlignedGridLayoutItem]
+    ) -> [[AlignedGridLayoutItem]] {
+        var rows: [[AlignedGridLayoutItem]] = []
         var rowWidth: CGFloat = 0
 
-        for size in sizes {
-            let extendedRowWidth: CGFloat = rowWidth + spacingHorizontal + size.width
+        for item in items {
+            let extendedRowWidth: CGFloat = rowWidth + spacingHorizontal + item.size.width
 
-            // A row always takes its first subview, even one wider than the container
+            // A row always takes its first item, even one wider than the container.
+            // A capped item shares its row with no other, even when its wrapped text leaves room for one.
             if
-                !rows.isEmpty,
+                let previousItem: AlignedGridLayoutItem = rows.last?.last,
+                !previousItem.isCapped,
+                !item.isCapped,
                 extendedRowWidth <= containerWidth + Self.fitTolerance
             {
-                rows[rows.count - 1].append(size) // Unsafe (checked above)
+                rows[rows.count - 1].append(item) // Unsafe (checked above)
                 rowWidth = extendedRowWidth
 
             } else {
-                rows.append([size])
-                rowWidth = size.width
+                rows.append([item])
+                rowWidth = item.size.width
             }
         }
 

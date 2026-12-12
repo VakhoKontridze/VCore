@@ -1,0 +1,99 @@
+{
+  "completed": [
+    "G1: a subview whose ideal width is over the proposed width (by more than the existing 0.001 pt tolerance) is measured with that width and no height, and placed with the same proposal. AlignedGridLayoutItem, a new internal type, holds the one proposal, the size measured with it, and whether it was capped, and both sizeThatFits and placeSubviews build their items through one helper.",
+    "G1, what decides the cap: the proposed width, in both passes, when it's finite and over 0. With no width proposed the layout reports a width of 0 and is placed with a proposal of 0, so a cap at 0 squeezed every subview at placing, as under fixedSize() and in a horizontal ScrollView. That was a regression, found in verification and fixed.",
+    "G1, rows: a capped subview always has a row to itself. Its wrapped text can report less than the container's width (188 of 200 pt in the probe), which would otherwise let a short neighbor join its row. It's aligned by the reported width, the next row starts under its wrapped height, and the total height counts it.",
+    "G1, unchanged: a subview that fits is measured with no proposal and placed with its own size, as before. A nil or infinite width caps nothing, nor does 0 or a negative one. A fixed-size subview keeps its width and overflows by its alignment, as before.",
+    "G1, rendered on macOS with NSHostingView, a 200 pt container, leading, center, and trailing, left to right and right to left: wrapping, one-line, two-line padded, and fixed-size texts among short ones. Sizes are the same in all six but for pixel rounding of one padded text (199 or 200 pt), positions mirror, every capped text stays in the bounds on its own row, and the reported height is the last row's bottom. Also in an HStack, in a vertical ScrollView, at a fractional width, and with no width proposed, where nothing is capped.",
+    "G1 docs: the type's doc comment says what a wider subview does, with an example, and a 'Wide Subview' preview shows it in the three alignments.",
+    "G2: Locale.isEquivalent(to:fallback:), with its helpers, doc comment, commented-out code, tests, and CHANGELOG line. Two tests are renamed after the fallback. No call in the library passed the argument.",
+    "G2, callers: searched every Swift, Objective-C, and Markdown file of the projects under the Work folder, multi-line calls included. No app passes current:, so no app needs a change.",
+    "G3: a JSON null is left out at any depth: at the top, in a Dictionary, in an Array, and in either nested in the other. The elements after it keep their indexes, so [1, null, 2] sends a[0] and a[2]. The three build methods document it.",
+    "G3, Swift nil, added on the coordinator's follow-up: a nil in a [String: Any], a nil in a nested optional, and one in an Array or a Dictionary of optionals is left out at any depth, like a JSON null, and the elements after it keep their indexes. An optional that holds a value is sent as that value, so a Decimal? of 7 is sent as 7 rather than Optional(7), and a [Decimal?]? sends each element under its own key. A fileprivate protocol that Optional conforms to unwraps the value before the builder looks at its type.",
+    "Beside the change: the Locale doc's 'indicated if' is now 'indicating if', and its suite imports VCore plainly, as it touches only public members.",
+    "Each new or changed test was seen to fail without its change, in a copy of the repo: never capping, capping an exact fit, letting a capped subview share its row, placing with the measured size, sending null, and ignoring the fallback. The four nil tests were run before their change and failed in 13 places. Rows of them that pass either way, such as an Int? that holds a value, guard what already worked. The test of a subview that ignores the proposal, which existed before, passes either way, as its behavior didn't change.",
+    "CHANGELOG: one line added for G1 and two for G3, and G2's line edited, under the open 9.3.0(120).",
+    "After verification, rendered again on macOS: a leading grid of three short texts at 200 and 60 pt, at 0, under fixedSize(), and in a horizontal ScrollView has the same frames from HEAD's layout and the new one.",
+    "After verification: the doc comment says a layout with no width doesn't limit its subviews, the comment over items(proposal:subviews:) is true now, and the two fallback tests of Locale each check a second fallback, so reading Locale.current in its place fails them. The geometry initializers the verifier named take one argument per line, and the multipart suite imports VCore plainly.",
+    "After verification: the photo row of ImageRepositoryParameterTests is its own test, under #if !os(watchOS), as an array literal can't hold an #if, so the test target builds for watchOS."
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "Sources/VCore/Core/Extensions/Foundation/Locale/Locale+IsEquivalent.swift",
+    "Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder+JSONBuilder.swift",
+    "Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder.swift",
+    "Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayout.swift",
+    "Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometry.swift",
+    "Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutItem.swift",
+    "Tests/VCoreTests/Tests/Core/Extensions/Foundation/Locale/LocaleIsEquivalentTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilderTests.swift",
+    "Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometryTests.swift",
+    "Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutItemTests.swift",
+    "Tests/VCoreTests/Tests/Data/Repositories/Image Repository/ImageRepositoryParameterTests.swift",
+    "Documentation/Sessions/2026-12-13-open-items/Handoffs/3-library.json"
+  ],
+  "leftUndone": [
+    "The wiring of AlignedGridLayout itself, that both passes read the proposed width, has no unit test, as the layout needs real subviews. Only the rendered probe, which isn't kept, covered it.",
+    "The four enumeratedArray() uses that warn on visionOS stay. Its replacement, enumerated() passed to ForEach, needs EnumeratedSequence to be a Collection, which the SDK has only from version 26 of every platform, and the library supports iOS 18, macOS 15, tvOS 18, watchOS 11, and visionOS 2.",
+    "The commented-out variant check in Locale+IsEquivalent.swift has no reason beside it, as only its author knows it."
+  ],
+  "notesForNext": [
+    "COMMIT 1 -- 'Cap an AlignedGridLayout subview to the container's width' -- Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayout.swift, Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometry.swift, Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutItem.swift, Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometryTests.swift, Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutItemTests.swift, the last AlignedGridLayout line of CHANGELOG.md",
+    "COMMIT 2 -- 'Rename the current parameter of Locale.isEquivalent to fallback' -- Sources/VCore/Core/Extensions/Foundation/Locale/Locale+IsEquivalent.swift, Tests/VCoreTests/Tests/Core/Extensions/Foundation/Locale/LocaleIsEquivalentTests.swift, its line of CHANGELOG.md",
+    "COMMIT 3 -- 'Leave nil and JSON null out of a multipart form, and send an optional as its value' -- Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder+JSONBuilder.swift, Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder.swift, Tests/VCoreTests/Tests/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilderTests.swift, its two lines of CHANGELOG.md",
+    "COMMIT 4 -- 'Build the image parameter tests for watchOS' -- Tests/VCoreTests/Tests/Data/Repositories/Image Repository/ImageRepositoryParameterTests.swift",
+    "CHANGELOG.md is shared by the first three commits, so it needs staging by hunk. The session's folder is the orchestrator's.",
+    "Who it reaches: every project that shows an AlignedGridLayout with a chip wider than the screen now gets a wrapped or truncated chip, and one that posts an Encodable or JSON with a null no longer sends '<null>'. One that posts a [String: Any] with a nil no longer sends 'nil'.",
+    "What to try by hand: the 'Wide Subview' preview of AlignedGridLayout, where the long chip wraps inside the 300 pt frame on its own row, in each alignment. Device-only: none.",
+    "enumeratedArray() warns only on visionOS because its visionOS deprecation names no version, while the other four say 26.0. Writing 'deprecated: 26.0' there would stop the warnings until the minimum versions rise. It wasn't changed, as it's a public declaration outside this change."
+  ],
+  "commandsResult": [
+    {
+      "command": "swift test",
+      "exitCode": 0,
+      "summary": "593 tests in 145 suites passed, 0 warnings"
+    },
+    {
+      "command": "xcodebuild -scheme VCore -destination 'platform=iOS Simulator' (a temporary iPhone 18 Pro, iOS 27.2, since deleted) -parallel-testing-enabled NO test",
+      "exitCode": 0,
+      "summary": "634 tests in 162 suites passed, 0 warnings in the repo's files"
+    },
+    {
+      "command": "xcodebuild -scheme VCore -destination 'generic/platform=watchOS Simulator' build-for-testing",
+      "exitCode": 0,
+      "summary": "TEST BUILD SUCCEEDED, 0 warnings in the repo's files"
+    },
+    {
+      "command": "swift test --filter, in a scratch copy, with each change undone in nine rounds",
+      "exitCode": 1,
+      "summary": "failed as intended: 8, 5, 5, 1, 8, and 2 issues, then 6 for capping at 0 and 2 each for a region and a script read from Locale.current, all in the tests that cover the undone change"
+    },
+    {
+      "command": "swift test --filter MultipartFormDataBuilderTests, with the nil tests and not their change",
+      "exitCode": 1,
+      "summary": "failed as intended: 13 issues, all in the four new tests"
+    },
+    {
+      "command": "swiftc of the layout's files with a probe that renders them in NSHostingView",
+      "exitCode": 0,
+      "summary": "frames read by eye, as it asserts nothing, described under completed"
+    },
+    {
+      "command": "swiftlint --fix and the ten --only-rule checks on the 11 touched Swift files",
+      "exitCode": 0,
+      "summary": "one number literal fixed, only unused_parameter hits remain, on the two Layout methods' cache"
+    }
+  ],
+  "rulings": [
+    "A capped subview never shares its row, even with a negative horizontal spacing that would let a neighbor fit -- the plan says it stays in its own row -- with a negative spacing, a neighbor that overlapped it before now starts a row",
+    "A subview over the width by up to 0.001 pt counts as fitting -- the row breaks already use that tolerance for floating-point error -- none visible",
+    "A capped subview is proposed no height -- the layout never limited one, and a height would truncate the wrapped text -- a subview that fills its proposed height takes its ideal one",
+    "A proposed width of 0 or less caps nothing -- the coordinator's decision, reversing the earlier ruling, as 0 is what a layout with no proposed width is placed with -- a layout really squeezed to 0 overflows with its subviews, as before G1",
+    "A null in an array leaves a gap in the indexes, rather than closing it -- the builder already does so for a nil file in an array -- a server that needs indexes in a row gets a hole",
+    "The measuring moved into AlignedGridLayoutItem, which takes the measuring as a closure -- a test reaches the proposal without real subviews -- one small type more",
+    "A nil in an array leaves a gap in the indexes, as a JSON null does -- the two are to read alike -- a server that needs indexes in a row gets a hole",
+    "Optional is unwrapped through a fileprivate protocol, rather than Mirror -- a type can report any display style to Mirror, and the folder already conforms Optional to AnyMultipartFormDataFile -- one small conformance in the file",
+    "The photo case is a test of its own, rather than a row appended under an #if -- an array literal can't hold an #if, and this keeps the other rows as they were -- one small test more"
+  ],
+  "skillQuestions": []
+}
