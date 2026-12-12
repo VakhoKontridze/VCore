@@ -9,10 +9,10 @@ import SwiftUI
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ColorRGBAValuesTests {
+    // MARK: Tests
     @Test
-    func testValues() {
+    func readsRGBAValuesAsFractions() {
         let color: Color = .init(
             red: 0.1,
             green: 0.2,
@@ -57,7 +57,7 @@ nonisolated struct ColorRGBAValuesTests {
     }
 
     @Test
-    func testComponents() {
+    func readsRGBAComponentsOnA255Scale() {
         let accuracy: Int = { // Colorspace conversion on macOS may cause issues
 #if os(macOS)
             1
@@ -90,7 +90,7 @@ nonisolated struct ColorRGBAValuesTests {
     }
 
     @Test
-    func testISRGBAEqual() {
+    func comparesColorsByRGBAValues() {
         #expect(Color.red.isRGBAEqual(to: .red))
         #expect(!Color.red.isRGBAEqual(to: .blue))
     }

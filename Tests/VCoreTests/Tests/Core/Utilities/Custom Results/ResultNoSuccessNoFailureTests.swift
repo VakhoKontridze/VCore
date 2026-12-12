@@ -9,18 +9,17 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ResultNoSuccessNoFailureTests {
     // MARK: Properties
-    private let resultS: ResultNoSuccessNoFailure = .success
-    private let resultF: ResultNoSuccessNoFailure = .failure
+    private let successResult: ResultNoSuccessNoFailure = .success
+    private let failureResult: ResultNoSuccessNoFailure = .failure
 
     // MARK: Tests
     @Test
-    func testEquality() {
-        #expect(resultF == resultF)
-        #expect(resultF != resultS)
-        #expect(resultS != resultF)
-        #expect(resultS == resultS)
+    func comparesResultsForEquality() {
+        #expect(failureResult == failureResult)
+        #expect(failureResult != successResult)
+        #expect(successResult != failureResult)
+        #expect(successResult == successResult)
     }
 }

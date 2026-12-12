@@ -9,11 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
-nonisolated final class KeyPathEqualityAndComparisonTests {
+nonisolated struct KeyPathEqualityAndComparisonTests {
     // MARK: Tests
     @Test
-    func testIsEqual() {
+    func comparesEqualityByKeyPaths() {
         #expect(
             isEqual(
                 Object(),
@@ -32,7 +31,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
     }
 
     @Test
-    func testIsLess() {
+    func comparesLessThanByKeyPaths() {
         #expect(
             isLess(
                 Object(),
@@ -51,7 +50,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
     }
 
     @Test
-    func testIsLessThanOrEqual() {
+    func comparesLessThanOrEqualByKeyPaths() {
         #expect(
             isLessThanOrEqual(
                 Object(),
@@ -78,7 +77,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
     }
 
     @Test
-    func testIsGreater() {
+    func comparesGreaterThanByKeyPaths() {
         #expect(
             isGreater(
                 Object(),
@@ -97,7 +96,7 @@ nonisolated final class KeyPathEqualityAndComparisonTests {
     }
 
     @Test
-    func testIsGreaterThanOrEqual() {
+    func comparesGreaterThanOrEqualByKeyPaths() {
         #expect(
             isGreaterThanOrEqual(
                 Object(),

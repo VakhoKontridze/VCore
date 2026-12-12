@@ -9,231 +9,227 @@ import SwiftUI
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct AttributedStringInitWithAttributeContainersTests {
     // MARK: Tests - Valid
     @Test
-    func testPlainString() {
-        test(
-            string: "Lorem ipsum",
-            tagNames: [],
-            result: [
-                (nil, "Lorem ipsum")
+    func keepsPlainStringAsOneComponent() {
+        let output: [Component] = Self.components(of: "Lorem ipsum", tagNames: [])
+
+        #expect(output == [Component(nil, "Lorem ipsum")])
+    }
+
+    @Test
+    func splitsStringAroundSingleTag() {
+        let output: [Component] = Self.components(of: "Lorem <a>ipsum</a> dolor", tagNames: ["a"])
+
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component("a", "ipsum"),
+                Component(nil, " dolor")
             ]
         )
     }
 
     @Test
-    func testSingleTag() {
-        test(
-            string: "Lorem <a>ipsum</a> dolor",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem "),
-                ("a", "ipsum"),
-                (nil, " dolor")
+    func splitsStringAroundMultipleTags() {
+        let output: [Component] = Self.components(
+            of: "Lorem <a>ipsum dolor</a> sit amet, <b>consectetur adipiscing</b> elit",
+            tagNames: ["a", "b"]
+        )
+
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component("a", "ipsum dolor"),
+                Component(nil, " sit amet, "),
+                Component("b", "consectetur adipiscing"),
+                Component(nil, " elit")
             ]
         )
     }
 
     @Test
-    func testMultipleTags() {
-        test(
-            string: "Lorem <a>ipsum dolor</a> sit amet, <b>consectetur adipiscing</b> elit",
-            tagNames: ["a", "b"],
-            result: [
-                (nil, "Lorem "),
-                ("a", "ipsum dolor"),
-                (nil, " sit amet, "),
-                ("b", "consectetur adipiscing"),
-                (nil, " elit")
+    func splitsStringStartingWithTag() {
+        let output: [Component] = Self.components(of: "<a>Lorem</a> ipsum dolor", tagNames: ["a"])
+
+        #expect(
+            output == [
+                Component("a", "Lorem"),
+                Component(nil, " ipsum dolor")
             ]
         )
     }
 
     @Test
-    func testStartingTag() {
-        test(
-            string: "<a>Lorem</a> ipsum dolor",
-            tagNames: ["a"],
-            result: [
-                ("a", "Lorem"),
-                (nil, " ipsum dolor")
+    func splitsStringEndingWithTag() {
+        let output: [Component] = Self.components(of: "Lorem <a>ipsum</a>", tagNames: ["a"])
+
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component("a", "ipsum")
             ]
         )
     }
 
     @Test
-    func testEndingTag() {
-        test(
-            string: "Lorem <a>ipsum</a>",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem "),
-                ("a", "ipsum")
+    func keepsLessThanSignInsideTag() {
+        let output: [Component] = Self.components(of: "Lorem <a><</a>", tagNames: ["a"])
+
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component("a", "<")
             ]
         )
     }
 
     @Test
-    func testSpecialCharacters() {
-        test(
-            string: "Lorem <a><</a>",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem "),
-                ("a", "<")
+    func keepsGreaterThanSignInsideTag() {
+        let output: [Component] = Self.components(of: "Lorem <a>></a>", tagNames: ["a"])
+
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component("a", ">")
             ]
         )
+    }
 
-        test(
-            string: "Lorem <a>></a>",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem "),
-                ("a", ">")
-            ]
-        )
+    @Test
+    func keepsSlashInsideTag() {
+        let output: [Component] = Self.components(of: "Lorem <a>/</a>", tagNames: ["a"])
 
-        test(
-            string: "Lorem <a>/</a>",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem "),
-                ("a", "/")
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component("a", "/")
             ]
         )
     }
 
     // MARK: Tests - Invalid
     @Test
-    func testNestedTagsNotSupported() {
-        test(
-            string: "Lorem <a>ipsum <b>dolor</b> sit</a> amet",
-            tagNames: ["a", "b"],
-            result: [
-                (nil, "Lorem "),
-                ("a", "ipsum <b>dolor</b> sit"),
-                (nil, " amet")
+    func doesNotSupportNestedTags() {
+        let output: [Component] = Self.components(of: "Lorem <a>ipsum <b>dolor</b> sit</a> amet", tagNames: ["a", "b"])
+
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component("a", "ipsum <b>dolor</b> sit"),
+                Component(nil, " amet")
             ]
         )
     }
 
     @Test
-    func testInvalidOpeningTag() {
-        test(
-            string: "Lorem <a",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem <a")
-            ]
-        )
+    func treatsOpeningTagWithoutClosingBracketAsText() {
+        let output: [Component] = Self.components(of: "Lorem <a", tagNames: ["a"])
 
-        test(
-            string: "Lorem <a ipsum</a> dolor",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem <a ipsum</a> dolor")
+        #expect(output == [Component(nil, "Lorem <a")])
+    }
+
+    @Test
+    func treatsOpeningTagWithTextBeforeClosingBracketAsText() {
+        let output: [Component] = Self.components(of: "Lorem <a ipsum</a> dolor", tagNames: ["a"])
+
+        #expect(output == [Component(nil, "Lorem <a ipsum</a> dolor")])
+    }
+
+    @Test
+    func treatsSlashInOpeningTagAsText() {
+        let output: [Component] = Self.components(of: "Lorem </a>ipsum</a> dolor", tagNames: ["a"])
+
+        #expect(output == [Component(nil, "Lorem </a>ipsum</a> dolor")])
+    }
+
+    @Test
+    func treatsOpeningTagWithoutNameAsText() {
+        let output: [Component] = Self.components(of: "Lorem <> ipsum</a> dolor", tagNames: ["a"])
+
+        #expect(output == [Component(nil, "Lorem <> ipsum</a> dolor")])
+    }
+
+    @Test
+    func treatsClosingTagWithoutClosingBracketAsText() {
+        let output: [Component] = Self.components(of: "Lorem <a>ipsum</a", tagNames: ["a"])
+
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component(nil, "ipsum</a")
             ]
         )
     }
 
     @Test
-    func testSlashFoundInOpeningTag() {
-        test(
-            string: "Lorem </a>ipsum</a> dolor",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem </a>ipsum</a> dolor")
+    func treatsClosingTagWithTextBeforeClosingBracketAsText() {
+        let output: [Component] = Self.components(of: "Lorem <a>ipsum</a dolor", tagNames: ["a"])
+
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component(nil, "ipsum</a dolor")
             ]
         )
     }
 
     @Test
-    func testOpeningTagNameNotFound() {
-        test(
-            string: "Lorem <> ipsum</a> dolor",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem <> ipsum</a> dolor")
+    func keepsStrayClosingBracketBeforeTag() {
+        let output: [Component] = Self.components(of: "> Lorem <a>ipsum</a> dolor", tagNames: ["a"])
+
+        #expect(
+            output == [
+                Component(nil, "> Lorem "),
+                Component("a", "ipsum"),
+                Component(nil, " dolor")
             ]
         )
     }
 
     @Test
-    func testInvalidClosingTag() {
-        test(
-            string: "Lorem <a>ipsum</a",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem "),
-                (nil, "ipsum</a")
-            ]
-        )
+    func treatsClosingTagWithoutSlashAsText() {
+        let output: [Component] = Self.components(of: "Lorem <a>ipsum<a> dolor", tagNames: ["a"])
 
-        test(
-            string: "Lorem <a>ipsum</a dolor",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem "),
-                (nil, "ipsum</a dolor")
-            ]
-        )
-
-        test(
-            string: "> Lorem <a>ipsum</a> dolor",
-            tagNames: ["a"],
-            result: [
-                (nil, "> Lorem "),
-                ("a", "ipsum"),
-                (nil, " dolor")
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component(nil, "ipsum<a> dolor")
             ]
         )
     }
 
     @Test
-    func testClosingTagSlashNotFound() {
-        test(
-            string: "Lorem <a>ipsum<a> dolor",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem "),
-                (nil, "ipsum<a> dolor")
-            ]
-        )
-    }
+    func treatsClosingTagWithoutNameAsText() {
+        let output: [Component] = Self.components(of: "Lorem <a>ipsum</> dolor", tagNames: ["a"])
 
-    @Test
-    func testClosingTagNameNotFound() {
-        test(
-            string: "Lorem <a>ipsum</> dolor",
-            tagNames: ["a"],
-            result: [
-                (nil, "Lorem "),
-                (nil, "ipsum</> dolor")
+        #expect(
+            output == [
+                Component(nil, "Lorem "),
+                Component(nil, "ipsum</> dolor")
             ]
         )
     }
 
     // MARK: Helpers
-    private func test(
-        string: String,
-        tagNames: [Character],
-        result: [(Character?, String)]
-    ) {
-        #expect(
-            testable(string.components(separatedByTagNames: tagNames)) ==
-            testable(result)
-        )
-    }
-
-    private func testable(_ values: [(Character?, String)]) -> [Wrapper] {
-        values.map { Wrapper(tagName: $0, substring: $1) }
+    private static func components(
+        of string: String,
+        tagNames: [Character]
+    ) -> [Component] {
+        string
+            .components(separatedByTagNames: tagNames)
+            .map { Component($0.tagName, $0.substring) }
     }
 
     // MARK: Types
-    nonisolated private struct Wrapper: Equatable {
+    nonisolated private struct Component: Equatable {
         let tagName: Character?
         let substring: String
+
+        init(_ tagName: Character?, _ substring: String) {
+            self.tagName = tagName
+            self.substring = substring
+        }
     }
 }

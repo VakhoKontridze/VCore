@@ -9,15 +9,15 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct DataNonEmptyTests {
+    // MARK: Tests
     @Test
-    func testNil() {
+    func returnsNilWhenEmpty() {
         #expect(Data().nonEmpty == nil)
     }
 
     @Test
-    func testNotNil() throws {
+    func returnsDataWhenNotEmpty() throws {
         let data: Data = try #require(
             "data".data(using: .utf8)
         )

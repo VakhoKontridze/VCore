@@ -9,16 +9,16 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct StringProtocolContainsCharacterSetTests {
+    // MARK: Tests
     @Test
-    func testContainsCharacterSet() {
+    func containsCharacterSet() {
         #expect("0123456789".contains(.decimalDigits))
         #expect(!"0123456789".contains(.symbols))
     }
 
     @Test
-    func testContainsCharacterSetsAny() {
+    func containsAnyOfCharacterSets() {
         #expect("+0123456789".contains(any: [.decimalDigits, .letters]))
         #expect("0123456789A".contains(any: [.decimalDigits, .letters]))
         #expect("+0123456789A".contains(any: [.decimalDigits, .letters]))
@@ -26,7 +26,7 @@ nonisolated struct StringProtocolContainsCharacterSetTests {
     }
 
     @Test
-    func testContainsCharacterSetsAll() {
+    func containsAllOfCharacterSets() {
         #expect(!"+0123456789".contains(all: [.decimalDigits, .letters]))
         #expect("0123456789A".contains(all: [.decimalDigits, .letters]))
         #expect("+0123456789A".contains(all: [.decimalDigits, .letters]))

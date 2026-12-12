@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct SetInsertSequenceTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func insertsEveryElementOfSequence() {
         var set: Set<Int> = [1, 2]
         set.insert(contentsOf: [3, 4])
 

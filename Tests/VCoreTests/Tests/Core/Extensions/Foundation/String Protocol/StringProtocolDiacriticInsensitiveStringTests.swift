@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct StringProtocolDiacriticInsensitiveStringTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func removesDiacritics() {
         #expect("À".diacriticInsensitiveString() == "A")
     }
 }

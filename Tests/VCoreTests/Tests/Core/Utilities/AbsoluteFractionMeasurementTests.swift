@@ -9,15 +9,15 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct AbsoluteFractionMeasurementTests {
+    // MARK: Tests
     @Test
-    func testConvertAbsoluteToFraction() {
+    func convertsAbsoluteToFraction() {
         #expect(AbsoluteFractionMeasurement.absolute(300).toFraction(dimension: 600) == 0.5)
     }
 
     @Test
-    func testConvertFractionToAbsolute() {
+    func convertsFractionToAbsolute() {
         #expect(AbsoluteFractionMeasurement.fraction(0.5).toAbsolute(dimension: 600) == 300)
     }
 }

@@ -1,5 +1,5 @@
 //
-//  LockedAtomicIntegerTests.swift
+//  LockedAtomicNumberTests.swift
 //  VCoreTests
 //
 //  Created by Vakhtang Kontridze on 04.08.23.
@@ -9,11 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
-nonisolated struct LockedAtomicIntegerTests {
+nonisolated struct LockedAtomicNumberTests {
     // MARK: Tests - Accessors
     @Test
-    func testGet() {
+    func readsValueWithoutChangingIt() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         let number1: Int = atomicNumber.get()
@@ -24,7 +23,7 @@ nonisolated struct LockedAtomicIntegerTests {
     }
 
     @Test
-    func testSet() {
+    func replacesValue() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         atomicNumber.set(20)
@@ -35,7 +34,7 @@ nonisolated struct LockedAtomicIntegerTests {
 
     // MARK: Tests - Mutators
     @Test
-    func testAdd() {
+    func addsToValue() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         atomicNumber.add(10)
@@ -45,7 +44,7 @@ nonisolated struct LockedAtomicIntegerTests {
     }
 
     @Test
-    func testIncrement() {
+    func incrementsValue() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         atomicNumber.increment()
@@ -55,7 +54,7 @@ nonisolated struct LockedAtomicIntegerTests {
     }
 
     @Test
-    func testDecrement() {
+    func decrementsValue() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         atomicNumber.decrement()
@@ -66,7 +65,7 @@ nonisolated struct LockedAtomicIntegerTests {
 
     // MARK: Tests - Get and Pre-Mutators
     @Test
-    func testSetAndGet() {
+    func returnsNewValueAfterSetting() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         let number: Int = atomicNumber.setAndGet(20)
@@ -74,7 +73,7 @@ nonisolated struct LockedAtomicIntegerTests {
     }
 
     @Test
-    func testAddAndGet() {
+    func returnsNewValueAfterAdding() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         let number: Int = atomicNumber.addAndGet(10)
@@ -82,7 +81,7 @@ nonisolated struct LockedAtomicIntegerTests {
     }
 
     @Test
-    func testIncrementAndGet() {
+    func returnsNewValueAfterIncrementing() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         let number: Int = atomicNumber.incrementAndGet()
@@ -90,7 +89,7 @@ nonisolated struct LockedAtomicIntegerTests {
     }
 
     @Test
-    func testDecrementAndGet() {
+    func returnsNewValueAfterDecrementing() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         let number: Int = atomicNumber.decrementAndGet()
@@ -99,7 +98,7 @@ nonisolated struct LockedAtomicIntegerTests {
 
     // MARK: Tests - Get and Post-Mutators
     @Test
-    func testGetAndSet() {
+    func returnsOldValueBeforeSetting() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         let number1: Int = atomicNumber.getAndSet(20)
@@ -110,7 +109,7 @@ nonisolated struct LockedAtomicIntegerTests {
     }
 
     @Test
-    func testGetAndAdd() {
+    func returnsOldValueBeforeAdding() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         let number1: Int = atomicNumber.getAndAdd(10)
@@ -121,7 +120,7 @@ nonisolated struct LockedAtomicIntegerTests {
     }
 
     @Test
-    func testGetAndIncrement() {
+    func returnsOldValueBeforeIncrementing() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         let number1: Int = atomicNumber.getAndIncrement()
@@ -132,7 +131,7 @@ nonisolated struct LockedAtomicIntegerTests {
     }
 
     @Test
-    func testGetAndDecrement() {
+    func returnsOldValueBeforeDecrementing() {
         let atomicNumber: LockedAtomicInteger = .init(value: 10)
 
         let number1: Int = atomicNumber.getAndDecrement()

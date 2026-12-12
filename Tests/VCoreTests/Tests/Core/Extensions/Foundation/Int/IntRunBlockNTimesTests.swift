@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct IntRunBlockNTimesTests {
+    // MARK: Tests
     @Test
-    func testBlock() {
+    func runsBlockNTimes() {
         let number: Int = 5
 
         var sum: Int = 0
@@ -22,7 +22,7 @@ nonisolated struct IntRunBlockNTimesTests {
     }
 
     @Test
-    func testBlockNumbered() {
+    func passesIterationIndexToBlock() {
         let number: Int = 5
 
         var sum: Int = 0

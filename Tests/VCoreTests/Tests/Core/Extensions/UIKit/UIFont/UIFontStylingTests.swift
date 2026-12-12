@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
-nonisolated struct NSFontStylingTests {
+nonisolated struct UIFontStylingTests {
+    // MARK: Tests
     @Test
-    func testItalic() throws {
+    func addsItalicTrait() throws {
         let font: UIFont = .systemFont(ofSize: 17)
 
         let italicFont: UIFont = try #require(font.withItalicStyling())
@@ -23,7 +23,7 @@ nonisolated struct NSFontStylingTests {
     }
 
     @Test
-    func testBold() throws {
+    func addsBoldTrait() throws {
         let font: UIFont = .systemFont(ofSize: 17)
 
         let boldFont: UIFont = try #require(font.withBoldStyling())

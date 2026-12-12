@@ -9,7 +9,6 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CalendarNumberOfDaysInMonthTests {
     // MARK: Properties
     private let calendar: Calendar = .init(identifier: .gregorian)
@@ -19,26 +18,29 @@ nonisolated struct CalendarNumberOfDaysInMonthTests {
         arguments: [
             (
                 year: 1_970,
-                numberOfDaysInMonths: [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+                expectedDayCounts: [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
             ),
             (
                 year: 1_972,
-                numberOfDaysInMonths: [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+                expectedDayCounts: [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
             )
         ]
     )
-    func test(year: Int, numberOfDaysInMonths: [Int]) {
-        for i in 1...12 {
-            let numberOfDaysInMonth1: Int? = calendar
-                .date(
-                    from: DateComponents(year: year, month: i)
-                )
+    func countsDaysOfEveryMonthOfAYear(
+        year: Int,
+        expectedDayCounts: [Int]
+    ) {
+        for (index, expectedDayCount) in expectedDayCounts.enumerated() {
+            let month: Int = index + 1
+
+            let dayCountFromDate: Int? = calendar
+                .date(from: DateComponents(year: year, month: month))
                 .flatMap { calendar.numberOfDaysInMonth(date: $0) }
 
-            let numberOfDaysInMonth2: Int? = calendar.numberOfDaysInMonth(year: year, month: i)
+            let dayCountFromComponents: Int? = calendar.numberOfDaysInMonth(year: year, month: month)
 
-            #expect(numberOfDaysInMonth1 == numberOfDaysInMonths[i-1])
-            #expect(numberOfDaysInMonth2 == numberOfDaysInMonths[i-1])
+            #expect(dayCountFromDate == expectedDayCount)
+            #expect(dayCountFromComponents == expectedDayCount)
         }
     }
 }

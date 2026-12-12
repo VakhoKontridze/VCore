@@ -9,16 +9,16 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
-nonisolated struct StringContainsOnlyCharacterSetTests {
+nonisolated struct StringProtocolContainsOnlyCharacterSetTests {
+    // MARK: Tests
     @Test
-    func testContainsOnlyCharacterSet() {
+    func containsOnlyCharacterSet() {
         #expect("0123456789".contains(only: .decimalDigits))
         #expect(!"+0123456789".contains(only: .decimalDigits))
     }
 
     @Test
-    func testContainsOnlyCharacterSets() {
+    func containsOnlyCharacterSets() {
         #expect("0123456789A".contains(only: [.decimalDigits, .letters]))
         #expect(!"+0123456789A".contains(only: [.decimalDigits, .letters]))
     }

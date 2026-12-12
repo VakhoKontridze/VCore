@@ -9,42 +9,38 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct AreEqualWithinToleranceTests {
-    @Test
-    func test() {
-        #expect(
-            areEqual(
-                3.14,
-                3.1415,
-                tolerance: pow(10, 0) // 1
+    // MARK: Tests
+    @Test(
+        arguments: [
+            (
+                tolerance: pow(10, 0), // 1
+                expectedOutput: true
+            ),
+            (
+                tolerance: pow(10, -1), // 0.1
+                expectedOutput: true
+            ),
+            (
+                tolerance: pow(10, -2), // 0.01
+                expectedOutput: true
+            ),
+            (
+                tolerance: pow(10, -3), // 0.001
+                expectedOutput: false
+            ),
+            (
+                tolerance: 0, // 0
+                expectedOutput: false
             )
-        )
+        ]
+    )
+    func comparesValuesWithinTolerance(
+        tolerance: Double,
+        expectedOutput: Bool
+    ) {
+        let output: Bool = areEqual(3.14, 3.1415, tolerance: tolerance)
 
-        #expect(
-            areEqual(
-                3.14,
-                3.1415,
-                tolerance: pow(10, -1) // 0.1
-            )
-        )
-
-        #expect(
-            areEqual(
-                3.14,
-                3.1415,
-                tolerance: pow(10, -2) // 0.01
-            )
-        )
-
-        #expect(
-            !areEqual(
-                3.14,
-                3.1415,
-                tolerance: pow(10, -3) // 0.001
-            )
-        )
-
-        #expect(!areEqual(3.14, 3.1415, tolerance: 0)) // 0
+        #expect(output == expectedOutput)
     }
 }

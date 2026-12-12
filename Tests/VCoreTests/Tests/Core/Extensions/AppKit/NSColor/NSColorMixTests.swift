@@ -11,10 +11,10 @@ import AppKit
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct NSColorMixTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func mixesColorWithAnotherByFraction() {
         let color1: NSColor = .init(
             red: 1/3,
             green: 1/3,

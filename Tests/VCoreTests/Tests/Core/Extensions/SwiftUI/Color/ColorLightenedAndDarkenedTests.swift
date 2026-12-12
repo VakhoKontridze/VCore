@@ -9,10 +9,10 @@ import SwiftUI
 import Testing
 @testable import VCore
 
-@Suite
-nonisolated struct ColorLightenAndDarkenTests {
+nonisolated struct ColorLightenedAndDarkenedTests {
+    // MARK: Tests
     @Test
-    func testLightened() {
+    func lightensColor() {
         let color: Color = .init(
             red: 0.5,
             green: 0.5,
@@ -37,7 +37,7 @@ nonisolated struct ColorLightenAndDarkenTests {
     }
 
     @Test
-    func testDarkened() {
+    func darkensColor() {
         let color: Color = .init(
             red: 0.5,
             green: 0.5,

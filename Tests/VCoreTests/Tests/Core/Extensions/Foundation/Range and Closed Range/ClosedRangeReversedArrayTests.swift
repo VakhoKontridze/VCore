@@ -9,12 +9,20 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
-nonisolated struct ClosedRangeReversedArrayOnConditionTests {
+nonisolated struct ClosedRangeReversedArrayTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func keepsOrderWhenNotReversed() {
         #expect((1...3).reversedArray(false) == [1, 2, 3])
+    }
+
+    @Test
+    func reversesOrderWhenReversed() {
         #expect((1...3).reversedArray(true) == [3, 2, 1])
+    }
+
+    @Test
+    func reversesOrderByDefault() {
         #expect((1...3).reversedArray() == [3, 2, 1])
     }
 }

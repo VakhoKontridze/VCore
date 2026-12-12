@@ -1,0 +1,35 @@
+{
+  "completed": [
+    "Read the shared packet, the writer's packet, the swift-testing skill whole, the swift-formatting width rule, and the writer's handoff 3-migration.json",
+    "Read the whole diff (5205 lines, 112 files) plus the two untracked files PublisherAssignWeakTests.swift and CollectionAllSatisfyPairedTests.swift, and traced each old assertion to its new place",
+    "Compared #expect plus #require counts per file against HEAD: the ten files that changed count match the handoff, every other file is equal. AttributedStringInitWithAttributeContainers keeps all 13 old tests' cases (3 special-character, 2 invalid-opening, 3 invalid-closing, and the rest) as 18 tests. Every clamp, round, tolerance, and Edge Insets case is still asserted",
+    "Checked suite name equals file name, `// MARK: Tests` present, no `@Suite`, no `test` prefix or `result` name left in the unit's files, no Date.now, Task.sleep, or Int.random left in touched tests",
+    "Checked Date+Age: the seam only moves `let now = Date()` into a defaulted parameter, so existing callers are unchanged, and the new DateAge tests pin now and fail if the guard, the equal-to-now case, or the year math breaks",
+    "Checked the new names against assertions for every renamed test, including the CGRect, UIImage scaled, Locale, SessionManager, and ResultNoFailure.get ones, and the CastingError the test names against Sources/.../ResultNoFailure.swift:73",
+    "No finding for production edits, lost checks, can't-fail tests, or names that lie"
+  ],
+  "files": [
+    "Documentation/Sessions/2026-12-12-tests/Handoffs/4-verify-migration.json"
+  ],
+  "leftUndone": [
+    "Did not build or run anything, as the packet says; the writer's 346 and 381 counts are taken as reported"
+  ],
+  "notesForNext": [
+    "[weak] Tests/VCoreTests/Tests/Core/Extensions/Foundation/Locale/LocaleIsEquivalentTests.swift:36 and :44 -- isNotEquivalentWhenMissingRegionDiffersFromCurrentRegion and isEquivalentWhenMissingRegionEqualsCurrentRegion read `Locale.current.region` (line 15), and the second fails with `try #require` on any machine or CI image whose current locale has no region, so the verdict depends on the host locale; the script-fallback branch (`languageScriptIdentifierOrCurrent`) is left untested and the old `zh_Hans` vs `zh_Hans-JP` check became `zh_Hans` vs `zh_Hant`, which the handoff doesn't name -- Flakiness: the real locale (verifier packet point 4, swift-testing 'Random or time-dependent input is pinned') -- add a `locale:` seam on `isEquivalent(to:current: Locale = .current)` the way `now` was added, pin the current locale in both tests, add the script-fallback test, and name the replaced script check in the handoff; or list this as a standing risk",
+    "[style] Tests/VCoreTests/Tests/Core/Utilities/Edge Insets/EdgeInsetsAxisTests.swift:16,21,26 (126-130 columns), EdgeInsetsHorizontalTests.swift:16,21,26 (132-134), EdgeInsetsVerticalTests.swift:16,21,26 (113-116), Tests/VCoreTests/Tests/Core/Extensions/CoreGraphics/CGSize/CGSizeScaledTests.swift:16,29,43,56 (101-107), CGSizeWithReversedDimensionsTests.swift:16,21 (104-105), Tests/VCoreTests/Tests/Core/Extensions/Foundation/Character Set/CharacterSetUnifiedTests.swift:16 (127), Tests/VCoreTests/Tests/Core/Extensions/SwiftUI/Attributed String/AttributedStringInitWithAttributeContainersTests.swift:115 (119, while its sibling at line 36 wraps) -- the migration folded a wrapped `#expect(a == b)` onto one line past about 100 columns -- a call stays on one line only within about 100 columns, and a long comparison folds with the operator trailing (swift-formatting, Call Arguments and Long Expressions) -- put them back in the old wrapped form, `#expect(` then `lhs ==` then `rhs` then `)`, and keep the one-line form only where it fits in 100 columns",
+    "[style] Tests/VCoreTests/Tests/Core/Extensions/Combine/Publisher/PublisherAssignWeakTests.swift:16 -- the XCTest method is still the bare `test()`, now in a renamed file the writer touched -- a test's name is a behavior phrase and is never `test()` (swift-testing, Test Names); XCTest needs only the `test` prefix, not a bare name -- rename to `testReleasesAssigneeAfterAssigningWeakly()` or similar",
+    "[style] Tests/VCoreTests/Tests/Core/Extensions/Foundation/Binary Integer/BinaryIntegerClampedToRangeTests.swift:15, Comparable/ComparableClampedToClosedRangeTests.swift:15, Floating Point/FloatingPointClampedToClosedRangeTests.swift:15 (and the other `returns...Clamped...` tests beside each table) -- three inputs sharing one assertion stay as three bare #expect lines in the non-mutating test while the mutating twin beside it became a table, so one pair is split two ways; the writer names this in rulings -- swift-testing says a table of three or more inputs that share one assertion becomes @Test(arguments:), though several bare #expect lines per test are also allowed -- low weight, the owner's call whether the pair should match"
+  ],
+  "commandsResult": [
+    {
+      "command": "git diff, git status, git show HEAD:<file> expect-count comparison over 100 files, line-width scan of added lines, suite-name and MARK scan",
+      "exitCode": 0,
+      "summary": "read-only; 0 bug, 1 weak, 3 style; expect counts match the handoff"
+    }
+  ],
+  "rulings": [
+    "Counted the Locale.current dependence as [weak], not [bug] -- the old suite had the same dependence and the writer disclosed the script gap in leftUndone -- it ranks lower if the owner accepts a host-dependent locale test",
+    "Left the Component fixture's hand-written unlabeled init, the `// 1` and `// 0.1` comments in the AreEqualWithinTolerance table, and the UIKit wrapper suites unreported -- the first is a fixture shaped for brevity, the others were in the old suite or are settled in the packet -- none"
+  ],
+  "skillQuestions": []
+}

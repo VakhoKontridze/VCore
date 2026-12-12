@@ -11,10 +11,10 @@ import AppKit
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct NSColorRGBAValuesTests {
+    // MARK: Tests
     @Test
-    func testValues() {
+    func readsRGBAValuesAsFractions() {
         #expect(
             NSColor(
                 red: 0.1,
@@ -28,7 +28,7 @@ nonisolated struct NSColorRGBAValuesTests {
     }
 
     @Test
-    func testComponents() {
+    func readsRGBAComponentsOnA255Scale() {
         #expect(
             NSColor(
                 red: 10.0/255,
@@ -42,7 +42,7 @@ nonisolated struct NSColorRGBAValuesTests {
     }
 
     @Test
-    func testISRGBAEqual() {
+    func comparesColorsByRGBAValues() {
         #expect(NSColor.red.isRGBAEqual(to: .red))
         #expect(!NSColor.red.isRGBAEqual(to: .blue))
     }

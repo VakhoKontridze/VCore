@@ -9,21 +9,15 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ArrayAppendingTests {
+    // MARK: Tests
     @Test
-    func testAppendingElement() {
-        #expect(
-            [1, 2].appending(3) ==
-            [1, 2, 3]
-        )
+    func appendsElement() {
+        #expect([1, 2].appending(3) == [1, 2, 3])
     }
 
     @Test
-    func testAppendingElements() {
-        #expect(
-            [1, 2].appending(contentsOf: [3, 4]) ==
-            [1, 2, 3, 4]
-        )
+    func appendsElements() {
+        #expect([1, 2].appending(contentsOf: [3, 4]) == [1, 2, 3, 4])
     }
 }

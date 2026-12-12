@@ -9,10 +9,10 @@ import SwiftUI
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ImageInitWithDataTests {
+    // MARK: Tests
     @Test
-    func test() throws {
+    func createsImageFromData() throws {
 #if canImport(UIKit)
 
         let uiImage: UIImage = try #require(

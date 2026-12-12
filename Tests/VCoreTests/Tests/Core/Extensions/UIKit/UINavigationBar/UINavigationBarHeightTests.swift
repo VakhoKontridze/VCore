@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 struct UINavigationBarHeightTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func hasPositiveHeight() {
         #expect(UINavigationBar.height > 0)
     }
 }

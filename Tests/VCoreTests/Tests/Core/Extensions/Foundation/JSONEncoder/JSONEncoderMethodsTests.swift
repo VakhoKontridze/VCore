@@ -9,37 +9,36 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct JSONEncoderMethodsTests {
     // MARK: Tests
     @Test
-    func testAnyToData() throws {
+    func encodesAnyToData() throws {
         let json: [String: Any] = ["key": "value"]
         let data: Data = try JSONEncoder.encodeAnyToData(json)
 
-        let json2: [String: Any] = try JSONDecoder.decodeJSONFromData(data)
+        let output: [String: Any] = try JSONDecoder.decodeJSONFromData(data)
 
-        #expect(json2["key"] as? String == "value")
+        #expect(output["key"] as? String == "value")
     }
 
     @Test
-    func testObjectToJSON() throws {
+    func encodesObjectToJSON() throws {
         let object: Object = .init(key: "value")
         let json: [String: Any] = try JSONEncoder().encodeObjectToJSON(object)
 
-        let object2: Object = try JSONDecoder().decodeObjectFromJSON(json)
+        let output: Object = try JSONDecoder().decodeObjectFromJSON(json)
 
-        #expect(object2.key == object.key)
+        #expect(output.key == object.key)
     }
 
     @Test
-    func testObjectsToJSONArray() throws {
+    func encodesObjectsToJSONArray() throws {
         let objects: [Object] = [Object(key: "value1"), Object(key: "value2")]
         let jsonArray: [[String: Any]] = try JSONEncoder().encodeObjectToJSONArray(objects)
 
-        let objects2: [Object] = try JSONDecoder().decodeObjectFromJSONArray(jsonArray)
+        let output: [Object] = try JSONDecoder().decodeObjectFromJSONArray(jsonArray)
 
-        #expect(objects2.map { $0.key } == objects.map { $0.key })
+        #expect(output.map { $0.key } == objects.map { $0.key })
     }
 
     // MARK: Types

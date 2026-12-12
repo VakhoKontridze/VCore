@@ -9,11 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct AtomicNumberTests {
     // MARK: Tests - Accessors
     @Test
-    func testGet() async {
+    func readsValueWithoutChangingIt() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         let number1: Int = await atomicNumber.get()
@@ -24,7 +23,7 @@ nonisolated struct AtomicNumberTests {
     }
 
     @Test
-    func testSet() async {
+    func replacesValue() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         await atomicNumber.set(20)
@@ -35,7 +34,7 @@ nonisolated struct AtomicNumberTests {
 
     // MARK: Tests - Mutators
     @Test
-    func testAdd() async {
+    func addsToValue() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         await atomicNumber.add(10)
@@ -45,7 +44,7 @@ nonisolated struct AtomicNumberTests {
     }
 
     @Test
-    func testIncrement() async {
+    func incrementsValue() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         await atomicNumber.increment()
@@ -55,7 +54,7 @@ nonisolated struct AtomicNumberTests {
     }
 
     @Test
-    func testDecrement() async {
+    func decrementsValue() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         await atomicNumber.decrement()
@@ -66,7 +65,7 @@ nonisolated struct AtomicNumberTests {
 
     // MARK: Tests - Get and Pre-Mutators
     @Test
-    func testSetAndGet() async {
+    func returnsNewValueAfterSetting() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         let number: Int = await atomicNumber.setAndGet(20)
@@ -74,7 +73,7 @@ nonisolated struct AtomicNumberTests {
     }
 
     @Test
-    func testAddAndGet() async {
+    func returnsNewValueAfterAdding() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         let number: Int = await atomicNumber.addAndGet(10)
@@ -82,7 +81,7 @@ nonisolated struct AtomicNumberTests {
     }
 
     @Test
-    func testIncrementAndGet() async {
+    func returnsNewValueAfterIncrementing() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         let number: Int = await atomicNumber.incrementAndGet()
@@ -90,7 +89,7 @@ nonisolated struct AtomicNumberTests {
     }
 
     @Test
-    func testDecrementAndGet() async {
+    func returnsNewValueAfterDecrementing() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         let number: Int = await atomicNumber.decrementAndGet()
@@ -99,7 +98,7 @@ nonisolated struct AtomicNumberTests {
 
     // MARK: Tests - Get and Post-Mutators
     @Test
-    func testGetAndSet() async {
+    func returnsOldValueBeforeSetting() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         let number1: Int = await atomicNumber.getAndSet(20)
@@ -110,7 +109,7 @@ nonisolated struct AtomicNumberTests {
     }
 
     @Test
-    func testGetAndAdd() async {
+    func returnsOldValueBeforeAdding() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         let number1: Int = await atomicNumber.getAndAdd(10)
@@ -121,7 +120,7 @@ nonisolated struct AtomicNumberTests {
     }
 
     @Test
-    func testGetAndIncrement() async {
+    func returnsOldValueBeforeIncrementing() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         let number1: Int = await atomicNumber.getAndIncrement()
@@ -132,7 +131,7 @@ nonisolated struct AtomicNumberTests {
     }
 
     @Test
-    func testGetAndDecrement() async {
+    func returnsOldValueBeforeDecrementing() async {
         let atomicNumber: AtomicInteger = .init(value: 10)
 
         let number1: Int = await atomicNumber.getAndDecrement()

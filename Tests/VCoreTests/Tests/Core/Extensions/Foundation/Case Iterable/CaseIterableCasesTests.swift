@@ -9,11 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CaseIterableCasesTests {
     // MARK: Tests
     @Test
-    func testOffset() {
+    func returnsCaseAtOffset() {
         #expect(CardinalDirection.east.aCase(offsetBy: -2) == nil)
         #expect(CardinalDirection.east.aCase(offsetBy: -1) == .north)
         #expect(CardinalDirection.east.aCase(offsetBy: 0) == .east)
@@ -23,13 +22,13 @@ nonisolated struct CaseIterableCasesTests {
     }
 
     @Test
-    func testPrevious() {
+    func returnsPreviousCase() {
         #expect(CardinalDirection.east.previousCase == .north)
         #expect(CardinalDirection.north.previousCase == nil)
     }
 
     @Test
-    func testNext() {
+    func returnsNextCase() {
         #expect(CardinalDirection.south.nextCase == .west)
         #expect(CardinalDirection.west.nextCase == nil)
     }

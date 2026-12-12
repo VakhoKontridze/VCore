@@ -11,10 +11,10 @@ import QuartzCore
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CACornerMaskAdditionalOptionsTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func combinesOppositeEdgeCornersIntoAllCorners() {
         #expect(CACornerMask.layerMinXCorners.union(.layerMaxXCorners) == .layerAllCorners)
         #expect(CACornerMask.layerMinYCorners.union(.layerMaxYCorners) == .layerAllCorners)
     }

@@ -9,47 +9,46 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ResultNoFailureTests {
     // MARK: Properties
-    private let resultS: ResultNoFailure<Int> = .success(10)
-    private let resultSModified: ResultNoFailure<Int> = .success(11)
-    private let resultF: ResultNoFailure<Int> = .failure
+    private let successResult: ResultNoFailure<Int> = .success(10)
+    private let modifiedSuccessResult: ResultNoFailure<Int> = .success(11)
+    private let failureResult: ResultNoFailure<Int> = .failure
 
     // MARK: Tests
     @Test
-    func testMap() {
-        #expect(resultS.map { $0 + 1 } == resultSModified)
-        #expect(resultF.map { $0 + 1 } == resultF)
+    func mapsSuccessAndKeepsFailure() {
+        #expect(successResult.map { $0 + 1 } == modifiedSuccessResult)
+        #expect(failureResult.map { $0 + 1 } == failureResult)
     }
 
     @Test
-    func testFlatMap() {
-        #expect(resultS.flatMap { .success($0 + 1) } == resultSModified)
-        #expect(resultS.flatMap { _ in .failure } == resultF)
-        #expect(resultF.flatMap { .success($0 + 1) } == resultF)
-        #expect(resultF.flatMap { _ in .failure } == resultF)
+    func flatMapsSuccessAndKeepsFailure() {
+        #expect(successResult.flatMap { .success($0 + 1) } == modifiedSuccessResult)
+        #expect(successResult.flatMap { _ in .failure } == failureResult)
+        #expect(failureResult.flatMap { .success($0 + 1) } == failureResult)
+        #expect(failureResult.flatMap { _ in .failure } == failureResult)
     }
 
     @Test
-    func testGet() throws {
-        #expect(
-            try resultS.get() ==
-            10
-        )
+    func readsSuccessValue() throws {
+        #expect(try successResult.get() == 10)
+    }
 
-        #expect(throws: (any Error).self) {
-            try resultF.get()
+    @Test
+    func throwsCastingErrorWhenReadingFailure() {
+        #expect(throws: CastingError(from: "ResultNoFailure", to: "Int")) {
+            try failureResult.get()
         }
     }
 
     @Test
-    func testEquality() {
-        #expect(resultF == resultF)
-        #expect(resultF != resultS)
-        #expect(resultS != resultF)
-        #expect(resultS == resultS)
+    func comparesResultsForEquality() {
+        #expect(failureResult == failureResult)
+        #expect(failureResult != successResult)
+        #expect(successResult != failureResult)
+        #expect(successResult == successResult)
 
-        #expect(resultS != resultSModified)
+        #expect(successResult != modifiedSuccessResult)
     }
 }

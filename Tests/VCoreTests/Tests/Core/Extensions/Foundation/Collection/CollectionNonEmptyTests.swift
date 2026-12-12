@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CollectionNonEmptyTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func returnsNilWhenEmptyAndTheCollectionOtherwise() {
         #expect([Int]().nonEmpty == nil)
         #expect([1, 2, 3].nonEmpty == [1, 2, 3])
     }

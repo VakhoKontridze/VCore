@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct SequenceIsUniqueTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func detectsAbsenceOfRepeatedElements() {
         #expect([1, 3, 5].isUnique)
         #expect(![1, 1, 3, 5].isUnique)
     }

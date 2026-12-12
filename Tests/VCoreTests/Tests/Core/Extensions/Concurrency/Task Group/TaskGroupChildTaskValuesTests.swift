@@ -5,17 +5,14 @@
 //  Created by Vakhtang Kontridze on 24.09.24.
 //
 
-// `Task`s have `try?` to avoid `CancellationError` for testing purposes
-
 import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct TaskGroupChildTaskValuesTests {
     // MARK: Tests
     @Test
-    func testTaskGroup() async {
+    func collectsValuesOfEveryChildTask() async {
         let urls: [URL] = [
             #url("1"),
             #url("2"),
@@ -25,9 +22,7 @@ nonisolated struct TaskGroupChildTaskValuesTests {
         let items: [Item] = await withTaskGroup { group in
             for url in urls {
                 group.addTask {
-                    try? await Task.sleep(for: .milliseconds(100))
-
-                    return Item(value: url.absoluteString)
+                    Item(value: url.absoluteString)
                 }
             }
 
@@ -36,14 +31,11 @@ nonisolated struct TaskGroupChildTaskValuesTests {
                 .sorted(by: \.value)
         }
 
-        #expect(
-            items.map { $0.value } ==
-            ["1", "2", "3"]
-        )
+        #expect(items.map { $0.value } == ["1", "2", "3"])
     }
 
     @Test
-    func testThrowingTaskGroup() async throws {
+    func collectsValuesOfEveryThrowingChildTask() async throws {
         let urls: [URL] = [
             #url("1"),
             #url("2"),
@@ -53,9 +45,7 @@ nonisolated struct TaskGroupChildTaskValuesTests {
         let items: [Item] = try await withThrowingTaskGroup { group in
             for url in urls {
                 group.addTask {
-                    try? await Task.sleep(for: .milliseconds(100))
-
-                    return Item(value: url.absoluteString)
+                    Item(value: url.absoluteString)
                 }
             }
 
@@ -64,10 +54,7 @@ nonisolated struct TaskGroupChildTaskValuesTests {
                 .sorted(by: \.value)
         }
 
-        #expect(
-            items.map { $0.value } ==
-            ["1", "2", "3"]
-        )
+        #expect(items.map { $0.value } == ["1", "2", "3"])
     }
 
     // MARK: Types

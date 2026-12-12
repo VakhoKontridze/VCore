@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 struct NSLayoutConstraintWithPriorityTests {
+    // MARK: Tests
     @Test
-    func testLayoutPriority() {
+    func setsPriority() {
         let view: UIView = .init()
 
         var constraint: NSLayoutConstraint?
@@ -28,7 +28,7 @@ struct NSLayoutConstraintWithPriorityTests {
     }
 
     @Test
-    func testConstant() {
+    func setsPriorityFromNumber() {
         let view: UIView = .init()
 
         var constraint: NSLayoutConstraint?

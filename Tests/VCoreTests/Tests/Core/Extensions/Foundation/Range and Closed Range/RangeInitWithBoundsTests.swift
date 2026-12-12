@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct RangeInitWithBoundsTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func createsRangeFromBounds() {
         #expect(Range(lower: 1, upper: 10) == 1..<10)
     }
 }

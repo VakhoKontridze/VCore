@@ -9,7 +9,6 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct SequenceSortedByKeyPathTests {
     // MARK: Properties
     private let array: [City] = [
@@ -26,15 +25,16 @@ nonisolated struct SequenceSortedByKeyPathTests {
 
     // MARK: Tests
     @Test
-    func test() {
+    func returnsElementsSortedByKeyPath() {
         #expect(array.sorted(by: \.name) == sortedArray)
+    }
 
-        do {
-            var array = array
-            array.sort(by: \.name)
+    @Test
+    func sortsElementsByKeyPath() {
+        var array: [City] = array
+        array.sort(by: \.name)
 
-            #expect(array == sortedArray)
-        }
+        #expect(array == sortedArray)
     }
 
     // MARK: Types

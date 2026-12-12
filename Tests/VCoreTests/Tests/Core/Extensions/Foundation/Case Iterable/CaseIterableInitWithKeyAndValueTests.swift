@@ -9,38 +9,18 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CaseIterableInitWithKeyAndValueTests {
     // MARK: Tests
     @Test
-    func test() {
-        #expect(
-            Gender(
-                key: \.value,
-                value: 0
-            ) == nil
-        )
+    func findsCaseByKeyValue() {
+        #expect(Gender(key: \.value, value: 1) == Gender.male)
+        #expect(Gender(key: \.value, value: 2) == Gender.female)
+    }
 
-        #expect(
-            Gender(
-                key: \.value,
-                value: 1
-            ) == Gender.male
-        )
-
-        #expect(
-            Gender(
-                key: \.value,
-                value: 2
-            ) == Gender.female
-        )
-
-        #expect(
-            Gender(
-                key: \.value,
-                value: 3
-            ) == nil
-        )
+    @Test
+    func returnsNilWhenNoCaseMatchesKeyValue() {
+        #expect(Gender(key: \.value, value: 0) == nil)
+        #expect(Gender(key: \.value, value: 3) == nil)
     }
 
     // MARK: Types

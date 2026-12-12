@@ -9,14 +9,13 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct DateComponentTests {
     // MARK: Properties
     private let calendar: Calendar = .init(identifier: .gregorian)
 
     // MARK: Tests
     @Test
-    func testComponent() throws {
+    func readsSingleComponent() throws {
         let dateComponents: DateComponents = .init(year: 1_970, month: 1, day: 1)
 
         let date: Date = try #require(calendar.date(from: dateComponents))
@@ -27,14 +26,11 @@ nonisolated struct DateComponentTests {
     }
 
     @Test
-    func testComponents() throws {
+    func readsSeveralComponents() throws {
         let dateComponents: DateComponents = .init(year: 1_970, month: 1, day: 1)
 
         let date: Date = try #require(calendar.date(from: dateComponents))
 
-        #expect(
-            date.components([.year, .month, .day], inCalendar: calendar) ==
-            dateComponents
-        )
+        #expect(date.components([.year, .month, .day], inCalendar: calendar) == dateComponents)
     }
 }

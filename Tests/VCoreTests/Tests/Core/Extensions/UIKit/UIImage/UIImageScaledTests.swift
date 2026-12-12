@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 nonisolated struct UIImageScaledTests {
+    // MARK: Tests
     @Test
-    func testScaledToWidth() throws {
+    func scalesImageToWidth() throws {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 100, height: 200),
@@ -30,7 +30,7 @@ nonisolated struct UIImageScaledTests {
     }
 
     @Test
-    func testScaledToHeight() throws {
+    func scalesImageToHeight() throws {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 200, height: 100),
@@ -46,7 +46,7 @@ nonisolated struct UIImageScaledTests {
     }
 
     @Test
-    func testScaledDownToWidth() throws {
+    func scalesImageDownToWidthWithoutEnlarging() throws {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 100, height: 200),
@@ -62,7 +62,7 @@ nonisolated struct UIImageScaledTests {
     }
 
     @Test
-    func testScaledDownToHeight() throws {
+    func scalesImageDownToHeightWithoutEnlarging() throws {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 200, height: 100),
@@ -78,49 +78,55 @@ nonisolated struct UIImageScaledTests {
     }
 
     @Test
-    func testScaledDownToMinDimension() throws {
-        let image1: UIImage = try #require(
+    func scalesImageDownToMinDimensionWhenWidthIsSmaller() throws {
+        let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 100, height: 200),
                 color: .red
             )
         )
 
-        let scaledImageW: UIImage = try #require(image1.scaledDown(toMinDimension: 50))
-        #expect(scaledImageW.size == CGSize(width: 50, height: 100))
-
-        let image2: UIImage = try #require(
-            UIImage(
-                size: CGSize(width: 200, height: 100),
-                color: .red
-            )
-        )
-
-        let scaledImageH: UIImage = try #require(image2.scaledDown(toMinDimension: 50))
-        #expect(scaledImageH.size == CGSize(width: 100, height: 50))
+        let scaledImage: UIImage = try #require(image.scaledDown(toMinDimension: 50))
+        #expect(scaledImage.size == CGSize(width: 50, height: 100))
     }
 
     @Test
-    func testScaledDownToMaxDimension() throws {
-        let image1: UIImage = try #require(
-            UIImage(
-                size: CGSize(width: 100, height: 200),
-                color: .red
-            )
-        )
-
-        let scaledImageW: UIImage = try #require(image1.scaledDown(toMaxDimension: 50))
-        #expect(scaledImageW.size == CGSize(width: 25, height: 50))
-
-        let image2: UIImage = try #require(
+    func scalesImageDownToMinDimensionWhenHeightIsSmaller() throws {
+        let image: UIImage = try #require(
             UIImage(
                 size: CGSize(width: 200, height: 100),
                 color: .red
             )
         )
 
-        let scaledImageH: UIImage = try #require(image2.scaledDown(toMaxDimension: 50))
-        #expect(scaledImageH.size == CGSize(width: 50, height: 25))
+        let scaledImage: UIImage = try #require(image.scaledDown(toMinDimension: 50))
+        #expect(scaledImage.size == CGSize(width: 100, height: 50))
+    }
+
+    @Test
+    func scalesImageDownToMaxDimensionWhenHeightIsLarger() throws {
+        let image: UIImage = try #require(
+            UIImage(
+                size: CGSize(width: 100, height: 200),
+                color: .red
+            )
+        )
+
+        let scaledImage: UIImage = try #require(image.scaledDown(toMaxDimension: 50))
+        #expect(scaledImage.size == CGSize(width: 25, height: 50))
+    }
+
+    @Test
+    func scalesImageDownToMaxDimensionWhenWidthIsLarger() throws {
+        let image: UIImage = try #require(
+            UIImage(
+                size: CGSize(width: 200, height: 100),
+                color: .red
+            )
+        )
+
+        let scaledImage: UIImage = try #require(image.scaledDown(toMaxDimension: 50))
+        #expect(scaledImage.size == CGSize(width: 50, height: 25))
     }
 }
 

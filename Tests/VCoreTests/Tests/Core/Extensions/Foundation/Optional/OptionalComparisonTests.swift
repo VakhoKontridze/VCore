@@ -9,7 +9,6 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct OptionalComparisonTests {
     // MARK: Properties
     // Data is stored to avoid casting
@@ -20,7 +19,7 @@ nonisolated struct OptionalComparisonTests {
 
     // MARK: Tests
     @Test
-    func testIsLessClosure() {
+    func comparesLessThanWithCustomComparison() {
         let a: String? = nil
         let b: String? = "Lorem ipsum"
         let c: String? = "z"
@@ -37,7 +36,7 @@ nonisolated struct OptionalComparisonTests {
     }
 
     @Test
-    func testIsLess() {
+    func comparesLessThan() {
         #expect(a.isOptionalLess(than: b, order: .nilIsLess))
         #expect(a.isOptionalLess(than: c, order: .nilIsLess))
         #expect(b.isOptionalLess(than: c, order: .nilIsLess))
@@ -48,7 +47,7 @@ nonisolated struct OptionalComparisonTests {
     }
 
     @Test
-    func testIsGreater() {
+    func comparesGreaterThan() {
         #expect(!a.isOptionalGreater(than: b, order: .nilIsLess))
         #expect(!a.isOptionalGreater(than: c, order: .nilIsLess))
         #expect(!b.isOptionalGreater(than: c, order: .nilIsLess))
@@ -59,7 +58,7 @@ nonisolated struct OptionalComparisonTests {
     }
 
     @Test
-    func testIsLessThanOrEqual() {
+    func comparesLessThanOrEqual() {
         #expect(a.isOptionalLessThanOrEqual(to: b, order: .nilIsLess))
         #expect(a.isOptionalLessThanOrEqual(to: c, order: .nilIsLess))
         #expect(b.isOptionalLessThanOrEqual(to: c, order: .nilIsLess))
@@ -70,7 +69,7 @@ nonisolated struct OptionalComparisonTests {
     }
 
     @Test
-    func testIsGreaterThanOrEqual() {
+    func comparesGreaterThanOrEqual() {
         #expect(!a.isOptionalGreaterThanOrEqual(to: b, order: .nilIsLess))
         #expect(!a.isOptionalGreaterThanOrEqual(to: c, order: .nilIsLess))
         #expect(!b.isOptionalGreaterThanOrEqual(to: c, order: .nilIsLess))

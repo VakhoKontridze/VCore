@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ClosedRangeBoundRangeTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func measuresDistanceBetweenBounds() {
         #expect((3...10).boundRange == 7)
     }
 }

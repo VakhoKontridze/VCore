@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
-struct UIImageRotatedTests {
+nonisolated struct UIImageRotatedTests {
+    // MARK: Tests
     @Test
-    func test() throws {
+    func rotatesImageByAngle() throws {
         let image1: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),

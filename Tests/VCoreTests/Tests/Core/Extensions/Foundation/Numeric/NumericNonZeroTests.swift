@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct NumericNonZeroTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func returnsNilForZeroAndNumberOtherwise() {
         #expect(0.nonZero == nil)
         #expect(1.nonZero == 1)
     }

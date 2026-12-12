@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CollectionSafeSubscriptTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func returnsElementAtIndexOrNilWhenOutOfBounds() {
         let numbers: [Int] = [1, 3, 5]
 
         #expect(numbers[safe: -1] == nil)

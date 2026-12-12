@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
-struct UIImageCroppedTests {
+nonisolated struct UIImageCroppedTests {
+    // MARK: Tests
     @Test
-    func testSingleColorCroppedToRect() throws {
+    func cropsSingleColorImageToRect() throws {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),
@@ -35,7 +35,7 @@ struct UIImageCroppedTests {
     }
 
     @Test
-    func testSingleColorCroppedToSize() throws {
+    func cropsSingleColorImageToSize() throws {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),
@@ -51,7 +51,7 @@ struct UIImageCroppedTests {
     }
 
     @Test
-    func testMultiColorCroppedToRect() throws {
+    func cropsMultiColorImageToRect() throws {
         let image1: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),

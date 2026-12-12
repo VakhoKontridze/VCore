@@ -11,7 +11,6 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 struct CGRectToNSLayoutConstraintsTests {
     // MARK: Properties
     private let superview: UIView = .init(
@@ -28,59 +27,38 @@ struct CGRectToNSLayoutConstraintsTests {
 
     // MARK: Tests
     @Test
-    func testLeftConstraint() {
-        #expect(
-            viewRect.leftConstraintConstant ==
-            100
-        )
+    func derivesLeftConstraintConstantFromMinX() {
+        #expect(viewRect.leftConstraintConstant == 100)
     }
 
     @Test
-    func testRightConstraint() {
-        #expect(
-            viewRect.rightConstraintConstant(in: superview.frame.width) ==
-            50
-        )
+    func derivesRightConstraintConstantFromSuperviewWidth() {
+        #expect(viewRect.rightConstraintConstant(in: superview.frame.width) == 50)
     }
 
     @Test
-    func testTopConstraint() {
-        #expect(
-            viewRect.topConstraintConstant ==
-            100
-        )
+    func derivesTopConstraintConstantFromMinY() {
+        #expect(viewRect.topConstraintConstant == 100)
     }
 
     @Test
-    func testBottomConstraint() {
-        #expect(
-            viewRect.bottomConstraintConstant(in: superview.frame.height) ==
-            100
-        )
+    func derivesBottomConstraintConstantFromSuperviewHeight() {
+        #expect(viewRect.bottomConstraintConstant(in: superview.frame.height) == 100)
     }
 
     @Test
-    func testCenter() {
-        #expect(
-            viewRect.center ==
-            CGPoint(x: 175, y: 200)
-        )
+    func derivesCenter() {
+        #expect(viewRect.center == CGPoint(x: 175, y: 200))
     }
 
     @Test
-    func testCenterX() {
-        #expect(
-            viewRect.centerX ==
-            175
-        )
+    func derivesCenterX() {
+        #expect(viewRect.centerX == 175)
     }
 
     @Test
-    func testCenterY() {
-        #expect(
-            viewRect.centerY ==
-            200
-        )
+    func derivesCenterY() {
+        #expect(viewRect.centerY == 200)
     }
 }
 

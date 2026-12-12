@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct BoolToggledTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func invertsValue() {
         #expect(false.toggled() == true)
         #expect(true.toggled() == false)
     }

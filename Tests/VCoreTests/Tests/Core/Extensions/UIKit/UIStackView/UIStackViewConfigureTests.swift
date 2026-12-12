@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 struct UIStackViewConfigureTests {
+    // MARK: Tests
     @Test
-    func testConfigure() {
+    func configuresStackView() {
         let stackView: UIStackView = .init()
 
         stackView.configure(
@@ -31,7 +31,7 @@ struct UIStackViewConfigureTests {
     }
 
     @Test
-    func testInit() {
+    func initializesStackViewWithConfiguration() {
         let stackView: UIStackView = .init(
             axis: .vertical,
             distribution: .equalSpacing,

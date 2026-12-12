@@ -9,7 +9,6 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CollectionFirstAndLastElementOfTypeTests {
     // MARK: Properties
     private let array: [any P] = [
@@ -23,13 +22,13 @@ nonisolated struct CollectionFirstAndLastElementOfTypeTests {
 
     // MARK: Tests
     @Test
-    func testFirstElement() {
+    func findsFirstElementOfType() {
         #expect(array.firstElement(ofType: S1.self)?.value == 1)
         #expect(array.firstElement(ofType: S1.self) { $0.value > 1 }?.value == 2)
     }
 
     @Test
-    func testLastElement() {
+    func findsLastElementOfType() {
         #expect(array.lastElement(ofType: S1.self)?.value == 6)
         #expect(array.lastElement(ofType: S1.self) { $0.value < 6 }?.value == 5)
     }

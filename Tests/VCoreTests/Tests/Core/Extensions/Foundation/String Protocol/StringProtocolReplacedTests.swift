@@ -9,20 +9,18 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct StringProtocolReplacedTests {
+    // MARK: Tests
     @Test
-    func test() {
-        #expect(
-            "Lorem ipsum".replaced(at: 0, with: "l") ==
-            "lorem ipsum"
-        )
+    func returnsStringWithCharacterReplaced() {
+        #expect("Lorem ipsum".replaced(at: 0, with: "l") == "lorem ipsum")
+    }
 
-        do {
-            var string: String = "Lorem ipsum"
-            string.replace(at: 0, with: "l")
+    @Test
+    func replacesCharacter() {
+        var string: String = "Lorem ipsum"
+        string.replace(at: 0, with: "l")
 
-            #expect(string == "lorem ipsum")
-        }
+        #expect(string == "lorem ipsum")
     }
 }

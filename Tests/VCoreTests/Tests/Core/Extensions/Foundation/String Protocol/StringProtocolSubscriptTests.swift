@@ -9,15 +9,15 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct StringProtocolSubscriptTests {
+    // MARK: Tests
     @Test
-    func testGet() {
+    func readsCharacterAtIndex() {
         #expect("Lorem Ipsum"[0] == "L")
     }
 
     @Test
-    func testSet() {
+    func writesCharacterAtIndex() {
         var string: String = "Lorem ipsum"
         string[0] = "l"
 

@@ -9,133 +9,140 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct BinaryIntegerClampedToRangeTests {
     // MARK: Tests - Range
     @Test
-    func testClampedToRange() {
+    func returnsNumberClampedToRange() {
         #expect(0.clamped(to: 1..<11) == 1)
         #expect(5.clamped(to: 1..<11) == 5)
         #expect(11.clamped(to: 1..<11) == 10)
     }
 
-    @Test
-    func testClampToRange() {
-        do {
-            var number: Int = 0
-            number.clamp(to: 1..<11)
+    @Test(
+        arguments: [
+            (
+                input: 0,
+                expectedOutput: 1
+            ),
+            (
+                input: 5,
+                expectedOutput: 5
+            ),
+            (
+                input: 11,
+                expectedOutput: 10
+            )
+        ]
+    )
+    func clampsNumberToRange(
+        input: Int,
+        expectedOutput: Int
+    ) {
+        var output: Int = input
+        output.clamp(to: 1..<11)
 
-            #expect(number == 1)
-        }
-
-        do {
-            var number: Int = 5
-            number.clamp(to: 1..<11)
-
-            #expect(number == 5)
-        }
-
-        do {
-            var number: Int = 11
-            number.clamp(to: 1..<11)
-
-            #expect(number == 10)
-        }
+        #expect(output == expectedOutput)
     }
 
     // MARK: Tests - Range with Step
     @Test
-    func testClampedToRangeWithStep() {
+    func returnsNumberClampedToRangeWithStep() {
         #expect(0.clamped(to: 1..<11, step: 3) == 1)
         #expect(5.clamped(to: 1..<11, step: 3) == 4)
         #expect(11.clamped(to: 1..<11, step: 3) == 10)
     }
 
-    @Test
-    func testClampToRangeWithStep() {
-        do {
-            var number: Int = 0
-            number.clamp(to: 1..<11, step: 3)
+    @Test(
+        arguments: [
+            (
+                input: 0,
+                expectedOutput: 1
+            ),
+            (
+                input: 5,
+                expectedOutput: 4
+            ),
+            (
+                input: 11,
+                expectedOutput: 10
+            )
+        ]
+    )
+    func clampsNumberToRangeWithStep(
+        input: Int,
+        expectedOutput: Int
+    ) {
+        var output: Int = input
+        output.clamp(to: 1..<11, step: 3)
 
-            #expect(number == 1)
-        }
-
-        do {
-            var number: Int = 5
-            number.clamp(to: 1..<11, step: 3)
-
-            #expect(number == 4)
-        }
-
-        do {
-            var number: Int = 11
-            number.clamp(to: 1..<11, step: 3)
-
-            #expect(number == 10)
-        }
+        #expect(output == expectedOutput)
     }
 
     // MARK: Tests - Closed Range
     @Test
-    func testClampedToClosedRange() {
+    func returnsNumberClampedToClosedRange() {
         #expect(0.clamped(to: 1...10) == 1)
         #expect(5.clamped(to: 1...10) == 5)
         #expect(11.clamped(to: 1...10) == 10)
     }
 
-    @Test
-    func testClampToClosedRange() {
-        do {
-            var number: Int = 0
-            number.clamp(to: 1...10)
+    @Test(
+        arguments: [
+            (
+                input: 0,
+                expectedOutput: 1
+            ),
+            (
+                input: 5,
+                expectedOutput: 5
+            ),
+            (
+                input: 11,
+                expectedOutput: 10
+            )
+        ]
+    )
+    func clampsNumberToClosedRange(
+        input: Int,
+        expectedOutput: Int
+    ) {
+        var output: Int = input
+        output.clamp(to: 1...10)
 
-            #expect(number == 1)
-        }
-
-        do {
-            var number: Int = 5
-            number.clamp(to: 1...10)
-
-            #expect(number == 5)
-        }
-
-        do {
-            var number: Int = 11
-            number.clamp(to: 1...10)
-
-            #expect(number == 10)
-        }
+        #expect(output == expectedOutput)
     }
 
     // MARK: Tests - Closed Range with Step
     @Test
-    func testClampedToClosedRangeWithStep() {
+    func returnsNumberClampedToClosedRangeWithStep() {
         #expect(0.clamped(to: 1...10, step: 3) == 1)
         #expect(5.clamped(to: 1...10, step: 3) == 4)
         #expect(11.clamped(to: 1...10, step: 3) == 10)
     }
 
-    @Test
-    func testClampRangeStep() {
-        do {
-            var number: Int = 0
-            number.clamp(to: 1...10, step: 3)
+    @Test(
+        arguments: [
+            (
+                input: 0,
+                expectedOutput: 1
+            ),
+            (
+                input: 5,
+                expectedOutput: 4
+            ),
+            (
+                input: 11,
+                expectedOutput: 10
+            )
+        ]
+    )
+    func clampsNumberToClosedRangeWithStep(
+        input: Int,
+        expectedOutput: Int
+    ) {
+        var output: Int = input
+        output.clamp(to: 1...10, step: 3)
 
-            #expect(number == 1)
-        }
-
-        do {
-            var number: Int = 5
-            number.clamp(to: 1...10, step: 3)
-
-            #expect(number == 4)
-        }
-
-        do {
-            var number: Int = 11
-            number.clamp(to: 1...10, step: 3)
-
-            #expect(number == 10)
-        }
+        #expect(output == expectedOutput)
     }
 }

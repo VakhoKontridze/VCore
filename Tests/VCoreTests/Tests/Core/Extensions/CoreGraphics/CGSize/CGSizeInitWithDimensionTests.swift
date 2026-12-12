@@ -9,13 +9,10 @@ import CoreGraphics
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CGSizeInitWithDimensionTests {
+    // MARK: Tests
     @Test
-    func test() {
-        #expect(
-            CGSize(dimension: 100) ==
-            CGSize(width: 100, height: 100)
-        )
+    func createsSquareSize() {
+        #expect(CGSize(dimension: 100) == CGSize(width: 100, height: 100))
     }
 }

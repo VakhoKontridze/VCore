@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 nonisolated struct UIRectCornerAdditionalOptionsTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func combinesOppositeSideCornersIntoAllCorners() {
         // `rawValue` of `allCorners` is `18446744073709551615`
         let allCornersRawValue: UInt = UIRectCorner([.topLeft, .topRight, .bottomRight, .bottomLeft]).rawValue
 

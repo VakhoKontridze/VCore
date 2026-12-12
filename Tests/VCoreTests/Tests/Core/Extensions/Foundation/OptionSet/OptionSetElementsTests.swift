@@ -9,11 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct OptionSetElementsTests {
     // MARK: Tests
     @Test
-    func test() {
+    func splitsOptionSetIntoSingleElements() {
         #expect(Gender.male.elements == [.male])
         #expect(Gender.female.elements == [.female])
         #expect(Gender.all.elements == [.male, .female])

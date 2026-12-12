@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 struct UIViewControllerWithTabBarItemTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func setsTabBarItem() {
         let tabBarItem: UITabBarItem = .init(
             title: "Lorem Ipsum",
             image: UIImage(

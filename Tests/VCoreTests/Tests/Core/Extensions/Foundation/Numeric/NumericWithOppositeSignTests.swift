@@ -9,12 +9,20 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct NumericWithOppositeSignTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func keepsSignWhenNotOpposite() {
         #expect(10.withOppositeSign(false) == 10)
+    }
+
+    @Test
+    func flipsSignWhenOpposite() {
         #expect(10.withOppositeSign(true) == -10)
+    }
+
+    @Test
+    func flipsSignByDefault() {
         #expect(10.withOppositeSign() == -10)
     }
 }

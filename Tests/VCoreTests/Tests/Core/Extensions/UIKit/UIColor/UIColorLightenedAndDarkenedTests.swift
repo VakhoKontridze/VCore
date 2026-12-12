@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
-nonisolated struct UIColorLightenAndDarkenTests {
+nonisolated struct UIColorLightenedAndDarkenedTests {
+    // MARK: Tests
     @Test
-    func testLightened() {
+    func lightensColor() {
         #expect(
             UIColor(
                 red: 0.5,
@@ -33,7 +33,7 @@ nonisolated struct UIColorLightenAndDarkenTests {
     }
 
     @Test
-    func testDarkened() {
+    func darkensColor() {
         #expect(
             UIColor(
                 red: 0.5,

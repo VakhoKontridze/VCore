@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct DoubleRoundedWithPrecisionTests {
+    // MARK: Tests
     @Test
-    func testRounded() {
+    func returnsValueRoundedToFractions() {
         #expect(3.1415.rounded(fractions: 0) == 3)
         #expect(3.1415.rounded(fractions: 1) == 3.1)
         #expect(3.1415.rounded(fractions: 2) == 3.14)
@@ -21,48 +21,41 @@ nonisolated struct DoubleRoundedWithPrecisionTests {
         #expect(3.1415.rounded(fractions: 5) == 3.1415)
     }
 
-    @Test
-    func testRound() {
-        do {
-            var value: Double = 3.1415
-            value.round(fractions: 0)
+    @Test(
+        arguments: [
+            (
+                fractions: 0,
+                expectedOutput: 3.0
+            ),
+            (
+                fractions: 1,
+                expectedOutput: 3.1
+            ),
+            (
+                fractions: 2,
+                expectedOutput: 3.14
+            ),
+            (
+                fractions: 3,
+                expectedOutput: 3.142
+            ),
+            (
+                fractions: 4,
+                expectedOutput: 3.1415
+            ),
+            (
+                fractions: 5,
+                expectedOutput: 3.1415
+            )
+        ]
+    )
+    func roundsValueToFractions(
+        fractions: Int,
+        expectedOutput: Double
+    ) {
+        var output: Double = 3.1415
+        output.round(fractions: fractions)
 
-            #expect(value == 3)
-        }
-
-        do {
-            var value: Double = 3.1415
-            value.round(fractions: 1)
-
-            #expect(value == 3.1)
-        }
-
-        do {
-            var value: Double = 3.1415
-            value.round(fractions: 2)
-
-            #expect(value == 3.14)
-        }
-
-        do {
-            var value: Double = 3.1415
-            value.round(fractions: 3)
-
-            #expect(value == 3.142)
-        }
-
-        do {
-            var value: Double = 3.1415
-            value.round(fractions: 4)
-
-            #expect(value == 3.1415)
-        }
-
-        do {
-            var value: Double = 3.1415
-            value.round(fractions: 5)
-
-            #expect(value == 3.1415)
-        }
+        #expect(output == expectedOutput)
     }
 }

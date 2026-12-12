@@ -9,20 +9,18 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ArrayRemovingDuplicatesTests {
+    // MARK: Tests
     @Test
-    func test() {
-        #expect(
-            [1, 1, 3, 5, 5].removingDuplicates() ==
-            [1, 3, 5]
-        )
+    func returnsArrayWithoutDuplicates() {
+        #expect([1, 1, 3, 5, 5].removingDuplicates() == [1, 3, 5])
+    }
 
-        do {
-            var array: [Int] = [1, 1, 3, 5, 5]
-            array.removeDuplicates()
+    @Test
+    func removesDuplicates() {
+        var array: [Int] = [1, 1, 3, 5, 5]
+        array.removeDuplicates()
 
-            #expect(array == [1, 3, 5])
-        }
+        #expect(array == [1, 3, 5])
     }
 }

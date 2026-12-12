@@ -9,33 +9,34 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CollectionFirstAndLastIndexAndElementTests {
+    // MARK: Properties
+    private let numbers: [Int] = [1, 3, 5, 7]
+
+    // MARK: Tests
     @Test
-    func testFirstIndexAndElement() {
-        let numbers: [Int] = [1, 3, 5, 7]
-
+    func returnsNilWhenNoElementSatisfiesPredicateFromTheStart() {
         #expect(numbers.firstIndexAndElement { $0 == 0 } == nil)
-
-        do {
-            let result: (index: Int, element: Int)? = numbers.firstIndexAndElement { $0 * $0 >= 10 }
-
-            #expect(result?.index == 2)
-            #expect(result?.element == 5)
-        }
     }
 
     @Test
-    func testLastIndexAndElement() {
-        let numbers: [Int] = [1, 3, 5, 7]
+    func findsFirstIndexAndElementSatisfyingPredicate() {
+        let output: (index: Int, element: Int)? = numbers.firstIndexAndElement { $0 * $0 >= 10 }
 
+        #expect(output?.index == 2)
+        #expect(output?.element == 5)
+    }
+
+    @Test
+    func returnsNilWhenNoElementSatisfiesPredicateFromTheEnd() {
         #expect(numbers.lastIndexAndElement { $0 == 0 } == nil)
+    }
 
-        do {
-            let result: (index: Int, element: Int)? = numbers.lastIndexAndElement { $0 * $0 >= 10 }
+    @Test
+    func findsLastIndexAndElementSatisfyingPredicate() {
+        let output: (index: Int, element: Int)? = numbers.lastIndexAndElement { $0 * $0 >= 10 }
 
-            #expect(result?.index == 3)
-            #expect(result?.element == 7)
-        }
+        #expect(output?.index == 3)
+        #expect(output?.element == 7)
     }
 }

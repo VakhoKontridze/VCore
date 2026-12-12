@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 nonisolated struct UIImageCompressedTests {
+    // MARK: Tests
     @Test
-    func test() throws {
+    func producesSmallerDataWhenCompressed() throws {
         let image: UIImage = try #require(
             UIImage(
                 size: CGSize(dimension: 100),

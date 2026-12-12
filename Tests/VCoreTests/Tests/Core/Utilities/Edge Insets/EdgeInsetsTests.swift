@@ -9,11 +9,10 @@ import SwiftUI
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct EdgeInsetsTests {
     // MARK: Tests - Properties
     @Test
-    func testProperties() {
+    func sumsAndAveragesInsets() {
         let insets: EdgeInsets = .init(
             leading: 1,
             trailing: 2,
@@ -30,7 +29,7 @@ nonisolated struct EdgeInsetsTests {
 
     // MARK: Tests - Insets
     @Test
-    func testInsetAll() {
+    func insetsAllEdges() {
         #expect(
             EdgeInsets(
                 leading: 1,
@@ -49,7 +48,7 @@ nonisolated struct EdgeInsetsTests {
     }
 
     @Test
-    func testInsetHorizontalAndVertical() {
+    func insetsHorizontalAndVerticalEdges() {
         #expect(
             EdgeInsets(
                 leading: 1,
@@ -68,7 +67,7 @@ nonisolated struct EdgeInsetsTests {
     }
 
     @Test
-    func testInsetLeading() {
+    func insetsLeadingEdge() {
         #expect(
             EdgeInsets(
                 leading: 1,
@@ -87,7 +86,7 @@ nonisolated struct EdgeInsetsTests {
     }
 
     @Test
-    func testInsetTrailing() {
+    func insetsTrailingEdge() {
         #expect(
             EdgeInsets(
                 leading: 1,
@@ -106,7 +105,7 @@ nonisolated struct EdgeInsetsTests {
     }
 
     @Test
-    func testInsetTop() {
+    func insetsTopEdge() {
         #expect(
             EdgeInsets(
                 leading: 1,
@@ -125,7 +124,7 @@ nonisolated struct EdgeInsetsTests {
     }
 
     @Test
-    func testInsetBottom() {
+    func insetsBottomEdge() {
         #expect(
             EdgeInsets(
                 leading: 1,
@@ -145,7 +144,7 @@ nonisolated struct EdgeInsetsTests {
 
     // MARK: Tests - Operators
     @Test
-    func testAddition() {
+    func addsInsets() {
         #expect(
             EdgeInsets(
                 leading: 1,
@@ -166,36 +165,37 @@ nonisolated struct EdgeInsetsTests {
                 bottom: 12
             )
         )
-
-        do {
-            var insets: EdgeInsets = .init(
-                leading: 1,
-                trailing: 2,
-                top: 3,
-                bottom: 4
-            )
-
-            insets += EdgeInsets(
-                leading: 3,
-                trailing: 4,
-                top: 7,
-                bottom: 8
-            )
-
-            #expect(
-                insets ==
-                EdgeInsets(
-                    leading: 4,
-                    trailing: 6,
-                    top: 10,
-                    bottom: 12
-                )
-            )
-        }
     }
 
     @Test
-    func testSubtraction() {
+    func addsInsetsInPlace() {
+        var insets: EdgeInsets = .init(
+            leading: 1,
+            trailing: 2,
+            top: 3,
+            bottom: 4
+        )
+
+        insets += EdgeInsets(
+            leading: 3,
+            trailing: 4,
+            top: 7,
+            bottom: 8
+        )
+
+        #expect(
+            insets ==
+            EdgeInsets(
+                leading: 4,
+                trailing: 6,
+                top: 10,
+                bottom: 12
+            )
+        )
+    }
+
+    @Test
+    func subtractsInsets() {
         #expect(
             EdgeInsets(
                 leading: 1,
@@ -216,31 +216,32 @@ nonisolated struct EdgeInsetsTests {
                 bottom: -4
             )
         )
+    }
 
-        do {
-            var insets: EdgeInsets = .init(
-                leading: 1,
-                trailing: 2,
-                top: 3,
-                bottom: 4
-            )
+    @Test
+    func subtractsInsetsInPlace() {
+        var insets: EdgeInsets = .init(
+            leading: 1,
+            trailing: 2,
+            top: 3,
+            bottom: 4
+        )
 
-            insets -= EdgeInsets(
-                leading: 5,
-                trailing: 6,
-                top: 7,
-                bottom: 8
-            )
+        insets -= EdgeInsets(
+            leading: 5,
+            trailing: 6,
+            top: 7,
+            bottom: 8
+        )
 
-            #expect(
-                insets ==
-                EdgeInsets(
-                    leading: -4,
-                    trailing: -4,
-                    top: -4,
-                    bottom: -4
-                )
+        #expect(
+            insets ==
+            EdgeInsets(
+                leading: -4,
+                trailing: -4,
+                top: -4,
+                bottom: -4
             )
-        }
+        )
     }
 }

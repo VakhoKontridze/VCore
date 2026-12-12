@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 struct UIViewRoundCornersTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func roundsCornersWithRadiusAndCurve() {
         let view: UIView = .init()
 
         view.roundCorners(.layerAllCorners, by: 10, curve: .circular)

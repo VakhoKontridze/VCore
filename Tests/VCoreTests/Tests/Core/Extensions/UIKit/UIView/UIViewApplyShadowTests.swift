@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 struct UIViewApplyShadowTests {
+    // MARK: Tests
     @Test
-    func testShadow() {
+    func appliesShadowToLayer() {
         let view: UIView = .init()
 
         view.applyShadow(
@@ -30,7 +30,7 @@ struct UIViewApplyShadowTests {
     }
 
     @Test
-    func testRoundCornersAndApplyShadow() {
+    func roundsCornersAndAppliesShadow() {
         let view: UIView = .init()
 
         view.roundCornersAndApplyShadow(

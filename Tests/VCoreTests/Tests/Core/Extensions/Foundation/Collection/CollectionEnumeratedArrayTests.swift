@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CollectionEnumeratedArrayTests {
+    // MARK: Tests
     @Test
-    func test() throws {
+    func pairsEveryElementWithItsOffset() throws {
         let characters: [String] = ["A", "B", "C"]
         let enumeratedCharacters: [(offset: Int, element: String)] = characters.enumeratedArray()
 

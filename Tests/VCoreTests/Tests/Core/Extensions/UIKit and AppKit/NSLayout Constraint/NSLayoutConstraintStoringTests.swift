@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 struct NSLayoutConstraintStoringTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func storesConstraintInVariable() {
         let view: UIView = .init()
 
         var constraint: NSLayoutConstraint?

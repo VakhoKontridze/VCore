@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct SequenceConditionalGroupingTests {
+    // MARK: Tests
     @Test
-    func testPredicate() {
+    func groupsElementsByPairwisePredicate() {
         #expect(
             ["Kofi", "Abena", "Efua", "Kweku", "Akosua"].grouped { $0.first == $1.first } ==
             [["Kofi", "Kweku"], ["Abena", "Akosua"], ["Efua"]]
@@ -20,7 +20,7 @@ nonisolated struct SequenceConditionalGroupingTests {
     }
 
     @Test
-    func testKeyPath() {
+    func groupsElementsByKeyPath() {
         #expect(
             ["Kofi", "Abena", "Efua", "Kweku", "Akosua"].grouped(by: \.first) ==
             [["Kofi", "Kweku"], ["Abena", "Akosua"], ["Efua"]]

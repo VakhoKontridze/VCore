@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
 struct UIViewControllerIsRootViewControllerTests {
+    // MARK: Tests
     @Test
-    func testIs() {
+    func detectsRootViewController() {
         let navigationController: UINavigationController = .init()
         let viewController1: UIViewController = .init()
         let viewController2: UIViewController = .init()
@@ -32,7 +32,7 @@ struct UIViewControllerIsRootViewControllerTests {
     }
 
     @Test
-    func testIsNot() {
+    func detectsNonRootViewController() {
         let navigationController: UINavigationController = .init()
         let viewController1: UIViewController = .init()
         let viewController2: UIViewController = .init()

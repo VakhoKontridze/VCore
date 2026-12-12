@@ -10,9 +10,10 @@ import Foundation
 @testable import VCore
 import XCTest
 
+// XCTest stays, as the leak check needs `addTeardownBlock`
 nonisolated final class PublisherAssignWeakTests: XCTestCase {
     // MARK: Tests
-    func test() {
+    func testDoesNotRetainObject() {
         let model: Model = .init()
         assertInstanceIsDeallocated(model)
     }

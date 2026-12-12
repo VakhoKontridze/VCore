@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct URLResponseIsSuccessHTTPStatusCodeTests {
+    // MARK: Tests
     @Test
-    func testSuccess() throws {
+    func isSuccessfulFor200() throws {
         let urlResponse: HTTPURLResponse = try #require(
             HTTPURLResponse(
                 url: #url("https://www.apple.com"),
@@ -26,7 +26,7 @@ nonisolated struct URLResponseIsSuccessHTTPStatusCodeTests {
     }
 
     @Test
-    func testFailure() throws {
+    func isNotSuccessfulFor404() throws {
         let urlResponse: HTTPURLResponse = try #require(
             HTTPURLResponse(
                 url: #url("https://www.apple.com"),

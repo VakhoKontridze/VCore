@@ -9,7 +9,6 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CollectionFirstAndLastIndexAndElementOfTypeTests {
     // MARK: Properties
     private let array: [any P] = [
@@ -23,37 +22,35 @@ nonisolated struct CollectionFirstAndLastIndexAndElementOfTypeTests {
 
     // MARK: Tests
     @Test
-    func testFirstElementAndIndex() {
-        do {
-            let result: (index: Int, element: S1)? = array.firstIndexAndElement(ofType: S1.self)
+    func findsFirstIndexAndElementOfType() {
+        let output: (index: Int, element: S1)? = array.firstIndexAndElement(ofType: S1.self)
 
-            #expect(result?.index == 0)
-            #expect(result?.element.value == 1)
-        }
-
-        do {
-            let result: (index: Int, element: S1)? = array.firstIndexAndElement(ofType: S1.self) { $0.value > 1 }
-
-            #expect(result?.index == 1)
-            #expect(result?.element.value == 2)
-        }
+        #expect(output?.index == 0)
+        #expect(output?.element.value == 1)
     }
 
     @Test
-    func testLastElementAndIndex() {
-        do {
-            let result: (index: Int, element: S1)? = array.lastIndexAndElement(ofType: S1.self)
+    func findsFirstIndexAndElementOfTypeSatisfyingPredicate() {
+        let output: (index: Int, element: S1)? = array.firstIndexAndElement(ofType: S1.self) { $0.value > 1 }
 
-            #expect(result?.index == 5)
-            #expect(result?.element.value == 6)
-        }
+        #expect(output?.index == 1)
+        #expect(output?.element.value == 2)
+    }
 
-        do {
-            let result: (index: Int, element: S1)? = array.lastIndexAndElement(ofType: S1.self) { $0.value < 6 }
+    @Test
+    func findsLastIndexAndElementOfType() {
+        let output: (index: Int, element: S1)? = array.lastIndexAndElement(ofType: S1.self)
 
-            #expect(result?.index == 4)
-            #expect(result?.element.value == 5)
-        }
+        #expect(output?.index == 5)
+        #expect(output?.element.value == 6)
+    }
+
+    @Test
+    func findsLastIndexAndElementOfTypeSatisfyingPredicate() {
+        let output: (index: Int, element: S1)? = array.lastIndexAndElement(ofType: S1.self) { $0.value < 6 }
+
+        #expect(output?.index == 4)
+        #expect(output?.element.value == 5)
     }
 
     // MARK: Types

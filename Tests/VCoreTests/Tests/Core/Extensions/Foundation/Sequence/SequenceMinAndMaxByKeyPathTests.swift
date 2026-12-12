@@ -9,7 +9,6 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct SequenceMinAndMaxByKeyPathTests {
     // MARK: Properties
     private let array: [Object] = [
@@ -20,7 +19,7 @@ nonisolated struct SequenceMinAndMaxByKeyPathTests {
 
     // MARK: Tests
     @Test
-    func test() {
+    func findsMinAndMaxElementsByKeyPath() {
         #expect(array.min(by: \.value)?.value == 1)
         #expect(array.max(by: \.value)?.value == 3)
     }

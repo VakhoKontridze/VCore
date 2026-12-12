@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct SetTogglingElementTests {
+    // MARK: Tests
     @Test
-    func testToggling() {
+    func returnsSetWithElementRemovedOrAdded() {
         let set1: Set<Int> = [1, 3, 5]
 
         let set2: Set<Int> = set1.toggling(1)
@@ -23,7 +23,7 @@ nonisolated struct SetTogglingElementTests {
     }
 
     @Test
-    func testToggle() {
+    func removesOrAddsElement() {
         var set: Set<Int> = [1, 3, 5]
 
         set.toggle(1)

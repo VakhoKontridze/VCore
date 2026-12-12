@@ -15,6 +15,7 @@ import SwiftSyntaxMacrosTestSupport
 @testable import VCoreMacrosImplementation
 import XCTest
 
+// XCTest stays, as macro expansion tests run through `assertMacroExpansion`
 nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
     // MARK: Properties
     private let macros: [String: any Macro.Type] = ["MemberwiseInitializable": MemberwiseInitializableMacro.self]

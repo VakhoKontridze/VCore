@@ -9,36 +9,35 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ResultNoSuccessTests {
     // MARK: Properties
-    private let resultS: ResultNoSuccess<TestError> = .success
-    private let resultF: ResultNoSuccess<TestError> = .failure(.a)
-    private let resultFModified: ResultNoSuccess<TestError> = .failure(.b)
+    private let successResult: ResultNoSuccess<TestError> = .success
+    private let failureResult: ResultNoSuccess<TestError> = .failure(.a)
+    private let modifiedFailureResult: ResultNoSuccess<TestError> = .failure(.b)
 
     // MARK: Tests
     @Test
-    func testMapError() {
-        #expect(resultS.mapError { _ in .b } == resultS)
-        #expect(resultF.mapError { _ in .b } == resultFModified)
+    func mapsErrorAndKeepsSuccess() {
+        #expect(successResult.mapError { _ in .b } == successResult)
+        #expect(failureResult.mapError { _ in .b } == modifiedFailureResult)
     }
 
     @Test
-    func testFlatMapError() {
-        #expect(resultS.flatMapError { _ in .success } == resultS)
-        #expect(resultS.flatMapError { _ in .failure(.b) } == resultS)
-        #expect(resultF.flatMapError { _ in .success } == resultS)
-        #expect(resultF.flatMapError { _ in .failure(.b) } == resultFModified)
+    func flatMapsErrorAndKeepsSuccess() {
+        #expect(successResult.flatMapError { _ in .success } == successResult)
+        #expect(successResult.flatMapError { _ in .failure(.b) } == successResult)
+        #expect(failureResult.flatMapError { _ in .success } == successResult)
+        #expect(failureResult.flatMapError { _ in .failure(.b) } == modifiedFailureResult)
     }
 
     @Test
-    func testEquality() {
-        #expect(resultF == resultF)
-        #expect(resultF != resultS)
-        #expect(resultS != resultF)
-        #expect(resultS == resultS)
+    func comparesResultsForEquality() {
+        #expect(failureResult == failureResult)
+        #expect(failureResult != successResult)
+        #expect(successResult != failureResult)
+        #expect(successResult == successResult)
 
-        #expect(resultF != resultFModified)
+        #expect(failureResult != modifiedFailureResult)
     }
 
     // MARK: Types

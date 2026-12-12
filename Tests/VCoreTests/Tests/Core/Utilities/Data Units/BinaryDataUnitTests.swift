@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct BinaryDataUnitTests {
+    // MARK: Tests
     @Test
-    func testConversion() {
+    func convertsBetweenUnitsOfSameSystem() {
         #expect(
             BinaryDataUnit.convert(5, .GiB, to: .MiB) ==
             5_120
@@ -25,7 +25,7 @@ nonisolated struct BinaryDataUnitTests {
     }
 
     @Test
-    func testConversionToAnotherType() {
+    func convertsToUnitOfOtherSystem() {
         #expect(
             areEqual(
                 BinaryDataUnit.convert(5, .GiB, to: DecimalDataUnit.MB),
@@ -44,7 +44,7 @@ nonisolated struct BinaryDataUnitTests {
     }
 
     @Test
-    func testDoubleExtension() {
+    func convertsBinaryBytesOfDouble() {
         #expect(
             areEqual(
                 5_000_000.binaryBytesConverted(to: .MiB),

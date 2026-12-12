@@ -9,13 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct ClosedRangeInitWithBoundsTests {
+    // MARK: Tests
     @Test
-    func test() {
-        #expect(
-            ClosedRange(lower: 1, upper: 10) ==
-            1...10
-        )
+    func createsRangeFromBounds() {
+        #expect(ClosedRange(lower: 1, upper: 10) == 1...10)
     }
 }

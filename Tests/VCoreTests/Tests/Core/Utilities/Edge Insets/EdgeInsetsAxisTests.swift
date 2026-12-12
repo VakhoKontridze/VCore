@@ -9,11 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct EdgeInsetsAxisTests {
     // MARK: Tests - Insets
     @Test
-    func testInsetAll() {
+    func insetsBothAxes() {
         #expect(
             EdgeInsetsAxis(horizontal: 1, vertical: 2).insetBy(inset: 10) ==
             EdgeInsetsAxis(horizontal: 11, vertical: 12)
@@ -21,7 +20,7 @@ nonisolated struct EdgeInsetsAxisTests {
     }
 
     @Test
-    func testInsetHorizontal() {
+    func insetsHorizontalAxis() {
         #expect(
             EdgeInsetsAxis(horizontal: 1, vertical: 2).insetBy(horizontal: 10) ==
             EdgeInsetsAxis(horizontal: 11, vertical: 2)
@@ -29,7 +28,7 @@ nonisolated struct EdgeInsetsAxisTests {
     }
 
     @Test
-    func testInsetVertical() {
+    func insetsVerticalAxis() {
         #expect(
             EdgeInsetsAxis(horizontal: 1, vertical: 2).insetBy(vertical: 10) ==
             EdgeInsetsAxis(horizontal: 1, vertical: 12)
@@ -38,34 +37,36 @@ nonisolated struct EdgeInsetsAxisTests {
 
     // MARK: Tests - Operators
     @Test
-    func testAddition() {
+    func addsInsets() {
         #expect(
             EdgeInsetsAxis(horizontal: 1, vertical: 2) +
             EdgeInsetsAxis(horizontal: 3, vertical: 4) ==
             EdgeInsetsAxis(horizontal: 4, vertical: 6)
         )
-
-        do {
-            var insets: EdgeInsetsAxis = .init(horizontal: 1, vertical: 2)
-            insets += EdgeInsetsAxis(horizontal: 3, vertical: 4)
-
-            #expect(insets == EdgeInsetsAxis(horizontal: 4, vertical: 6))
-        }
     }
 
     @Test
-    func testSubtraction() {
+    func addsInsetsInPlace() {
+        var insets: EdgeInsetsAxis = .init(horizontal: 1, vertical: 2)
+        insets += EdgeInsetsAxis(horizontal: 3, vertical: 4)
+
+        #expect(insets == EdgeInsetsAxis(horizontal: 4, vertical: 6))
+    }
+
+    @Test
+    func subtractsInsets() {
         #expect(
             EdgeInsetsAxis(horizontal: 1, vertical: 2) -
             EdgeInsetsAxis(horizontal: 3, vertical: 4) ==
             EdgeInsetsAxis(horizontal: -2, vertical: -2)
         )
+    }
 
-        do {
-            var insets: EdgeInsetsAxis = .init(horizontal: 1, vertical: 2)
-            insets -= EdgeInsetsAxis(horizontal: 3, vertical: 4)
+    @Test
+    func subtractsInsetsInPlace() {
+        var insets: EdgeInsetsAxis = .init(horizontal: 1, vertical: 2)
+        insets -= EdgeInsetsAxis(horizontal: 3, vertical: 4)
 
-            #expect(insets == EdgeInsetsAxis(horizontal: -2, vertical: -2))
-        }
+        #expect(insets == EdgeInsetsAxis(horizontal: -2, vertical: -2))
     }
 }

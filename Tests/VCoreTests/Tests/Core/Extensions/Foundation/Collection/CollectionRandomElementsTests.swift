@@ -9,26 +9,22 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CollectionRandomElementsTests {
-    @Test
-    func testValid() throws {
-        let numbers: [Int] = [1, 3, 5, 7, 9]
+    // MARK: Properties
+    private let numbers: [Int] = [1, 3, 5, 7, 9]
 
-        try 10.times {
-            let randomNumbers: [Int] = try #require(
-                numbers.randomElements(Int.random(in: 0...numbers.count))
-            )
+    // MARK: Tests
+    @Test(arguments: 0...5)
+    func returnsRequestedNumberOfUniqueElements(count: Int) throws {
+        let output: [Int] = try #require(numbers.randomElements(count))
 
-            #expect(randomNumbers.isUnique)
-            #expect(randomNumbers.count <= numbers.count)
-        }
+        #expect(output.count == count)
+        #expect(output.isUnique)
+        #expect(Set(output).isSubset(of: numbers))
     }
 
     @Test
-    func testOutOfBounds() {
-        let numbers: [Int] = [1, 3, 5, 7, 9]
-
+    func returnsNilWhenCountIsOutOfBounds() {
         #expect(numbers.randomElements(-1) == nil)
         #expect(numbers.randomElements(numbers.count+1) == nil)
     }

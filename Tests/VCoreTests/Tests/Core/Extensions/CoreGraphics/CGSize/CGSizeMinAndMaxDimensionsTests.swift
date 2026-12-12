@@ -9,15 +9,15 @@ import CoreGraphics
 import Testing
 @testable import VCore
 
-@Suite
-nonisolated struct CGSizeMinMaxDimensionsTests {
+nonisolated struct CGSizeMinAndMaxDimensionsTests {
+    // MARK: Tests
     @Test
-    func testMin() {
+    func readsMinDimension() {
         #expect(CGSize(width: 3, height: 4).minDimension() == 3)
     }
 
     @Test
-    func testMax() {
+    func readsMaxDimension() {
         #expect(CGSize(width: 3, height: 4).maxDimension() == 4)
     }
 }

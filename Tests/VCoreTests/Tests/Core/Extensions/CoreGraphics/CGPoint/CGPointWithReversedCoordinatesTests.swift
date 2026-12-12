@@ -9,23 +9,20 @@ import CoreGraphics
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CGPointWithReversedCoordinatesTests {
+    // MARK: Tests
     @Test
-    func test() {
-        #expect(
-            CGPoint(x: 3, y: 4).withReversedCoordinates(false) ==
-            CGPoint(x: 3, y: 4)
-        )
+    func keepsCoordinatesWhenNotReversed() {
+        #expect(CGPoint(x: 3, y: 4).withReversedCoordinates(false) == CGPoint(x: 3, y: 4))
+    }
 
-        #expect(
-            CGPoint(x: 3, y: 4).withReversedCoordinates(true) ==
-            CGPoint(x: 4, y: 3)
-        )
+    @Test
+    func swapsCoordinatesWhenReversed() {
+        #expect(CGPoint(x: 3, y: 4).withReversedCoordinates(true) == CGPoint(x: 4, y: 3))
+    }
 
-        #expect(
-            CGPoint(x: 3, y: 4).withReversedCoordinates() ==
-            CGPoint(x: 4, y: 3)
-        )
+    @Test
+    func swapsCoordinatesByDefault() {
+        #expect(CGPoint(x: 3, y: 4).withReversedCoordinates() == CGPoint(x: 4, y: 3))
     }
 }

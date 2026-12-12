@@ -1,0 +1,25 @@
+{
+  "completed": [
+    "Mapped VCore Sources against Tests; wrote Documentation/Sessions/2026-12-12-tests/Research.md with 15 A gaps, 17 B gaps, Skipped, Existing Tests with counts and commands, 11 possible bugs, checks",
+    "Read swift-testing skill whole"
+  ],
+  "files": [
+    "Documentation/Sessions/2026-12-12-tests/Research.md"
+  ],
+  "leftUndone": [
+    "The 100+ existing extension suites were matched by name and spot-checked, not read line by line",
+    "All bugs are by reading, none run (builds and tests forbidden)",
+    "Macro XCTest files not all checked for the explanatory comment the skill asks for",
+    "Product/user decision: whether to delete the wrapper tests of Apple code (UIKit/AppKit styling suites) -- listed under Existing Tests"
+  ],
+  "notesForNext": [
+    "swift test on macOS skips UIKit suites and decodesUnknownCaseAsUnknown; iOS needs xcodebuild test with VCore.xctestplan",
+    "No Package.swift or plan change needed; add shared fixtures as @Uninitializable structs",
+    "[extract] needed: Date.age clock, AlignedGridLayout.calculateRects, CarouselUICollectionViewFlowLayout.indexOfCenterItem"
+  ],
+  "commandsResult": [],
+  "rulings": [
+    "Counted UIKit/AppKit bare-struct suites as a judgment call for nonisolated -- main-thread UIKit may need the actor -- cost: a wrong nonisolated would not compile or race"
+  ],
+  "skillQuestions": []
+}

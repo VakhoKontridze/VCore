@@ -9,10 +9,10 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct CharacterSetUnifiedTests {
+    // MARK: Tests
     @Test
-    func test() {
+    func unionsCharacterSets() {
         #expect(
             [CharacterSet(charactersIn: "A"), CharacterSet(charactersIn: "B")].unified ==
             CharacterSet(charactersIn: "AB")

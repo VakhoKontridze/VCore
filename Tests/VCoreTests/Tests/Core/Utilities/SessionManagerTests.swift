@@ -9,25 +9,38 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
 nonisolated struct SessionManagerTests {
+    // MARK: Tests
     @Test
-    func testValidID() async {
-        let sessionsManger: SessionManager = .init()
+    func startsFromInitialID() async {
+        let sessionManager: SessionManager = .init(initialID: 5)
 
-        let id: Int = await sessionsManger.generateNewID()
-        let isValid: Bool = await sessionsManger.isValidID(id)
+        let currentID: Int = await sessionManager.currentID
+        let id: Int = await sessionManager.generateNewID()
 
+        #expect(currentID == 5)
+        #expect(id == 6)
+    }
+
+    @Test
+    func validatesLatestGeneratedID() async {
+        let sessionManager: SessionManager = .init()
+
+        let id: Int = await sessionManager.generateNewID()
+        let currentID: Int = await sessionManager.currentID
+        let isValid: Bool = await sessionManager.isValidID(id)
+
+        #expect(currentID == id)
         #expect(isValid)
     }
 
     @Test
-    func testInvalidID() async {
-        let sessionsManger: SessionManager = .init()
+    func invalidatesIDAfterNewOneIsGenerated() async {
+        let sessionManager: SessionManager = .init()
 
-        let id: Int = await sessionsManger.generateNewID()
-        _ = await sessionsManger.generateNewID()
-        let isValid: Bool = await sessionsManger.isValidID(id)
+        let id: Int = await sessionManager.generateNewID()
+        _ = await sessionManager.generateNewID()
+        let isValid: Bool = await sessionManager.isValidID(id)
 
         #expect(!isValid)
     }

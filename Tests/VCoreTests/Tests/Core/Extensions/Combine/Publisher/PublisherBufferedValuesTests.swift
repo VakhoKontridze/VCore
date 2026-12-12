@@ -10,6 +10,7 @@ import Testing
 @testable import VCore
 
 nonisolated struct PublisherBufferedValuesTests {
+    // MARK: Tests
     @Test
     func deliversValuesSentBackToBack() async {
         let subject: PassthroughSubject<Int, Never> = .init()
@@ -19,12 +20,11 @@ nonisolated struct PublisherBufferedValuesTests {
         subject.send(1)
         subject.send(2)
         subject.send(3)
+        subject.send(completion: .finished)
 
         var values: [Int] = []
-        for _ in 0..<3 {
-            if let value: Int = await iterator.next() {
-                values.append(value)
-            }
+        while let value: Int = await iterator.next() {
+            values.append(value)
         }
 
         #expect(values == [1, 2, 3])

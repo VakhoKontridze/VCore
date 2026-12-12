@@ -9,35 +9,31 @@ import Foundation
 import Testing
 @testable import VCore
 
-@Suite
-nonisolated struct ArrayReversedOnConditionTests {
+nonisolated struct ArrayReversedTests {
+    // MARK: Tests
     @Test
-    func testReversedFalse() {
-        #expect(
-            [1, 2, 3].reversed(false) ==
-            [1, 2, 3]
-        )
-
-        do {
-            var array: [Int] = [1, 2, 3]
-            array.reverse(false)
-
-            #expect(array == [1, 2, 3])
-        }
+    func returnsSameOrderWhenNotReversed() {
+        #expect([1, 2, 3].reversed(false) == [1, 2, 3])
     }
 
     @Test
-    func testReversedTrue() {
-        #expect(
-            [1, 2, 3].reversed(true) ==
-            [3, 2, 1]
-        )
+    func keepsOrderWhenNotReversing() {
+        var array: [Int] = [1, 2, 3]
+        array.reverse(false)
 
-        do {
-            var array: [Int] = [1, 2, 3]
-            array.reverse(true)
+        #expect(array == [1, 2, 3])
+    }
 
-            #expect(array == [3, 2, 1])
-        }
+    @Test
+    func returnsReversedOrderWhenReversed() {
+        #expect([1, 2, 3].reversed(true) == [3, 2, 1])
+    }
+
+    @Test
+    func reversesOrderWhenReversing() {
+        var array: [Int] = [1, 2, 3]
+        array.reverse(true)
+
+        #expect(array == [3, 2, 1])
     }
 }
