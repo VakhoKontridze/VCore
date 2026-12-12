@@ -19,6 +19,15 @@ struct ImageRepositoryParameterTests {
         #expect(parameter.diskIdentifier == expectedDiskIdentifier)
     }
 
+#if !os(watchOS)
+    @Test
+    func buildsDiskIdentifierOfPhoto() {
+        let parameter: ImageRepositoryParameter = .photo(assetIdentifier: "identifier")
+
+        #expect(parameter.diskIdentifier == "photo_assetid_identifier")
+    }
+#endif
+
     @Test
     func hasNoDiskIdentifierForImage() throws {
         let parameter: ImageRepositoryParameter = .image(image: try ImageFixtures.image(dimension: 10))
@@ -85,10 +94,6 @@ struct ImageRepositoryParameterTests {
         (
             parameter: .remote(url: #url("https://example.com/image.jpg?size=large")),
             expectedDiskIdentifier: "remote_https://example.com/image.jpg?size=large"
-        ),
-        (
-            parameter: .photo(assetIdentifier: "identifier"),
-            expectedDiskIdentifier: "photo_assetid_identifier"
         )
     ]
 }
