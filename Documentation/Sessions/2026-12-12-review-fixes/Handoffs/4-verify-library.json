@@ -1,0 +1,58 @@
+{
+  "completed": [
+    "Read whole: CLAUDE.md, Plan.md, the diff with the untracked and moved files, the touched source files, and swift-formatting, swift-explicit-types, swift-safety, swift-lint, swift-spacing, swift-logging, swift-idioms, swift-testing, swift-comments, swift-naming, swift-code-organization, swift-control-flow, and swift-swiftui-pitfalls. Read in part: swift-view (Math Types), swift-project-structure (folders), project-files (Markdown prose).",
+    "AlignedGridLayoutGeometry: ran the old and the new math side by side. Empty gives height 0, one subview and zero-size subviews stay on the first row, width 0 and an unspecified width, which the layout reads as 0, put each subview on its own row with no blank row above, and an infinite width keeps one row with a finite height. sizeThatFits and placeSubviews use one math, so they agree at equal widths, and 0.001 pt only absorbs rounding. An unspecified or infinite width reports 0 or infinity, as before.",
+    "Carousel index: right at the first, a middle, and the last item for insets 0, 40, 60, and 110, and in a real UICollectionView on the iOS 27.2 simulator runtime with the preview's sizes. A zero-width container returns 0. Only an item width plus spacing of exactly 0 traps, as before, at the marked line.",
+    "Carousel target: per UIKit's documented contract the proposed offset is where the scroll would stop, so it covers the velocity. Compared the old and the new formula over 5 widths, 3 items, 11 flicks, and both deceleration rates, with the proposal computed from the formula.",
+    "ModuleVersion: '+1', ' 1', and '1.-2' are refused by the allowed characters check before parsing, '1.2.3.4' by the count, and '120' reads as 120.0. From reading, plus a check of Int's own parsing.",
+    "Multipart JSON: ran the old and the new builder over an Encodable object and native values. Only NSNumber 1 and 0 (1.0 from an Encodable included, sent as 1), NSDecimalNumber 1, and nested arrays changed, and all were wrong before. Booleans, Int.max, UInt64.max, decimals, native 1.0, and nested arrays of dictionaries are unchanged. Arrays keep their order, and dictionaries have none, as before.",
+    "files(key:): in a two-module copy, a client's own files(key:) on Array, Dictionary, and Optional, one with the same signature included, compiled, each kept its result on the client's types, and the library still used its own.",
+    "Swift::max is needed, as a bare max doesn't compile in a CGFloat method. No dotted qualifier and no all-caps label is left.",
+    "Tests against the old behavior: the old grid, index, and target math give other values in the tests that cover each fix. These new cases pass on the old code too, as guards rather than proof of a fix: rendersFilesOfArrayInsideNestedDictionary, the native 1 and 0 and NSNumber(true) rows, and the '.' row of ModuleVersion.",
+    "The other CHANGELOG entries are true."
+  ],
+  "files": [
+    "Documentation/Sessions/2026-12-12-review-fixes/Handoffs/4-verify-library.json"
+  ],
+  "leftUndone": [
+    "The carousel's feel is an estimate. No touch was simulated, so a device has to confirm it.",
+    "Right-to-left: the builder's suspicion that indexOfCenterItem mirrors there is neither confirmed nor ruled out. Forcing right-to-left on the collection view and its window in a bare simulator process didn't flip the layout.",
+    "The iOS suite CarouselUICollectionViewFlowLayoutTests and the full iOS build weren't rerun, as the machine's load was near 400. The builder's old-code runs weren't repeated in the package either, only traced by running the old functions on the tests' inputs.",
+    "Whether a light flick should move one item is a product question for the user."
+  ],
+  "notesForNext": [
+    "Sources/VCore/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayoutMath.swift:16 -- a light flick between neighbors no longer moves the carousel. The layout forces decelerationRate = .fast (CarouselUICollectionViewFlowLayout.swift:118), where UIKit's deceleration formula carries a flick only about 99 pt per 1 pt/ms, against 499 for .normal. With the preview's sizes (inset 40, spacing 20) the halfway mark is 166.5 pt on a 393 pt wide screen, so a 60 pt drag at 1 pt/ms proposes 159 pt and springs back, and at 1024 pt wide an 80 pt drag at 2 pt/ms proposes 278 of the 482 pt needed. The old formula moved one item in both, from the first item and from a middle one. Estimated from the formula, not measured on a device -- Plan.md D19, as the fix trades one wrong feel for another, and the builder ruled it 'a fix and not a choice' -- keep the nearest-item rule, and when it returns the current item while the velocity passes a small threshold, step one item in the flick's direction, clamped to the items there are. Whether a light flick moves is the user's call, so ask before building",
+    "CHANGELOG.md:100 -- says scrolling 'rests at the item closest to where it would stop on its own', but the candidates are only the items visible when the finger lifts (CarouselUICollectionViewFlowLayout.swift:134), so a hard flick over small items rests short of that point -- packet, the CHANGELOG entries are true -- write 'at the visible item closest to where it would stop on its own'",
+    "Tests/VCoreTests/Tests/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayoutTests.swift:147 -- '// MARK: Collection View Data Source' drops the framework prefix -- a conformance's section is the protocol's name split into words, the prefix kept (swift-code-organization) -- '// MARK: UI Collection View Data Source'",
+    "[adjacent] Sources/VCore/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayout.swift:265, 272 -- '// MARK: Scroll View Delegate' and '// MARK: Collection View Data Source' drop it too -- same rule (swift-code-organization) -- '// MARK: UI Scroll View Delegate' and '// MARK: UI Collection View Data Source'",
+    "Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder+JSONBuilder.swift:69 -- isBoolean(_ value:) hides its argument, beside text(value:) and appendValue(key:value:to:) -- an argument label names the value (swift-naming) -- isBoolean(value:)",
+    "Tests/VCoreTests/Tests/Core/Utilities/Layout Directions/LayoutDirectionVerticalTests.swift:10 -- @testable import VCore, though the suite touches only public members -- a test imports a module plainly where what it touches is public (swift-testing) -- import VCore",
+    "Sources/VCore/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayout.swift:172, and Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometryTests.swift:153, 171, 187 -- a call with one short argument is wrapped -- a call with a single argument stays on one line while it reads short (swift-formatting) -- join each onto one line"
+  ],
+  "commandsResult": [
+    {
+      "command": "swift test --filter 'AlignedGridLayoutGeometryTests|CarouselUICollectionViewFlowLayoutMathTests|ModuleVersionTests|MultipartFormDataBuilderTests|LayoutDirection'",
+      "exitCode": 0,
+      "summary": "44 tests in 6 suites passed"
+    },
+    {
+      "command": "swiftc scripts in the scratchpad, old and new JSON builder, grid, and carousel math side by side",
+      "exitCode": 0,
+      "summary": "compiled and ran, differences listed under completed"
+    },
+    {
+      "command": "xcrun simctl spawn -s <iPhone 17, shut down> with the carousel layout compiled alone",
+      "exitCode": 0,
+      "summary": "left-to-right index and target right at items 0, 4, and 9, deceleration rate 0.99"
+    },
+    {
+      "command": "swiftlint lint with nine of the ten --only-rule checks, unused_parameter left out, on the 19 touched Swift files",
+      "exitCode": 0,
+      "summary": "no violations"
+    }
+  ],
+  "rulings": [],
+  "skillQuestions": [
+    "The builder's question stands: swift-formatting keeps a declaration of two short parameters, and a call with one short argument, on one line, while examples in swift-view (SliderValueMath) and swift-testing (countsTheDaysOfAYear, makeStore) wrap them."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "completed": [
+    "D18 AlignedGridLayout: a subview goes to the next row only when the row already holds one and it doesn't fit, so an exact fit and the first subview never wrap. A row is as tall as its tallest subview, the next row starts right under it plus spacingVertical, and the reported height is the lowest bottom edge of any subview. An empty layout reports 0. The math moved to AlignedGridLayoutGeometry, which works from a zero origin, and placeSubviews adds the bounds' origin.",
+    "D18 question, one subview wider than the container, measured by rendering the old and the new layout with ImageRenderer on macOS, 200 pt container, 14 pt text in a 317.5 pt chip, spacing 5, both as the first and as a later subview. It is laid out at its ideal size, so it never shrinks, truncates, or wraps, and it overflows. Leading: x 0...317.5, over the trailing edge. Center: x -58.8...258.8, half over each edge. Trailing: x -117.5...200, over the leading edge. Text with lineLimit(1) and text with no line limit give the same frames, as a Text asked for its ideal size stays on one line. Only a typed line break gives more lines, each at its full width. The layout doesn't clip it, still reports the container's width, and puts it on a row of its own. That is the same before and after the fix. What the fix changed around it: as the first subview it used to start one blank row down (y 30 rather than 0, for a total height of 85 rather than 55), and as a later, taller one it used to leave too large a gap above it (y 47 rather than 30).",
+    "D19 index: indexOfCenterItem compares the viewport's center with the first item's center, rather than subtracting the whole section inset. With inset 110, item 100, spacing 20, it returned 0 at item 1 and 4 at item 5, and now returns 1 and 5.",
+    "D19 velocity, old: the target was the item nearest to 'proposed offset + proposed offset * velocity'. The distance added depended on how far the carousel was already scrolled, so near the first item the flick's speed barely counted, while a few items in, even a slight flick landed on the farthest visible item. New: the carousel rests at the visible item nearest to UIKit's proposed offset, which already covers the speed and the deceleration. When that is the item the drag began on, and the flick is at least 0.2 pt/ms, it moves to the next item in the flick's direction, never past the first or the last. A release with no velocity rests at the nearest item. The start of the drag is read from the pan's translation, so a drag that already reached the next item doesn't skip it.",
+    "D19 also: with no visible item, the layout returns UIKit's own proposal, rather than a negative offset from an empty attributes object.",
+    "D20 ModuleVersion(string:): every component must be a number, so '1..2', '.5', '1.', '.', and a component too large for Int return nil.",
+    "D21 files: AnyMultipartFormDataFile has one requirement, files(key:), so every conforming type encodes and nothing is cast or dropped. MultipartFormDataFile, Optional, Array, and Dictionary implement it with the same keys as before.",
+    "D21 numbers: NSNumber 1 and 0 are sent as 1 and 0. A Swift Bool, an NSNumber Boolean, and a JSON true or false are still sent as true and false.",
+    "D21 nested arrays: one index per level, as a[0][1], the shape the builder already writes for dictionaries in arrays, a[0][b]. One recursive function replaced the three copies of the switch, one of which caused the bug.",
+    "D24 LayoutDirectionVertical.toEdgeSet returns Edge.Set. LayoutDirection and LayoutDirectionOmni already did.",
+    "C1: CGSize+Quantized uses Swift::max, which is needed, as CGFloat has a static max. Two doc comments drop 'SwiftUI.' where nothing clashes, in BasicAnimation and LayoutDirectionOmni, and one in LayoutDirectionVertical. The VCore::isEqual sites are already module selectors inside NSObject types, which have their own isEqual.",
+    "C2: searched every Swift file for all-caps comments and MARKs. None is a group label, so nothing changed.",
+    "C3: AlignedGridLayoutGeometry and CarouselUICollectionViewFlowLayoutMath hold the math of the two touched layouts. Both are tested on macOS and iOS.",
+    "Each fix's test was seen to fail with the old behavior put back: the old JSONBuilder, ModuleVersion, and carousel layout files, and the old grid and index math. toEdgeSet's test doesn't compile against the old type, and the custom file type's doesn't compile against the old protocol. The flick's tests of round 2 weren't run against the round 1 or the original formula.",
+    "CHANGELOG entries under the open 9.3.0(120).",
+    "Round 2, finding 1: the flick rule above, in CarouselUICollectionViewFlowLayoutMath. The next item is searched for past the visible ones, and only cells count, so a section header is never a resting point.",
+    "Round 2, finding 1, tests: 16 releases, each at 393 and 1024 pt wide with the preview's inset and spacing, and each again mirrored for a right-to-left layout: light flicks each way, flicks past the first and the last item, releases with no or next to no velocity, a drag past halfway and then a light flick the same way and back, and hard flicks. Apart from them, a hard flick over small items, and a neighbor outside the visible ones. The iOS suite tests that the layout reads the drag's start.",
+    "Round 2, real touches: a throwaway app with a UI test dragged the carousel on an iPhone 18 Pro simulator, left to right and right to left. UIKit's proposal was the offset plus 99 times the velocity, the drag's start matched exactly while the carousel was within its content, and was at most 21 pt off when pulled past the end. Every light flick moved one item, none was skipped, and the first and the last item held.",
+    "Round 2, findings 2 to 7: the CHANGELOG line worded for the final behavior, the three UI-prefixed MARKs, isBoolean(value:), the plain import in LayoutDirectionVerticalTests, and the one-argument calls joined onto one line, in the two named files and everywhere else in the grid suite."
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "Sources/VCore/Core/Extensions/CoreGraphics/CGSize/CGSize+Quantized.swift",
+    "Sources/VCore/Core/Utilities/BasicAnimation.swift",
+    "Sources/VCore/Core/Utilities/Layout Directions/LayoutDirectionOmni.swift",
+    "Sources/VCore/Core/Utilities/Layout Directions/LayoutDirectionVertical.swift",
+    "Sources/VCore/Core/Utilities/ModuleVersion.swift",
+    "Sources/VCore/Core/Utilities/Multipart Form Data Builder/AnyMultipartFormDataFile.swift",
+    "Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder+FileBuilder.swift",
+    "Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilder+JSONBuilder.swift",
+    "Sources/VCore/Core/Utilities/Multipart Form Data Builder/MultipartFormDataFile.swift",
+    "Sources/VCore/Presentation/SwiftUI/AlignedGridLayout.swift",
+    "Sources/VCore/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayout.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/ModuleVersionTests.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Multipart Form Data Builder/MultipartFormDataBuilderTests.swift",
+    "Tests/VCoreTests/Tests/Presentation/SwiftUI/AlignedGridLayoutTests.swift",
+    "Tests/VCoreTests/Tests/Presentation/UIKit/CarouselUICollectionViewFlowLayoutTests.swift",
+    "Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayout.swift",
+    "Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometry.swift",
+    "Sources/VCore/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayoutMath.swift",
+    "Tests/VCoreTests/Tests/Core/Utilities/Layout Directions/LayoutDirectionVerticalTests.swift",
+    "Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometryTests.swift",
+    "Tests/VCoreTests/Tests/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayoutMathTests.swift",
+    "Tests/VCoreTests/Tests/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayoutTests.swift",
+    "Documentation/Sessions/2026-12-12-review-fixes/Handoffs/3-library.json"
+  ],
+  "leftUndone": [],
+  "notesForNext": [
+    "COMMIT 1 -- 'Wrap AlignedGridLayout's rows only when they're full, and report its whole height' -- Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayout.swift (moved from Sources/VCore/Presentation/SwiftUI/), Sources/VCore/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometry.swift, Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometryTests.swift (replaces Tests/VCoreTests/Tests/Presentation/SwiftUI/AlignedGridLayoutTests.swift), the four AlignedGridLayout lines of CHANGELOG.md",
+    "COMMIT 2 -- 'Rest the carousel at the item closest to where it would stop, move one item on a light flick, and count its center item right' -- both Carousel sources (CarouselUICollectionViewFlowLayout.swift, CarouselUICollectionViewFlowLayoutMath.swift), both suites in Tests/VCoreTests/Tests/Presentation/UIKit/Carousel UICollection View Flow Layout/ (CarouselUICollectionViewFlowLayoutTests.swift moved from the folder above), the two carousel lines of CHANGELOG.md",
+    "COMMIT 3 -- 'Read no version from a string with an empty component' -- ModuleVersion.swift, ModuleVersionTests.swift, its line of CHANGELOG.md",
+    "COMMIT 4 -- 'Send every multipart file, the number 1 as a number, and nested arrays by index' -- AnyMultipartFormDataFile.swift, MultipartFormDataFile.swift, MultipartFormDataBuilder+FileBuilder.swift, MultipartFormDataBuilder+JSONBuilder.swift, MultipartFormDataBuilderTests.swift, the three multipart lines of CHANGELOG.md",
+    "COMMIT 5 -- 'Return a set from LayoutDirectionVertical.toEdgeSet' -- LayoutDirectionVertical.swift (its one doc-comment line of C1 included), LayoutDirectionVerticalTests.swift, its line of CHANGELOG.md",
+    "COMMIT 6 -- 'Select modules with :: and drop qualifiers nothing clashes with' -- CGSize+Quantized.swift, BasicAnimation.swift, LayoutDirectionOmni.swift. No CHANGELOG line",
+    "CHANGELOG.md is shared by commits 1 to 5, so it needs staging by hunk.",
+    "Who a breaking change reaches: no repo under the Work folder conforms its own type to AnyMultipartFormDataFile, and the only outside use of toEdgeSet is VComponents' VRangeSlider, on LayoutDirectionOmni, whose type didn't change. Every project that shows AlignedGridLayout gets tighter rows, and one that posts an Encodable or JSON Data with a 1 or 0 through the builder now sends 1 or 0, rather than true or false.",
+    "Try by hand on a device, as the simulator's touches are synthetic: a carousel with a slight flick, a hard flick, and a slow drag, from the first, a middle, and the last item. A light flick moves one item. A hard flick still goes no further than the farthest visible item, as before.",
+    "Found beside the work, not fixed: MultipartFormDataBuilder sends a JSON null (NSNull) as the text '<null>'.",
+    "Right-to-left index, the question left open by both handoffs: it isn't mirrored. In the touch run with a forced right-to-left layout on iOS 27.2, offset 0 was item 0, and indexOfCenterItem matched the item on screen after every drag."
+  ],
+  "commandsResult": [
+    {
+      "command": "swift test",
+      "exitCode": 0,
+      "summary": "580 tests in 144 suites passed, 0 warnings"
+    },
+    {
+      "command": "xcodebuild -scheme VCore -destination 'generic/platform=iOS Simulator' build -quiet",
+      "exitCode": 0,
+      "summary": "build succeeded, 0 warnings"
+    },
+    {
+      "command": "xcodebuild -scheme VCore -destination 'platform=iOS Simulator' (a temporary iPhone 18 Pro, iOS 27.2, since deleted) -parallel-testing-enabled NO test",
+      "exitCode": 0,
+      "summary": "621 tests in 161 suites passed, the iOS-only CarouselUICollectionViewFlowLayoutTests included"
+    },
+    {
+      "command": "xcodebuild test of a throwaway app in the scratchpad that drags the carousel, on the same simulator",
+      "exitCode": 0,
+      "summary": "ran 12 drags per layout direction, read by eye from its log, as it asserts nothing"
+    },
+    {
+      "command": "the same, -only-testing CarouselUICollectionViewFlowLayoutTests, with the old CarouselUICollectionViewFlowLayout.swift put back for the run",
+      "exitCode": 65,
+      "summary": "failed as intended: 4 issues, 2 for velocity and 2 for the index"
+    },
+    {
+      "command": "swift test --filter, with the old behavior put back in three rounds",
+      "exitCode": 1,
+      "summary": "failed as intended: 19, 3, and 8 issues, all in the tests that cover the restored bugs"
+    },
+    {
+      "command": "swiftlint --fix and the ten --only-rule checks on the 19 touched Swift files",
+      "exitCode": 0,
+      "summary": "no fixes applied, only unused_parameter hits remain, on Layout, data source, init?(coder:), and overridden signatures"
+    }
+  ],
+  "rulings": [
+    "AnyMultipartFormDataFile gains a requirement instead of the builder throwing -- any conforming type then encodes, and the compiler catches one that can't -- a client type that conformed with an empty body no longer compiles, though its files were never sent",
+    "A MultipartFormDataFile whose data is nil is still skipped, now documented on the property -- the optional is there for a failed jpegData(), and a test already held it -- a caller that expects an error for missing data gets none",
+    "Carousel candidates stay the items visible when the finger lifts -- the decision covers the velocity formula only -- a hard flick still moves no further than the farthest visible item",
+    "A row may exceed the container by 0.001 pt before it wraps -- summed widths carry floating-point error, and an exact fit must not wrap -- none visible",
+    "AlignedGridLayout moved into its own folder, and the test suites mirror the sources -- a second file joined it, and swift-project-structure gives an item with several files a folder -- a move in the diff",
+    "The test for rects offset by the bounds' origin is gone -- the geometry no longer takes an origin, and adding it is one line in placeSubviews, seen right in the rendered probe -- that line has no unit test",
+    "The two-argument functions of the new math types are declared on one line, per swift-formatting, though swift-view's example wraps one -- the formatting skill owns the rule -- cosmetic",
+    "A light flick against the drag goes back to the item the drag began on, even once the drag is past halfway, rather than resting at the nearest item -- the ruling says a flick moves in its direction, and the nearest item there lies against it -- if the plain nearest-item rule was meant, a flick back past halfway lands on the next item",
+    "A drag pulled slightly back and then flicked forward, still nearest to the item it began on, moves to the next item -- the ruling as worded -- after a pull of almost half an item, the flick travels nearly one and a half",
+    "The flick threshold is 0.2 pt/ms, a named constant -- it is far below the lightest flick tried, 0.45, and above a still finger -- a careful slow release faster than that moves one item",
+    "The drag's start comes from the pan's translation rather than a recorded offset -- it holds no state and adds no gesture target -- off by a little when the carousel is pulled past its end, where the result is clamped anyway"
+  ],
+  "skillQuestions": [
+    "swift-view's SliderValueMath example wraps value(locationX:trackWidth:), a declaration of two short parameters, one per line, while swift-formatting keeps such a declaration on one line. Touches AlignedGridLayoutGeometry.swift and CarouselUICollectionViewFlowLayoutMath.swift."
+  ]
+}

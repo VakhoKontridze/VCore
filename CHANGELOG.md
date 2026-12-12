@@ -88,6 +88,10 @@ Data - Repositories
 Presentation
 
 - Issue with `TouchSensitiveContainer` releasing its pressed state early after quick repeated taps is fixed
+- Issue with `AlignedGridLayout` moving a subview that still fits to the next row is fixed
+- Issue with `AlignedGridLayout` leaving an empty row above the first subview, when it's nearly as wide as the container, or wider, is fixed
+- Issue with `AlignedGridLayout` adding the height of a taller subview that starts a row to the gap above that row is fixed
+- Issue with `AlignedGridLayout` reporting a height that cuts off the last row, when its last subview isn't the tallest, is fixed
 - `Int` raw value is removed from `InfiniteScrollingPaginationState`
 - `InfiniteScrollingUITableViewDelegate.tableViewDidScrollToBottom(sender:)` method is renamed to `infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView:)`
 - `InfiniteScrollingUICollectionViewDelegate.collectionViewDidScrollToBottom(sender:)` method is renamed to `infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView:)`

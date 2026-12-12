@@ -5,7 +5,6 @@
 //  Created by Vakhtang Kontridze on 23.02.23.
 //
 
-import OSLog
 public import SwiftUI
 
 /// Vertical container that justifies collection of views with an alignment.
@@ -114,17 +113,12 @@ public struct AlignedGridLayout: Layout {
     ) -> CGSize {
         let width: CGFloat = proposal.width ?? 0
 
-        let rects: [CGRect] = calculateRects(
-            boundOrigin: .zero,
-            boundWidth: width,
-            sizes: subviews.map { $0.sizeThatFits(.unspecified) }
-        )
-
-        let height: CGFloat = rects.last?.maxY ?? 0
-
         return CGSize(
             width: width,
-            height: height
+            height: geometry.height(
+                containerWidth: width,
+                sizes: subviews.map { $0.sizeThatFits(.unspecified) }
+            )
         )
     }
 
@@ -134,121 +128,30 @@ public struct AlignedGridLayout: Layout {
         subviews: Subviews,
         cache: inout ()
     ) {
-        let rects: [CGRect] = calculateRects(
-            boundOrigin: bounds.origin,
-            boundWidth: bounds.size.width,
+        let rects: [CGRect] = geometry.rects(
+            containerWidth: bounds.size.width,
             sizes: subviews.map { $0.sizeThatFits(.unspecified) }
         )
 
         for (subview, rect) in zip(subviews, rects) {
             subview.place(
-                at: rect.origin,
+                at: CGPoint(
+                    x: bounds.origin.x + rect.origin.x,
+                    y: bounds.origin.y + rect.origin.y
+                ),
                 proposal: ProposedViewSize(rect.size)
             )
         }
     }
 
     // MARK: Helpers
-    func calculateRects(
-        boundOrigin: CGPoint,
-        boundWidth: CGFloat,
-        sizes: [CGSize]
-    ) -> [CGRect] {
-        var rects: [[CGRect]] = [[]]
-
-        // Positions subviews in a grid so that they fit horizontally.
-        // If a row doesn't fit, it's moved to a new line.
-        do {
-            var gridRowIndex: Int = 0
-            var origin: CGPoint = boundOrigin
-
-            for size in sizes {
-                let isOutOfBoundsHorizontally: Bool =
-                    origin.x + spacingHorizontal + size.width >
-                    boundOrigin.x + boundWidth
-
-                if isOutOfBoundsHorizontally {
-                    origin.x = boundOrigin.x
-
-                    let biggestHeightInGridRow: CGFloat = {
-                        let heights: [CGFloat] = rects[gridRowIndex].map { $0.size.height } // Unsafe
-
-                        if let maxHeight: CGFloat = heights.max() {
-                            return max(maxHeight, size.height)
-                        } else {
-                            return size.height
-                        }
-                    }()
-                    origin.moveDown(withValue: biggestHeightInGridRow + spacingVertical)
-                }
-
-                let rect: CGRect = .init(origin: origin, size: size)
-
-                if isOutOfBoundsHorizontally {
-                    rects.append([rect])
-                    gridRowIndex += 1
-
-                } else {
-                    rects[gridRowIndex].append(rect) // Unsafe
-                }
-
-                origin.moveRight(withValue: spacingHorizontal + size.width) // Prepares next row
-            }
-        }
-
-        // Positions rows horizontally
-        do {
-            let remainingRowSpacings: [CGFloat] = rects.map { group in
-                let subviewWidths: CGFloat = group.map { $0.width }.reduce(0, +)
-                let spacingWidths: CGFloat = CGFloat(group.count-1) * spacingHorizontal
-                let remainingSpacing: CGFloat = boundWidth - subviewWidths - spacingWidths
-
-                return remainingSpacing
-            }
-
-            for i in rects.indices {
-                for j in rects[i].indices {
-                    let offset: CGFloat = {
-                        switch horizontalAlignment {
-                        case .leading: return 0
-                        case .center: return remainingRowSpacings[i]/2 // Unsafe
-                        case .trailing: return remainingRowSpacings[i] // Unsafe
-                        default:
-                            Logger.default.error("Unhandled 'HorizontalAlignment' '\(String(describing: horizontalAlignment))' in 'AlignedGridLayout'")
-                            return remainingRowSpacings[i]/2 // Unsafe
-                        }
-                    }()
-
-                    rects[i][j].origin.moveRight(withValue: offset)
-                }
-            }
-        }
-
-        // Positions rows vertically
-        do {
-            for i in rects.indices {
-                guard let maxHeight: CGFloat = rects[i].max(by: \.size.height)?.size.height else {
-                    continue
-                }
-
-                for j in rects[i].indices {
-                    let offset: CGFloat = {
-                        switch verticalAlignment {
-                        case .top: return 0
-                        case .center: return (maxHeight - rects[i][j].size.height)/2
-                        case .bottom: return maxHeight - rects[i][j].size.height
-                        default:
-                            Logger.default.error("Unhandled 'VerticalAlignment' '\(String(describing: verticalAlignment))' in 'AlignedGridLayout'")
-                            return (maxHeight - rects[i][j].size.height)/2
-                        }
-                    }()
-
-                    rects[i][j].origin.moveDown(withValue: offset)
-                }
-            }
-        }
-
-        return rects.flatMap { $0 }
+    private var geometry: AlignedGridLayoutGeometry {
+        .init(
+            horizontalAlignment: horizontalAlignment,
+            verticalAlignment: verticalAlignment,
+            spacingHorizontal: spacingHorizontal,
+            spacingVertical: spacingVertical
+        )
     }
 }
 
