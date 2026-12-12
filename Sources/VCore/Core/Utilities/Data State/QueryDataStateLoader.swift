@@ -107,7 +107,17 @@ public final class QueryDataStateLoader<Value> {
                 try Task.checkCancellation()
 
             } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
-                return // Superseded or cancelled. Superseding caller owns `state`.
+                // A superseded load leaves `state` to its successor. A cancelled refresh or revalidation keeps the value
+                // already shown, as it never replaced it with `loading`, and a cancelled first load returns to `idle`
+                if token == activeToken {
+                    if state.is(.loading) {
+                        state = .idle
+                    }
+
+                    isRevalidating = false
+                }
+
+                return
 
             } catch {
                 if token == activeToken {
@@ -137,6 +147,11 @@ public final class QueryDataStateLoader<Value> {
     /// Drives `state` from `operation`, and returns the value and rethrows.
     ///
     /// Use it to run several loaders together and await them, such as `async let` in a pull-to-refresh.
+    ///
+    /// `isRefresh` keeps the current value visible, without `loading`, while reloading, and on failure.
+    ///
+    /// A cancelled load, including `URLError.cancelled`, throws `CancellationError`. It leaves `state` to the load that
+    /// superseded it, returns to `idle` only while it is its own `loading`, and keeps the value a cancelled refresh was showing.
     @discardableResult
     public func fetch(
         isRefresh: Bool = false,
@@ -152,7 +167,11 @@ public final class QueryDataStateLoader<Value> {
             try Task.checkCancellation()
 
         } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
-            if token == activeToken {
+            // A cancelled refresh leaves the value already shown, as it never replaced it with `loading`
+            if
+                token == activeToken,
+                state.is(.loading)
+            {
                 state = .idle
             }
 
