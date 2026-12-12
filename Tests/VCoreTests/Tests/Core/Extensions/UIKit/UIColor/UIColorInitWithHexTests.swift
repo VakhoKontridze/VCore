@@ -11,10 +11,10 @@ import Testing
 import UIKit
 @testable import VCore
 
-@Suite
-nonisolated final class UIColorInitWithHexTests {
+nonisolated struct UIColorInitWithHexTests {
+    // MARK: Tests - String
     @Test
-    func testString() {
+    func initializesWithHexString() {
         #expect(
             UIColor(hex: "#007AFF") ==
             UIColor(
@@ -23,11 +23,6 @@ nonisolated final class UIColorInitWithHexTests {
                 blue: 255/255,
                 alpha: 1
             )
-        )
-
-        #expect(
-            UIColor(hex: "#000000007AFF") == // +0(6)
-            nil
         )
 
         #expect(
@@ -42,7 +37,14 @@ nonisolated final class UIColorInitWithHexTests {
     }
 
     @Test
-    func testUInt() {
+    func returnsNilForInvalidHexString() {
+        #expect(UIColor(hex: "#000000007AFF") == nil)
+        #expect(UIColor(hex: "GGGGGG") == nil)
+    }
+
+    // MARK: Tests - UInt
+    @Test
+    func initializesWithHexUInt() {
         #expect(
             UIColor(hex: 0x007AFF) ==
             UIColor(

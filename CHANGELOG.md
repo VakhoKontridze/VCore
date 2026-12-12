@@ -28,6 +28,7 @@ Core - Extensions
 - `withTimeout(of:isolation:timeout:timeoutError:operation:)` now reports a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
 - `View` extension methods are now main-actor isolated, inheriting isolation from `View`, instead of being marked `nonisolated`
 - `Int` raw value is removed from `OptionalComparisonNilOrder`
+- Issue with `Color` and `UIColor` hex `String` initializers, and `#color` macro, reading `String` that isn't six hex digits as a wrong color is fixed. One with `0x` prefix, inner space, or non-ASCII digit is no longer read
 - Issue with `UIImage.init(size:color:)` multiplying the size by display's scale is fixed
 - Issue with `UIImage.cropped(to:)` cropping the wrong part of an image that isn't oriented up, when its scale differs from display's, is fixed
 

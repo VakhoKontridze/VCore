@@ -12,9 +12,13 @@ nonisolated extension String {
         var string: String = trimmingCharacters(in: .whitespacesAndNewlines)
         if string.hasPrefix("#") { _ = string.removeFirst() }
 
-        guard string.count == 6 else { return nil }
-
-        let int: UInt64 = string.scanHexColorStringToUInt64()
+        guard
+            string.count == 6,
+            string.allSatisfy({ $0.isASCII && $0.isHexDigit }),
+            let int: UInt64 = .init(string, radix: 16)
+        else {
+            return nil
+        }
 
         let mask: UInt64 = 0x00_00FF
 
@@ -23,14 +27,5 @@ nonisolated extension String {
         let blue: CGFloat = CGFloat(int & mask) / 255
 
         return (red, green, blue)
-    }
-
-    private func scanHexColorStringToUInt64() -> UInt64 {
-        let scanner: Scanner = .init(string: self)
-
-        var color: UInt64 = 0
-        scanner.scanHexInt64(&color)
-
-        return color
     }
 }
