@@ -99,9 +99,9 @@ Presentation
 - Issue with `AlignedGridLayout` leaving an empty row above the first subview, when it's nearly as wide as the container, or wider, is fixed
 - Issue with `AlignedGridLayout` adding the height of a taller subview that starts a row to the gap above that row is fixed
 - Issue with `AlignedGridLayout` reporting a height that cuts off the last row, when its last subview isn't the tallest, is fixed
+- Issue with `AlignedGridLayout` overflowing with a subview that's wider than the container is fixed, as the subview is now proposed the container's width, so that its text wraps or truncates
 - Issue with `CarouselUICollectionViewFlowLayout` multiplying the content offset by the scrolling velocity, which made even a slight flick move to the farthest visible item once the carousel was scrolled away from its start, is fixed, so that it rests at the visible item closest to where scrolling would stop on its own, and a flick too light to reach another item moves by one
 - Issue with `CarouselUICollectionViewFlowLayout.indexOfCenterItem(inDeceleratedEndedScrollView:)` returning the index of an earlier item, when the section's inset is wider than half of an item and spacing, is fixed
-- Issue with `AlignedGridLayout` overflowing with a subview that's wider than the container is fixed, as the subview is now proposed the container's width, so that its text wraps or truncates
 - `Int` raw value is removed from `InfiniteScrollingPaginationState`
 - `InfiniteScrollingUITableViewDelegate.tableViewDidScrollToBottom(sender:)` method is renamed to `infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView:)`
 - `InfiniteScrollingUICollectionViewDelegate.collectionViewDidScrollToBottom(sender:)` method is renamed to `infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView:)`
