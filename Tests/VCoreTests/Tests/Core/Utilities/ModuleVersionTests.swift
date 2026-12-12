@@ -21,7 +21,13 @@ nonisolated struct ModuleVersionTests {
             "",
             "A",
             "1.0.A",
-            "1.0.0.0"
+            "1.0.0.0",
+            "1..2",
+            ".5",
+            "1.",
+            ".",
+            "1.2.",
+            "99999999999999999999.1"
         ]
     )
     func returnsNilForInvalidString(input: String) {

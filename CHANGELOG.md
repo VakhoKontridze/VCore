@@ -79,6 +79,7 @@ Core - Utilities
 - `DigitalTimeFormatter` now formats its components through `%lld`, so that a day count past `Int32.max` is no longer truncated
 - Issue with `DigitalTimeFormatter.string(from:roundingRule:)` crashing for `Double` that isn't finite, or doesn't fit in `Int`, is fixed, as it now returns `nil`
 - Issue with `ModuleVersion` hashing a missing patch differently from `0` is fixed, so that `1.0` and `1.0.0`, which are equal, no longer sit twice in `Set`
+- Issue with `ModuleVersion.init(string:)` skipping a component that is empty, or isn't a number, is fixed, so that a malformed `String`, such as `1..2`, `.5`, or `1.`, now returns `nil`
 
 Data - Repositories
 

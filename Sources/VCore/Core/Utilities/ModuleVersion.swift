@@ -10,6 +10,7 @@ import Foundation
 /// Version according to the semantic versioning specification.
 ///
 /// When initializing with `String`, valid formats are: `M`, `M.M`, and `M.M.P`.
+/// Anything else, such as `1..2`, `.5`, or `1.`, returns `nil`.
 ///
 ///     ModuleVersion(string: Bundle.main.version)?.description // 1.0
 ///
@@ -52,37 +53,21 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
             return nil
         }
 
-        let components: [Int] = string.components(separatedBy: ".").compactMap { Int($0) }
-        guard (1...3).contains(components.count) else { return nil }
+        let components: [String] = string.components(separatedBy: ".")
+        let numbers: [Int] = components.compactMap { Int($0) }
 
-        if let major: Int = components[safe: 0] {
-            if let minor: Int = components[safe: 1] {
-                if let patch: Int = components[safe: 2] {
-                    self.init(
-                        major,
-                        minor,
-                        patch
-                    )
-
-                } else {
-                    self.init(
-                        major,
-                        minor,
-                        nil
-                    )
-                }
-
-            } else {
-                self.init(
-                    major,
-                    0,
-                    nil
-                )
-            }
-
-        } else {
+        guard
+            (1...3).contains(components.count),
+            numbers.count == components.count // A component that isn't a number, or is empty, makes version malformed
+        else {
             return nil
         }
+
+        self.init(
+            numbers[0], // Unsafe (checked above)
+            numbers[safe: 1] ?? 0,
+            numbers[safe: 2]
+        )
     }
 
     // MARK: Equatable
