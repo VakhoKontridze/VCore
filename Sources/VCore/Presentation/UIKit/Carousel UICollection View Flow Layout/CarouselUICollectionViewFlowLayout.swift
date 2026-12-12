@@ -12,12 +12,12 @@ public import UIKit
 
 /// Layout object that organizes items into a grid with a flowing carousel alignment.
 ///
-/// Item size should be set via property `itemSize` property.
-/// Alternately, `CarouselUICollectionViewFlowLayoutItemSize` can be passed as parameter init init,
+/// Item size should be set via `itemSize` property.
+/// Alternately, `CarouselUICollectionViewFlowLayoutItemSize` can be passed as a parameter in `init`,
 /// which only takes item `height`, and horizontal `inset`, and dynamically resizes the `UICollectionViewCell`.
 ///
 /// Spacing can be set via `minimumLineSpacing` property.
-/// Alternately, `spacing` can be passed as a parameter init init.
+/// Alternately, `spacing` can be passed as a parameter in `init`.
 ///
 ///     lazy var collectionView: UICollectionView = {
 ///         let layout: CarouselUICollectionViewFlowLayout = .init(
@@ -131,26 +131,59 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
     ) -> CGPoint {
         guard
             let collectionView,
-            let layoutAttributes: [UICollectionViewLayoutAttributes] = layoutAttributesForElements(in: collectionView.bounds)
+            let targetContentOffsetX: CGFloat = targetContentOffsetX(
+                collectionView: collectionView,
+                proposedContentOffsetX: proposedContentOffset.x,
+                velocityX: velocity.x
+            )
         else {
-            return super.targetContentOffset(forProposedContentOffset: proposedContentOffset)
+            return super.targetContentOffset(
+                forProposedContentOffset: proposedContentOffset,
+                withScrollingVelocity: velocity
+            )
         }
 
-        let midSide: CGFloat = collectionView.bounds.size.width / 2
-
-        let proposedContentOffsetCenterOrigin: CGFloat = (proposedContentOffset.x + (proposedContentOffset.x * velocity.x)) + midSide
-
-        let closest: UICollectionViewLayoutAttributes = layoutAttributes
-            .sorted {
-                abs($0.center.x - proposedContentOffsetCenterOrigin) <
-                abs($1.center.x - proposedContentOffsetCenterOrigin)
-            }
-            .first ??
-            UICollectionViewLayoutAttributes()
-
-        return .init(
-            x: floor(closest.center.x - midSide),
+        return CGPoint(
+            x: targetContentOffsetX,
             y: proposedContentOffset.y
+        )
+    }
+
+    private func targetContentOffsetX(
+        collectionView: UICollectionView,
+        proposedContentOffsetX: CGFloat,
+        velocityX: CGFloat
+    ) -> CGFloat? {
+        let bounds: CGRect = collectionView.bounds
+
+        // Finger has just lifted, so its translation still leads back to where the drag began
+        let translationX: CGFloat = collectionView.panGestureRecognizer.translation(in: collectionView).x
+        let initialBounds: CGRect = bounds.offsetBy(dx: translationX, dy: 0)
+
+        // Reaches past the visible items, as the one that a flick moves to may still be outside of bounds
+        let adjacentItemReach: CGFloat =
+            itemSize.width +
+            minimumLineSpacing +
+            sectionInset.left +
+            sectionInset.right
+
+        let searchedRect: CGRect = bounds
+            .union(initialBounds)
+            .insetBy(dx: -adjacentItemReach, dy: 0)
+
+        let itemFrames: [CGRect] = layoutAttributesForElements(in: searchedRect)?
+            .filter { $0.representedElementCategory == .cell }
+            .map { $0.frame } ??
+            []
+
+        return math(scrollView: collectionView).targetContentOffsetX(
+            initialContentOffsetX: initialBounds.origin.x,
+            contentOffsetX: bounds.origin.x,
+            proposedContentOffsetX: proposedContentOffsetX,
+            velocityX: velocityX,
+
+            itemCenterXs: itemFrames.map { $0.midX },
+            visibleItemCenterXs: itemFrames.filter { $0.intersects(bounds) }.map { $0.midX }
         )
     }
 
@@ -164,28 +197,17 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
     ///     }
     ///
     public func indexOfCenterItem(inDeceleratedEndedScrollView scrollView: UIScrollView) -> Int {
-        Self.indexOfCenterItem(
-            contentOffsetX: scrollView.contentOffset.x,
+        math(scrollView: scrollView).indexOfCenterItem(
             itemWidth: itemSize.width,
             spacing: minimumLineSpacing,
-            sectionInsetLeft: sectionInset.left
+            sectionInsetLeft: sectionInset.left,
+            contentOffsetX: scrollView.contentOffset.x
         )
     }
 
     // MARK: Helpers
-    static func indexOfCenterItem(
-        contentOffsetX: CGFloat,
-        itemWidth: CGFloat,
-        spacing: CGFloat,
-        sectionInsetLeft: CGFloat
-    ) -> Int {
-        let stride: CGFloat = itemWidth + spacing
-        let offset: CGFloat = contentOffsetX - sectionInsetLeft + stride / 2
-
-        return max(
-            0,
-            Int(floor(offset / stride)) // Unsafe (intentional)
-        )
+    private func math(scrollView: UIScrollView) -> CarouselUICollectionViewFlowLayoutMath {
+        .init(containerWidth: scrollView.bounds.size.width)
     }
 
     private func isValid(collectionView: UICollectionView) -> Bool {
@@ -226,7 +248,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         UIViewController,
         UICollectionViewDelegate, UICollectionViewDataSource
     {
-        // MARK: Properties - Model
+        // MARK: Properties - Data
         private var data: [UIColor] = Array(repeating: [.red, .green, .blue], count: 3).flatMap { $0 }
 
         // MARK: Properties - Subviews
@@ -261,7 +283,7 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             super.viewDidLoad()
 
 #if !(os(tvOS) || os(watchOS))
-            view.backgroundColor = UIColor.systemBackground
+            view.backgroundColor = .systemBackground
 #endif
 
             view.addSubview(collectionView)
@@ -276,14 +298,14 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
             collectionView.reloadData()
         }
 
-        // MARK: Scroll View Delegate
+        // MARK: UI Scroll View Delegate
         func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
             if let carouselFlowLayout = collectionView.collectionViewLayout as? CarouselUICollectionViewFlowLayout {
                 print(carouselFlowLayout.indexOfCenterItem(inDeceleratedEndedScrollView: scrollView))
             }
         }
 
-        // MARK: Collection View Data Source
+        // MARK: UI Collection View Data Source
         func collectionView(
             _ collectionView: UICollectionView,
             numberOfItemsInSection section: Int
