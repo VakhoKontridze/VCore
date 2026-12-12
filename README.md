@@ -389,7 +389,7 @@ For additional info, refer to the [CHANGELOG](https://github.com/VakhoKontridze/
 
 #### Code Style
 
-Match the style of the surrounding code. Changes may be adjusted before merging.
+Match the style of the surrounding code. A change to logic should add or update its tests in the same PR, while views themselves aren't tested. Changes may be adjusted before merging.
 
 ## Contact
 
