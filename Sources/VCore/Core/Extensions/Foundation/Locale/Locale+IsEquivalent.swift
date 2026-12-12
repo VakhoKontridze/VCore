@@ -9,11 +9,11 @@ public import Foundation
 
 nonisolated extension Locale {
     // MARK: Comparing
-    /// Returns `Bool` indicated if two `Locale`s are equivalent.
+    /// Returns `Bool` indicating if two `Locale`s are equivalent.
     ///
     /// During comparison, `region?.identifier` and `language.script?.identifier`
     /// are also considered equal, even if it's present in one `Locale` and absent in another,
-    /// as long as it's a code for `current`, which defaults to `Locale.current`.
+    /// as long as it's a code for `fallback`, which defaults to `Locale.current`.
     ///
     /// For instance, "en" and "en-US" are equivalent, if `Locale.current.region?.identifier` equals "US".
     ///
@@ -26,22 +26,22 @@ nonisolated extension Locale {
     ///
     public func isEquivalent(
         to other: Locale,
-        current: Locale = .current
+        fallback: Locale = .current
     ) -> Bool {
         if language.languageCode?.identifier != other.language.languageCode?.identifier {
             return false
         }
 
-        if regionIdentifier(current: current) != other.regionIdentifier(current: current) {
+        if regionIdentifier(fallback: fallback) != other.regionIdentifier(fallback: fallback) {
             return false
         }
 
-        if languageScriptIdentifier(current: current) != other.languageScriptIdentifier(current: current) {
+        if languageScriptIdentifier(fallback: fallback) != other.languageScriptIdentifier(fallback: fallback) {
             return false
         }
 
 //        if
-//            variantIdentifier(current: current) != other.variantIdentifier(current: current)
+//            variantIdentifier(fallback: fallback) != other.variantIdentifier(fallback: fallback)
 //        {
 //            return false
 //        }
@@ -50,13 +50,13 @@ nonisolated extension Locale {
     }
 
     // MARK: Helpers
-    private func regionIdentifier(current: Locale) -> String? {
+    private func regionIdentifier(fallback: Locale) -> String? {
         region?.identifier ??
-        current.region?.identifier
+        fallback.region?.identifier
     }
 
-    private func languageScriptIdentifier(current: Locale) -> String? {
+    private func languageScriptIdentifier(fallback: Locale) -> String? {
         language.script?.identifier ??
-        current.language.script?.identifier
+        fallback.language.script?.identifier
     }
 }

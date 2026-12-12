@@ -7,7 +7,7 @@
 
 import Foundation
 import Testing
-@testable import VCore
+import VCore
 
 nonisolated struct LocaleIsEquivalentTests {
     // MARK: Tests - Language Code
@@ -28,13 +28,22 @@ nonisolated struct LocaleIsEquivalentTests {
         #expect(!lhs.isEquivalent(to: rhs))
     }
 
-    @Test
-    func missingRegionFallsBackToCurrentRegion() {
-        let current: Locale = .init(identifier: "en_US")
+    @Test(
+        arguments: [
+            (fallback: "en_US", equivalent: "en_US", nonEquivalent: "en_GB"),
+            (fallback: "en_GB", equivalent: "en_GB", nonEquivalent: "en_US")
+        ]
+    )
+    func readsMissingRegionFromFallback(
+        fallback: String,
+        equivalent: String,
+        nonEquivalent: String
+    ) {
+        let fallback: Locale = .init(identifier: fallback)
         let lhs: Locale = .init(identifier: "en")
 
-        #expect(lhs.isEquivalent(to: Locale(identifier: "en_US"), current: current))
-        #expect(!lhs.isEquivalent(to: Locale(identifier: "en_GB"), current: current))
+        #expect(lhs.isEquivalent(to: Locale(identifier: equivalent), fallback: fallback))
+        #expect(!lhs.isEquivalent(to: Locale(identifier: nonEquivalent), fallback: fallback))
     }
 
     // MARK: Tests - Language Script
@@ -46,13 +55,22 @@ nonisolated struct LocaleIsEquivalentTests {
         #expect(!lhs.isEquivalent(to: rhs))
     }
 
-    @Test
-    func missingLanguageScriptFallsBackToCurrentLanguageScript() {
-        let current: Locale = .init(identifier: "en_US")
+    @Test(
+        arguments: [
+            (fallback: "en_US", equivalent: "tlh_Latn", nonEquivalent: "tlh_Cyrl"),
+            (fallback: "ru_RU", equivalent: "tlh_Cyrl", nonEquivalent: "tlh_Latn")
+        ]
+    )
+    func readsMissingLanguageScriptFromFallback(
+        fallback: String,
+        equivalent: String,
+        nonEquivalent: String
+    ) {
+        let fallback: Locale = .init(identifier: fallback)
         let lhs: Locale = .init(identifier: "tlh") // Klingon has no usual script for `Locale` to fill in
 
-        #expect(lhs.isEquivalent(to: Locale(identifier: "tlh_Latn"), current: current))
-        #expect(!lhs.isEquivalent(to: Locale(identifier: "tlh_Cyrl"), current: current))
+        #expect(lhs.isEquivalent(to: Locale(identifier: equivalent), fallback: fallback))
+        #expect(!lhs.isEquivalent(to: Locale(identifier: nonEquivalent), fallback: fallback))
     }
 
     // MARK: Tests - All Parts
