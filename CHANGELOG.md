@@ -77,6 +77,8 @@ Core - Utilities
 - `View.autoLoad(loader:isEnabled:onError:)` method is added, that loads the first page of `PaginatedDataStateLoader` whenever its content is `idle`
 - `AuthorizedRequestHeaderFields` is added, that passes only `authorization` as `Bearer \(token)`, for a request whose body isn't JSON, such as a media download
 - `DigitalTimeFormatter` now formats its components through `%lld`, so that a day count past `Int32.max` is no longer truncated
+- Issue with `DigitalTimeFormatter.string(from:roundingRule:)` crashing for `Double` that isn't finite, or doesn't fit in `Int`, is fixed, as it now returns `nil`
+- Issue with `ModuleVersion` hashing a missing patch differently from `0` is fixed, so that `1.0` and `1.0.0`, which are equal, no longer sit twice in `Set`
 
 Data - Repositories
 

@@ -56,6 +56,8 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
 
     // MARK: Formatting
     /// Returns `String` from seconds with specified format.
+    ///
+    /// Returns `nil` for negative seconds.
     public func string(from seconds: Int) -> String? {
         guard seconds >= 0 else { return nil }
 
@@ -145,11 +147,13 @@ nonisolated public struct DigitalTimeFormatter: Sendable {
     }
 
     /// Returns `String` from seconds with specified format.
+    ///
+    /// Returns `nil` for negative seconds, and for seconds that aren't finite, or don't fit in `Int`.
     public func string(
         from seconds: Double,
         roundingRule: FloatingPointRoundingRule = .up
     ) -> String? {
-        let seconds: Int = .init(seconds.rounded(roundingRule))
+        guard let seconds: Int = .init(exactly: seconds.rounded(roundingRule)) else { return nil }
 
         return string(from: seconds)
     }

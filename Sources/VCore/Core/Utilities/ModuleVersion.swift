@@ -94,6 +94,13 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
         )
     }
 
+    // MARK: Hashable
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(major)
+        hasher.combine(minor)
+        hasher.combine(patchUnwrapped)
+    }
+
     // MARK: Identifiable
     public var id: String { versionString() }
 
