@@ -80,6 +80,7 @@ Core - Utilities
 - Issue with `DigitalTimeFormatter.string(from:roundingRule:)` crashing for `Double` that isn't finite, or doesn't fit in `Int`, is fixed, as it now returns `nil`
 - Issue with `ModuleVersion` hashing a missing patch differently from `0` is fixed, so that `1.0` and `1.0.0`, which are equal, no longer sit twice in `Set`
 - Issue with `ModuleVersion.init(string:)` skipping a component that is empty, or isn't a number, is fixed, so that a malformed `String`, such as `1..2`, `.5`, or `1.`, now returns `nil`
+- `LayoutDirectionVertical.toEdgeSet` now returns `Edge.Set`, instead of `Edge`
 - `AnyMultipartFormDataFile.files(key:)` requirement is added, through which a custom type returns the files that it's made of, so that `MultipartFormDataBuilder` sends them, instead of silently dropping them
 - Issue with `MultipartFormDataBuilder` sending `NSNumber` `1` and `0`, such as ones read from JSON `Data` or an `Encodable` object, as `true` and `false` is fixed
 - Issue with `MultipartFormDataBuilder` sending an `Array` nested in `Array` as its description is fixed, as each element is now sent under its own key, such as `key[0][1]`

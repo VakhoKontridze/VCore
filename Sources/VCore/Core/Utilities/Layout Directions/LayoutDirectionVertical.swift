@@ -9,7 +9,7 @@ public import SwiftUI
 
 /// Vertical directional layout in which content can be laid out.
 ///
-/// Unlike `SwiftUI.LayoutDirection`, `LayoutDirectionVertical` only supports vertical layouts.
+/// Unlike `LayoutDirection`, `LayoutDirectionVertical` only supports vertical layouts.
 nonisolated public enum LayoutDirectionVertical: Int, Sendable, CaseIterable {
     // MARK: Cases
     /// Top-to-bottom direction.
@@ -53,8 +53,8 @@ nonisolated public enum LayoutDirectionVertical: Int, Sendable, CaseIterable {
         }
     }
 
-    /// Converts `LayoutDirectionVertical` to `Edge`.
-    public var toEdgeSet: Edge {
+    /// Converts `LayoutDirectionVertical` to `Edge.Set`.
+    public var toEdgeSet: Edge.Set {
         switch self {
         case .topToBottom: .top
         case .bottomToTop: .bottom
