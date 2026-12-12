@@ -36,6 +36,8 @@ nonisolated extension MultipartFormDataBuilder {
             value: Any,
             to data: inout Data
         ) throws {
+            guard let value: Any = unwrappedValue(value) else { return } // `nil` isn't sent, as a form has no such value
+
             switch value {
             case let array as [Any]:
                 for (i, element) in array.enumerated() {
@@ -47,11 +49,21 @@ nonisolated extension MultipartFormDataBuilder {
                     try appendValue(key: "\(key)[\(elementKey)]", value: element, to: &data)
                 }
 
+            case is NSNull:
+                break // JSON `null` isn't sent either
+
             default:
                 try data.appendString("--\(boundary)\(lineBreak)")
                 try data.appendString("Content-Disposition: form-data; name=\"\(key)\"\(lineBreak)\(lineBreak)")
                 try data.appendString("\(text(value: value))\(lineBreak)")
             }
+        }
+
+        // `Any` hides an `Optional`, which would be sent as its description
+        private func unwrappedValue(_ value: Any) -> Any? {
+            guard let optional: any OptionalProtocol = value as? any OptionalProtocol else { return value }
+
+            return optional.wrappedValue.flatMap { unwrappedValue($0) }
         }
 
         private func text(value: Any) -> String {
@@ -72,4 +84,12 @@ nonisolated extension MultipartFormDataBuilder {
             return CFGetTypeID(number) == CFBooleanGetTypeID()
         }
     }
+}
+
+nonisolated private protocol OptionalProtocol {
+    var wrappedValue: Any? { get }
+}
+
+nonisolated extension Optional: OptionalProtocol {
+    fileprivate var wrappedValue: Any? { self }
 }

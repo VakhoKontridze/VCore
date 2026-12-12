@@ -7,7 +7,7 @@
 
 import Foundation
 import Testing
-@testable import VCore
+import VCore
 
 nonisolated struct MultipartFormDataBuilderTests {
     // MARK: Tests - Build
@@ -178,6 +178,126 @@ nonisolated struct MultipartFormDataBuilderTests {
             Self.closingBoundary
 
         #expect(output == expectedOutput)
+    }
+
+    @Test(
+        arguments: [
+            "null",
+            "[null]",
+            "[[null]]",
+            "[{\"b\": null}]",
+            "{\"b\": null}",
+            "{\"b\": {\"c\": null}}",
+            "{\"b\": [null]}"
+        ]
+    )
+    func leavesOutNullAtAnyDepth(valueJSON: String) throws {
+        let builder: MultipartFormDataBuilder = .init(boundary: Self.boundary)
+
+        let (_, data): (String, Data) = try builder.build(
+            data: Data("{\"key\": \(valueJSON)}".utf8),
+            files: [:]
+        )
+
+        #expect(String(decoding: data, as: UTF8.self) == Self.closingBoundary)
+    }
+
+    @Test
+    func keepsIndexesOfArrayElementsAfterNull() throws {
+        let output: String = try Self.output(json: ["a": ["first", NSNull(), "third"] as [Any]])
+
+        let expectedOutput: String =
+            Self.jsonPart(name: "a[0]", value: "first") +
+            Self.jsonPart(name: "a[2]", value: "third") +
+            Self.closingBoundary
+
+        #expect(output == expectedOutput)
+    }
+
+    @Test(
+        arguments: [
+            Int?.none as any Sendable,
+            Int??.some(nil) as any Sendable,
+            NSNull?.some(NSNull()) as any Sendable,
+            [nil, nil] as [Int?] as any Sendable,
+            [[nil]] as [[Int?]] as any Sendable,
+            [Int?]?.some([nil]) as any Sendable,
+            [["b": nil]] as [[String: Int?]] as any Sendable,
+            ["b": nil] as [String: Int?] as any Sendable,
+            ["b": ["c": nil]] as [String: [String: Int?]] as any Sendable,
+            ["b": [nil]] as [String: [Int?]] as any Sendable
+        ]
+    )
+    func leavesOutNilAtAnyDepth(value: any Sendable) throws {
+        let output: String = try Self.output(json: ["key": value])
+
+        #expect(output == Self.closingBoundary)
+    }
+
+    @Test
+    func keepsIndexesOfArrayElementsAfterNil() throws {
+        let output: String = try Self.output(json: ["a": ["first", nil, "third"] as [String?]])
+
+        let expectedOutput: String =
+            Self.jsonPart(name: "a[0]", value: "first") +
+            Self.jsonPart(name: "a[2]", value: "third") +
+            Self.closingBoundary
+
+        #expect(output == expectedOutput)
+    }
+
+    @Test(
+        arguments: [
+            (
+                value: Int?.some(5) as any Sendable,
+                expectedText: "5"
+            ),
+            (
+                value: Int??.some(5) as any Sendable,
+                expectedText: "5"
+            ),
+            (
+                value: Bool?.some(true) as any Sendable,
+                expectedText: "true"
+            ),
+            (
+                value: NSNumber?.some(1) as any Sendable,
+                expectedText: "1"
+            ),
+            (
+                value: Float?.some(2.5) as any Sendable,
+                expectedText: "2.5"
+            ),
+            (
+                value: String?.some("text") as any Sendable,
+                expectedText: "text"
+            ),
+            (
+                value: Decimal?.some(7) as any Sendable,
+                expectedText: "7"
+            ),
+            (
+                value: UInt64?.some(7) as any Sendable,
+                expectedText: "7"
+            )
+        ]
+    )
+    func rendersValueOfOptionalAsText(
+        value: any Sendable,
+        expectedText: String
+    ) throws {
+        let output: String = try Self.output(json: ["key": value])
+
+        #expect(output == Self.jsonPart(name: "key", value: expectedText) + Self.closingBoundary)
+    }
+
+    @Test
+    func rendersElementsOfOptionalCollectionsUnderTheirOwnKeys() throws {
+        let innerJSON: [String: [Decimal?]?] = ["b": [nil, 7]]
+
+        let output: String = try Self.output(json: ["a": [String: [Decimal?]?]?.some(innerJSON) as Any])
+
+        #expect(output == Self.jsonPart(name: "a[b][1]", value: "7") + Self.closingBoundary)
     }
 
     // MARK: Tests - Files

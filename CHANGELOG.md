@@ -84,6 +84,8 @@ Core - Utilities
 - `AnyMultipartFormDataFile.files(key:)` requirement is added, through which a custom type returns the files that it's made of, so that `MultipartFormDataBuilder` sends them, instead of silently dropping them
 - Issue with `MultipartFormDataBuilder` sending `NSNumber` `1` and `0`, such as ones read from JSON `Data` or an `Encodable` object, as `true` and `false` is fixed
 - Issue with `MultipartFormDataBuilder` sending an `Array` nested in `Array` as its description is fixed, as each element is now sent under its own key, such as `key[0][1]`
+- Issue with `MultipartFormDataBuilder` sending JSON `null` as the text `<null>`, and Swift `nil` as the text `nil`, is fixed, as they're now left out, while the rest of an `Array` keeps its indexes
+- Issue with `MultipartFormDataBuilder` sending an `Optional` value of a type such as `Decimal` as its description, such as `Optional(7)`, is fixed
 
 Data - Repositories
 

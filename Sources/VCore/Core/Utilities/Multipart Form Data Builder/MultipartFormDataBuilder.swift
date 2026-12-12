@@ -70,6 +70,8 @@ nonisolated public struct MultipartFormDataBuilder: Sendable {
 
     // MARK: Building
     /// Builds and returns boundary `String` and `Data` that can be sent over network.
+    ///
+    /// `nil` and JSON `null` are not sent, and elements after them in an `Array` keep their indexes.
     public func build(
         json: [String: Any],
         files: [String: (any AnyMultipartFormDataFile)?]
@@ -83,6 +85,8 @@ nonisolated public struct MultipartFormDataBuilder: Sendable {
     }
 
     /// Builds and returns boundary `String` and `Data` that can be sent over network.
+    ///
+    /// `nil` and JSON `null` are not sent, and elements after them in an `Array` keep their indexes.
     public func build(
         data: Data,
         files: [String: (any AnyMultipartFormDataFile)?],
@@ -97,6 +101,8 @@ nonisolated public struct MultipartFormDataBuilder: Sendable {
     }
 
     /// Builds and returns boundary `String` and `Data` that can be sent over network.
+    ///
+    /// `nil` and JSON `null` are not sent, and elements after them in an `Array` keep their indexes.
     public func build(
         object: some Encodable,
         files: [String: (any AnyMultipartFormDataFile)?],
