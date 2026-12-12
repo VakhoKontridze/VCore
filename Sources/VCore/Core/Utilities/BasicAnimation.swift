@@ -33,7 +33,7 @@ nonisolated public struct BasicAnimation: Sendable {
     public var delay: TimeInterval
 
     // MARK: Mapping
-    /// Converts `BasicAnimation` to `SwiftUI.Animation`.
+    /// Converts `BasicAnimation` to `Animation`.
     public var toSwiftUIAnimation: Animation {
         switch curve {
         case .linear: Animation.linear(duration: duration).delay(delay)

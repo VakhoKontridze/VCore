@@ -51,8 +51,6 @@ nonisolated extension CGFloat {
             }
         }()
 
-        let quantizedValue: CGFloat = Swift.max(step, (self / step).rounded() * step)
-
-        return quantizedValue
+        return Swift::max(step, (self / step).rounded() * step)
     }
 }
