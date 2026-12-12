@@ -42,7 +42,10 @@ nonisolated extension UIImage {
         let normalizedImage: UIImage = {
             guard imageOrientation != .up else { return self }
 
-            let renderer: UIGraphicsImageRenderer = .init(size: size)
+            let format: UIGraphicsImageRendererFormat = .init()
+            format.scale = scale
+
+            let renderer: UIGraphicsImageRenderer = .init(size: size, format: format)
 
             return renderer.image { _ in
                 draw(

@@ -40,7 +40,10 @@ nonisolated extension UIImage {
 
 #else
 
-        let renderer: UIGraphicsImageRenderer = .init(size: size)
+        let format: UIGraphicsImageRendererFormat = .init()
+        format.scale = 1 // `CGImage` carries no scale, so display's would multiply the size
+
+        let renderer: UIGraphicsImageRenderer = .init(size: size, format: format)
 
         let renderedImage: UIImage = renderer.image { _ in
             color.setFill()
