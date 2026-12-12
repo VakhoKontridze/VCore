@@ -89,14 +89,6 @@ public struct ModalPresenterRootAppearance {
             }
         }
 
-        var isSendActionToTopmostModal: Bool {
-            if case .sendActionToTopmostModal = self {
-                true
-            } else {
-                false
-            }
-        }
-
         // MARK: Initializers
         /// Default value.
         public static var `default`: Self {

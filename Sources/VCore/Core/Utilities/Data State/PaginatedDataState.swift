@@ -31,7 +31,7 @@ nonisolated public struct PaginatedDataState<Element, Failure, Source, Cursor> {
     /// Indicates if next page spinner is visible.
     public var isNextPageSpinnerVisible: Bool {
         isPaginationEnabled_CursorState &&
-        nextPageState.toName() == .loading
+        nextPageState.is(.loading)
     }
 
     /// Indicates if next page status is visible.
@@ -39,7 +39,7 @@ nonisolated public struct PaginatedDataState<Element, Failure, Source, Cursor> {
     /// A single row shows either the spinner or the failure's retry, as the retry is then the only way to resume pagination.
     public var isNextPageStatusVisible: Bool {
         isPaginationEnabled_CursorState &&
-        nextPageState.toName() != .idle
+        !nextPageState.is(.idle)
     }
 
     /// Indicates if pagination is enabled.
@@ -110,6 +110,7 @@ nonisolated public struct PaginatedDataState<Element, Failure, Source, Cursor> {
 
     // MARK: Types
     /// Cursor state.
+    @CaseNameGeneration
     nonisolated public enum CursorState {
         // MARK: Cases
         /// Cursor of the next page. `nil` marks the end of the list.
@@ -124,14 +125,6 @@ nonisolated public struct PaginatedDataState<Element, Failure, Source, Cursor> {
             switch self {
             case .value(let cursor): cursor
             case .unknown: nil
-            }
-        }
-
-        var isUnknown: Bool {
-            if case .unknown = self {
-                true
-            } else {
-                false
             }
         }
     }

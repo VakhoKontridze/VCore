@@ -21,15 +21,6 @@ nonisolated public enum GenericState_CollapsedExpanded: Int, Sendable, CaseItera
     /// Expanded.
     case expanded
 
-    // MARK: Properties
-    var isExpanded: Bool {
-        if case .expanded = self {
-            true
-        } else {
-            false
-        }
-    }
-
     // MARK: Initializers
     /// Initializes `GenericState_CollapsedExpanded` with flags.
     public init(isExpanded: Bool) {
@@ -54,7 +45,7 @@ nonisolated extension Binding<GenericState_CollapsedExpanded> {
     public init(isExpanded: Binding<Bool>) {
         self.init(
             get: { GenericState_CollapsedExpanded(isExpanded: isExpanded.wrappedValue) },
-            set: { isExpanded.wrappedValue = $0.isExpanded }
+            set: { isExpanded.wrappedValue = $0 == .expanded }
         )
     }
 }

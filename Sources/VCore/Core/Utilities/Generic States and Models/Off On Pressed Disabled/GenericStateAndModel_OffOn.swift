@@ -21,15 +21,6 @@ nonisolated public enum GenericState_OffOn: Int, Sendable, CaseIterable {
     /// On.
     case on
 
-    // MARK: Properties
-    var isOn: Bool {
-        if case .on = self {
-            true
-        } else {
-            false
-        }
-    }
-
     // MARK: Initializers
     /// Initializes `GenericState_OffOn` with flags.
     public init(isOn: Bool) {
@@ -54,7 +45,7 @@ nonisolated extension Binding<GenericState_OffOn> {
     public init(isOn: Binding<Bool>) {
         self.init(
             get: { GenericState_OffOn(isOn: isOn.wrappedValue) },
-            set: { isOn.wrappedValue = $0.isOn }
+            set: { isOn.wrappedValue = $0 == .on }
         )
     }
 }

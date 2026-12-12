@@ -94,7 +94,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
         _ source: FetchSource,
         onError: (@MainActor (any Error) -> Void)? = nil
     ) {
-        if source.isOnRefresh {
+        if source == .onRefresh {
             supersede()
 
         } else {
@@ -131,7 +131,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     /// Loads a page, and returns the rows and rethrows.
     @discardableResult
     public func load(_ source: FetchSource) async throws -> [Element] {
-        if source.isOnRefresh {
+        if source == .onRefresh {
             supersede()
         }
 
@@ -167,37 +167,16 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     private func canLoad(source: FetchSource) -> Bool {
         switch source {
         case .onLoad:
-            if
-                case .unknown = state.cursorState,
-                state.nextPageState.toName() != .failure
-            {
-                true
-            } else {
-                false
-            }
+            state.cursorState.is(.unknown) && !state.nextPageState.is(.failure)
 
         case .onRefresh:
             true
 
         case .onPaginate:
-            if
-                case .value(_?) = state.cursorState,
-                state.nextPageState.toName() != .failure
-            {
-                true
-            } else {
-                false
-            }
+            state.cursorState.cursor != nil && !state.nextPageState.is(.failure)
 
         case .onDetectSmallContent:
-            if
-                case .value(_?) = state.cursorState,
-                state.nextPageState.toName() != .failure
-            {
-                true
-            } else {
-                false
-            }
+            state.cursorState.cursor != nil && !state.nextPageState.is(.failure)
         }
     }
 
@@ -208,8 +187,8 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
         return try await fetchPageTask.run { @MainActor in
             let token: UInt64 = activeToken
 
-            let isRefresh: Bool = source.isOnRefresh
-            let isListLoaded: Bool = !state.cursorState.isUnknown
+            let isRefresh: Bool = source == .onRefresh
+            let isListLoaded: Bool = !state.cursorState.is(.unknown)
             let isReplacing: Bool = isRefresh || !isListLoaded
 
             let cursor: Cursor? = isReplacing ? nil : state.cursorState.cursor
@@ -232,7 +211,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
             } catch let error as CancellationError {
                 if
                     token == activeToken,
-                    case .loading = state.nextPageState
+                    state.nextPageState.is(.loading)
                 {
                     state.nextPageState = .idle
                 }
@@ -248,7 +227,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
                 {
                     if
                         token == activeToken,
-                        case .loading = state.nextPageState
+                        state.nextPageState.is(.loading)
                     {
                         state.nextPageState = .idle
                     }
@@ -279,7 +258,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     }
 
     private func prepareRetry() -> Bool {
-        guard state.nextPageState.toName() == .failure else { return false }
+        guard state.nextPageState.is(.failure) else { return false }
 
         state.nextPageState = .idle
 
@@ -313,15 +292,6 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
 
         /// Next page, when the loaded rows don't fill the screen.
         case onDetectSmallContent
-
-        // MARK: Properties
-        var isOnRefresh: Bool {
-            if case .onRefresh = self {
-                true
-            } else {
-                false
-            }
-        }
     }
 }
 

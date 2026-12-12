@@ -120,13 +120,13 @@ nonisolated public enum DataState<Success, Failure> {
         }
 
         for state in repeat each states {
-            if case .loading = state {
+            if state.is(.loading) {
                 return .loading
             }
         }
 
         for state in repeat each states {
-            if case .idle = state {
+            if state.is(.idle) {
                 return .idle
             }
         }

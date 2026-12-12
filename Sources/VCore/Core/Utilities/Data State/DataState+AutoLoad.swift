@@ -26,7 +26,7 @@ extension View {
             .onAppear {
                 if
                     isEnabled,
-                    case .idle = state
+                    state.is(.idle)
                 {
                     perform()
                 }
@@ -35,7 +35,7 @@ extension View {
             .onChange(of: state.toName()) { (_, newValue) in
                 if
                     isEnabled,
-                    case .idle = newValue
+                    newValue == .idle
                 {
                     perform()
                 }
@@ -43,7 +43,7 @@ extension View {
             .onChange(of: isEnabled) { (_, newValue) in
                 if
                     newValue,
-                    case .idle = state
+                    state.is(.idle)
                 {
                     perform()
                 }
