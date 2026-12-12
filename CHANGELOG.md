@@ -47,6 +47,7 @@ Core - Services
 - Issue with `MockKeychainService.setCodable(key:value:)` and `MockKeychainService.getCodable(key:)` deadlocking is fixed
 - Issue with `MockUserDefaultsService.setCodable(key:value:)` reading `jsonEncoder` without synchronization is fixed
 - `MockImageRepositoryFetchWorker` no longer subclasses `DefaultImageRepositoryFetchWorker`, and forwards to one instead
+- Issue with `ImageMemoryCacheResizedKey`, `ImageDiskCacheResizedKey`, and `ImageProgressMemoryCacheResizedKey` rounding a side under 4 points, or a side that scales to zero, down to zero, so that tiny sizes shared one key, is fixed
 
 Core - Utilities
 

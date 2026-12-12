@@ -23,7 +23,7 @@ nonisolated extension CGSize {
 
             return CGSize(
                 width: snappedWidth,
-                height: (height * scale).rounded()
+                height: max(1, (height * scale).rounded())
             )
 
         } else {
@@ -32,7 +32,7 @@ nonisolated extension CGSize {
             let scale: CGFloat = snappedHeight / height
 
             return CGSize(
-                width: (width * scale).rounded(),
+                width: max(1, (width * scale).rounded()),
                 height: snappedHeight
             )
         }
@@ -51,7 +51,7 @@ nonisolated extension CGFloat {
             }
         }()
 
-        let quantizedValue: CGFloat = (self / step).rounded() * step
+        let quantizedValue: CGFloat = Swift.max(step, (self / step).rounded() * step)
 
         return quantizedValue
     }
