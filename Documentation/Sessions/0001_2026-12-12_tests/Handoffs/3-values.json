@@ -70,7 +70,7 @@
     "ts/VCoreTests/Tests/Presentation/Navigation/Modal Presenter/ModalPresenterRootWorkManagerTests.swift",
     "ts/VCoreTests/Tests/Presentation/SwiftUI/AlignedGridLayoutTests.swift",
     "ts/VCoreTests/Tests/Presentation/UIKit/CarouselUICollectionViewFlowLayoutTests.swift",
-    "Documentation/Sessions/2026-12-12-tests/Handoffs/3-values.json"
+    "Documentation/Sessions/0001_2026-12-12_tests/Handoffs/3-values.json"
   ],
   "leftUndone": [
     "BUG Sources/VCore/Presentation/SwiftUI/AlignedGridLayout.swift calculateRects (wrap check) -- bound width 29, two 10x10 items, spacing 5 -- the second item wraps to y 15 (rects y = [0.0, 15.0]) -- it should stay on the first row, as 10 + 5 + 10 = 25 fits; the check adds spacingHorizontal to an origin.x that already advanced by spacing, so a row wraps one spacing early",

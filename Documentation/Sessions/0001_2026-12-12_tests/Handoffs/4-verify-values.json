@@ -7,7 +7,7 @@
     "Not run, per the packet: no build, no tests, and the fix tests were not run without their fixes"
   ],
   "files": [
-    "Documentation/Sessions/2026-12-12-tests/Handoffs/4-verify-values.json"
+    "Documentation/Sessions/0001_2026-12-12_tests/Handoffs/4-verify-values.json"
   ],
   "leftUndone": [
     "Not confirmed by running: that the full-width-digit and '0x' rows are the only inputs the old Scanner accepted. By reading, the old code also accepted '# 12345' (leading space after '#'), '12 456' (scan stopped at the space, giving 0x12) and a '0x' prefix; all are now nil, which is the intended fix. Not a regression, but the CHANGELOG line should say 'a string that is not six hex digits'",

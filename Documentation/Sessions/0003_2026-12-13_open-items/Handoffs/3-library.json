@@ -30,7 +30,7 @@
     "Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometryTests.swift",
     "Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutItemTests.swift",
     "Tests/VCoreTests/Tests/Data/Repositories/Image Repository/ImageRepositoryParameterTests.swift",
-    "Documentation/Sessions/2026-12-13-open-items/Handoffs/3-library.json"
+    "Documentation/Sessions/0003_2026-12-13_open-items/Handoffs/3-library.json"
   ],
   "leftUndone": [
     "The wiring of AlignedGridLayout itself, that both passes read the proposed width, has no unit test, as the layout needs real subviews. Only the rendered probe, which isn't kept, covered it.",

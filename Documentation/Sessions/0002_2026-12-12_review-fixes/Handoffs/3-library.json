@@ -44,7 +44,7 @@
     "Tests/VCoreTests/Tests/Presentation/SwiftUI/Aligned Grid Layout/AlignedGridLayoutGeometryTests.swift",
     "Tests/VCoreTests/Tests/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayoutMathTests.swift",
     "Tests/VCoreTests/Tests/Presentation/UIKit/Carousel UICollection View Flow Layout/CarouselUICollectionViewFlowLayoutTests.swift",
-    "Documentation/Sessions/2026-12-12-review-fixes/Handoffs/3-library.json"
+    "Documentation/Sessions/0002_2026-12-12_review-fixes/Handoffs/3-library.json"
   ],
   "leftUndone": [],
   "notesForNext": [

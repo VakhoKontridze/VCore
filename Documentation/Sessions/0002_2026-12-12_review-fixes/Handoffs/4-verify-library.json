@@ -12,7 +12,7 @@
     "The other CHANGELOG entries are true."
   ],
   "files": [
-    "Documentation/Sessions/2026-12-12-review-fixes/Handoffs/4-verify-library.json"
+    "Documentation/Sessions/0002_2026-12-12_review-fixes/Handoffs/4-verify-library.json"
   ],
   "leftUndone": [
     "The carousel's feel is an estimate. No touch was simulated, so a device has to confirm it.",
