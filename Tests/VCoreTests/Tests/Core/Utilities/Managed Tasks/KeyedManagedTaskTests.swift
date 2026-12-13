@@ -127,8 +127,9 @@ struct KeyedManagedTaskTests {
     }
 
     // MARK: Tests - Reset
+    // The caller of a reset, such as a refresh, isn't waiting on the operation it resets
     @Test
-    func resetCancelsOperationWithOneWaiter() async throws {
+    func resetKeepsOperationWithOneWaiter() async throws {
         let managedTask: KeyedManagedTask<Int, Int> = .init()
         let operation: HeldOperation = .init()
 
@@ -141,7 +142,50 @@ struct KeyedManagedTaskTests {
         managedTask.reset(key: 1, cancelForAllWaiters: false)
         operation.succeed()
 
-        await #expect(throws: CancellationError.self) { try await waiter.value }
+        #expect(try await waiter.value == 1)
+    }
+
+    @Test
+    func resetStartsNewOperationForLaterCallWhileKeptOneRuns() async throws {
+        let managedTask: KeyedManagedTask<Int, Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run(key: 1) { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.reset(key: 1, cancelForAllWaiters: false)
+        #expect(try await managedTask.run(key: 1) { 2 } == 2)
+
+        operation.succeed()
+
+        #expect(try await waiter.value == 1)
+    }
+
+    @Test
+    func resetAllKeepsOperationsWithWaiters() async throws {
+        let managedTask: KeyedManagedTask<Int, Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let firstWaiter: WaiterTask = .init {
+            try await managedTask.run(key: 1) { try await operation.run(1) }
+        }
+
+        let secondWaiter: WaiterTask = .init {
+            try await managedTask.run(key: 2) { try await operation.run(2) }
+        }
+
+        try await operation.waitForCall(count: 2)
+
+        managedTask.resetAll(cancelForAllWaiters: false)
+        #expect(managedTask.keys.isEmpty)
+
+        operation.succeed()
+
+        #expect(try await firstWaiter.value == 1)
+        #expect(try await secondWaiter.value == 2)
     }
 
     @Test

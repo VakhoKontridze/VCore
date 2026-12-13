@@ -105,8 +105,9 @@ struct ManagedTaskTests {
     }
 
     // MARK: Tests - Reset
+    // The caller of a reset, such as a refresh, isn't waiting on the operation it resets
     @Test
-    func resetCancelsOperationWithOneWaiter() async throws {
+    func resetKeepsOperationWithOneWaiter() async throws {
         let managedTask: ManagedTask<Int> = .init()
         let operation: HeldOperation = .init()
 
@@ -119,7 +120,26 @@ struct ManagedTaskTests {
         managedTask.reset(cancelForAllWaiters: false)
         operation.succeed()
 
-        await #expect(throws: CancellationError.self) { try await waiter.value }
+        #expect(try await waiter.value == 1)
+    }
+
+    @Test
+    func resetStartsNewOperationForLaterCallWhileKeptOneRuns() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.reset(cancelForAllWaiters: false)
+        #expect(try await managedTask.run { 2 } == 2)
+
+        operation.succeed()
+
+        #expect(try await waiter.value == 1)
     }
 
     @Test

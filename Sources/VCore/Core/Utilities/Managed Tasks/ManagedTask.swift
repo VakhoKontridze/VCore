@@ -113,18 +113,27 @@ nonisolated public final class ManagedTask<Success>: Sendable where Success: Sen
 
     /// Resets operation.
     ///
+    /// A later call starts a new operation, while callers already waiting keep the one they joined.
+    ///
     /// If `cancelForAllWaiters` is `true`, operation will be cancelled regardless of how many callers are waiting.
-    /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no other callers are currently waiting.
+    /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no callers are waiting, and otherwise runs to its end for them.
+    ///
+    /// The caller of a reset is never counted as a waiter, so a reset before a refresh never cancels another caller's operation.
     public func reset(cancelForAllWaiters: Bool) {
         let taskToCancel: TaskType? = lock.withLock { state in
-            if !cancelForAllWaiters {
-                guard state.waiterCount <= 1 else { return nil }
-            }
-
             let task: TaskType? = state.task
+            let waiterCount: Int = state.waiterCount
+
             state.sessionID += 1
             state.task = nil
             state.waiterCount = 0
+
+            guard
+                cancelForAllWaiters ||
+                waiterCount == 0
+            else {
+                return nil
+            }
 
             return task
         }
