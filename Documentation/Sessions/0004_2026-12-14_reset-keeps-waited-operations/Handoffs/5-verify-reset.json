@@ -1,0 +1,45 @@
+{
+  "completed": [
+    "Read Plan.md (D1, D2, ledger) and the repo CLAUDE.md, then git show 8cdcd28d whole",
+    "Read whole: ManagedTask, KeyedManagedTask, CachedManagedTask, CachedKeyedManagedTask, their four test files, and the open 9.3.0 changelog section",
+    "Read whole: swift-comments, and the formatting, control-flow, and code-organization rules the touched code meets (multi-condition guard, golden path, standard MARK names). Checked explicit types, spacing, naming, concurrency, and testing against the touched lines",
+    "D1 holds in all four types: with false, a reset cancels only when waiterCount is 0, always detaches (sessionID bump, entry removed), a later call starts a new operation",
+    "D2 holds in the sequential tests, but not under a concurrent run (finding 1)",
+    "Changelog rule met: two entries under the open 9.3.0 section, which has no date or link",
+    "Doc comments of the four reset and resetAll methods compared with each other and with the new behavior (findings 4 and 5)",
+    "Grepped for other readers of cancelForAllWaiters: PaginatedDataStateLoader and FetchDataStateTests pass true only, so the new semantics don't reach them"
+  ],
+  "files": [],
+  "leftUndone": [
+    "Did not write a failing test for finding 1, as the only write allowed is this handoff. The race is by reading the code, and I haven't reproduced it",
+    "Did not run the iOS simulator suites or an iOS build, as the unit touches no platform-gated code"
+  ],
+  "notesForNext": [
+    "Sources/VCore/Core/Utilities/Managed Tasks/CachedManagedTask.swift:75-85 (and CachedKeyedManagedTask.swift:85-99 and :107-117) -- reset bumps the generation in one lock acquisition, then calls task.reset in another, so a run between them reads the new generation, joins the old still-attached operation, and caches its pre-reset value under a matching generation, which D2 forbids -- D2 (Plan.md) -- do the bump, the optional clear, and the inner task.reset in one lock.withLock, which can't deadlock as the run path never nests the two locks and the cancel handlers take only the inner lock; add a test that joins between the two calls",
+    "Tests/VCoreTests/Tests/Core/Utilities/Managed Tasks/CachedKeyedManagedTaskTests.swift:134-189 -- the generation split is untested: nothing shows that resetting key 1 leaves a kept operation on key 2 cacheable, that a later operation after resetAll caches (the all generation), or that resetAll(clearCache: false) keeps a value already cached -- a change that adds or edits tested logic adds its tests (swift-testing) -- add those three tests",
+    "Sources/VCore/Core/Utilities/Managed Tasks/CachedKeyedManagedTask.swift:129 -- `// MARK: Generation` isn't a standard section name, and the State type then has a `generation` property beside a `generation(key:)` method of the same base name -- standard names, a lookup is a Helpers member (swift-code-organization) and a name sharpens (swift-naming) -- use `// MARK: Helpers` and rename the method, such as `generations(key:)`",
+    "Sources/VCore/Core/Utilities/Managed Tasks/ManagedTask.swift:131-136 (also KeyedManagedTask.swift:142-147 and :167-173) -- the guard's else returns nil as one of two outcomes of equal weight (cancel the task or keep it), which is the decision the method makes, not a way out of its work -- guard is for preconditions, and if/else for business logic (swift-control-flow) -- write `if cancelForAllWaiters || waiterCount == 0 { return task } else { return nil }`, with the operands one per line and the `{` on its own line (swift-formatting). Judgment call, as a guard that returns what the work leaves untouched is allowed",
+    "Sources/VCore/Core/Utilities/Managed Tasks/ManagedTask.swift:116 (same sentence in the other three reset docs, and the plural form in the three resetAll docs) -- 'callers already waiting keep the one they joined' and 'whose value is never cached' come before the cancelForAllWaiters lines and read as unconditional, which contradicts the `true` case where the waiters get CancellationError -- docs must match the behavior -- open that sentence with 'With `cancelForAllWaiters` set to `false`,' or move it under the `false` line",
+    "Sources/VCore/Core/Utilities/Managed Tasks/KeyedManagedTask.swift:161 and CachedKeyedManagedTask.swift:107 (resetAll docs) -- the three reset docs carry 'The caller of a reset is never counted as a waiter...' while the resetAll docs lack it, though the rule is the same -- overloads and siblings carry comments of the same shape (swift-comments) -- add the sentence to each resetAll doc, or drop it from all",
+    "CHANGELOG.md:68 -- the entry says a kept operation runs to its end for its waiters, but not the Plan's ledger ruling that it also runs to its end once every waiter has left, as a detached operation's last waiter no longer cancels it, which is a visible change for a view that disappears mid-fetch -- a change a library user would notice takes its entry (CLAUDE.md, Changelog updates) -- add 'even if they all leave' to the entry",
+    "Sources/VCore/Core/Utilities/Managed Tasks/KeyedManagedTask.swift:188 [adjacent] -- Entry.task is written `Task<Success, any Error>?` while `TaskType` is declared at :184 for the same type -- one spelling per type (swift-idioms) -- use `TaskType?`",
+    "Tests/VCoreTests/Tests/Core/Utilities/Managed Tasks/ManagedTaskTests.swift and the Keyed one -- the Plan's ruling that a detached operation whose waiters all leave runs to its end has no test, so the behavior is unpinned -- swift-testing -- add one test per type, or record it as unpinned in the Plan"
+  ],
+  "commandsResult": [
+    {
+      "command": "swift test --filter ManagedTask",
+      "exitCode": 0,
+      "summary": "50 tests in 4 suites passed, 0 failed"
+    },
+    {
+      "command": "lint_touched.sh on the four sources and four test files",
+      "exitCode": 0,
+      "summary": "The audit rules report nothing, and the working tree is still clean"
+    }
+  ],
+  "rulings": [
+    "Counted finding 1 as the most severe, though the window is narrow -- it breaks D2, whose point is that a stale value is never cached -- if wrong, the sweep spends one lock change on a race that can't happen",
+    "Left the unreachable-looking `waiterCount == 0` with a live task path unflagged -- the last waiter's onCancel clears the task, so the branch is mostly defensive -- if wrong, a dead branch stays"
+  ],
+  "skillQuestions": []
+}

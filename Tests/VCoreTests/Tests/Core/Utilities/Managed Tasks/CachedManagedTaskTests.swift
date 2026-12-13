@@ -156,7 +156,16 @@ struct CachedManagedTaskTests {
         try await operation.waitForCall(count: 1)
 
         managedTask.reset(cancelForAllWaiters: false, clearCache: true)
-        #expect(try await managedTask.run { 2 } == 2)
+
+        let laterOperation: HeldOperation = .init()
+        let laterWaiter: WaiterTask = .init {
+            try await managedTask.run { try await laterOperation.run(2) }
+        }
+
+        try await laterOperation.waitForCall(count: 1)
+
+        laterOperation.succeed()
+        #expect(try await laterWaiter.value == 2)
 
         operation.succeed()
 

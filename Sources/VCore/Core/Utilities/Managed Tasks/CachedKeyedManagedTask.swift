@@ -39,7 +39,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
         @_implicitSelfCapture operation: @Sendable @escaping () async throws -> Success
     ) async throws -> Success {
         let (cachedSuccess, generation): (Success?, Generation) = lock.withLock { state in
-            (state.entries[key], state.generation(key: key))
+            (state.entries[key], state.generations(key: key))
         }
 
         if let cachedSuccess {
@@ -54,7 +54,7 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
             // and only if no reset came since, as the value may predate it
             if
                 state.entries[key] == nil,
-                state.generation(key: key) == generation
+                state.generations(key: key) == generation
             {
                 state.entries[key] = success
             }
@@ -76,10 +76,10 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
 
     /// Resets operation for the given key.
     ///
-    /// A later call starts a new operation, while callers already waiting keep the one they joined, whose value is never cached.
+    /// A later call starts a new operation.
     ///
-    /// If `cancelForAllWaiters` is `true`, operation will be cancelled regardless of how many callers are waiting.
-    /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no callers are waiting, and otherwise runs to its end for them.
+    /// If `cancelForAllWaiters` is `true`, operation will be cancelled, and callers already waiting throw `CancellationError`.
+    /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no callers are waiting. Otherwise, it runs to its end for the callers already waiting, even if they all leave, and keeps any side effects of its own, while its value is never cached.
     ///
     /// The caller of a reset is never counted as a waiter, so a reset before a refresh never cancels another caller's operation.
     public func reset(
@@ -87,6 +87,9 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
         cancelForAllWaiters: Bool,
         clearCache: Bool
     ) {
+        // Detaches first, so a run that reads the new generation can only start or join a later operation
+        task.reset(key: key, cancelForAllWaiters: cancelForAllWaiters)
+
         lock.withLock { state in
             state.keyGenerations[key, default: 0] += 1
 
@@ -94,26 +97,28 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
                 state.entries[key] = nil
             }
         }
-
-        task.reset(key: key, cancelForAllWaiters: cancelForAllWaiters)
     }
 
     /// Resets all operations across all keys.
     ///
-    /// Later calls start new operations, while callers already waiting keep the ones they joined, whose values are never cached.
+    /// Later calls start new operations.
     ///
-    /// If `cancelForAllWaiters` is `true`, all operations will be cancelled regardless of how many callers are waiting.
-    /// If `cancelForAllWaiters` is `false`, only operations with no callers waiting will be cancelled, and the others run to their end for them.
+    /// If `cancelForAllWaiters` is `true`, all operations will be cancelled, and callers already waiting throw `CancellationError`.
+    /// If `cancelForAllWaiters` is `false`, only operations with no callers waiting will be cancelled. The others run to their end for the callers already waiting, even if they all leave, and keep any side effects of their own, while their values are never cached.
+    ///
+    /// The caller of a reset is never counted as a waiter, so a reset before a refresh never cancels another caller's operation.
     public func resetAll(cancelForAllWaiters: Bool, clearCache: Bool) {
+        // Detaches first, so a run that reads the new generation can only start or join a later operation
+        task.resetAll(cancelForAllWaiters: cancelForAllWaiters)
+
         lock.withLock { state in
             state.generation += 1
+            state.keyGenerations.removeAll() // A run from before still differs in `all`
 
             if clearCache {
                 state.entries.removeAll()
             }
         }
-
-        task.resetAll(cancelForAllWaiters: cancelForAllWaiters)
     }
 
     // MARK: Types
@@ -126,8 +131,8 @@ nonisolated public final class CachedKeyedManagedTask<Key, Success>: Sendable
         var generation: Int = 0 // Advanced by every reset of all keys
         var keyGenerations: [Key: Int] = [:] // Advanced by every reset of one key
 
-        // MARK: Generation
-        func generation(key: Key) -> Generation {
+        // MARK: Helpers
+        func generations(key: Key) -> Generation {
             (generation, keyGenerations[key] ?? 0)
         }
     }

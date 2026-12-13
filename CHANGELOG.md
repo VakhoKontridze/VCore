@@ -65,7 +65,7 @@ Core - Utilities
 - `Decoder.containsUnknownKeys(knownKeys:type:)` method is added, that indicates if keyed container holds keys this build doesn't know
 - `ManagedTask.run(operation:)` and `KeyedManagedTask.run(key:operation:)` now throw `CancellationError` for a cancelled waiter, or after a reset cancels the operation, instead of returning the shared result or rethrowing the shared error
 - `ManagedTask`, `KeyedManagedTask`, `CachedManagedTask`, and `CachedKeyedManagedTask` now report a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
-- `reset` and `resetAll` with `cancelForAllWaiters` set to `false` on `ManagedTask`, `KeyedManagedTask`, `CachedManagedTask`, and `CachedKeyedManagedTask` now cancel an operation only when no caller waits on it, instead of when at most one does, so that a reset before a refresh no longer cancels another caller's operation. A kept operation runs to its end for its waiters, while a later call starts a new one
+- `reset` and `resetAll` with `cancelForAllWaiters` set to `false` on `ManagedTask`, `KeyedManagedTask`, `CachedManagedTask`, and `CachedKeyedManagedTask` now cancel an operation only when no caller waits on it, instead of when at most one does, so that a reset before a refresh no longer cancels another caller's operation. A kept operation runs to its end for its waiters, even if they all leave, while a later call starts a new one
 - `CachedManagedTask` and `CachedKeyedManagedTask` no longer cache the value of an operation that a reset kept running, as it may predate the reset
 - `PlatformInterfaceOrientation` now conforms to `Sendable`
 - `PublishedPropertyWrapperPublisher` is now `nonisolated`

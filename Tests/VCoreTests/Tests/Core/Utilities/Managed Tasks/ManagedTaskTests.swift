@@ -135,11 +135,49 @@ struct ManagedTaskTests {
         try await operation.waitForCall(count: 1)
 
         managedTask.reset(cancelForAllWaiters: false)
-        #expect(try await managedTask.run { 2 } == 2)
 
+        let laterOperation: HeldOperation = .init()
+        let laterWaiter: WaiterTask = .init {
+            try await managedTask.run { try await laterOperation.run(2) }
+        }
+
+        try await laterOperation.waitForCall(count: 1)
+
+        laterOperation.succeed()
         operation.succeed()
 
+        #expect(try await laterWaiter.value == 2)
         #expect(try await waiter.value == 1)
+    }
+
+    // A waiter of a kept operation leaving must not touch the operation that replaced it
+    @Test
+    func cancelledWaiterOfKeptOperationLeavesLaterOperationRunning() async throws {
+        let managedTask: ManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.reset(cancelForAllWaiters: false)
+
+        let laterOperation: HeldOperation = .init()
+        let laterWaiter: WaiterTask = .init {
+            try await managedTask.run { try await laterOperation.run(2) }
+        }
+
+        try await laterOperation.waitForCall(count: 1)
+
+        waiter.cancel()
+        laterOperation.succeed()
+        operation.succeed()
+
+        await #expect(throws: CancellationError.self) { try await waiter.value }
+        #expect(try await laterWaiter.value == 2)
+        #expect(laterOperation.callCount == 1)
     }
 
     @Test

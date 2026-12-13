@@ -22,3 +22,10 @@ Skill questions: none.
 
 - Build -- the four types and their tests, the changelog entry under 9.3.0 -- `swift test --filter ManagedTask` green (50), the new tests failing against the old sources
 - Ruling: a detached operation whose waiters all leave runs to its end rather than being cancelled -- tracking detached operations per session would add state to every type -- a fetch nobody wants finishes, and its value is dropped
+- Commit 8cdcd28d -- the build
+- Verify and review -- `Handoffs/5-verify-reset.json`, `Handoffs/7-review.json` -- both found the cached reset clearing before the detach, which let a run in between join the old operation and cache its pre-reset value, against D2
+- Fix -- the cached `reset` and `resetAll` detach first, then advance the generation and clear, `resetAll` also drops the per-key generations, the docs say `false` never cancels a waited operation and that it keeps its own side effects, the CHANGELOG says a kept operation runs on even if its waiters all leave, and the tests wait through a second held operation with a deadline and add a cancelled detached waiter per type, a later run after `resetAll`, and the per-key generation split -- `swift test` green (605), the plain type's detached-waiter test failing with its session guard removed
+- Ruling: the race fix has no test of its own -- a run landing between the detach and the generation bump needs a hook inside `reset` -- if wrong, a later reorder brings the race back unseen
+- Ruling: the D1 ruling above stands with its cost stated -- a cancelled waiter of a detached operation stays suspended until that operation ends, as before for any waiter but the last -- a long fetch nobody wants holds its callers' tasks until it ends
+- Ruling: `fetchDataState` gets no guard of its own -- every reset before a write-through passes `true`, and the `false` doc now says the kept operation keeps its side effects -- a caller passing `false` may see an older kept fetch write its state over a newer one
+- Ruling: the verifier's `if`-`else` over the reset's `guard` was left as is -- a `guard` returning what the work leaves untouched is allowed -- none

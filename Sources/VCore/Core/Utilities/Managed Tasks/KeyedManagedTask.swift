@@ -22,7 +22,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
     public init() {}
 
     // MARK: Operations
-    /// Keys with an in-flight operation.
+    /// Keys with an operation a new call would join.
     public var keys: [Key] { lock.withLock { Array($0.entries.keys) } }
 
     /// Runs the operation for the given key, or joins an existing in-flight operation for that key if one exists.
@@ -128,10 +128,10 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 
     /// Resets operation for the given key.
     ///
-    /// A later call starts a new operation, while callers already waiting keep the one they joined.
+    /// A later call starts a new operation.
     ///
-    /// If `cancelForAllWaiters` is `true`, operation will be cancelled regardless of how many callers are waiting.
-    /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no callers are waiting, and otherwise runs to its end for them.
+    /// If `cancelForAllWaiters` is `true`, operation will be cancelled, and callers already waiting throw `CancellationError`.
+    /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no callers are waiting. Otherwise, it runs to its end for the callers already waiting, even if they all leave, and keeps any side effects of its own.
     ///
     /// The caller of a reset is never counted as a waiter, so a reset before a refresh never cancels another caller's operation.
     public func reset(key: Key, cancelForAllWaiters: Bool) {
@@ -154,10 +154,12 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 
     /// Resets all operations across all keys.
     ///
-    /// Later calls start new operations, while callers already waiting keep the ones they joined.
+    /// Later calls start new operations.
     ///
-    /// If `cancelForAllWaiters` is `true`, all operations will be cancelled regardless of how many callers are waiting.
-    /// If `cancelForAllWaiters` is `false`, only operations with no callers waiting will be cancelled, and the others run to their end for them.
+    /// If `cancelForAllWaiters` is `true`, all operations will be cancelled, and callers already waiting throw `CancellationError`.
+    /// If `cancelForAllWaiters` is `false`, only operations with no callers waiting will be cancelled. The others run to their end for the callers already waiting, even if they all leave, and keep any side effects of their own.
+    ///
+    /// The caller of a reset is never counted as a waiter, so a reset before a refresh never cancels another caller's operation.
     public func resetAll(cancelForAllWaiters: Bool) {
         let tasksToCancel: [TaskType] = lock.withLock { state in
             let entries: [Entry] = Array(state.entries.values)
@@ -185,7 +187,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 
     nonisolated private struct Entry {
         var sessionID: Int = 0
-        var task: Task<Success, any Error>?
+        var task: TaskType?
         var waiterCount: Int = 0
     }
 
