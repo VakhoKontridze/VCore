@@ -13,7 +13,7 @@ import AppKit
 
 nonisolated extension PlatformImage {
     var cacheCost: Int {
-        Int(
+        .init(
             size.width * scale *
             size.height * scale *
             4
