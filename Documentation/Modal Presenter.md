@@ -7,6 +7,7 @@
 - [Simultaneous Presentation](#simultaneous-presentation)
 - [Nested Presentation](#nested-presentation)
 - [Background Interactions](#background-interactions)
+- [Link Customization](#link-customization)
 - [Keyboard Responsiveness](#keyboard-responsiveness)
 - [Multiple Roots](#multiple-roots)
 - [Presentation with Types](#presentation-with-types)
@@ -32,8 +33,8 @@ var body: some View {
         .modal(
             link: ModalPresenterLink(linkID: "modal"),
             isPresented: $isPresented
-        ) { 
-            Color.accentColor 
+        ) {
+            Color.accentColor
         }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -67,13 +68,13 @@ As an example, we can create a modal that slides up from the bottom of the scree
 
 var body: some View {
     ZStack { // [2]
-        Button("Present") { 
-            isPresented = true 
+        Button("Present") {
+            isPresented = true
         }
         .modal( // [4]
             link: ModalPresenterLink(linkID: "modal"), // [5]
             isPresented: $isPresented
-        ) { 
+        ) {
             Color.accentColor
         }
     }
@@ -82,7 +83,7 @@ var body: some View {
 }
 ```
 
-Model Presenter API has two parts—root and link.
+Modal Presenter API has two parts—root and link.
 
 For Modal Presenter to present, update, and dismiss modals, a root must be inserted in view hierarchy [1]. One root can have multiple modal links, even at the same time. Root presents modals over current SwiftUI context using `View.overlay(...)` modifier. Which means that modals cannot go beyond the frame of the root.
 
@@ -91,7 +92,7 @@ You can also have multiple roots, each serving a different purpose. For addition
 In general, root should be declared within `App`, on a `WindowScene` level for better organization and access. This guarantees a maximum frame for all modals.
 
 ```swift
-@main 
+@main
 struct ExampleApp: App {
     var body: some Scene {
         WindowGroup {
@@ -126,7 +127,7 @@ extension View {
                 link: link, // [3]
                 isPresented: isPresented,
                 onPresent: { print("PRESENT") }, // [4]
-                onDismiss: { print("DISMISS") }, // [5]
+                onDismiss: { print("DISMISS") } // [5]
             ) {
                 Modal(
                     isPresented: isPresented,
@@ -154,8 +155,8 @@ struct Modal<Content>: View where Content: View {
     // MARK: Properties - Presentation API
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext // [1]
 
-    @Binding private var isPresented: Bool [2]
-    @State private var isPresentedInternally: Bool = false [3]
+    @Binding private var isPresented: Bool // [2]
+    @State private var isPresentedInternally: Bool = false // [3]
 
     // MARK: Properties - Content
     private let content: () -> Content
@@ -179,7 +180,7 @@ struct Modal<Content>: View where Content: View {
         }
         .frame(dimension: 300)
         .clipped()
-        
+
         .compositingGroup() // For shadow
         .shadow(
             color: Color.black.opacity(0.15),
@@ -188,9 +189,9 @@ struct Modal<Content>: View where Content: View {
 
         .offset(y: isPresentedInternally ? 0 : (modalPresenterContext.containerSize.height + 300)/2) // [9]
 
-        .onReceive(modalPresenterContext.presentPublisher, perform: onPresent) // [4]
-        .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss) // [6]
-        .onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView) // [10]
+        .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent) // [4]
+        .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss) // [6]
+        .onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView) // [10]
     }
 
     // MARK: Actions
@@ -207,9 +208,9 @@ struct Modal<Content>: View where Content: View {
     }
 
     private func onDismiss(
-        completion: @escaping () -> Void
+        _ completion: @escaping () -> Void
     ) {
-       withAnimation(
+        withAnimation(
             .easeInOut(duration: 0.3),
             { isPresentedInternally = false }, // [7]
             completion: completion // [8]
@@ -226,7 +227,7 @@ Interface orientation can be retrieved via the environment [1].
 
 Modal size will be constrained to the root. Size can be retrieved from the environment [1].
 
-Root disables all container safe area insets for better frame handling, so safe area insets must be inserted manually, if needed. Values must be retrieved via the environment [1], as they cannot be read using a `GeometryReader`.
+Root disables all container safe area insets for better frame handling, so safe area insets must be inserted manually, if needed. Values must be retrieved via the environment [1], as they cannot be read using a `GeometryReader`. They don't include the keyboard. For additional info, refer to "Keyboard Responsiveness" section.
 
 `ModalPresenterContext` [1] must be used to manage presentation and dismissal events.
 
@@ -268,24 +269,25 @@ var body: some View {
             Task {
                 do {
                     try await Task.sleep(for: .seconds(1))
+                    try Task.checkCancellation()
                 } catch {
                     return
                 }
-                
+
                 isPresented2 = true
             }
         }
         .modal(
             link: ModalPresenterLink(linkID: "modal_1"),
             isPresented: $isPresented1
-        ) { 
-            Color.red 
+        ) {
+            Color.red
         }
         .modal(
             link: ModalPresenterLink(linkID: "modal_2"),
             isPresented: $isPresented2
-        ) { 
-            Color.blue 
+        ) {
+            Color.blue
         }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -305,14 +307,15 @@ var body: some View {
     ZStack {
         Button("Present") {
             isPresented1 = true
-                
+
             Task {
                 do {
                     try await Task.sleep(for: .seconds(1))
+                    try Task.checkCancellation()
                 } catch {
                     return
                 }
-                
+
                 isPresented2 = true
             }
         }
@@ -324,10 +327,9 @@ var body: some View {
                 .modal(
                     link: ModalPresenterLink(linkID: "modal_2"),
                     isPresented: $isPresented2
-                ) { 
-                    Color.blue 
+                ) {
+                    Color.blue
                 }
-            }
         }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -345,10 +347,10 @@ Root can be made click-through to allow background interactions behind the modal
 var body: some View {
     ZStack {
         ScrollView {
-            Button("Present") { 
-                isPresented = true 
+            Button("Present") {
+                isPresented = true
             }
-            
+
             ForEach(0..<100, id: \.self) { i in
                 Text("\(i)")
                     .padding(.vertical, 5)
@@ -357,7 +359,7 @@ var body: some View {
         }
         .modal(
             link: ModalPresenterLink(linkID: "modal"),
-            isPresented: $isPresented,
+            isPresented: $isPresented
         ) {
             Color.accentColor
                 .onTapGesture { isPresented = false }
@@ -368,10 +370,34 @@ var body: some View {
         appearance: ModalPresenterRootAppearance {
             $0.dimmingViewColor = Color.clear
             $0.dimmingViewTapAction = .passTapsThrough
-        }()
+        }
     )
 }
 ```
+
+## Link Customization
+
+A modal can be customized individually via `ModalPresenterLinkAppearance`, which is passed to `modalPresenterLink(...)`.
+
+```swift
+.modalPresenterLink(
+    link: link,
+    appearance: ModalPresenterLinkAppearance {
+        $0.alignment = .bottom // [1]
+        $0.preferredDimmingViewColor = Color.clear // [2]
+        $0.dismissesModalWhenLinkDisappears = false // [3]
+    },
+    isPresented: isPresented
+) {
+    ...
+}
+```
+
+Modal is centered in the root by default, and can be aligned to an edge [1].
+
+Root's dimming view color can be overridden [2]. It only applies while no other modal is presented in the root.
+
+By default, modal is dismissed when the view that holds its link disappears [3].
 
 ## Keyboard Responsiveness
 
@@ -392,7 +418,9 @@ var body: some View {
 
 #### Default Behavior
 
-Default value of `keyboardResponsivenessStrategy` is `offsetByObscuredViewHeight`, which shifts the root up so that the first responder view is not hidden behind the keyboard.
+Default value of `keyboardResponsivenessStrategy` is `offsetByObscuredViewHeight`, which shifts the modal up so that the first responder view is not hidden behind the keyboard.
+
+Only the modal that holds focus is shifted. To shift all modals in the root, set `onlyFocusedModalIsKeyboardResponsive` to `false`.
 
 ```swift
 @State private var isPresented: Bool = false
@@ -400,8 +428,8 @@ Default value of `keyboardResponsivenessStrategy` is `offsetByObscuredViewHeight
 
 var body: some View {
     ZStack {
-        Button("Present") { 
-            isPresented = true 
+        Button("Present") {
+            isPresented = true
         }
         .modal(
             link: ModalPresenterLink(linkID: "modal"),
@@ -425,6 +453,24 @@ var body: some View {
 
 <img width="350" src="https://github.com/user-attachments/assets/09537dbe-efe5-4835-87b0-bddb07705ee8">
 
+#### Modals Without Focus
+
+Modal that's pinned to the bottom edge, and doesn't hold focus, such as a toast, isn't shifted by the root. It can follow the keyboard on its own using `keyboardInset`, which is the height that keyboard covers above the bottom safe area inset.
+
+```swift
+struct Toast: View {
+    @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
+
+    var body: some View {
+        Text("Lorem ipsum")
+            .offset(y: -(modalPresenterContext.safeAreaInsets.bottom + modalPresenterContext.keyboardInset))
+            .animation(modalPresenterContext.keyboardAnimation, value: modalPresenterContext.keyboardInset)
+
+            ... // Presentation, as in "Modal Implementation"
+    }
+}
+```
+
 ## Multiple Roots
 
 #### Intro
@@ -437,10 +483,10 @@ When multiple roots are used, links must specify the `rootID`.
 var body: some View {
     ...
         .modal(
-            link: ModalPresenterLink(rootID: "containers". linkID: "modal"),
-            isPresented: $isPresented,
-        ) { 
-            ... 
+            link: ModalPresenterLink(rootID: "containers", linkID: "modal"),
+            isPresented: $isPresented
+        ) {
+            ...
         }
 }
 ```
@@ -449,7 +495,7 @@ Root that's injected after another one will always be on top, as SwiftUI overlay
 
 Generally speaking, we'd want containers, such as—sheets, side bars, and modals—to be at the bottom. Followed by alerts. And lastly, notifications and toasts.
 
-This separation opens up a possibility for customizing roots individually. For instance, notifications root can have transparent and click-through dimming view. 
+This separation opens up a possibility for customizing roots individually. For instance, notifications root can have transparent and click-through dimming view.
 
 #### Best Practices
 
@@ -479,7 +525,7 @@ extension View {
 This method can be used in `App` on a `WindowScene`-level.
 
 ```swift
-@main 
+@main
 struct ExampleApp: App {
     var body: some Scene {
         WindowGroup {
@@ -517,14 +563,15 @@ Roots are simple overlays, while native components are presented over current co
 var body: some View {
     Button("Present") {
         isPresented1 = true
-            
+
         Task {
             do {
                 try await Task.sleep(for: .seconds(1))
+                try Task.checkCancellation()
             } catch {
                 return
             }
-                
+
             isPresented2 = true
         }
     }
@@ -534,8 +581,8 @@ var body: some View {
                 .modal(
                     link: ModalPresenterLink(rootID: "containers_within_sheet", linkID: "custom_sheet"),
                     isPresented: $isPresented2
-                ) { 
-                    Color.blue 
+                ) {
+                    Color.blue
                 }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -548,7 +595,7 @@ var body: some View {
 
 ## Presentation with Types
 
-A secondary `View.modal(...)` method can be implemented to manage presentation with an item, `Error`, etc.
+A secondary `View.modal(...)` method can be implemented to manage presentation with an `Identifiable` or an `Equatable` item.
 
 ```swift
 extension View {
@@ -558,7 +605,7 @@ extension View {
         @ViewBuilder content: @escaping (Item) -> Content
     ) -> some View
         where
-            Item: Equatable,
+            Item: Identifiable,
             Content: View
     {
         let isPresented: Binding<Bool> = .init(
@@ -566,23 +613,21 @@ extension View {
             set: { if !$0 { item.wrappedValue = nil } }
         )
 
-
         return self
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 view
                     .modalPresenterLink(
                         link: link,
-                        isPresented: isPresented,
+                        isPresented: isPresented
                     ) {
-                        Modal<Content?>(isPresented: isPresented) {
-                            if let item {
-                                content(item)
-                            }
-                        }
+                        Modal(
+                            isPresented: isPresented,
+                            content: { item.map(content) }
+                        )
                     }
             }
     }
 }
 ```
 
-One thing to keep in mind, is that Modal Presenter doesn't require a capture list. Which means, that if `item` is set to `nil`, content will be blank when modal is being animated out. `View.withLastNonNil(_:content:)` can be used to cache and retrieve data sources.
+One thing to keep in mind is that Modal Presenter doesn't require a capture list. Which means that once `item` is set to `nil`, content would be blank while modal is being animated out. `View.withLastNonNil(_:content:)` prevents this by caching the last non-`nil` item, and passing it to the content until a new one is set.

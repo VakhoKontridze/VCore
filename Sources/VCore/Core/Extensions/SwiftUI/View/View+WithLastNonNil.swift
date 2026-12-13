@@ -32,13 +32,12 @@ extension View {
     ///                     view
     ///                         .modalPresenterLink(
     ///                             link: link,
-    ///                             isPresented: isPresented,
+    ///                             isPresented: isPresented
     ///                         ) {
-    ///                             Modal<Content?>(isPresented: isPresented) {
-    ///                                 if let item {
-    ///                                     content(item)
-    ///                                 }
-    ///                             }
+    ///                             Modal(
+    ///                                 isPresented: isPresented,
+    ///                                 content: { item.map(content) }
+    ///                             )
     ///                         }
     ///                 }
     ///         }
@@ -71,7 +70,7 @@ extension View {
     ///             @ViewBuilder content: @escaping (Item) -> Content
     ///         ) -> some View
     ///             where
-    ///                 Item: Identifiable,
+    ///                 Item: Equatable,
     ///                 Content: View
     ///         {
     ///             let isPresented: Binding<Bool> = .init(
@@ -84,13 +83,12 @@ extension View {
     ///                     view
     ///                         .modalPresenterLink(
     ///                             link: link,
-    ///                             isPresented: isPresented,
+    ///                             isPresented: isPresented
     ///                         ) {
-    ///                             Modal<Content?>(isPresented: isPresented) {
-    ///                                 if let item {
-    ///                                     content(item)
-    ///                                 }
-    ///                             }
+    ///                             Modal(
+    ///                                 isPresented: isPresented,
+    ///                                 content: { item.map(content) }
+    ///                             )
     ///                         }
     ///                 }
     ///         }
@@ -114,7 +112,7 @@ extension View {
 
     /// Caches and uses last non-`nil` item when composing content.
     ///
-    /// For additional info, refer to `View.withLastNonNil(_:content)` method.
+    /// For additional info, refer to `View.withLastNonNil(_:content:)` method.
     public func withLastNonNil<Item, Content>(
         _ item: Item?,
         @ViewBuilder content: @escaping (Self, Item?) -> Content

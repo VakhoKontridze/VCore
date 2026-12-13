@@ -19,7 +19,7 @@ extension View {
     ///             }
     ///             .modal(
     ///                 link: ModalPresenterLink(linkID: "modal"),
-    ///                 isPresented: $isPresented)
+    ///                 isPresented: $isPresented
     ///             ) {
     ///                 Color.accentColor
     ///             }
@@ -39,8 +39,8 @@ extension View {
     ///             self
     ///                 .modalPresenterLink(
     ///                     link: link,
-    ///                     isPresented: isPresented,
-    ///                  ) {
+    ///                     isPresented: isPresented
+    ///                 ) {
     ///                     Modal(
     ///                         isPresented: isPresented,
     ///                         content: content
@@ -100,7 +100,7 @@ extension View {
     ///         }
     ///
     ///         private func onDismiss(
-    ///             completion: @escaping () -> Void
+    ///             _ completion: @escaping () -> Void
     ///         ) {
     ///             withAnimation(
     ///                 .easeInOut(duration: 0.3),
