@@ -131,6 +131,119 @@ struct CachedKeyedManagedTaskTests {
         #expect(managedTask.values.isEmpty)
     }
 
+    // A value read before the reset may predate whatever the reset was for
+    @Test
+    func resetKeepsOperationInFlightWithoutCachingIt() async throws {
+        let managedTask: CachedKeyedManagedTask<Int, Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run(key: 1) { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.reset(key: 1, cancelForAllWaiters: false, clearCache: true)
+        operation.succeed()
+
+        #expect(try await waiter.value == 1)
+        #expect(managedTask.values.isEmpty)
+    }
+
+    @Test
+    func cachesLaterOperationOverOneKeptByReset() async throws {
+        let managedTask: CachedKeyedManagedTask<Int, Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run(key: 1) { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.reset(key: 1, cancelForAllWaiters: false, clearCache: true)
+
+        let laterOperation: HeldOperation = .init()
+        let laterWaiter: WaiterTask = .init {
+            try await managedTask.run(key: 1) { try await laterOperation.run(2) }
+        }
+
+        try await laterOperation.waitForCall(count: 1)
+
+        laterOperation.succeed()
+        #expect(try await laterWaiter.value == 2)
+
+        operation.succeed()
+
+        #expect(try await waiter.value == 1)
+        #expect(managedTask.value(key: 1) == 2)
+    }
+
+    @Test
+    func resetOfOneKeyCachesOperationOfAnother() async throws {
+        let managedTask: CachedKeyedManagedTask<Int, Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run(key: 2) { try await operation.run(2) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.reset(key: 1, cancelForAllWaiters: false, clearCache: true)
+        operation.succeed()
+
+        #expect(try await waiter.value == 2)
+        #expect(managedTask.values == [2: 2])
+    }
+
+    @Test
+    func cachesLaterOperationOverOneKeptByResetAll() async throws {
+        let managedTask: CachedKeyedManagedTask<Int, Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run(key: 1) { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.resetAll(cancelForAllWaiters: false, clearCache: true)
+
+        let laterOperation: HeldOperation = .init()
+        let laterWaiter: WaiterTask = .init {
+            try await managedTask.run(key: 1) { try await laterOperation.run(2) }
+        }
+
+        try await laterOperation.waitForCall(count: 1)
+
+        laterOperation.succeed()
+        #expect(try await laterWaiter.value == 2)
+
+        operation.succeed()
+
+        #expect(try await waiter.value == 1)
+        #expect(managedTask.value(key: 1) == 2)
+    }
+
+    @Test
+    func resetAllKeepsOperationsInFlightWithoutCachingThem() async throws {
+        let managedTask: CachedKeyedManagedTask<Int, Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run(key: 1) { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.resetAll(cancelForAllWaiters: false, clearCache: true)
+        operation.succeed()
+
+        #expect(try await waiter.value == 1)
+        #expect(managedTask.values.isEmpty)
+    }
+
     @Test
     func resetAllClearsCacheOfEveryKeyWhenAsked() async throws {
         let managedTask: CachedKeyedManagedTask<Int, Int> = .init()

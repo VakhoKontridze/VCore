@@ -22,7 +22,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
     public init() {}
 
     // MARK: Operations
-    /// Keys with an in-flight operation.
+    /// Keys with an operation a new call would join.
     public var keys: [Key] { lock.withLock { Array($0.entries.keys) } }
 
     /// Runs the operation for the given key, or joins an existing in-flight operation for that key if one exists.
@@ -128,18 +128,25 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 
     /// Resets operation for the given key.
     ///
-    /// If `cancelForAllWaiters` is `true`, operation will be cancelled regardless of how many callers are waiting.
-    /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no other callers are currently waiting.
+    /// A later call starts a new operation.
+    ///
+    /// If `cancelForAllWaiters` is `true`, operation will be cancelled, and callers already waiting throw `CancellationError`.
+    /// If `cancelForAllWaiters` is `false`, operation will only be cancelled if no callers are waiting. Otherwise, it runs to its end for the callers already waiting, even if they all leave, and keeps any side effects of its own.
+    ///
+    /// The caller of a reset is never counted as a waiter, so a reset before a refresh never cancels another caller's operation.
     public func reset(key: Key, cancelForAllWaiters: Bool) {
         let taskToCancel: TaskType? = lock.withLock { state in
-            if !cancelForAllWaiters {
-                guard (state.entries[key]?.waiterCount ?? 0) <= 1 else { return nil }
-            }
-
-            let task: TaskType? = state.entries[key]?.task
+            let entry: Entry? = state.entries[key]
             state.entries[key] = nil
 
-            return task
+            guard
+                cancelForAllWaiters ||
+                (entry?.waiterCount ?? 0) == 0
+            else {
+                return nil
+            }
+
+            return entry?.task
         }
 
         taskToCancel?.cancel()
@@ -147,25 +154,27 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 
     /// Resets all operations across all keys.
     ///
-    /// If `cancelForAllWaiters` is `true`, all operations will be cancelled regardless of how many callers are waiting.
-    /// If `cancelForAllWaiters` is `false`, only operations with no other callers currently waiting will be cancelled.
+    /// Later calls start new operations.
+    ///
+    /// If `cancelForAllWaiters` is `true`, all operations will be cancelled, and callers already waiting throw `CancellationError`.
+    /// If `cancelForAllWaiters` is `false`, only operations with no callers waiting will be cancelled. The others run to their end for the callers already waiting, even if they all leave, and keep any side effects of their own.
+    ///
+    /// The caller of a reset is never counted as a waiter, so a reset before a refresh never cancels another caller's operation.
     public func resetAll(cancelForAllWaiters: Bool) {
         let tasksToCancel: [TaskType] = lock.withLock { state in
-            var tasksToCancel: [TaskType] = []
+            let entries: [Entry] = Array(state.entries.values)
+            state.entries.removeAll()
 
-            for key in Array(state.entries.keys) { // `Array` captures snapshot
-                if !cancelForAllWaiters {
-                    guard (state.entries[key]?.waiterCount ?? 0) <= 1 else { continue }
+            return entries.compactMap { entry in
+                guard
+                    cancelForAllWaiters ||
+                    entry.waiterCount == 0
+                else {
+                    return nil
                 }
 
-                if let task: TaskType = state.entries[key]?.task {
-                    tasksToCancel.append(task)
-                }
-
-                state.entries[key] = nil
+                return entry.task
             }
-
-            return tasksToCancel
         }
 
         for task in tasksToCancel {
@@ -178,7 +187,7 @@ nonisolated public final class KeyedManagedTask<Key, Success>: Sendable
 
     nonisolated private struct Entry {
         var sessionID: Int = 0
-        var task: Task<Success, any Error>?
+        var task: TaskType?
         var waiterCount: Int = 0
     }
 

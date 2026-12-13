@@ -125,6 +125,54 @@ struct CachedManagedTaskTests {
         #expect(managedTask.value == nil)
     }
 
+    // A value read before the reset may predate whatever the reset was for
+    @Test
+    func resetKeepsOperationInFlightWithoutCachingIt() async throws {
+        let managedTask: CachedManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.reset(cancelForAllWaiters: false, clearCache: true)
+        operation.succeed()
+
+        #expect(try await waiter.value == 1)
+        #expect(managedTask.value == nil)
+    }
+
+    @Test
+    func cachesLaterOperationOverOneKeptByReset() async throws {
+        let managedTask: CachedManagedTask<Int> = .init()
+        let operation: HeldOperation = .init()
+
+        let waiter: WaiterTask = .init {
+            try await managedTask.run { try await operation.run(1) }
+        }
+
+        try await operation.waitForCall(count: 1)
+
+        managedTask.reset(cancelForAllWaiters: false, clearCache: true)
+
+        let laterOperation: HeldOperation = .init()
+        let laterWaiter: WaiterTask = .init {
+            try await managedTask.run { try await laterOperation.run(2) }
+        }
+
+        try await laterOperation.waitForCall(count: 1)
+
+        laterOperation.succeed()
+        #expect(try await laterWaiter.value == 2)
+
+        operation.succeed()
+
+        #expect(try await waiter.value == 1)
+        #expect(managedTask.value == 2)
+    }
+
     // MARK: Types
     private typealias WaiterTask = Task<Int, any Error>
 }
