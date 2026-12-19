@@ -1,5 +1,5 @@
 //
-//  UIColor+RGBAValues.swift
+//  UIColor+RGBA.swift
 //  VCore
 //
 //  Created by Vakhtang Kontridze on 11/8/21.
