@@ -1,5 +1,5 @@
 //
-//  ColorRGBAValuesTests.swift
+//  ColorRGBATests.swift
 //  VCoreTests
 //
 //  Created by Vakhtang Kontridze on 09.05.22.
@@ -9,7 +9,7 @@ import SwiftUI
 import Testing
 @testable import VCore
 
-nonisolated struct ColorRGBAValuesTests {
+nonisolated struct ColorRGBATests {
     // MARK: Tests
     @Test
     func readsRGBAValuesAsFractions() {
