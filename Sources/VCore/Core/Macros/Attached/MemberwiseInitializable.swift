@@ -63,11 +63,11 @@ nonisolated public enum MemberwiseInitializableParameterDefaultValue {
     /// Value.
     case value(Any)
 
-    /// Omitted value.
-    case omit
-
     /// `nil` value.
     ///
     /// Can only be used on `Optional` properties.
     case `nil`
+
+    /// Omitted value.
+    case omit
 }

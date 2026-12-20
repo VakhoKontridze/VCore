@@ -296,9 +296,9 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                                     .declName
                                     .baseName
                                     .trimmedDescription,
-                                caseName == "omit"
+                                caseName == "nil"
                             {
-                                return .omit
+                                return .nil
 
                             } else if
                                 let caseName: String = element
@@ -307,9 +307,9 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                                     .declName
                                     .baseName
                                     .trimmedDescription,
-                                caseName == "nil"
+                                caseName == "omit"
                             {
-                                return .nil
+                                return .omit
 
                             } else {
                                 let error: RawStringError = .init("Invalid value")
@@ -577,8 +577,6 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 switch specifiedDefaultValue {
                 case .value(let string): return string
 
-                case .omit: return nil
-
                 case .nil:
                     guard isPropertyOptional else {
                         let error: RawStringError = .init("'nil' can only be used as a default value of an 'Optional' property. '\(propertyName)' is not 'Optional'.")
@@ -587,6 +585,8 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                     }
 
                     return "nil"
+
+                case .omit: return nil
                 }
 
             } else if isPropertyConstant {
