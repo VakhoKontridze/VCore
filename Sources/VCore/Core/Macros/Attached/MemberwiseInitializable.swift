@@ -14,6 +14,24 @@ import Foundation
 /// You can use `"*": .omit` wildcard in `parameterDefaultValues` to remove all default values from parameters.
 /// This is particularly useful when dealing with `Optional` properties, that by default, have `nil` values in initializer.
 ///
+/// By default, only `var` `Optional` properties get a `nil` default value in the initializer.
+/// You can use `.nil` in `parameterDefaultValues` to give it to a `let` `Optional` property, without a `nil` coercion warning of `.value(nil)`.
+/// It can't be used on a property that isn't `Optional`, or as a wildcard.
+///
+///     @MemberwiseInitializable(
+///         parameterDefaultValues: ["subtitle": .nil]
+///     )
+///     nonisolated struct Item {
+///         let subtitle: String?
+///     }
+///
+///     // Generates
+///     internal init(
+///         subtitle: String? = nil
+///     ) {
+///         self.subtitle = subtitle
+///     }
+///
 ///     @MemberwiseInitializable(
 ///         externalParameterNames: ["url": "_"]
 ///     )
@@ -47,4 +65,9 @@ nonisolated public enum MemberwiseInitializableParameterDefaultValue {
 
     /// Omitted value.
     case omit
+
+    /// `nil` value.
+    ///
+    /// Can only be used on `Optional` properties.
+    case `nil`
 }

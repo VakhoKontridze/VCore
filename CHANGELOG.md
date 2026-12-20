@@ -38,6 +38,7 @@ Core - Global Functions
 
 Core - Macros
 
+- `MemberwiseInitializableParameterDefaultValue.nil` case is added, that gives a `let` `Optional` property a `nil` default value in `MemberwiseInitializable`'s initializer, without a warning
 - A value listed by name in `MemberwiseInitializable`'s `parameterDefaultValues` now keeps its default beside the `"*": .omit` wildcard, which previously removed it
 
 Core - Services

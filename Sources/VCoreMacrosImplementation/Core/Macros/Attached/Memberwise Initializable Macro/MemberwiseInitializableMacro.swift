@@ -300,6 +300,17 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                             {
                                 return .omit
 
+                            } else if
+                                let caseName: String = element
+                                    .value
+                                    .as(MemberAccessExprSyntax.self)?
+                                    .declName
+                                    .baseName
+                                    .trimmedDescription,
+                                caseName == "nil"
+                            {
+                                return .nil
+
                             } else {
                                 let error: RawStringError = .init("Invalid value")
                                 context.addDiagnostics(from: error, node: element)
@@ -460,6 +471,11 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                 context.addDiagnostics(from: error, node: attribute)
                 throw error
 
+            case .nil:
+                let error: RawStringError = .init("'nil' can not be used as a wildcard value")
+                context.addDiagnostics(from: error, node: attribute)
+                throw error
+
             case .omit:
                 for i in parameters.indices where parameterDefaultValuesStrings[parameters[i].name] == nil {
                     parameters[i].defaultValue = nil
@@ -554,13 +570,23 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
 
         let isPropertyOptional: Bool = propertyBinding.typeAnnotation?.type.is(OptionalTypeSyntax.self) == true
 
-        let parameterDefaultValue: String? = {
+        let parameterDefaultValue: String? = try {
             if
                 let specifiedDefaultValue: MemberwiseInitializableParameterDefaultValue = parameterDefaultValuesStrings[propertyName]
             {
                 switch specifiedDefaultValue {
                 case .value(let string): return string
+
                 case .omit: return nil
+
+                case .nil:
+                    guard isPropertyOptional else {
+                        let error: RawStringError = .init("'nil' can only be used as a default value of an 'Optional' property. '\(propertyName)' is not 'Optional'.")
+                        context.addDiagnostics(from: error, node: propertyDeclaration)
+                        throw error
+                    }
+
+                    return "nil"
                 }
 
             } else if isPropertyConstant {
