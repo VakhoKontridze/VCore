@@ -552,6 +552,74 @@ nonisolated final class MemberwiseInitializableMacroTests: XCTestCase {
         )
     }
 
+    func testParameterDefaultValuesParameter_Nil() {
+        assertMacroExpansion(
+            """
+            @MemberwiseInitializable(
+                parameterDefaultValues: [
+                    "a": .nil,
+                    "b": .nil,
+                ]
+            )
+            nonisolated struct Model {
+                let a: Int?
+                var b: Int?
+                let c: Int?
+            }
+            """,
+            expandedSource:
+                """
+                nonisolated struct Model {
+                    let a: Int?
+                    var b: Int?
+                    let c: Int?
+
+                    internal init(
+                        a: Int? = nil,
+                        b: Int? = nil,
+                        c: Int?
+                    ) {
+                        self.a = a
+                        self.b = b
+                        self.c = c
+                    }
+                }
+                """,
+            macros: macros
+        )
+
+        assertMacroExpansion(
+            """
+            @MemberwiseInitializable(
+                parameterDefaultValues: [
+                    "*": .omit,
+                    "a": .nil,
+                ]
+            )
+            nonisolated struct Model {
+                let a: Int?
+                var b: Int?
+            }
+            """,
+            expandedSource:
+                """
+                nonisolated struct Model {
+                    let a: Int?
+                    var b: Int?
+
+                    internal init(
+                        a: Int? = nil,
+                        b: Int?
+                    ) {
+                        self.a = a
+                        self.b = b
+                    }
+                }
+                """,
+            macros: macros
+        )
+    }
+
     func testParameterDefaultValuesParameter_WildCard() {
         assertMacroExpansion(
             """

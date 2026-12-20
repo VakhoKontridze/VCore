@@ -86,6 +86,39 @@ nonisolated final class MemberwiseInitializableMacroDiagnosticsTests: XCTestCase
         )
     }
 
+    func testNilDefaultValueOnNonOptionalProperty() {
+        assertMacroExpansion(
+            """
+            @MemberwiseInitializable(parameterDefaultValues: ["a": .nil])
+            nonisolated struct Model {
+                let a: Int
+            }
+            """,
+            expandedSource:
+                """
+                nonisolated struct Model {
+                    let a: Int
+                }
+                """,
+            diagnostics: [
+                DiagnosticSpec(
+                    message: "'nil' can only be used as a default value of an 'Optional' property. 'a' is not 'Optional'.",
+                    line: 3,
+                    column: 5
+                )
+            ],
+            macros: macros
+        )
+    }
+
+    func testNilDefaultValueAsWildcard() {
+        assertDiagnostic(
+            arguments: #"parameterDefaultValues: ["*": .nil]"#,
+            message: "'nil' can not be used as a wildcard value",
+            column: 1
+        )
+    }
+
     func testInvalidExcludedParameters() {
         assertDiagnostic(
             arguments: "excludedParameters: 1",

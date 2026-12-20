@@ -10,4 +10,5 @@ import Foundation
 nonisolated enum MemberwiseInitializableParameterDefaultValue {
     case value(String)
     case omit
+    case `nil`
 }
