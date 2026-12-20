@@ -107,7 +107,7 @@ public struct SwiftUIBaseButton<Label>: View where Label: View {
     ContentView()
 }
 
-// Macros aren't allowed in Preview macro
+// Outside the preview, as a macro's members aren't visible inside one
 private struct ContentView: View {
     // MARK: Properties - Appearance
     private let colors: GenericStateModel_EnabledPressedDisabled<Color> = .init(
