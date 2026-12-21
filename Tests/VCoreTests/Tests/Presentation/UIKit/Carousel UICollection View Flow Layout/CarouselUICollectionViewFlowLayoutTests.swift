@@ -69,16 +69,12 @@ struct CarouselUICollectionViewFlowLayoutTests {
         velocityX: CGFloat,
         expectedOutput: CGFloat
     ) {
-        let (collectionView, layout, dataSource): (
-            DraggedCollectionView,
-            CarouselUICollectionViewFlowLayout,
-            DataSource
-        ) = Self.makeCollectionView(contentOffsetX: contentOffsetX)
+        let subject: Subject = Self.makeCollectionView(contentOffsetX: contentOffsetX)
 
-        collectionView.draggedGestureRecognizer.translation.x = translationX
+        subject.collectionView.draggedGestureRecognizer.translation.x = translationX
 
-        let output: CGPoint = withExtendedLifetime((collectionView, dataSource)) {
-            layout.targetContentOffset(
+        let output: CGPoint = withExtendedLifetime((subject.collectionView, subject.dataSource)) {
+            subject.layout.targetContentOffset(
                 forProposedContentOffset: CGPoint(x: contentOffsetX + velocityX * 99, y: 0),
                 withScrollingVelocity: CGPoint(x: velocityX, y: 0)
             )
@@ -99,25 +95,17 @@ struct CarouselUICollectionViewFlowLayoutTests {
         contentOffsetX: CGFloat,
         expectedOutput: Int
     ) {
-        let (collectionView, layout, dataSource): (
-            DraggedCollectionView,
-            CarouselUICollectionViewFlowLayout,
-            DataSource
-        ) = Self.makeCollectionView(contentOffsetX: contentOffsetX)
+        let subject: Subject = Self.makeCollectionView(contentOffsetX: contentOffsetX)
 
-        let output: Int = withExtendedLifetime(dataSource) {
-            layout.indexOfCenterItem(inDeceleratedEndedScrollView: collectionView)
+        let output: Int = withExtendedLifetime(subject.dataSource) {
+            subject.layout.indexOfCenterItem(inDeceleratedEndedScrollView: subject.collectionView)
         }
 
         #expect(output == expectedOutput)
     }
 
     // MARK: Helpers
-    private static func makeCollectionView(contentOffsetX: CGFloat) -> (
-        collectionView: DraggedCollectionView,
-        layout: CarouselUICollectionViewFlowLayout,
-        dataSource: DataSource
-    ) {
+    private static func makeCollectionView(contentOffsetX: CGFloat) -> Subject {
         let layout: CarouselUICollectionViewFlowLayout = .init(
             itemSize: CarouselUICollectionViewFlowLayoutItemSize(inset: 110, height: nil),
             spacing: 20
@@ -142,10 +130,20 @@ struct CarouselUICollectionViewFlowLayoutTests {
         collectionView.layoutIfNeeded()
         collectionView.contentOffset.x = contentOffsetX
 
-        return (collectionView, layout, dataSource)
+        return Subject(
+            collectionView: collectionView,
+            layout: layout,
+            dataSource: dataSource
+        )
     }
 
     // MARK: Types
+    private struct Subject {
+        let collectionView: DraggedCollectionView
+        let layout: CarouselUICollectionViewFlowLayout
+        let dataSource: DataSource
+    }
+
     // Stands in for a touch, which a test can't send
     private final class DraggedCollectionView: UICollectionView {
         let draggedGestureRecognizer: DraggedGestureRecognizer = .init()

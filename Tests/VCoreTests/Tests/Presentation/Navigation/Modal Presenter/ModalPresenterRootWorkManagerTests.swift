@@ -14,53 +14,53 @@ struct ModalPresenterRootWorkManagerTests {
     // MARK: Tests
     @Test
     func holdsWorkWhileDisabled() {
-        let (manager, recorder): (ModalPresenterRootWorkManager, Recorder) = Self.makeManager()
+        let subject: Subject = Self.makeManager()
 
-        manager.addWork(Self.work(linkID: "a"))
-        manager.addWork(Self.work(linkID: "b"))
+        subject.manager.addWork(Self.work(linkID: "a"))
+        subject.manager.addWork(Self.work(linkID: "b"))
 
-        #expect(recorder.events.isEmpty)
+        #expect(subject.recorder.events.isEmpty)
     }
 
     @Test
     func flushesHeldWorkInOrderWhenEnabled() {
-        let (manager, recorder): (ModalPresenterRootWorkManager, Recorder) = Self.makeManager()
+        let subject: Subject = Self.makeManager()
 
-        manager.addWork(Self.work(linkID: "a"))
-        manager.addWork(Self.work(linkID: "b"))
-        manager.setIsEnabled(true)
+        subject.manager.addWork(Self.work(linkID: "a"))
+        subject.manager.addWork(Self.work(linkID: "b"))
+        subject.manager.setIsEnabled(true)
 
-        #expect(recorder.events == ["begin a", "end a", "begin b", "end b"])
+        #expect(subject.recorder.events == ["begin a", "end a", "begin b", "end b"])
     }
 
     @Test
     func runsWorkAtOnceWhileEnabled() {
-        let (manager, recorder): (ModalPresenterRootWorkManager, Recorder) = Self.makeManager()
+        let subject: Subject = Self.makeManager()
 
-        manager.setIsEnabled(true)
-        manager.addWork(Self.work(linkID: "a"))
+        subject.manager.setIsEnabled(true)
+        subject.manager.addWork(Self.work(linkID: "a"))
 
-        #expect(recorder.events == ["begin a", "end a"])
+        #expect(subject.recorder.events == ["begin a", "end a"])
     }
 
     @Test
     func holdsWorkAgainWhenDisabled() {
-        let (manager, recorder): (ModalPresenterRootWorkManager, Recorder) = Self.makeManager()
+        let subject: Subject = Self.makeManager()
 
-        manager.setIsEnabled(true)
-        manager.setIsEnabled(false)
-        manager.addWork(Self.work(linkID: "a"))
+        subject.manager.setIsEnabled(true)
+        subject.manager.setIsEnabled(false)
+        subject.manager.addWork(Self.work(linkID: "a"))
 
-        #expect(recorder.events.isEmpty)
+        #expect(subject.recorder.events.isEmpty)
 
-        manager.setIsEnabled(true)
+        subject.manager.setIsEnabled(true)
 
-        #expect(recorder.events == ["begin a", "end a"])
+        #expect(subject.recorder.events == ["begin a", "end a"])
     }
 
     @Test
     func finishesRunningWorkBeforeStartingWorkAddedByIt() {
-        let (manager, recorder): (ModalPresenterRootWorkManager, Recorder) = Self.makeManager(
+        let subject: Subject = Self.makeManager(
             onWork: { (linkID, manager) in
                 if linkID == "a" {
                     manager.addWork(Self.work(linkID: "c"))
@@ -68,12 +68,12 @@ struct ModalPresenterRootWorkManagerTests {
             }
         )
 
-        manager.addWork(Self.work(linkID: "a"))
-        manager.addWork(Self.work(linkID: "b"))
-        manager.setIsEnabled(true)
+        subject.manager.addWork(Self.work(linkID: "a"))
+        subject.manager.addWork(Self.work(linkID: "b"))
+        subject.manager.setIsEnabled(true)
 
         #expect(
-            recorder.events == [
+            subject.recorder.events == [
                 "begin a",
                 "end a",
                 "begin b",
@@ -87,7 +87,7 @@ struct ModalPresenterRootWorkManagerTests {
     // MARK: Helpers
     private static func makeManager(
         onWork: @escaping (String, ModalPresenterRootWorkManager) -> Void = { (_, _) in }
-    ) -> (manager: ModalPresenterRootWorkManager, recorder: Recorder) {
+    ) -> Subject {
         let manager: ModalPresenterRootWorkManager = .init()
         let recorder: Recorder = .init()
 
@@ -106,7 +106,10 @@ struct ModalPresenterRootWorkManagerTests {
                 recorder.events.append("end \(data.link.linkID)")
             }
 
-        return (manager, recorder)
+        return Subject(
+            manager: manager,
+            recorder: recorder
+        )
     }
 
     // MARK: Fixtures
@@ -120,6 +123,11 @@ struct ModalPresenterRootWorkManagerTests {
     }
 
     // MARK: Types
+    private struct Subject {
+        let manager: ModalPresenterRootWorkManager
+        let recorder: Recorder
+    }
+
     private final class Recorder {
         // MARK: Properties
         var events: [String] = []
