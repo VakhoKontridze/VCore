@@ -53,7 +53,7 @@ nonisolated open class MockImageRepositoryFetchWorker: ImageRepositoryFetchWorke
         try await defaultFetchWorker.fetchLocalImage(url: url)
     }
 
-    // swiftlint:disable async_without_await unused_parameter - Signatures are fixed by `ImageRepositoryFetchWorker`
+    // swiftlint:disable unused_parameter - Signatures are fixed by `ImageRepositoryFetchWorker`
     open func fetchRemoteImage(url: URL) async throws -> PlatformImage {
         try fetchImage()
     }
@@ -75,7 +75,7 @@ nonisolated open class MockImageRepositoryFetchWorker: ImageRepositoryFetchWorke
         try fetchImage()
     }
 #endif
-    // swiftlint:enable async_without_await unused_parameter
+    // swiftlint:enable unused_parameter
 
     // MARK: Helpers
     private func fetchImage() throws -> PlatformImage {
