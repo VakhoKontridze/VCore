@@ -53,6 +53,7 @@ nonisolated struct CarouselUICollectionViewFlowLayoutMath {
                     itemCenterXs: itemCenterXs
                 ) ??
                 closestItemCenterX
+
             } else {
                 closestItemCenterX
             }
