@@ -129,7 +129,6 @@ struct ModalPresenterRootWorkManagerTests {
     }
 
     private final class Recorder {
-        // MARK: Properties
         var events: [String] = []
         var cancellable: AnyCancellable?
     }

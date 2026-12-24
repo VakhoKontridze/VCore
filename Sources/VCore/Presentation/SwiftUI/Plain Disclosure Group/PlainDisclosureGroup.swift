@@ -153,7 +153,8 @@ public struct PlainDisclosureGroup<Label, Content>: View
 
     private var nativeLabelViewMask: some View {
         VStack(spacing: 0) {
-            Color.clear.frame(height: nativeLabelMaskHeight)
+            Color.clear
+                .frame(height: nativeLabelMaskHeight)
             Color.black
         }
     }

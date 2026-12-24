@@ -197,7 +197,10 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
 
             state.fetchSource = source
 
-            if isRefresh, isListLoaded {
+            if
+                isRefresh,
+                isListLoaded
+            {
                 state.nextPageState = .idle // Rows stay visible, so the refresh shows no footer spinner
             } else {
                 state.nextPageState = .loading
@@ -236,7 +239,10 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
                 }
 
                 // A failed refresh of a loaded list keeps it, with the footer it had before. The caller still gets the error to report.
-                if isRefresh, isListLoaded {
+                if
+                    isRefresh,
+                    isListLoaded
+                {
                     state.nextPageState = previousNextPageState
                 } else {
                     state.nextPageState = .failure(error)
@@ -280,7 +286,6 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
 
     /// Source that triggers a fetch.
     nonisolated public enum FetchSource: Sendable {
-        // MARK: Cases
         /// First page.
         case onLoad
 

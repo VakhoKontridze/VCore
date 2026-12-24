@@ -300,7 +300,9 @@ open class CarouselUICollectionViewFlowLayout: UICollectionViewFlowLayout {
 
         // MARK: UI Scroll View Delegate
         func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
-            if let carouselFlowLayout = collectionView.collectionViewLayout as? CarouselUICollectionViewFlowLayout {
+            if
+                let carouselFlowLayout = collectionView.collectionViewLayout as? CarouselUICollectionViewFlowLayout
+            {
                 print(carouselFlowLayout.indexOfCenterItem(inDeceleratedEndedScrollView: scrollView))
             }
         }

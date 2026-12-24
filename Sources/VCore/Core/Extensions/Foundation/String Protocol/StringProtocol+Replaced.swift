@@ -14,7 +14,13 @@ nonisolated extension StringProtocol {
     ///     let replacedString: String = string.replaced(at: 0, with: "l") // "lorem ipsum"
     ///
     public func replaced(at i: Int, with element: Element) -> Self {
-        guard i >= 0, i < count else { return self }
+        guard
+            i >= 0,
+            i < count
+        else {
+            return self
+        }
+
         return "\(prefix(i))\(element)\(dropFirst(i+1))"
     }
 

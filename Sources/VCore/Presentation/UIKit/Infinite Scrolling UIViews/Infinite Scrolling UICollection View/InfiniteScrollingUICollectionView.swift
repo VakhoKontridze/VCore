@@ -229,7 +229,9 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
             return UICollectionReusableView()
         }
 
-        guard kind == UICollectionView.elementKindSectionFooter else { return UICollectionReusableView() }
+        guard kind == UICollectionView.elementKindSectionFooter else {
+            return UICollectionReusableView()
+        }
 
         let footer: UICollectionReusableView = dequeueReusableSupplementaryView(
             ofKind: kind,

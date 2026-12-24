@@ -113,7 +113,10 @@ nonisolated open class DefaultKeychainService: KeychainService, @unchecked Senda
         let status: OSStatus = SecItemDelete(query as CFDictionary)
 
         guard status == noErr else {
-            if logsError { Logger.default.error("Failed to delete 'Data' with key '\(key)' in 'DefaultKeychainService.delete(key:)': 'OSStatus' '\(status)'") }
+            if logsError {
+                Logger.default.error("Failed to delete 'Data' with key '\(key)' in 'DefaultKeychainService.delete(key:)': 'OSStatus' '\(status)'")
+            }
+
             throw KeychainServiceError.failedToDelete
         }
     }

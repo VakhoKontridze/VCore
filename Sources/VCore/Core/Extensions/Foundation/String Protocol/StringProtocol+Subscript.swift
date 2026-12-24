@@ -16,7 +16,10 @@ nonisolated extension StringProtocol {
     ///
     public subscript(_ i: Int) -> Element {
         get {
-            guard i >= 0, i < count else {
+            guard
+                i >= 0,
+                i < count
+            else {
                 Logger.default.critical("Index '\(i)' out of bounds in 'StringProtocol.subscript(_:)'")
                 fatalError()
             }
@@ -24,7 +27,10 @@ nonisolated extension StringProtocol {
             return self[index(startIndex, offsetBy: i)] // Unsafe (checked above)
         }
         set {
-            guard i >= 0, i < count else {
+            guard
+                i >= 0,
+                i < count
+            else {
                 Logger.default.critical("Index '\(i)' out of bounds in 'StringProtocol.subscript(_:)'")
                 fatalError()
             }

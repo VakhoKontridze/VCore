@@ -20,7 +20,10 @@ extension View {
         Color.clear
             .scaledToFill()
             .aspectRatio(aspectRatio, contentMode: .fit)
-            .overlay { self.aspectRatio(nil, contentMode: contentMode) }
+            .overlay {
+                self
+                    .aspectRatio(nil, contentMode: contentMode)
+            }
             .clipShape(.rect)
     }
 }
