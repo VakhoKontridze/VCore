@@ -83,7 +83,7 @@ public import SwiftUI
 ///         .frame(width: 100)
 ///     }
 ///
-public struct AlignedGridLayout: Layout {
+nonisolated public struct AlignedGridLayout: Layout {
     // MARK: Properties
     private let horizontalAlignment: HorizontalAlignment
     private let verticalAlignment: VerticalAlignment
