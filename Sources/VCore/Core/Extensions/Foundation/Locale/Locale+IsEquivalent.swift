@@ -36,7 +36,9 @@ nonisolated extension Locale {
             return false
         }
 
-        if languageScriptIdentifier(fallback: fallback) != other.languageScriptIdentifier(fallback: fallback) {
+        if
+            languageScriptIdentifier(fallback: fallback) != other.languageScriptIdentifier(fallback: fallback)
+        {
             return false
         }
 

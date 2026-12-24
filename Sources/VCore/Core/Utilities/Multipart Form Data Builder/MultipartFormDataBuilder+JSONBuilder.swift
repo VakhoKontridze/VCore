@@ -61,7 +61,9 @@ nonisolated extension MultipartFormDataBuilder {
 
         // `Any` hides an `Optional`, which would be sent as its description
         private func unwrappedValue(_ value: Any) -> Any? {
-            guard let optional: any OptionalProtocol = value as? any OptionalProtocol else { return value }
+            guard let optional: any OptionalProtocol = value as? any OptionalProtocol else {
+                return value
+            }
 
             return optional.wrappedValue.flatMap { unwrappedValue($0) }
         }

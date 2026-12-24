@@ -154,7 +154,11 @@ open class CenterAlignedUICollectionViewFlowLayout: UICollectionViewFlowLayout {
         do {
             var currentIndex: Int = indexOfFirstItemInRow
             while true {
-                guard currentIndex <= collectionView.numberOfItems(inSection: indexPath.section) - 1 else { break }
+                guard
+                    currentIndex <= collectionView.numberOfItems(inSection: indexPath.section) - 1
+                else {
+                    break
+                }
 
                 let currentIndexPath: IndexPath = .init(row: currentIndex, section: indexPath.section)
                 guard
