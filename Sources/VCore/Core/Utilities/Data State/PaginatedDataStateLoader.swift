@@ -286,7 +286,6 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
 
     /// Source that triggers a fetch.
     nonisolated public enum FetchSource: Sendable {
-        // MARK: Cases
         /// First page.
         case onLoad
 
