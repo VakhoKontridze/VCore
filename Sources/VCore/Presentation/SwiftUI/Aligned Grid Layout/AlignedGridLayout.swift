@@ -268,11 +268,14 @@ public struct AlignedGridLayout: Layout {
 #Preview("Horizontal ScrollView & HStack") {
     ScrollView(.horizontal) {
         HStack {
-            GridSection(horizontalAlignment: .leading).frame(width: 300)
+            GridSection(horizontalAlignment: .leading)
+                .frame(width: 300)
             Divider()
-            GridSection(horizontalAlignment: .center).frame(width: 300)
+            GridSection(horizontalAlignment: .center)
+                .frame(width: 300)
             Divider()
-            GridSection(horizontalAlignment: .trailing).frame(width: 300)
+            GridSection(horizontalAlignment: .trailing)
+                .frame(width: 300)
         }
     }
 }
