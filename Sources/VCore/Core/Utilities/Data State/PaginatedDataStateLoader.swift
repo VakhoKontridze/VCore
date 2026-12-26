@@ -62,6 +62,9 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     /// Request of the current list.
     public private(set) var request: Request
 
+    // Tells `View.autoLoad(loader:isEnabled:onError:)` of a reset that leaves `state` as the last render saw it, as one right after a load starts
+    private(set) var resetCount: UInt64 = 0
+
     @ObservationIgnored private let pageSize: Int
     @ObservationIgnored private let fetch: @MainActor (Request, Cursor?, Int) async throws -> PaginatedDataStateLoaderPage<Element, Cursor>
 
@@ -116,6 +119,8 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
             }
 
             do {
+                try Task.checkCancellation() // A load superseded before it starts would otherwise still send its request
+
                 try await performLoad(source: source)
                 try Task.checkCancellation()
 
@@ -161,6 +166,8 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
 
         self.request = request
         state.reset()
+
+        resetCount &+= 1
     }
 
     // MARK: Helpers

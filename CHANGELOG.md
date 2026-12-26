@@ -77,7 +77,7 @@ Core - Utilities
 - `View.onDataAvailable(_:isEnabled:performsOnlyOnce:perform:)` method is added, that performs an action when `DataState` becomes `success`
 - `QueryDataStateLoader` is added, that holds a `DataState` fetched for an external parameter, with latest-wins loads
 - `PaginatedDataState`, `PaginatedDataStateLoader`, and `PaginatedDataStateLoaderPage` are added, that page through a cursor-based list
-- `View.autoLoad(loader:isEnabled:onError:)` method is added, that loads the first page of `PaginatedDataStateLoader` whenever its content is `idle`
+- `View.autoLoad(loader:isEnabled:onError:)` method is added, that loads the first page of `PaginatedDataStateLoader` whenever its content is `idle`, or after a reset, even one right after a load starts
 - `AuthorizedRequestHeaderFields` is added, that passes only `authorization` as `Bearer \(token)`, for a request whose body isn't JSON, such as a media download
 - `DigitalTimeFormatter` now formats its components through `%lld`, so that a day count past `Int32.max` is no longer truncated
 - Issue with `DigitalTimeFormatter.string(from:roundingRule:)` crashing for `Double` that isn't finite, or doesn't fit in `Int`, is fixed, as it now returns `nil`

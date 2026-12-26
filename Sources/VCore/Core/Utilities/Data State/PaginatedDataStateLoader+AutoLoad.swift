@@ -35,5 +35,13 @@ extension View {
                     loader.load(.onLoad, onError: onError)
                 }
             )
+            .onChange(of: loader.resetCount) {
+                if
+                    isEnabled,
+                    loader.state.contentGate.is(.idle)
+                {
+                    loader.load(.onLoad, onError: onError) // Dropped if the state's own change has started it
+                }
+            }
     }
 }
