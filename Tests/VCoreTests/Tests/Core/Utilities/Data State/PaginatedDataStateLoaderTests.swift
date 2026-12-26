@@ -338,6 +338,32 @@ struct PaginatedDataStateLoaderTests {
         #expect(loader.state.success.map { $0.id } == [9])
     }
 
+    @Test
+    func resetRightAfterALoadStartsIsCountedAndLoadsTheNewList() async throws {
+        let fetcher: PageFetcher = .init(
+            results: [
+                .success(Self.page(ids: [9], nextCursor: nil))
+            ]
+        )
+
+        let loader: Loader = fetcher.makeLoader()
+
+        loader.load(.onLoad, onError: { _ in })
+        loader.reset(request: "vegan") // `state` was never anything but `idle`
+
+        #expect(loader.state.contentGate.toName() == .idle)
+        #expect(loader.resetCount == 1)
+
+        loader.load(.onLoad, onError: { _ in })
+        loader.load(.onLoad, onError: { _ in })
+
+        try await Task.waitUntil { loader.state.contentGate.toName() == .success }
+        await Task.settle()
+
+        #expect(fetcher.calls.map { $0.request } == ["vegan"])
+        #expect(loader.state.success.map { $0.id } == [9])
+    }
+
     // MARK: Tests - Synchronous Load
     @Test
     func reportsFailureThroughOnErrorOfSynchronousLoad() async throws {
