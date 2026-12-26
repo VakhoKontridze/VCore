@@ -1,5 +1,5 @@
 //
-//  ColorMacroTests_InitWithHexString.swift
+//  ColorMacroHexStringTests.swift
 //  VCoreTests
 //
 //  Created by Vakhtang Kontridze on 09.01.24.
@@ -15,7 +15,7 @@ import SwiftSyntaxMacrosTestSupport
 @testable import VCoreMacrosImplementation
 import XCTest
 
-nonisolated final class ColorMacroTests_InitWithHexString: XCTestCase {
+nonisolated final class ColorMacroHexStringTests: XCTestCase {
     // MARK: Properties
     private let macros: [String: any Macro.Type] = ["color": ColorMacro_InitWithHexString.self]
 

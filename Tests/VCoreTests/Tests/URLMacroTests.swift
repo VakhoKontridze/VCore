@@ -1,5 +1,5 @@
 //
-//  URLMacroTests_InitWithString.swift
+//  URLMacroTests.swift
 //  VCoreTests
 //
 //  Created by Vakhtang Kontridze on 07.01.24.
@@ -16,7 +16,7 @@ import SwiftSyntaxMacrosTestSupport
 import XCTest
 
 // XCTest stays, as macro expansion tests run through `assertMacroExpansion`
-nonisolated final class URLMacroTests_InitWithString: XCTestCase {
+nonisolated final class URLMacroTests: XCTestCase {
     // MARK: Properties
     private let macros: [String: any Macro.Type] = ["url": URLMacro_InitWithString.self]
 
