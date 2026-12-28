@@ -10,7 +10,6 @@ public import UIKit
 #elseif canImport(AppKit)
 public import AppKit
 #endif
-import CryptoKit
 import OSLog
 
 /// Default image disk cache.
@@ -163,7 +162,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
                 return
             }
 
-            let identifierHash: String = sha256(identifier)
+            let identifierHash: String = Data(identifier.utf8).sha256HexString
 
             for url in fileURLs {
                 let name: String = url.deletingPathExtension().lastPathComponent
@@ -241,8 +240,8 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             return
         }
 
-        let sourceHash: String = sha256(sourceIdentifier)
-        let destinationHash: String = sha256(destinationIdentifier)
+        let sourceHash: String = Data(sourceIdentifier.utf8).sha256HexString
+        let destinationHash: String = Data(destinationIdentifier.utf8).sha256HexString
 
         copyFile(
             sourceURL: fileURL(directory: originalDirectory, filename: sourceHash),
@@ -416,7 +415,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             return nil
         }
 
-        return sha256(identifier)
+        return Data(identifier.utf8).sha256HexString
     }
 
     private func filename(key: ImageDiskCacheResizedKey) -> String? {
@@ -424,7 +423,7 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
             return nil
         }
 
-        return "\(sha256(identifier))_\(Int(key.width))x\(Int(key.height))"
+        return "\(Data(identifier.utf8).sha256HexString)_\(Int(key.width))x\(Int(key.height))"
     }
 
     private func fileURL(directory: URL, filename: String) -> URL {
@@ -492,18 +491,5 @@ nonisolated open class DefaultImageDiskCache: ImageDiskCache, @unchecked Sendabl
         } catch {
             Logger.default.error("Failed to create file at '\(url.path(percentEncoded: false))' in 'DefaultImageDiskCache': \(String(reflecting: error))")
         }
-    }
-
-    // MARK: Helpers - Hashing
-    private func sha256(_ string: String) -> String {
-        SHA256
-            .hash(data: Data(string.utf8))
-            .map {
-                String(
-                    format: "%02x",
-                    $0
-                )
-            }
-            .joined()
     }
 }

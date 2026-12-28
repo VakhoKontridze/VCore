@@ -127,6 +127,16 @@ nonisolated struct ModuleVersionTests {
                 expectedOutput: "1.0.0"
             ),
             (
+                input: ModuleVersion(1, 0, 0),
+                showsPatch: false,
+                expectedOutput: "1.0"
+            ),
+            (
+                input: ModuleVersion(1, 0, 0),
+                showsPatch: true,
+                expectedOutput: "1.0.0"
+            ),
+            (
                 input: ModuleVersion(1, 2, 3),
                 showsPatch: false,
                 expectedOutput: "1.2.3"
@@ -158,7 +168,11 @@ nonisolated struct ModuleVersionTests {
             ),
             (
                 input: "1.0.0",
-                expectedOutput: "1.0.0"
+                expectedOutput: "1.0"
+            ),
+            (
+                input: "1.0.1",
+                expectedOutput: "1.0.1"
             )
         ]
     )

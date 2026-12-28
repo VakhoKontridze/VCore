@@ -15,7 +15,6 @@ public import Photos
 #if !os(tvOS) && !os(watchOS)
 public import PhotosUI
 #endif
-import CryptoKit
 
 /// Image repository.
 ///
@@ -180,22 +179,7 @@ nonisolated public struct ImageRepositoryParameter: Hashable, Sendable {
 
         case .data(let data):
             // Raw hex, as `ImageDiskCache` will SHA256 this along with everything else
-            let hex: String = data.withUnsafeBytes { bytes in
-                var hasher: SHA256 = .init()
-                hasher.update(bufferPointer: bytes)
-
-                return hasher
-                    .finalize()
-                    .map {
-                        String(
-                            format: "%02x",
-                            $0
-                        )
-                    }
-                    .joined()
-            }
-
-            return "data_\(hex)"
+            return "data_\(data.sha256HexString)"
 
         case .asset(let name, let bundle):
             let bundleID: String =

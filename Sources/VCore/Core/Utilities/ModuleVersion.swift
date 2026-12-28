@@ -103,13 +103,18 @@ nonisolated public struct ModuleVersion: Equatable, Hashable, Comparable, Identi
 
     // MARK: Formatting
     /// Version string.
+    ///
+    /// Patch of `0` is hidden, unless `showsPatch` is `true`.
+    ///
+    ///     ModuleVersion(1, 2, 0).versionString() // 1.2
+    ///     ModuleVersion(1, 2, 0).versionString(showsPatch: true) // 1.2.0
+    ///     ModuleVersion(1, 2, 3).versionString() // 1.2.3
+    ///
     public func versionString(
         showsPatch: Bool = false
     ) -> String {
-        if showsPatch {
+        if showsPatch || patchUnwrapped != 0 {
             "\(major).\(minor).\(patchUnwrapped)"
-        } else if let patch {
-            "\(major).\(minor).\(patch)"
         } else {
             "\(major).\(minor)"
         }
