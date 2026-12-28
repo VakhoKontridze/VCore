@@ -82,7 +82,7 @@ struct ModalPresenterRootViewModifier: ViewModifier {
                     .onGeometryChange(of: { $0.safeAreaInsets.bottom }) { keyboardInclusiveSafeAreaInsetBottom = $0 }
             }
 
-            // --- Child Scenes ---
+            // --- Child Screens ---
             .overlay { layerView }
 
             // --- Actions ---
