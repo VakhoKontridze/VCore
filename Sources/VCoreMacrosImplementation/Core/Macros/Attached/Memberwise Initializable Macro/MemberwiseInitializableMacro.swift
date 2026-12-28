@@ -271,7 +271,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                                     .declName
                                     .baseName
                                     .trimmedDescription,
-                                caseName == "value"
+                                caseName == MemberwiseInitializableParameterDefaultValue.CaseName.value.rawValue
                             {
                                 guard
                                     let value: String = element
@@ -296,7 +296,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                                     .declName
                                     .baseName
                                     .trimmedDescription,
-                                caseName == "nil"
+                                caseName == MemberwiseInitializableParameterDefaultValue.CaseName.`nil`.rawValue
                             {
                                 return .nil
 
@@ -307,7 +307,7 @@ nonisolated struct MemberwiseInitializableMacro: MemberMacro {
                                     .declName
                                     .baseName
                                     .trimmedDescription,
-                                caseName == "omit"
+                                caseName == MemberwiseInitializableParameterDefaultValue.CaseName.omit.rawValue
                             {
                                 return .omit
 
