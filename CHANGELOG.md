@@ -21,6 +21,7 @@ API
 
 Core - Extensions
 
+- `Data.sha256HexString` property is added, that returns SHA-256 digest as a hexadecimal `String`
 - `Publisher.bufferedValues` property is added, that delivers elements as an `AsyncSequence` without dropping the ones sent while the loop is busy, unlike `values`
 - `now` parameter is added to `Date.age(inCalendar:now:)`, defaulting to the current date, so that age can be read at another date
 - `fallback` parameter is added to `Locale.isEquivalent(to:fallback:)`, defaulting to `Locale.current`, so that missing identifiers can fall back to another locale
