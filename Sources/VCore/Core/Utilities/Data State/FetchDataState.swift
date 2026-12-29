@@ -15,6 +15,8 @@ import Foundation
 /// Cancelled run resets state to `idle` only while it's still its own `loading`, and never writes `failure`.
 /// Failed refresh keeps a value that is already shown, and still throws.
 ///
+/// Run that shows `loading` is reported to `DataStateLoadTracker`, with the caller's `fileID` and `function`.
+///
 ///     func fetchCurrentUser(isRefresh: Bool = false) async throws -> User {
 ///         try await fetchDataState(
 ///             object: self,
@@ -30,7 +32,9 @@ public func fetchDataState<Object, Success>(
     state: ReferenceWritableKeyPath<Object, DataState<Success, any Error>>,
     task: ManagedTask<Success>,
     isRefresh: Bool = false,
-    @_implicitSelfCapture fetch: @escaping @MainActor @Sendable () async throws -> Success
+    @_implicitSelfCapture fetch: @escaping @MainActor @Sendable () async throws -> Success,
+    fileID: String = #fileID,
+    function: String = #function
 ) async throws -> Success
     where
         Object: AnyObject & Sendable,
@@ -44,7 +48,11 @@ public func fetchDataState<Object, Success>(
     }
 
     return try await task.run { @MainActor in
-        if !isRefresh {
+        let load: DataStateLoad?
+        if isRefresh {
+            load = nil
+        } else {
+            load = DataStateLoadTracker.shared.start(fileID: fileID, function: function)
             object[keyPath: state] = .loading
         }
 
@@ -67,6 +75,10 @@ public func fetchDataState<Object, Success>(
                 object[keyPath: state] = .idle
             }
 
+            if let load {
+                DataStateLoadTracker.shared.end(load, result: .cancellation)
+            }
+
             throw CancellationError()
 
         } catch {
@@ -75,10 +87,18 @@ public func fetchDataState<Object, Success>(
                 object[keyPath: state] = .failure(error)
             }
 
+            if let load {
+                DataStateLoadTracker.shared.end(load, result: .failure)
+            }
+
             throw error
         }
 
         object[keyPath: state] = .success(success)
+
+        if let load {
+            DataStateLoadTracker.shared.end(load, result: .success)
+        }
 
         return success
     }
@@ -89,6 +109,8 @@ public func fetchDataState<Object, Success>(
 /// Stored `success` is returned without a fetch, unless `isRefresh` is set.
 /// Refresh skips `loading`, so the stored value stays visible while reloading, and after a failure.
 /// Key with no state reads as `idle`.
+///
+/// Run that shows `loading` is reported to `DataStateLoadTracker`, with the caller's `fileID` and `function`.
 ///
 ///     func fetchProject(id: String, isRefresh: Bool = false) async throws -> Project {
 ///         try await fetchDataState(
@@ -107,7 +129,9 @@ public func fetchDataState<Object, Key, Success>(
     key: Key,
     task: KeyedManagedTask<Key, Success>,
     isRefresh: Bool = false,
-    @_implicitSelfCapture fetch: @escaping @MainActor @Sendable () async throws -> Success
+    @_implicitSelfCapture fetch: @escaping @MainActor @Sendable () async throws -> Success,
+    fileID: String = #fileID,
+    function: String = #function
 ) async throws -> Success
     where
         Object: AnyObject & Sendable,
@@ -122,7 +146,11 @@ public func fetchDataState<Object, Key, Success>(
     }
 
     return try await task.run(key: key) { @MainActor in
-        if !isRefresh {
+        let load: DataStateLoad?
+        if isRefresh {
+            load = nil
+        } else {
+            load = DataStateLoadTracker.shared.start(fileID: fileID, function: function)
             object[keyPath: states][key] = .loading
         }
 
@@ -145,6 +173,10 @@ public func fetchDataState<Object, Key, Success>(
                 object[keyPath: states][key] = .idle
             }
 
+            if let load {
+                DataStateLoadTracker.shared.end(load, result: .cancellation)
+            }
+
             throw CancellationError()
 
         } catch {
@@ -153,10 +185,18 @@ public func fetchDataState<Object, Key, Success>(
                 object[keyPath: states][key] = .failure(error)
             }
 
+            if let load {
+                DataStateLoadTracker.shared.end(load, result: .failure)
+            }
+
             throw error
         }
 
         object[keyPath: states][key] = .success(success)
+
+        if let load {
+            DataStateLoadTracker.shared.end(load, result: .success)
+        }
 
         return success
     }

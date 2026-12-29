@@ -20,6 +20,8 @@ public import Observation
 /// A revalidation, such as a refetch after a mutation, keeps the current value visible on a cache miss
 /// and sets `isRevalidating` until the new value arrives, so the `View` never collapses to `loading`.
 ///
+/// Load that shows `loading` is reported to `DataStateLoadTracker`, with the caller's `fileID` and `function`.
+///
 ///     @State private var projectLoader: QueryDataStateLoader<Project> = .init()
 ///
 ///     var body: some View {
@@ -51,6 +53,8 @@ public final class QueryDataStateLoader<Value> {
     // so rapidly switching keys can neither resolve a stale value onto the current key nor lose the newest request.
     @ObservationIgnored private var activeToken: UInt64 = 0
 
+    @ObservationIgnored private var activeLoad: DataStateLoad? // The active token's, while it shows `loading`
+
     // MARK: Initializers
     /// Initializes `QueryDataStateLoader`.
     public init() {}
@@ -71,7 +75,9 @@ public final class QueryDataStateLoader<Value> {
         isRevalidation: Bool = false,
         cached: (() -> Value?)? = nil,
         operation: @escaping () async throws -> Value,
-        onError: @escaping (any Error) -> Void
+        onError: @escaping (any Error) -> Void,
+        fileID: String = #fileID,
+        function: String = #function
     ) {
         // Synchronous fast path, so a warm cache resolves in the caller's cycle and never flashes `.loading`
         if
@@ -91,7 +97,7 @@ public final class QueryDataStateLoader<Value> {
             !isRefresh,
             !isRevalidating
         {
-            state = .loading
+            startLoad(fileID: fileID, function: function)
         }
 
         task = Task {
@@ -115,6 +121,8 @@ public final class QueryDataStateLoader<Value> {
                     }
 
                     isRevalidating = false
+
+                    endLoad(result: .cancellation)
                 }
 
                 return
@@ -131,6 +139,8 @@ public final class QueryDataStateLoader<Value> {
 
                     isRevalidating = false
 
+                    endLoad(result: .failure)
+
                     onError(error)
                 }
 
@@ -140,6 +150,8 @@ public final class QueryDataStateLoader<Value> {
             if token == activeToken {
                 state = .success(value)
                 isRevalidating = false
+
+                endLoad(result: .success)
             }
         }
     }
@@ -155,11 +167,15 @@ public final class QueryDataStateLoader<Value> {
     @discardableResult
     public func fetch(
         isRefresh: Bool = false,
-        operation: () async throws -> Value
+        operation: () async throws -> Value,
+        fileID: String = #fileID,
+        function: String = #function
     ) async throws -> Value {
         let token: UInt64 = supersede()
 
-        if !isRefresh { state = .loading }
+        if !isRefresh {
+            startLoad(fileID: fileID, function: function)
+        }
 
         let value: Value
         do {
@@ -167,22 +183,24 @@ public final class QueryDataStateLoader<Value> {
             try Task.checkCancellation()
 
         } catch let error where error is CancellationError || (error as? URLError)?.code == .cancelled {
-            // A cancelled refresh leaves the value already shown, as it never replaced it with `loading`
-            if
-                token == activeToken,
-                state.is(.loading)
-            {
-                state = .idle
+            if token == activeToken {
+                // A cancelled refresh leaves the value already shown, as it never replaced it with `loading`
+                if state.is(.loading) {
+                    state = .idle
+                }
+
+                endLoad(result: .cancellation)
             }
 
             throw CancellationError()
 
         } catch {
-            if
-                token == activeToken,
-                !isRefresh || state.success == nil // A failed refresh keeps the value already shown
-            {
-                state = .failure(error)
+            if token == activeToken {
+                if !isRefresh || state.success == nil { // A failed refresh keeps the value already shown
+                    state = .failure(error)
+                }
+
+                endLoad(result: .failure)
             }
 
             throw error
@@ -190,6 +208,8 @@ public final class QueryDataStateLoader<Value> {
 
         if token == activeToken {
             state = .success(value)
+
+            endLoad(result: .success)
         }
 
         return value
@@ -209,8 +229,22 @@ public final class QueryDataStateLoader<Value> {
 
         isRevalidating = false
 
+        endLoad(result: .cancellation)
+
         activeToken &+= 1
 
         return activeToken
+    }
+
+    private func startLoad(fileID: String, function: String) {
+        activeLoad = DataStateLoadTracker.shared.start(fileID: fileID, function: function)
+        state = .loading
+    }
+
+    private func endLoad(result: DataStateLoad.Result) {
+        guard let activeLoad else { return }
+        self.activeLoad = nil
+
+        DataStateLoadTracker.shared.end(activeLoad, result: result)
     }
 }

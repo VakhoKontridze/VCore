@@ -17,6 +17,8 @@ public import Observation
 /// A failed later page keeps every loaded row and stops auto-paging until `retry(onError:)`.
 /// A refresh keeps the loaded rows on screen until its first page lands, and keeps them when it fails.
 ///
+/// Page that shows `loading` is reported to `DataStateLoadTracker`, with `fileID` and `function` of the initializer's caller.
+///
 ///     @State private var listLoader: PaginatedDataStateLoader<Item, Filter, String> = .init(
 ///         request: Filter(),
 ///         pageSize: 20,
@@ -68,8 +70,13 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     @ObservationIgnored private let pageSize: Int
     @ObservationIgnored private let fetch: @MainActor (Request, Cursor?, Int) async throws -> PaginatedDataStateLoaderPage<Element, Cursor>
 
+    @ObservationIgnored private let fileID: String
+    @ObservationIgnored private let function: String
+
     // Bumped by a refresh or a reset, so only the newest page may write `state`
     @ObservationIgnored private var activeToken: UInt64 = 0
+
+    @ObservationIgnored private var activeLoad: DataStateLoad? // The page's in flight, while it shows `loading`
 
     // MARK: Properties - Subscriptions
     @ObservationIgnored private let fetchPageTask: ManagedTask<[Element]> = .init()
@@ -82,11 +89,15 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     public init(
         request: Request,
         pageSize: Int,
-        fetch: @escaping @MainActor (Request, Cursor?, Int) async throws -> PaginatedDataStateLoaderPage<Element, Cursor>
+        fetch: @escaping @MainActor (Request, Cursor?, Int) async throws -> PaginatedDataStateLoaderPage<Element, Cursor>,
+        fileID: String = #fileID,
+        function: String = #function
     ) {
         self.request = request
         self.pageSize = pageSize
         self.fetch = fetch
+        self.fileID = fileID
+        self.function = function
     }
 
     // MARK: Operations
@@ -210,6 +221,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
             {
                 state.nextPageState = .idle // Rows stay visible, so the refresh shows no footer spinner
             } else {
+                activeLoad = DataStateLoadTracker.shared.start(fileID: fileID, function: function)
                 state.nextPageState = .loading
             }
 
@@ -224,6 +236,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
                     state.nextPageState.is(.loading)
                 {
                     state.nextPageState = .idle
+                    endLoad(result: .cancellation)
                 }
 
                 throw error
@@ -240,6 +253,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
                         state.nextPageState.is(.loading)
                     {
                         state.nextPageState = .idle
+                        endLoad(result: .cancellation)
                     }
 
                     throw CancellationError()
@@ -253,6 +267,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
                     state.nextPageState = previousNextPageState
                 } else {
                     state.nextPageState = .failure(error)
+                    endLoad(result: .failure)
                 }
 
                 throw error
@@ -265,6 +280,8 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
             state.cursorState = .value(page.nextCursor)
             state.total = page.total
             state.nextPageState = .idle
+
+            endLoad(result: .success)
 
             return state.success
         }
@@ -284,7 +301,16 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
 
         fetchPageTask.reset(cancelForAllWaiters: true)
 
+        endLoad(result: .cancellation)
+
         activeToken &+= 1
+    }
+
+    private func endLoad(result: DataStateLoad.Result) {
+        guard let activeLoad else { return }
+        self.activeLoad = nil
+
+        DataStateLoadTracker.shared.end(activeLoad, result: result)
     }
 
     // MARK: Types
