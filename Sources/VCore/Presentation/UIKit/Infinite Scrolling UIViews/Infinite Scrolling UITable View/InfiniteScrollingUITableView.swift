@@ -47,6 +47,8 @@ public import UIKit
 ///         private static var dataChunk: [String] { (1...5).map { String($0) } }
 ///         private var data: [String] = ViewController.dataChunk
 ///
+///         private var fetchPageTask: Task<Void, Never>?
+///
 ///         override func viewDidLoad() {
 ///             super.viewDidLoad()
 ///
@@ -82,7 +84,14 @@ public import UIKit
 ///         }
 ///
 ///         func infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView: InfiniteScrollingUITableView) {
-///             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+///             fetchPageTask = Task { [weak self] in
+///                 do {
+///                     try await Task.sleep(for: .seconds(1))
+///                     try Task.checkCancellation()
+///                 } catch {
+///                     return
+///                 }
+///
 ///                 guard let self else { return }
 ///
 ///                 data.append(contentsOf: Self.dataChunk)
@@ -223,6 +232,9 @@ open class InfiniteScrollingUITableView: UITableView {
             return tableView
         }()
 
+        // MARK: Properties - Subscriptions
+        private var fetchPageTask: Task<Void, Never>?
+
         // MARK: Lifecycle
         override func viewDidLoad() {
             super.viewDidLoad()
@@ -270,7 +282,14 @@ open class InfiniteScrollingUITableView: UITableView {
 
         // MARK: Infinite Scrolling Table View Delegate
         func infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView: InfiniteScrollingUITableView) {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+            fetchPageTask = Task { [weak self] in
+                do {
+                    try await Task.sleep(for: .seconds(1))
+                    try Task.checkCancellation()
+                } catch {
+                    return
+                }
+
                 guard let self else { return }
 
                 data.append(contentsOf: page)

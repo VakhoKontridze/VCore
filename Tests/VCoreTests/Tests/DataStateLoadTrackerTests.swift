@@ -281,7 +281,9 @@ struct DataStateLoadTrackerTests {
                 .shared
                 .onStartSubject
                 .sink { [weak self] load in
-                    guard let self, load.fileID == fileID else { return }
+                    guard let self else { return }
+                    guard load.fileID == fileID else { return }
+
                     functions.append(load.function)
                 }
                 .store(in: &cancellables)
@@ -290,7 +292,9 @@ struct DataStateLoadTrackerTests {
                 .shared
                 .onEndSubject
                 .sink { [weak self] (load, result) in
-                    guard let self, load.fileID == fileID else { return }
+                    guard let self else { return }
+                    guard load.fileID == fileID else { return }
+
                     results.append(result)
                 }
                 .store(in: &cancellables)
