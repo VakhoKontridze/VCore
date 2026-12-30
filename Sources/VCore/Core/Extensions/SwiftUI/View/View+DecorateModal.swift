@@ -41,7 +41,7 @@ extension View {
     ///     }
     ///
     public func decorateModal(
-        _ decorate: @escaping (UIView?, UIView?) -> Void
+        _ decorate: @escaping (_ modalSuperView: UIView?, _ transitionView: UIView?) -> Void
     ) -> some View {
         self
             .background {
@@ -53,11 +53,11 @@ extension View {
 
 private struct ModalDecoratorViewRepresentable: UIViewRepresentable {
     // MARK: Properties
-    private let decorate: (UIView?, UIView?) -> Void
+    private let decorate: (_ modalSuperView: UIView?, _ transitionView: UIView?) -> Void
 
     // MARK: Initializers
     init(
-        decorate: @escaping (UIView?, UIView?) -> Void
+        decorate: @escaping (_ modalSuperView: UIView?, _ transitionView: UIView?) -> Void
     ) {
         self.decorate = decorate
     }
@@ -72,11 +72,11 @@ private struct ModalDecoratorViewRepresentable: UIViewRepresentable {
 
 private final class ModalDecoratorView: UIView {
     // MARK: Properties
-    private let decorate: (UIView?, UIView?) -> Void
+    private let decorate: (_ modalSuperView: UIView?, _ transitionView: UIView?) -> Void
 
     // MARK: Initializers
     init(
-        decorate: @escaping (UIView?, UIView?) -> Void
+        decorate: @escaping (_ modalSuperView: UIView?, _ transitionView: UIView?) -> Void
     ) {
         self.decorate = decorate
         super.init(frame: .zero)

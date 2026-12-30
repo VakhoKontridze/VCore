@@ -86,7 +86,7 @@ struct ModalPresenterRootWorkManagerTests {
 
     // MARK: Helpers
     private static func makeManager(
-        onWork: @escaping (String, ModalPresenterRootWorkManager) -> Void = { (_, _) in }
+        onWork: @escaping (_ linkID: String, _ manager: ModalPresenterRootWorkManager) -> Void = { (_, _) in }
     ) -> Subject {
         let manager: ModalPresenterRootWorkManager = .init()
         let recorder: Recorder = .init()
