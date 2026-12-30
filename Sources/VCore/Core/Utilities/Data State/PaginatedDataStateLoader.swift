@@ -220,6 +220,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
                 isListLoaded
             {
                 state.nextPageState = .idle // Rows stay visible, so the refresh shows no footer spinner
+
             } else {
                 activeLoad = DataStateLoadTracker.shared.start(fileID: fileID, function: function)
                 state.nextPageState = .loading
@@ -265,6 +266,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
                     isListLoaded
                 {
                     state.nextPageState = previousNextPageState
+
                 } else {
                     state.nextPageState = .failure(error)
                     endLoad(result: .failure)
