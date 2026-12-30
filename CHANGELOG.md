@@ -63,7 +63,7 @@ Core - Utilities
 - `UnknownCaseDecodable` is added, that decodes a raw value it doesn't know as `unknown`, instead of throwing
 - `UnknownCaseCodable` is added, that also throws `UnknownCaseEncodingError.unknownCase` when `unknown` is encoded
 - `UnknownCaseEncodingError` is added
-- `UnknownCaseRepresentable` is added, that marks a domain `enum` with an `unknown` case, with `isUnknown` and `knownCases` properties
+- `UnknownCaseRepresentable` is added, that marks a domain `enum` with an `unknown` case, with `knownCases` property
 - `Decoder.containsUnknownKeys(knownKeys:type:)` method is added, that indicates if keyed container holds keys this build doesn't know
 - `ManagedTask.run(operation:)` and `KeyedManagedTask.run(key:operation:)` now throw `CancellationError` for a cancelled waiter, or after a reset cancels the operation, instead of returning the shared result or rethrowing the shared error
 - `ManagedTask`, `KeyedManagedTask`, `CachedManagedTask`, and `CachedKeyedManagedTask` now report a cancelled `URLSession` request, which fails with `URLError.cancelled`, as `CancellationError`
