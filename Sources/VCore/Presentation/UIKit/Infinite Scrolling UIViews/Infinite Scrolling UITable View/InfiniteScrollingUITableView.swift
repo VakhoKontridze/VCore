@@ -85,7 +85,14 @@ public import UIKit
 ///
 ///         func infiniteScrollingTableViewDidScrollToBottom(infiniteScrollingTableView: InfiniteScrollingUITableView) {
 ///             fetchPageTask = Task { [weak self] in
-///                 guard (try? await Task.sleep(for: .seconds(1))) != nil, let self else { return }
+///                 do {
+///                     try await Task.sleep(for: .seconds(1))
+///                     try Task.checkCancellation()
+///                 } catch {
+///                     return
+///                 }
+///
+///                 guard let self else { return }
 ///
 ///                 data.append(contentsOf: Self.dataChunk)
 ///
