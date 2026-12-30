@@ -29,6 +29,7 @@ nonisolated final class PublisherAssignWeakTests: XCTestCase {
 
         private let publisher: PassthroughSubject<Int, Never> = .init()
 
+        // Not a lock, as `assignWeak(to:on:)` only needs a property that any thread may set
         private let queue: DispatchQueue = .init(
             label: "com.vakhtang-kontridze.vcore.publisher-assign-weak-tests-model",
             attributes: .concurrent

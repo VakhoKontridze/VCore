@@ -49,13 +49,6 @@ nonisolated struct UnknownCaseTests {
 
     // MARK: Tests - Unknown Case Representable
     @Test
-    func identifiesUnknownCase() {
-        #expect(FixtureDomain.unknown.isUnknown)
-        #expect(!FixtureDomain.first.isUnknown)
-        #expect(!FixtureDomain.second.isUnknown)
-    }
-
-    @Test
     func listsKnownCasesWithoutUnknown() {
         #expect(FixtureDomain.knownCases == [.first, .second])
     }

@@ -68,7 +68,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     private(set) var resetCount: UInt64 = 0
 
     @ObservationIgnored private let pageSize: Int
-    @ObservationIgnored private let fetch: @MainActor (Request, Cursor?, Int) async throws -> PaginatedDataStateLoaderPage<Element, Cursor>
+    @ObservationIgnored private let fetch: @MainActor (_ request: Request, _ cursor: Cursor?, _ pageSize: Int) async throws -> PaginatedDataStateLoaderPage<Element, Cursor>
 
     @ObservationIgnored private let fileID: String
     @ObservationIgnored private let function: String
@@ -89,7 +89,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
     public init(
         request: Request,
         pageSize: Int,
-        fetch: @escaping @MainActor (Request, Cursor?, Int) async throws -> PaginatedDataStateLoaderPage<Element, Cursor>,
+        fetch: @escaping @MainActor (_ request: Request, _ cursor: Cursor?, _ pageSize: Int) async throws -> PaginatedDataStateLoaderPage<Element, Cursor>,
         fileID: String = #fileID,
         function: String = #function
     ) {
@@ -220,6 +220,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
                 isListLoaded
             {
                 state.nextPageState = .idle // Rows stay visible, so the refresh shows no footer spinner
+
             } else {
                 activeLoad = DataStateLoadTracker.shared.start(fileID: fileID, function: function)
                 state.nextPageState = .loading
@@ -265,6 +266,7 @@ public final class PaginatedDataStateLoader<Element, Request, Cursor>
                     isListLoaded
                 {
                     state.nextPageState = previousNextPageState
+
                 } else {
                     state.nextPageState = .failure(error)
                     endLoad(result: .failure)
