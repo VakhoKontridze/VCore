@@ -50,8 +50,3 @@ extension ModalPresenterContext {
     @available(*, deprecated, renamed: "onDimmingViewTapActionPublisher")
     public var dimmingViewTapActionPublisher: AnyPublisher<Void, Never> { onDimmingViewTapActionPublisher }
 }
-
-nonisolated extension UnknownCaseRepresentable {
-    @available(*, deprecated, message: "Use '== .unknown' instead")
-    public var isUnknown: Bool { self == .unknown }
-}
