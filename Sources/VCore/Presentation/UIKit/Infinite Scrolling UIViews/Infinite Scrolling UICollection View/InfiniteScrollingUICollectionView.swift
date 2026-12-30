@@ -55,6 +55,8 @@ public import UIKit
 ///         private static var dataChunk: [UIColor] { [.red, .green, .blue, .systemPink, .yellow] }
 ///         private var data: [UIColor] = ViewController.dataChunk
 ///
+///         private var fetchPageTask: Task<Void, Never>?
+///
 ///         override func viewDidLoad() {
 ///             super.viewDidLoad()
 ///
@@ -112,8 +114,8 @@ public import UIKit
 ///         }
 ///
 ///         func infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView: InfiniteScrollingUICollectionView) {
-///             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
-///                 guard let self else { return }
+///             fetchPageTask = Task { [weak self] in
+///                 guard (try? await Task.sleep(for: .seconds(1))) != nil, let self else { return }
 ///
 ///                 data.append(contentsOf: Self.dataChunk)
 ///
@@ -318,6 +320,9 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
             return collectionView
         }()
 
+        // MARK: Properties - Subscriptions
+        private var fetchPageTask: Task<Void, Never>?
+
         // MARK: UI Collection View Delegate Flow Layout
         func collectionView(
             _ collectionView: UICollectionView,
@@ -366,7 +371,14 @@ open class InfiniteScrollingUICollectionView: UICollectionView {
 
         // MARK: Infinite Scrolling UI Collection View Delegate
         func infiniteScrollingCollectionViewDidScrollToBottom(infiniteScrollingCollectionView: InfiniteScrollingUICollectionView) {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+            fetchPageTask = Task { [weak self] in
+                do {
+                    try await Task.sleep(for: .seconds(1))
+                    try Task.checkCancellation()
+                } catch {
+                    return
+                }
+
                 guard let self else { return }
 
                 data.append(contentsOf: page)
