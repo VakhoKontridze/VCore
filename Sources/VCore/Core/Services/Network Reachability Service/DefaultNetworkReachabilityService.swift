@@ -43,11 +43,13 @@ nonisolated open class DefaultNetworkReachabilityService: NetworkReachabilitySer
     @ObservationIgnored private let statusMonitor: NWPathMonitor = .init()
 
     // MARK: Properties - Queue
+    // Guards the status, which any thread may read
     @ObservationIgnored private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.default-network-reachability-service",
         attributes: .concurrent
     )
 
+    // `NWPathMonitor` starts only on a queue
     @ObservationIgnored private let statusQueue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcore.default-network-reachability-service.status-queue"
     )
